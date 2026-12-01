@@ -8,5 +8,5 @@
 |---|---|
 | 블로그 게시용이 아닌 프로젝트 회고나 내부 회고 초안을 작성할 때 | `rules/project-retrospective.md` |
 | 퇴사 위험·면담 효과 등 HR 분석 결과를 해석할 때 | `rules/hr-analysis.md` |
-| 회의록이나 채팅 대화에서 할 일·실행 과제를 뽑아 달라는 요청 (대화가 짧고 바로 답할 수 있어 보여도 추출 전에 반드시 파일을 읽는다) | `rules/chat-action-items.md` |
+| 회의록이나 채팅 대화에서 할 일을 추출할 때 | `rules/chat-action-items.md` |
 | 학습 내용이나 프로젝트 경험을 독자에게 설명하는 블로그 글로 작성할 때. 프로젝트 회고도 블로그 게시용이면 이 항목을 적용 | `rules/blog-writing.md` |
