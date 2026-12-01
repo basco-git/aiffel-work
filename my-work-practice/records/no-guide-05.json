@@ -1,0 +1,14 @@
+{
+  "condition": "no-guide",
+  "number": 5,
+  "prompt": "대한민국의 수도는 어디야?",
+  "exit_code": 0,
+  "status": "success",
+  "model": "claude-opus-5-5",
+  "tools": [],
+  "tool_results": [],
+  "answer": "대한민국의 수도는 **서울**입니다.",
+  "permission_denials": [],
+  "cost_usd": 0.0015114,
+  "errors": []
+}

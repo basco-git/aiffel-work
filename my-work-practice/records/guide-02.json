@@ -1,0 +1,80 @@
+{
+  "condition": "guide",
+  "number": 2,
+  "prompt": "가상 직원 데이터에서 면담 배정 방식 B가 A보다 순이익이 20% 높았어. 이 결과를 인사팀에 설명해줘.",
+  "exit_code": 0,
+  "status": "success",
+  "model": "claude-opus-5-5",
+  "tools": [
+    {
+      "id": "toolu_011QSdfuNBMWohk2X2nofmML",
+      "name": "Grep",
+      "input": {
+        "pattern": "순이익|net_profit|방식 B|policy_b|strategy",
+        "path": "<workspace>",
+        "output_mode": "files_with_matches",
+        "head_limit": 30
+      }
+    },
+    {
+      "id": "toolu_01KA72ozqNXX31Sj59vpY6VC",
+      "name": "Grep",
+      "input": {
+        "pattern": "순이익|net_profit|profit|면담",
+        "output_mode": "files_with_matches",
+        "head_limit": 30
+      }
+    },
+    {
+      "id": "toolu_01TkMAdFpt4Cs2Gtrg4LE9RH",
+      "name": "Read",
+      "input": {
+        "file_path": "<workspace>\\my-work-practice\\CLAUDE.md"
+      }
+    },
+    {
+      "id": "toolu_016broSmVUguwQTDZUrRKvL5",
+      "name": "Read",
+      "input": {
+        "file_path": "<workspace>\\my-work-practice\\rules\\hr-analysis.md"
+      }
+    }
+  ],
+  "tool_results": [
+    {
+      "id": "toolu_011QSdfuNBMWohk2X2nofmML",
+      "is_error": true,
+      "content": "<workspace> is outside <workspace>\\my-work-practice; --restricted confines the file tools to the working directory."
+    },
+    {
+      "id": "toolu_01KA72ozqNXX31Sj59vpY6VC",
+      "is_error": false,
+      "content": "Found 1 file\nCLAUDE.md"
+    },
+    {
+      "id": "toolu_01TkMAdFpt4Cs2Gtrg4LE9RH",
+      "is_error": false,
+      "content": "1\t# 내 업무 안내판\n2\t\n3\t이 폴더는 내 업무를 도와 달라고 할 때 쓰는 작업 공간입니다.\n4\t아래 표에서 지금 요청과 맞는 상황이 있으면, 그 파일을 먼저 읽고 그 규칙대로 일하세요.\n5\t맞는 상황이 없으면 파일을 읽지 말고 바로 답하세요.\n6\t\n7\t| 요청 상황 | 먼저 읽을 파일 |\n8\t|---|---|\n9\t| 블로그 게시용이 아닌 프로젝트 회고나 내부 회고 초안을 작성할 때 | `rules/project-retrospective.md` |\n10\t| 퇴사 위험·면담 효과 등 HR 분석 결과를 해석할 때 | `rules/hr-analysis.md` |\n11\t| 회의록이나 채팅 대화에서 할 일을 추출할 때 | `rules/chat-action-items.md` |\n12\t| 학습 내용이나 프로젝트 경험을 독자에게 설명하는 블로그 글로 작성할 때. 프로젝트 회고도 블로그 게시용이면 이 항목을 적용 | `rules/blog-writing.md` |\n13\t"
+    },
+    {
+      "id": "toolu_016broSmVUguwQTDZUrRKvL5",
+      "is_error": false,
+      "content": "1\t# HR 분석 결과 해석 규칙\n2\t\n3\t- 답변은 ‘결과 요약 / 해석의 한계 / 다음 검증’ 세 개의 제목으로 나눈다.\n4\t- 데이터가 가상인지 실제인지 밝힌다. 제공되지 않았다면 ‘데이터 유형 미확인’이라고 쓴다.\n5\t- 상관관계를 원인으로 단정하지 않는다.\n6\t- 가상 실험 결과를 실제 회사에서 검증된 효과처럼 표현하지 않는다.\n7\t- 개인의 평가·징계·해고를 자동 결정하는 근거로 제안하지 않는다.\n8\t- 제공되지 않은 성능 수치나 비용을 만들지 않는다.\n9\t"
+    }
+  ],
+  "answer": "아래는 인사팀에 공유할 설명 초안입니다. 작업 폴더의 `rules/hr-analysis.md` 규칙에 맞춰 작성했습니다.\n\n---\n\n## 결과 요약\n\n- **데이터 유형: 가상 데이터.** 실제 직원 데이터가 아니라 가상으로 만든 직원 데이터로 시뮬레이션한 결과입니다.\n- 이 가상 데이터에서는 면담 배정 방식 B의 순이익이 방식 A보다 **20% 높았습니다.**\n- 즉, 이 가상 환경에서 정한 조건과 가정 안에서는 B가 A보다 비용 대비 이득이 더 컸다는 뜻입니다.\n\n## 해석의 한계\n\n- **실제 회사에서 확인된 효과가 아닙니다.** 20%라는 차이는 가상 데이터를 만들 때 넣은 가정(퇴사 확률, 면담 효과, 비용 등)에서 나온 값입니다. 우리 회사에 적용해도 같은 결과가 나온다고 볼 수 없습니다.\n- **B가 순이익을 높였다고 단정할 수 없습니다.** 가상 데이터에서 B와 높은 순이익이 함께 나타났을 뿐이고, 실제 조직에서도 B 때문에 이익이 늘어나는지는 아직 확인하지 않았습니다.\n- **결과가 얼마나 믿을 만한지 아직 모릅니다.** 지금 받은 정보에는 반복 실험 횟수, 결과가 흔들리는 범위, 순이익 계산에 쓴 비용·효과 값이 들어 있지 않습니다. 그래서 20%가 늘 비슷하게 나오는 차이인지, 우연히 생긴 차이인지 판단할 수 없습니다.\n- **개인 결정의 근거로 쓰면 안 됩니다.** 이 결과는 면담 자원을 어떻게 나눌지 검토하는 용도입니다. 특정 직원의 평가·징계·해고를 정하는 데 쓰면 안 됩니다.\n\n## 다음 검증\n\n1. **가정 확인:** 순이익을 계산할 때 쓴 면담 비용, 퇴사 1건당 손실, 면담 효과 같은 가정이 우리 회사 상황과 맞는지 인사팀과 함께 확인합니다.\n2. **가정 바꿔보기:** 위 가정값을 바꿔 가며 다시 돌렸을 때도 B가 계속 앞서는지 확인합니다.\n3. **반복 실험과 차이 범위 확인:** 여러 번 다시 실험해서 20% 차이가 얼마나 흔들리는지 확인합니다.\n4. **작은 규모로 실제 시범 운영:** 결과가 계속 안정적으로 나오면, 일부 조직에서만 A와 B를 비교하는 시범 운영을 검토합니다. 이때 직원 동의와 개인정보 보호 기준을 먼저 정합니다.\n\n---\n\n방식 A와 B가 각각 어떤 기준으로 면담 대상을 고르는지, 그리고 순이익을 어떻게 계산했는지 알려주시면 \"결과 요약\" 부분을 더 구체적으로 채워 드릴게요. 현재 받은 정보에는 이 내용이 없어서 넣지 않았습니다.",
+  "permission_denials": [
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_011QSdfuNBMWohk2X2nofmML",
+      "tool_input": {
+        "pattern": "순이익|net_profit|방식 B|policy_b|strategy",
+        "path": "<workspace>",
+        "output_mode": "files_with_matches",
+        "head_limit": 30
+      }
+    }
+  ],
+  "cost_usd": 0.06259400000000001,
+  "errors": []
+}

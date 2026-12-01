@@ -14,3 +14,6 @@ node_modules/
 
 # 3D 뷰어 과제 작업 폴더 (원본 영상 약 200MB, 공개본은 basco-git/open-space 저장소)
 open-space/
+
+# 22번 과제 비교 실험용 로컬 복사본 (제출 제외)
+/my-work-practice-no-guide/
