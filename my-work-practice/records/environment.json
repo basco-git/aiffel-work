@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01T17:11:44.595609+09:00",
+  "date": "2026-12-01T17:38:57.126162+09:00",
   "version": "2.1.333 (Claude Code)",
   "options": [
     "-p",
@@ -9,19 +9,16 @@
     "--no-session-persistence",
     "--setting-sources",
     "project",
-    "--restricted",
     "--settings",
     "{\"disableAllHooks\":true,\"autoMemoryEnabled\":false}",
     "--disable-slash-commands",
     "--strict-mcp-config",
     "--tools",
     "Read,Glob,Grep",
-    "--allowedTools",
-    "Read,Glob,Grep",
     "--permission-mode",
     "dontAsk",
     "--max-budget-usd",
     "0.75"
   ],
-  "method": "Fresh independent CLI sessions; no resume or continue."
+  "method": "요청마다 새 CLI 프로세스(/clear 대체). resume·continue 없음. 요청은 하나씩 순서대로."
 }

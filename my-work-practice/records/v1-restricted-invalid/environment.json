@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01T17:11:44.595609+09:00",
+  "version": "2.1.333 (Claude Code)",
+  "options": [
+    "-p",
+    "--verbose",
+    "--output-format",
+    "stream-json",
+    "--no-session-persistence",
+    "--setting-sources",
+    "project",
+    "--restricted",
+    "--settings",
+    "{\"disableAllHooks\":true,\"autoMemoryEnabled\":false}",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--tools",
+    "Read,Glob,Grep",
+    "--allowedTools",
+    "Read,Glob,Grep",
+    "--permission-mode",
+    "dontAsk",
+    "--max-budget-usd",
+    "0.75"
+  ],
+  "method": "Fresh independent CLI sessions; no resume or continue."
+}

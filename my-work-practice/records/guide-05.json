@@ -7,8 +7,8 @@
   "model": "claude-opus-5-5",
   "tools": [],
   "tool_results": [],
-  "answer": "대한민국의 수도는 **서울**이에요.",
+  "answer": "대한민국의 수도는 **서울**입니다.",
   "permission_denials": [],
-  "cost_usd": 0.0015090000000000001,
+  "cost_usd": 0.043913,
   "errors": []
 }
