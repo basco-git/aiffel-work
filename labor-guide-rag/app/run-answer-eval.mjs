@@ -64,7 +64,7 @@ const load = async (p) => JSON.parse(await readFile(join(root, p), 'utf8'));
 const config = await load('public/embedding-config.json');
 const chunks = await load('public/moducon-docs.json');
 const meta = await load('public/vectorstore-meta.json');
-const set = await load('eval/answer-eval.json');
+const set = await load(opt('set', 'eval/answer-eval.json'));
 if (meta.configDigest !== await contractDigest(config) || meta.corpusDigest !== await corpusDigest(chunks)) {
   throw new Error('설정 또는 코퍼스가 변경되었습니다. 문서 임베딩을 다시 생성하세요.');
 }
@@ -109,7 +109,7 @@ const summary = {
   generatedAt: new Date().toISOString(), label, server: new URL(baseUrl).host, model,
   judge: { server: new URL(judgeBase).host, model: judgeModel },
   settings: { k, bm25: useBm25, fastMode: fast, calculator: useCalc, temperature: temperature ?? 'server default', maxTokens: maxTokens ?? 'unset', threshold: config.weakEvidenceThreshold, corpusChunks: chunks.length },
-  questionSet: set.status, questions: rows.length,
+  questionSet: set.status, evaluationSet: opt('set', 'eval/answer-eval.json'), questions: rows.length,
   auto: {
     answered: count((r) => !r.answerError),
     citedTrue: count((r) => r.judge?.cited), groundedTrue: count((r) => r.judge?.grounded),
@@ -124,8 +124,9 @@ const summary = {
   manualScoring: '루브릭 수동 채점은 README 표에 따로 기록한다(이 스크립트는 자동 값만 낸다).',
   rows,
 };
-await mkdir(join(root, 'reports/experiments'), { recursive: true });
-const out = join(root, `reports/experiments/${new Date().toISOString().replace(/[:.]/g, '-')}-${label}.json`);
+const outDir = opt('out-dir', 'reports/experiments');
+await mkdir(join(root, outDir), { recursive: true });
+const out = join(root, outDir, `${new Date().toISOString().replace(/[:.]/g, '-')}-${label}.json`);
 await writeFile(out, JSON.stringify(summary, null, 2) + '\n');
 console.log(JSON.stringify({ ...summary, rows: undefined }, null, 2));
 console.log(`saved: ${out}`);

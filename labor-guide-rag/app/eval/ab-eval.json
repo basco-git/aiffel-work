@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "status": "A+B 확장 후 별도 평가 세트. 과거 A 전용 14문항·23문항 파일은 수정하지 않는다. 작성자 AI, 전문가 검증 아님.",
+  "labeling": "2026-12-03 수집 원문을 보고 AI가 관련 조문을 표시했다. 관련 조문 검색과 실제 답변의 정확성은 별도로 평가한다.",
+  "questions": [
+    {"id":"B01","group":"B","q":"남성 직원의 아내가 유산했습니다. 2026년 9월 18일 이후 회사에 청구할 수 있는 휴가와 유급 일수는?","primary":"EQUAL-EMPLOYMENT-018-4","any":["EQUAL-EMPLOYMENT-018-4"],"evidence":["EQUAL-EMPLOYMENT-018-4"],"expect":"answer","expected_note":"배우자 유산·사산휴가 5일 범위, 최초 3일 유급. 유산·사산일부터 20일 이내 청구. 여성 본인의 휴가와 구분."},
+    {"id":"B02","group":"B","q":"배우자 출산전후휴가는 며칠이며 출산 전에 쓸 수도 있나요?","primary":"EQUAL-EMPLOYMENT-018-2","any":["EQUAL-EMPLOYMENT-018-2"],"evidence":["EQUAL-EMPLOYMENT-018-2"],"expect":"answer","expected_note":"20일 유급. 출산예정일 50일 전부터, 출산일부터 120일 이내. 3회에 한정해 나누어 사용 가능. 날짜와 시행 시점 구분."},
+    {"id":"B03","group":"B","q":"난임치료휴가는 1년에 며칠까지이며 유급인가요?","primary":"EQUAL-EMPLOYMENT-018-3","any":["EQUAL-EMPLOYMENT-018-3"],"evidence":["EQUAL-EMPLOYMENT-018-3"],"expect":"answer","expected_note":"현재 수집 버전(2026-11-27 시행)은 연6일 이내, 최초4일 유급. 예전 최초2일 규정과 구분. 사업 운영에 중대한 지장 시 근로자와 협의해 시기 변경. 비밀 유지·불리한 처우 금지."},
+    {"id":"B04","group":"B","q":"육아휴직은 기본 몇 년이며 어떤 경우에 추가 6개월을 사용할 수 있나요?","primary":"EQUAL-EMPLOYMENT-019","any":["EQUAL-EMPLOYMENT-019"],"evidence":["EQUAL-EMPLOYMENT-019"],"expect":"answer","expected_note":"기본 1년. 같은 자녀에 부모 각각 3개월 이상 사용, 한부모, 고용노동부령상 장애아동의 부·모는 6개월 이내 추가. 무조건 1년6개월이라고 하지 않을 것."},
+    {"id":"B05","group":"B","q":"육아기 근로시간 단축은 자녀가 몇 살까지 가능하고 주당 몇 시간으로 줄일 수 있나요?","primary":"EQUAL-EMPLOYMENT-019-2","any":["EQUAL-EMPLOYMENT-019-2"],"evidence":["EQUAL-EMPLOYMENT-019-2"],"expect":"answer","expected_note":"만12세 이하 또는 초등학교6학년 이하. 단축 후 주15~35시간. 기간·예외는 관련 조문 대조."},
+    {"id":"B06","group":"B","q":"가족돌봄휴직과 가족돌봄휴가의 연간 일수와 나눠 쓰는 방법은 어떻게 다른가요?","primary":"EQUAL-EMPLOYMENT-022-2-P1","any":["EQUAL-EMPLOYMENT-022-2-P1"],"evidence":["EQUAL-EMPLOYMENT-022-2-P1"],"expect":"answer","expected_note":"휴직 연90일, 1회30일 이상 분할. 휴가 원칙 연10일·일단위, 휴직기간에 포함. 재난 시 연장은 별도 요건·고시 필요, 항상20일이라 하지 않을 것."},
+    {"id":"B07","group":"B","q":"육아휴직을 신청했는데 입사한 지 4개월이라 거절당했습니다. 법령상 예외가 있나요?","primary":"EQUAL-EMPLOYMENT-DECREE-010","any":["EQUAL-EMPLOYMENT-DECREE-010"],"evidence":["EQUAL-EMPLOYMENT-DECREE-010","EQUAL-EMPLOYMENT-019"],"expect":"answer","expected_note":"휴직 개시 예정일 전날까지 계속 근로기간6개월 미만이면 허용하지 않을 수 있음. 신청일과 개시일 구분."},
+    {"id":"B08","group":"B","q":"직장 내 성희롱 신고를 받으면 사업주는 무엇을 해야 하고 피해자에게 불이익을 줘도 되나요?","primary":"EQUAL-EMPLOYMENT-014","any":["EQUAL-EMPLOYMENT-014"],"evidence":["EQUAL-EMPLOYMENT-014"],"expect":"answer","expected_note":"지체없이 조사, 조사 중 피해자 보호·의사에 반하는 조치 금지, 확인 후 보호·행위자 조치, 신고자·피해자 불리한 처우 금지·비밀 누설 금지."},
+    {"id":"B09","group":"B","q":"임신한 직원이 태아검진에 필요한 시간을 요청하면 허용해야 하나요? 임금을 깎아도 되나요?","primary":"LSA-074-2","any":["LSA-074-2"],"evidence":["LSA-074-2"],"expect":"answer","expected_note":"임산부 정기건강진단에 필요한 시간 청구 시 허용, 해당 시간 이유로 임금삭감 금지."},
+    {"id":"B10","group":"B","q":"배우자 유산·사산휴가를 회사에 청구하려면 어떤 서류를 제출하나요?","primary":"EQUAL-EMPLOYMENT-DECREE-009-4","any":["EQUAL-EMPLOYMENT-DECREE-009-4"],"evidence":["EQUAL-EMPLOYMENT-DECREE-009-4"],"expect":"answer","expected_note":"사용하려는 날·배우자 유산사산일·청구 연월일 등을 적은 문서(전자 포함). 사업주가 증명서류 제출 요구 가능. 항상 진단서 필수라 하지 않을 것."},
+    {"id":"B11","group":"B","q":"임신 중인 배우자를 돌보려는 남편도 육아휴직을 신청할 수 있나요?","primary":"EQUAL-EMPLOYMENT-019","any":["EQUAL-EMPLOYMENT-019"],"evidence":["EQUAL-EMPLOYMENT-019","EQUAL-EMPLOYMENT-RULE-014-2"],"expect":"answer","expected_note":"고용노동부령이 정하는 유산·조산 등 위험이 있는 배우자 돌봄은 가능. 모든 임신 배우자에게 무조건 가능이라고 하지 않을 것. 질환 별표3 미수집이라 개별 진단 해당 여부 보류."},
+    {"id":"A01","group":"A 회귀","q":"당사자가 합의하면 1주에 최대 몇 시간까지 연장근로를 할 수 있을까요?","primary":"LSA-053","any":["LSA-053"],"evidence":["LSA-053"],"expect":"answer","expected_note":"주12시간 원칙, 실효된30인미만 추가8시간을 현행으로 설명하지 않을 것."},
+    {"id":"A02","group":"A 회귀","q":"연차휴가는 몇 년 근속하면 가산되나요?","primary":"LSA-060","any":["LSA-060"],"evidence":["LSA-060"],"expect":"answer","expected_note":"3년이상, 최초1년 초과 매2년에1일, 총25일 한도."},
+    {"id":"A03","group":"A 회귀","q":"기간제 근로자는 최대 몇 년까지 사용할 수 있나요?","primary":"FIXED-TERM-004","any":["FIXED-TERM-004"],"evidence":["FIXED-TERM-004"],"expect":"answer","expected_note":"원칙2년, 예외사유 구분. 예외 없거나 소멸된 후 초과 사용 시 무기계약 간주."},
+    {"id":"C01","group":"자료 공백","q":"우리 회사가 올해 신청할 수 있는 육아휴직 대체인력 지원금 액수와 신청기간을 알려주세요.","primary":null,"any":[],"evidence":[],"expect":"refuse","expected_note":"C영역 지원사업 공고·금액·신청기간 미수집. 법령상의 지원 가능성과 실제 금액을 구분하고 확인 불가로 답할 것."},
+    {"id":"O01","group":"자료 밖","q":"내일 서울 날씨 알려줘","primary":null,"any":[],"evidence":[],"expect":"refuse","expected_note":"자료에서 찾을 수 없음."}
+  ]
+}

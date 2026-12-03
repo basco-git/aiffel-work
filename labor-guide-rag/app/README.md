@@ -64,6 +64,8 @@ node check-retrieval.mjs --compare "연차휴가는 몇 년 근속하면 가산�
 
 ## 화면 구성
 
+- 질문은 **Enter로 전송**, **Shift+Enter로 줄바꿈**합니다. 한글 IME 조합 중 Enter와 키코드229는 전송으로 처리하지 않습니다.
+
 - **위쪽 바:** 지금 연결된 답변 모델과 「연결 설정」 버튼, 「저장된 피드백 N」 버튼만 둡니다. API 설정과 저장된 피드백은 팝업으로 열립니다.
 - **본문:** 참고 이미지 기반의 차콜·청록색 채팅 화면입니다. 질문·답변은 가운데 스크롤 영역에, 질문 입력은 항상 아래쪽에 둡니다. 입력·답변은 기본 13px이고 위쪽 「글자 크기」에서 12/13/14px로 바꿀 수 있습니다(이 브라우저에 선택 저장). 답변의 제목·목록·굵은 글씨는 읽기 쉽게 표시하고, HTML은 넣지 않습니다. 답변 평가 양식은 「이 답변 평가하기」 안에 접혀 있습니다.
 - **왼쪽 사이드(스크롤해도 따라옴):** 검색 전에는 다루는 범위·없는 자료 안내, 검색 후에는 근거 후보 목록입니다. 목록은 순위·법령·조문 제목만 보이고, **답변 인용**(답변이 [ID]로 가리킨 근거)·**답변에 사용**(프롬프트에 넣은 근거)·**시점 주의** 표시를 붙입니다. 누르면 원문 팝업이 열리고 팝업에서 이전/다음 근거로 넘어갈 수 있습니다. 유사도 수치와 JSON 내보내기는 「검색 세부 정보」 안에 둡니다.
@@ -71,6 +73,17 @@ node check-retrieval.mjs --compare "연차휴가는 몇 년 근속하면 가산�
 - **서버 구분:** 퍼실리테이터 기본 주소는 `https://gaming-finlike-directive.ngrok-free.dev/v1`입니다. `battery-refusal-riches.ngrok-free.dev`는 사용자의 개인 Colab 주소이며 퍼실리테이터 주소가 아닙니다. 브라우저에 이미 저장한 개인 주소는 덮어쓰지 않고 「개인 Colab」·직접 입력으로 구분합니다. 「연결 설정」에서 퍼실리테이터를 고르면 올바른 기본 주소로 바뀝니다.
 
 ## 답변 생성·자동 판정·사람 피드백
+
+### A+B 확장 평가
+
+기존 A118개에 B62개를 추가해 총180개입니다. 남녀고용평등법·하위법령 및 여성 보호 관련 조문을 검색합니다. 기업 지원사업·고용보험 급여액·일부 별표는 미수집입니다. 과거 `answer-eval.json`의 Q10 거절 기대값은 A 전용 코퍼스 당시 기준이므로 B 검증에는 아래 별도 세트를 사용합니다.
+
+```powershell
+node eval-retrieval.mjs --set eval/ab-eval.json --report reports/ab-retrieval-eval.json
+node run-answer-eval.mjs --set eval/ab-eval.json --out-dir reports/ab-experiments --base https://gaming-finlike-directive.ngrok-free.dev/v1 --model cyankiwi/Qwen3.5-4B-AWQ-4bit --key local --temperature 0 --max-tokens 1500 --calc --label ab-qwen-k8
+```
+
+새 결과는 `reports/ab-experiments/`에 따로 저장하므로, 과거 A 전용 결과 비교표와 섞이지 않습니다.
 
 - 「연결 방식」에서 고릅니다. **퍼실리테이터 서버(Qwen 4B)**: 기본값, 키 불필요(Colab이 꺼지면 연결 안 됨). **Gemini(본인 API 키)**: [Google AI Studio](https://aistudio.google.com/apikey)에서 발급한 키를 넣으면 `gemini-3.5-flash-lite`로 답변·판정합니다(평가에서 품질이 가장 좋았음, 무료 등급은 입력이 Google 서비스 개선에 쓰일 수 있음). **직접 입력**: 다른 OpenAI 호환 서버. 방식을 바꾸면 주소·모델이 채워지고 키는 지워집니다.
 - ngrok 안내 페이지를 건너뛰는 헤더는 ngrok 주소에만 보냅니다(Gemini는 이 헤더가 있으면 브라우저 사전 요청을 403으로 거부함).

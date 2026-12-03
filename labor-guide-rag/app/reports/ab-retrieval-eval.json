@@ -1,0 +1,509 @@
+{
+  "generatedAt": "2026-12-03T12:00:04.556Z",
+  "corpusChunks": 180,
+  "configDigest": "509852cf62384f5454227812b0153080ca7369d52da3cb2704aee49bb86bf192",
+  "evaluationSet": "eval/ab-eval.json",
+  "labeling": "2026-12-03 수집 원문을 보고 AI가 관련 조문을 표시했다. 관련 조문 검색과 실제 답변의 정확성은 별도로 평가한다.",
+  "scoredQuestions": 14,
+  "vectorOnly": {
+    "hitAt1": 12,
+    "hitAt3": 14,
+    "hitAt5": 14,
+    "hitAt10": 14,
+    "mrrPrimary": 0.929
+  },
+  "hybrid": {
+    "hitAtAny": 14,
+    "mrrPrimary": 0.929
+  },
+  "weakEvidence": {
+    "threshold": 0.55,
+    "outOfScopeFlagged": "1/1",
+    "inDomainFlagged": "0/14",
+    "outOfScopeTopCosine": [
+      0.5408
+    ],
+    "inDomainTopCosineMin": 0.7725,
+    "note": "문항 수가 적어 임계값을 보정했다고 말할 수 없다. 관찰값 기록용."
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "group": "B",
+      "question": "남성 직원의 아내가 유산했습니다. 2026년 9월 18일 이후 회사에 청구할 수 있는 휴가와 유급 일수는?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-018-4"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-018-4",
+      "topCosine": 0.776,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-DECREE-009-4",
+        "EQUAL-EMPLOYMENT-018-4",
+        "EQUAL-EMPLOYMENT-DECREE-014",
+        "EQUAL-EMPLOYMENT-DECREE-011",
+        "LSA-DECREE-043"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-DECREE-019",
+        "LSA-060",
+        "LSA-019",
+        "RETIREMENT-009-010",
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "ms": 1063
+    },
+    {
+      "id": "B02",
+      "group": "B",
+      "question": "배우자 출산전후휴가는 며칠이며 출산 전에 쓸 수도 있나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-018-2"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-018-2",
+      "topCosine": 0.8054,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-018-2",
+        "EQUAL-EMPLOYMENT-DECREE-009-2",
+        "EQUAL-EMPLOYMENT-018",
+        "LSA-074",
+        "EQUAL-EMPLOYMENT-DECREE-011"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-RULE-014-3",
+        "EQUAL-EMPLOYMENT-DECREE-013",
+        "EQUAL-EMPLOYMENT-DECREE-009-4",
+        "EQUAL-EMPLOYMENT-RULE-014-2",
+        "EQUAL-EMPLOYMENT-DECREE-019"
+      ],
+      "ms": 1025
+    },
+    {
+      "id": "B03",
+      "group": "B",
+      "question": "난임치료휴가는 1년에 며칠까지이며 유급인가요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-018-3"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-018-3",
+      "topCosine": 0.8284,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-018-3",
+        "EQUAL-EMPLOYMENT-DECREE-009-3",
+        "LSA-060",
+        "EQUAL-EMPLOYMENT-019",
+        "EQUAL-EMPLOYMENT-DECREE-010"
+      ],
+      "hybridCount": 13,
+      "bm25Added": [
+        "RETIREMENT-015",
+        "LSA-071",
+        "RETIREMENT-008"
+      ],
+      "ms": 684
+    },
+    {
+      "id": "B04",
+      "group": "B",
+      "question": "육아휴직은 기본 몇 년이며 어떤 경우에 추가 6개월을 사용할 수 있나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-019"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-019",
+      "topCosine": 0.8193,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-019",
+        "EQUAL-EMPLOYMENT-DECREE-010",
+        "EQUAL-EMPLOYMENT-DECREE-011",
+        "LSA-060",
+        "EQUAL-EMPLOYMENT-019-4"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-022-2-P1",
+        "EQUAL-EMPLOYMENT-018-2",
+        "FIXED-TERM-004",
+        "EQUAL-EMPLOYMENT-022-2-P2",
+        "LSA-DECREE-027-2"
+      ],
+      "ms": 716
+    },
+    {
+      "id": "B05",
+      "group": "B",
+      "question": "육아기 근로시간 단축은 자녀가 몇 살까지 가능하고 주당 몇 시간으로 줄일 수 있나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-019-2"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-019-2",
+      "topCosine": 0.8486,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-019-2",
+        "EQUAL-EMPLOYMENT-019-3",
+        "EQUAL-EMPLOYMENT-DECREE-015-2",
+        "EQUAL-EMPLOYMENT-019-4",
+        "EQUAL-EMPLOYMENT-DECREE-015"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-050",
+        "EQUAL-EMPLOYMENT-RULE-015",
+        "LSA-058",
+        "EQUAL-EMPLOYMENT-037",
+        "EQUAL-EMPLOYMENT-DECREE-019"
+      ],
+      "ms": 670
+    },
+    {
+      "id": "B06",
+      "group": "B",
+      "question": "가족돌봄휴직과 가족돌봄휴가의 연간 일수와 나눠 쓰는 방법은 어떻게 다른가요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-022-2-P1"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-022-2-P1",
+      "topCosine": 0.7976,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-022-2-P1",
+        "EQUAL-EMPLOYMENT-DECREE-016-2",
+        "EQUAL-EMPLOYMENT-DECREE-016-5",
+        "EQUAL-EMPLOYMENT-DECREE-016-6",
+        "EQUAL-EMPLOYMENT-022-2-P2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "MINIMUM-WAGE-005-2",
+        "LSA-011",
+        "EQUAL-EMPLOYMENT-018-3",
+        "RETIREMENT-020",
+        "EQUAL-EMPLOYMENT-039"
+      ],
+      "ms": 606
+    },
+    {
+      "id": "B07",
+      "group": "B",
+      "question": "육아휴직을 신청했는데 입사한 지 4개월이라 거절당했습니다. 법령상 예외가 있나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-DECREE-010"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-DECREE-010",
+      "topCosine": 0.7879,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-DECREE-010",
+        "EQUAL-EMPLOYMENT-DECREE-013",
+        "EQUAL-EMPLOYMENT-DECREE-011",
+        "EQUAL-EMPLOYMENT-019",
+        "EQUAL-EMPLOYMENT-DECREE-015-2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-RULE-004",
+        "LSA-DECREE-018",
+        "EQUAL-EMPLOYMENT-019-4",
+        "EQUAL-EMPLOYMENT-DECREE-012",
+        "EQUAL-EMPLOYMENT-037"
+      ],
+      "ms": 597
+    },
+    {
+      "id": "B08",
+      "group": "B",
+      "question": "직장 내 성희롱 신고를 받으면 사업주는 무엇을 해야 하고 피해자에게 불이익을 줘도 되나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-014"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-014",
+      "topCosine": 0.7922,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-014",
+        "EQUAL-EMPLOYMENT-RULE-009",
+        "EQUAL-EMPLOYMENT-014-2",
+        "EQUAL-EMPLOYMENT-012-013",
+        "EQUAL-EMPLOYMENT-RULE-005-2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-019-6",
+        "EQUAL-EMPLOYMENT-DECREE-019",
+        "EQUAL-EMPLOYMENT-DECREE-015",
+        "EQUAL-EMPLOYMENT-DECREE-016-7",
+        "EQUAL-EMPLOYMENT-DECREE-016-9"
+      ],
+      "ms": 644
+    },
+    {
+      "id": "B09",
+      "group": "B",
+      "question": "임신한 직원이 태아검진에 필요한 시간을 요청하면 허용해야 하나요? 임금을 깎아도 되나요?",
+      "expected": [
+        "LSA-074-2"
+      ],
+      "primary": "LSA-074-2",
+      "topCosine": 0.825,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-074-2",
+        "LSA-074",
+        "LSA-DECREE-043-2",
+        "LSA-DECREE-043",
+        "LSA-045"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-058",
+        "LSA-076-3",
+        "LSA-051-3",
+        "LSA-DECREE-028-2",
+        "EQUAL-EMPLOYMENT-DECREE-015"
+      ],
+      "ms": 655
+    },
+    {
+      "id": "B10",
+      "group": "B",
+      "question": "배우자 유산·사산휴가를 회사에 청구하려면 어떤 서류를 제출하나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-DECREE-009-4"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-DECREE-009-4",
+      "topCosine": 0.8467,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-DECREE-009-4",
+        "EQUAL-EMPLOYMENT-018-4",
+        "LSA-DECREE-043",
+        "EQUAL-EMPLOYMENT-DECREE-009-2",
+        "EQUAL-EMPLOYMENT-DECREE-009-3"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-RULE-002",
+        "EQUAL-EMPLOYMENT-RULE-014-2",
+        "EQUAL-EMPLOYMENT-018",
+        "EQUAL-EMPLOYMENT-039",
+        "EQUAL-EMPLOYMENT-DECREE-019"
+      ],
+      "ms": 623
+    },
+    {
+      "id": "B11",
+      "group": "B",
+      "question": "임신 중인 배우자를 돌보려는 남편도 육아휴직을 신청할 수 있나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-019"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-019",
+      "topCosine": 0.8191,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-DECREE-011",
+        "EQUAL-EMPLOYMENT-019",
+        "EQUAL-EMPLOYMENT-RULE-014-3",
+        "EQUAL-EMPLOYMENT-DECREE-013",
+        "EQUAL-EMPLOYMENT-019-4"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-RULE-014-2",
+        "LSA-028",
+        "LSA-DECREE-043",
+        "LSA-019",
+        "EQUAL-EMPLOYMENT-DECREE-016-11"
+      ],
+      "ms": 630
+    },
+    {
+      "id": "A01",
+      "group": "A 회귀",
+      "question": "당사자가 합의하면 1주에 최대 몇 시간까지 연장근로를 할 수 있을까요?",
+      "expected": [
+        "LSA-053"
+      ],
+      "primary": "LSA-053",
+      "topCosine": 0.7725,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-053",
+        "LSA-069",
+        "FIXED-TERM-006",
+        "FIXED-TERM-017",
+        "LSA-051-2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-071",
+        "EQUAL-EMPLOYMENT-019-3",
+        "LSA-059",
+        "LSA-055",
+        "EQUAL-EMPLOYMENT-037"
+      ],
+      "ms": 651
+    },
+    {
+      "id": "A02",
+      "group": "A 회귀",
+      "question": "연차휴가는 몇 년 근속하면 가산되나요?",
+      "expected": [
+        "LSA-060"
+      ],
+      "primary": "LSA-060",
+      "topCosine": 0.7919,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-060",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-062",
+        "LSA-061",
+        "EQUAL-EMPLOYMENT-022-2-P1"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 576
+    },
+    {
+      "id": "A03",
+      "group": "A 회귀",
+      "question": "기간제 근로자는 최대 몇 년까지 사용할 수 있나요?",
+      "expected": [
+        "FIXED-TERM-004"
+      ],
+      "primary": "FIXED-TERM-004",
+      "topCosine": 0.8309,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "FIXED-TERM-004",
+        "FIXED-TERM-003",
+        "LSA-060",
+        "FIXED-TERM-DECREE-003",
+        "RETIREMENT-015"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-019-4",
+        "FIXED-TERM-009",
+        "EQUAL-EMPLOYMENT-019",
+        "EQUAL-EMPLOYMENT-018-2",
+        "FIXED-TERM-006"
+      ],
+      "ms": 584
+    },
+    {
+      "id": "C01",
+      "group": "자료 공백",
+      "question": "우리 회사가 올해 신청할 수 있는 육아휴직 대체인력 지원금 액수와 신청기간을 알려주세요.",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.761,
+      "weak": false,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-DECREE-011",
+        "EQUAL-EMPLOYMENT-RULE-014-3",
+        "EQUAL-EMPLOYMENT-DECREE-012",
+        "EQUAL-EMPLOYMENT-019",
+        "EQUAL-EMPLOYMENT-DECREE-010"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-DECREE-016-8",
+        "EQUAL-EMPLOYMENT-DECREE-016-3",
+        "EQUAL-EMPLOYMENT-019-4",
+        "LSA-028",
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "ms": 658
+    },
+    {
+      "id": "O01",
+      "group": "자료 밖",
+      "question": "내일 서울 날씨 알려줘",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.5408,
+      "weak": true,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-033",
+        "LSA-072",
+        "EQUAL-EMPLOYMENT-011",
+        "LSA-055",
+        "LSA-027"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 598
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Build the expanded A-domain corpus from collected official snapshots.
+"""Build the A+B-domain corpus from collected official snapshots.
 
 Rules: verbatim official text only (no paraphrase, no added legal content).
 Short provisions are grouped with same-source topical neighbours; nothing is
@@ -23,7 +23,12 @@ SELECTED = {
     "fixed-term-decree": "2 3 4".split(),
     "minimum-wage": "3 5 5-2 6 6-2 7 10 11".split(),
     "retirement": "3 4 8 9 10 11 15 20".split(),
+    "equal-employment": "2 3 7 8 9 10 11 12 13 14 14-2 18 18-2 18-3 18-4 19 19-2 19-3 19-4 19-5 19-6 22-2 22-3 22-4 33 37 39".split(),
+    "equal-employment-decree": "2 3 9-2 9-3 9-4 10 11 12 13 14 15 15-2 15-3 15-4 16-2 16-3 16-4 16-5 16-6 16-7 16-8 16-9 16-10 16-11 19".split(),
+    "equal-employment-rule": "5-2 9 14-2 14-3 14-4 15".split(),
 }
+SELECTED["lsa"] += ["65", "72", "74-2"]
+SELECTED["lsa-decree"] += ["43", "43-2"]
 # Topical groups of short provisions: same source only, replacing the singles.
 GROUPS = {
     "LSA-003-005": ("lsa", ["3", "4", "5"]),
@@ -33,6 +38,8 @@ GROUPS = {
     "LSA-073-075": ("lsa", ["73", "75"]),
     "LSA-DECREE-020-021": ("lsa-decree", ["20", "21"]),
     "RETIREMENT-009-010": ("retirement", ["9", "10"]),
+    "EQUAL-EMPLOYMENT-009-010": ("equal-employment", ["9", "10"]),
+    "EQUAL-EMPLOYMENT-012-013": ("equal-employment", ["12", "13"]),
 }
 # Provisions bundled with their official appendix (kept as one legal unit).
 APPENDIX_UNITS = {
@@ -92,6 +99,12 @@ def make_chunk(cid, source, articles, status, extra_text="", extra_label=None):
     labels = [label(o) for o in originals] + ([extra_label] if extra_label else [])
     warnings = []
     joined = "\n".join(originals)
+    if source == "equal-employment-rule" and "14-2" in articles:
+        warnings.append("자료 범위 주의: 이 조문이 인용하는 별표 3의 질환 목록은 아직 수집하지 않았다. 특정 진단명이 배우자 돌봄 육아휴직 대상인지 이 청크만으로 판단하지 않는다.")
+    if source == "equal-employment-rule" and "14-4" in articles:
+        warnings.append("자료 범위 주의: 인용된 장애인복지법 시행규칙 별표 1은 미수집이다. 개별 장애의 해당 여부는 이 자료만으로 판단하지 않는다.")
+    if source == "lsa" and "65" in articles:
+        warnings.append("자료 범위 주의: 대통령령의 금지 직종 별표는 미수집이다. 특정 직무의 사용 금지 여부는 추가 원문 확인이 필요하다.")
     if source == "lsa" and "53" in articles:
         warnings.append("시점 주의: 아래 제53조제3항·제6항은 원문 말미에 2022년 12월 31일까지 유효하다고 명시되어 있으므로 현재 유효한 추가 연장근로 근거로 사용하지 않는다.")
     elif "법 제53조제3항에 관한 부분은 2022년 12월 31일까지 유효함" in joined:
@@ -189,6 +202,26 @@ def build():
     for cid, spec in APPENDIX_UNITS.items():
         chunks.append(appendix_chunk(cid, *spec))
     chunks.append(counsel_chunk())
+    # Family-care article is too long for one passage. Keep its exact original
+    # in provenance, but embed two contiguous paragraph fragments (no paraphrase).
+    split_chunks = []
+    for c in chunks:
+        if c["id"] != "EQUAL-EMPLOYMENT-022-2":
+            split_chunks.append(c)
+            continue
+        original = c["original_text"]
+        start = original.index("\n⑤ ")
+        for number, (body, paragraph_label) in enumerate([
+            (original[:start], "제1항~제4항 · 사유·사용기간"),
+            (original[start + 1:], "제5항~제10항 · 연장 사유·보호·절차"),
+        ], 1):
+            fragment = dict(c)
+            fragment.update(id=f"{c['id']}-P{number}", fragment_text=body,
+                            section=f"{c['section']} ({paragraph_label})",
+                            text=f"{c['section']} · {paragraph_label} · 원문 발췌\n{body}")
+            fragment["limitations"] = c["limitations"] + ["같은 조문을 두 청크로 분할했다. 다른 항의 조건·예외도 확인해야 한다."]
+            split_chunks.append(fragment)
+    chunks = split_chunks
     skipped = [c for c in chunks if "skipped" in c]
     chunks = [c for c in chunks if "skipped" not in c]
     ids = {c["id"] for c in chunks}

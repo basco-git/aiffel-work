@@ -11,7 +11,10 @@ const load = async (path) => JSON.parse(await readFile(join(root, path), 'utf8')
 const config = await load('public/embedding-config.json');
 const chunks = await load('public/moducon-docs.json');
 const meta = await load('public/vectorstore-meta.json');
-const evalSet = await load('eval/retrieval-eval.json');
+const args = process.argv.slice(2);
+const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };
+const evalPath = opt('set', 'eval/retrieval-eval.json');
+const evalSet = await load(evalPath);
 if (meta.configDigest !== await contractDigest(config) || meta.corpusDigest !== await corpusDigest(chunks)) {
   throw new Error('설정 또는 코퍼스가 변경되었습니다. 문서 임베딩을 다시 생성하세요.');
 }
@@ -57,7 +60,7 @@ const mrr = (field) => scored.reduce((s, r) => s + (r.primary && r[field] ? 1 / 
 const oos = rows.filter((r) => r.group === '자료 밖');
 const inDomain = scored;
 const summary = {
-  generatedAt: new Date().toISOString(), corpusChunks: chunks.length, configDigest: meta.configDigest,
+  generatedAt: new Date().toISOString(), corpusChunks: chunks.length, configDigest: meta.configDigest, evaluationSet: evalPath,
   labeling: evalSet.labeling, scoredQuestions: scored.length,
   vectorOnly: { hitAt1: hit('primaryRankVector', 1), hitAt3: hit('primaryRankVector', 3), hitAt5: hit('vectorOnlyBestRank', 5), hitAt10: hit('vectorOnlyBestRank', 10), mrrPrimary: Number(mrr('primaryRankVector').toFixed(3)) },
   hybrid: { hitAtAny: scored.filter((r) => r.hybridBestRank).length, mrrPrimary: Number(mrr('primaryRankHybrid').toFixed(3)) },
@@ -72,5 +75,5 @@ const summary = {
   rows,
 };
 await mkdir(join(root, 'reports'), { recursive: true });
-await writeFile(join(root, 'reports/retrieval-eval.json'), JSON.stringify(summary, null, 2) + '\n');
+await writeFile(join(root, opt('report', 'reports/retrieval-eval.json')), JSON.stringify(summary, null, 2) + '\n');
 console.log(JSON.stringify({ ...summary, rows: undefined }, null, 2));
