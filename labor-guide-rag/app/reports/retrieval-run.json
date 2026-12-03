@@ -1,0 +1,311 @@
+{
+  "generatedAt": "2026-12-03T03:35:48.598Z",
+  "configDigest": "509852cf62384f5454227812b0153080ca7369d52da3cb2704aee49bb86bf192",
+  "hybrid": true,
+  "runs": [
+    {
+      "query": "연차휴가는 몇 년 근속하면 가산되나요?",
+      "weakEvidence": false,
+      "topSimilarity": 0.7898303639148144,
+      "durationMs": 2953,
+      "results": [
+        {
+          "rank": 1,
+          "id": "LSA-060",
+          "method": "vector",
+          "cosine": 0.78983,
+          "bm25Raw": 0,
+          "displayScore": 0.78983
+        },
+        {
+          "rank": 2,
+          "id": "LSA-061",
+          "method": "vector",
+          "cosine": 0.735917,
+          "bm25Raw": 0,
+          "displayScore": 0.735917
+        },
+        {
+          "rank": 3,
+          "id": "LSA-055",
+          "method": "vector",
+          "cosine": 0.699592,
+          "bm25Raw": 0,
+          "displayScore": 0.699592
+        },
+        {
+          "rank": 4,
+          "id": "LSA-056",
+          "method": "vector",
+          "cosine": 0.699567,
+          "bm25Raw": 0,
+          "displayScore": 0.699567
+        },
+        {
+          "rank": 5,
+          "id": "FIXED-TERM-004",
+          "method": "vector",
+          "cosine": 0.697397,
+          "bm25Raw": 0,
+          "displayScore": 0.697397
+        },
+        {
+          "rank": 6,
+          "id": "LSA-053",
+          "method": "vector",
+          "cosine": 0.695465,
+          "bm25Raw": 0,
+          "displayScore": 0.695465
+        },
+        {
+          "rank": 7,
+          "id": "LSA-017",
+          "method": "vector",
+          "cosine": 0.682034,
+          "bm25Raw": 0,
+          "displayScore": 0.682034
+        },
+        {
+          "rank": 8,
+          "id": "LSA-DECREE-007-2",
+          "method": "vector",
+          "cosine": 0.646796,
+          "bm25Raw": 0,
+          "displayScore": 0.646796
+        },
+        {
+          "rank": 9,
+          "id": "LSA-050",
+          "method": "vector",
+          "cosine": 0.646362,
+          "bm25Raw": 0,
+          "displayScore": 0.646362
+        },
+        {
+          "rank": 10,
+          "id": "LSA-093",
+          "method": "vector",
+          "cosine": 0.63961,
+          "bm25Raw": 0,
+          "displayScore": 0.63961
+        }
+      ]
+    },
+    {
+      "query": "상여금을 줄이는 취업규칙 변경은 근로자 동의가 필요한가요?",
+      "weakEvidence": false,
+      "topSimilarity": 0.7606406318150867,
+      "durationMs": 2541,
+      "results": [
+        {
+          "rank": 1,
+          "id": "LSA-094",
+          "method": "vector",
+          "cosine": 0.760641,
+          "bm25Raw": 2.516212,
+          "displayScore": 0.760641
+        },
+        {
+          "rank": 2,
+          "id": "LSA-017",
+          "method": "vector",
+          "cosine": 0.735317,
+          "bm25Raw": 1.537833,
+          "displayScore": 0.735317
+        },
+        {
+          "rank": 3,
+          "id": "LSA-093",
+          "method": "vector",
+          "cosine": 0.70327,
+          "bm25Raw": 1.79083,
+          "displayScore": 0.70327
+        },
+        {
+          "rank": 4,
+          "id": "LSA-048",
+          "method": "vector",
+          "cosine": 0.690496,
+          "bm25Raw": 0.040034,
+          "displayScore": 0.690496
+        },
+        {
+          "rank": 5,
+          "id": "LSA-018",
+          "method": "vector",
+          "cosine": 0.689008,
+          "bm25Raw": 0.064797,
+          "displayScore": 0.689008
+        },
+        {
+          "rank": 6,
+          "id": "LSA-055",
+          "method": "vector",
+          "cosine": 0.68605,
+          "bm25Raw": 0.063905,
+          "displayScore": 0.68605
+        },
+        {
+          "rank": 7,
+          "id": "LSA-053",
+          "method": "vector",
+          "cosine": 0.685592,
+          "bm25Raw": 0.05732,
+          "displayScore": 0.685592
+        },
+        {
+          "rank": 8,
+          "id": "LSA-DECREE-007-2",
+          "method": "vector",
+          "cosine": 0.680237,
+          "bm25Raw": 0.069552,
+          "displayScore": 0.680237
+        },
+        {
+          "rank": 9,
+          "id": "LSA-011",
+          "method": "vector",
+          "cosine": 0.67936,
+          "bm25Raw": 0.060772,
+          "displayScore": 0.67936
+        },
+        {
+          "rank": 10,
+          "id": "LSA-060",
+          "method": "vector",
+          "cosine": 0.678654,
+          "bm25Raw": 1.014764,
+          "displayScore": 0.678654
+        },
+        {
+          "rank": 11,
+          "id": "FIXED-TERM-004",
+          "method": "bm25",
+          "cosine": 0.642489,
+          "bm25Raw": 0.067807,
+          "displayScore": 1
+        },
+        {
+          "rank": 12,
+          "id": "LSA-061",
+          "method": "bm25",
+          "cosine": 0.629088,
+          "bm25Raw": 0.064212,
+          "displayScore": 0.946982
+        },
+        {
+          "rank": 13,
+          "id": "LSA-056",
+          "method": "bm25",
+          "cosine": 0.677559,
+          "bm25Raw": 0.057785,
+          "displayScore": 0.852199
+        },
+        {
+          "rank": 14,
+          "id": "LSA-050",
+          "method": "bm25",
+          "cosine": 0.660475,
+          "bm25Raw": 0.045531,
+          "displayScore": 0.671478
+        },
+        {
+          "rank": 15,
+          "id": "LSA-043",
+          "method": "bm25",
+          "cosine": 0.661583,
+          "bm25Raw": 0.042817,
+          "displayScore": 0.631461
+        }
+      ]
+    },
+    {
+      "query": "내일 서울 날씨를 알려주세요",
+      "weakEvidence": true,
+      "topSimilarity": 0.5313982526311183,
+      "durationMs": 2366,
+      "results": [
+        {
+          "rank": 1,
+          "id": "LSA-055",
+          "method": "vector",
+          "cosine": 0.531398,
+          "bm25Raw": 0,
+          "displayScore": 0.531398
+        },
+        {
+          "rank": 2,
+          "id": "LSA-056",
+          "method": "vector",
+          "cosine": 0.518228,
+          "bm25Raw": 0,
+          "displayScore": 0.518228
+        },
+        {
+          "rank": 3,
+          "id": "LSA-017",
+          "method": "vector",
+          "cosine": 0.511724,
+          "bm25Raw": 0,
+          "displayScore": 0.511724
+        },
+        {
+          "rank": 4,
+          "id": "LSA-018",
+          "method": "vector",
+          "cosine": 0.506545,
+          "bm25Raw": 0,
+          "displayScore": 0.506545
+        },
+        {
+          "rank": 5,
+          "id": "LSA-043",
+          "method": "vector",
+          "cosine": 0.500278,
+          "bm25Raw": 0,
+          "displayScore": 0.500278
+        },
+        {
+          "rank": 6,
+          "id": "LSA-093",
+          "method": "vector",
+          "cosine": 0.498717,
+          "bm25Raw": 0,
+          "displayScore": 0.498717
+        },
+        {
+          "rank": 7,
+          "id": "LSA-060",
+          "method": "vector",
+          "cosine": 0.491692,
+          "bm25Raw": 0,
+          "displayScore": 0.491692
+        },
+        {
+          "rank": 8,
+          "id": "LSA-053",
+          "method": "vector",
+          "cosine": 0.486336,
+          "bm25Raw": 0,
+          "displayScore": 0.486336
+        },
+        {
+          "rank": 9,
+          "id": "LSA-011",
+          "method": "vector",
+          "cosine": 0.484795,
+          "bm25Raw": 0,
+          "displayScore": 0.484795
+        },
+        {
+          "rank": 10,
+          "id": "LSA-050",
+          "method": "vector",
+          "cosine": 0.480904,
+          "bm25Raw": 0,
+          "displayScore": 0.480904
+        }
+      ]
+    }
+  ]
+}

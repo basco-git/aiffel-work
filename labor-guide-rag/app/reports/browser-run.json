@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-03T03:52:48.262Z",
+  "device": "webgpu",
+  "query": "연차휴가는 몇 년 근속하면 가산되나요?",
+  "firstRunMs": 75719,
+  "cachedRunMs": 69678,
+  "dimensions": 768,
+  "vectorNorm": 1,
+  "cachedSimilarity": 0.9999999999999997,
+  "topIds": [
+    "LSA-060",
+    "LSA-061",
+    "LSA-055",
+    "LSA-056",
+    "FIXED-TERM-004",
+    "LSA-053",
+    "LSA-017",
+    "LSA-DECREE-007-2",
+    "LSA-050",
+    "LSA-093"
+  ],
+  "modelNetworkRequestsFirstRun": 10,
+  "modelNetworkRequestsReload": 3,
+  "pageErrors": [],
+  "mobileOverflow": false,
+  "cacheStatus": "검색 완료\n모델 캐시 4/5개 확인 — 부족한 파일은 다운로드"
+}

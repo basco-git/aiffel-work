@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-03T03:45:34.972Z",
+  "query": "연차휴가는 몇 년 근속하면 가산되나요?",
+  "nodeDevice": "cpu",
+  "browserVectorFile": "reports\\webgpu-question-vector.json",
+  "similarity": 0.9999999994389186,
+  "pass": true,
+  "configDigest": "509852cf62384f5454227812b0153080ca7369d52da3cb2704aee49bb86bf192"
+}
