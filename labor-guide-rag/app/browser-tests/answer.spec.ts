@@ -1,4 +1,4 @@
-﻿import { test, expect, type Route } from '@playwright/test';
+import { test, expect, type Route } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 /**
@@ -44,7 +44,7 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
   await page.goto('/');
   await expect(page.getByText('검색 준비 완료', { exact: true })).toBeVisible();
   await page.getByLabel('API 주소 (/v1까지)').fill(API);
-  await page.getByLabel(/API 키/).fill(DUMMY_KEY);
+  await page.getByLabel(/^API 키/).fill(DUMMY_KEY);
   await page.getByLabel('모델명').fill(MODEL);
   await page.getByRole('button', { name: '연결 확인' }).click();
   await expect(page.locator('.conn-status.ok')).toContainText(MODEL);
