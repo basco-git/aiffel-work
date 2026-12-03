@@ -280,7 +280,12 @@ dialog{background:#282e34;border:1px solid #515b63;color:#e1e7eb;box-shadow:0 20
 .starter-group{border:1px solid #4b5660;background:#323b43;border-radius:9px;padding:13px 12px;min-width:0}
 .starter-heading{display:flex;align-items:center;gap:8px}.starter-heading h3{font-size:13px;margin:0;color:#edf4f5}.starter-heading>span:last-child{font-size:9px;margin-left:auto;color:#aabfc2}
 .domain-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;background:#284d42;color:#a2e9ce;border-radius:5px;width:23px;height:23px;font-size:10px;font-weight:700}
-.domain-badge svg{width:17px;height:17px}.domain-B{background:#3e405b;color:#d0c5f7}.domain-C{background:#514732;color:#f0d7a4}
+.domain-badge svg{width:15px;height:15px}.domain-contract{background:#284d42;color:#a2e9ce}.domain-wage{background:#2c4a5c;color:#a7d7f2}.domain-leave{background:#3a4a35;color:#c9e3a5}.domain-harassment{background:#59362f;color:#f4b9ab}.domain-maternity{background:#3e405b;color:#d0c5f7}.domain-support{background:#514732;color:#f0d7a4}
+.starter-group>.text-button{margin-top:2px}.starter-heading{margin-bottom:9px}.starter-group{padding:11px 11px 9px}
+.starter-groups{gap:10px}
+@media(max-width:760px){.starter-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.starter-group{padding:9px 8px 7px}.starter-heading h3{font-size:11px}.starter-heading>span:last-child{display:none}.starter-group li button{font-size:10px;padding:6px 6px;line-height:1.4}.starter-group>.text-button{font-size:9px}}
+.rail-button.domain-menu{margin:0}.icon-rail{gap:10px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.domain-menu span{max-width:42px;overflow:hidden;text-overflow:ellipsis}
 .starter-group>p{font-size:9px;color:#aebec5;line-height:1.65;min-height:30px;margin:8px 0}
 .starter-group ul,.question-category ul{list-style:none;padding:0;margin:0}
 .starter-group li button{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:11px;padding:8px 7px;background:#404b54;color:#dfe8ed;font-weight:500;border:1px solid #53616b;line-height:1.5;margin-bottom:6px;border-radius:5px}

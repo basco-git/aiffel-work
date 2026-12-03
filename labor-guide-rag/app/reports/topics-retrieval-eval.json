@@ -1,0 +1,364 @@
+{
+  "generatedAt": "2026-12-03T13:12:17.869Z",
+  "corpusChunks": 188,
+  "configDigest": "509852cf62384f5454227812b0153080ca7369d52da3cb2704aee49bb86bf192",
+  "evaluationSet": "eval/topics-eval.json",
+  "labeling": "수집한 법령 원문(2026-12-03)을 읽고 관련 조각을 지정. 관련 조각 검색과 답변 정확성은 따로 평가한다.",
+  "scoredQuestions": 11,
+  "vectorOnly": {
+    "hitAt1": 6,
+    "hitAt3": 10,
+    "hitAt5": 11,
+    "hitAt10": 11,
+    "mrrPrimary": 0.715
+  },
+  "hybrid": {
+    "hitAtAny": 11,
+    "mrrPrimary": 0.715
+  },
+  "weakEvidence": {
+    "threshold": 0.55,
+    "outOfScopeFlagged": "0/0",
+    "inDomainFlagged": "0/11",
+    "outOfScopeTopCosine": [],
+    "inDomainTopCosineMin": 0.7443,
+    "note": "문항 수가 적어 임계값을 보정했다고 말할 수 없다. 관찰값 기록용."
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "group": "근로계약",
+      "question": "근로계약에 \"중도 퇴사하면 위약금을 낸다\"고 적어도 되나요?",
+      "expected": [
+        "LSA-020-021"
+      ],
+      "primary": "LSA-020-021",
+      "topCosine": 0.7443,
+      "weak": false,
+      "vectorOnlyBestRank": 3,
+      "hybridBestRank": 3,
+      "primaryRankVector": 3,
+      "primaryRankHybrid": 3,
+      "vectorTop5": [
+        "RETIREMENT-015",
+        "RETIREMENT-004",
+        "LSA-020-021",
+        "RETIREMENT-008",
+        "LSA-037"
+      ],
+      "hybridCount": 13,
+      "bm25Added": [
+        "LSA-022",
+        "LSA-041-042",
+        "LSA-DECREE-022"
+      ],
+      "ms": 788
+    },
+    {
+      "id": "T02",
+      "group": "임금",
+      "question": "최저임금보다 적게 주기로 근로계약을 하면 그 계약은 어떻게 되나요?",
+      "expected": [
+        "MINIMUM-WAGE-006"
+      ],
+      "primary": "MINIMUM-WAGE-006",
+      "topCosine": 0.7624,
+      "weak": false,
+      "vectorOnlyBestRank": 3,
+      "hybridBestRank": 3,
+      "primaryRankVector": 3,
+      "primaryRankHybrid": 3,
+      "vectorTop5": [
+        "MINIMUM-WAGE-005",
+        "LSA-051-3",
+        "MINIMUM-WAGE-006",
+        "MINIMUM-WAGE-006-2",
+        "MINIMUM-WAGE-005-2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-097",
+        "LSA-015",
+        "LSA-073-075",
+        "LSA-030",
+        "EQUAL-EMPLOYMENT-011"
+      ],
+      "ms": 642
+    },
+    {
+      "id": "T03",
+      "group": "임금",
+      "question": "직원이 퇴직하면 임금과 퇴직금은 며칠 안에 지급해야 하나요?",
+      "expected": [
+        "LSA-036",
+        "RETIREMENT-009-010"
+      ],
+      "primary": "LSA-036",
+      "topCosine": 0.7819,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 5,
+      "primaryRankHybrid": 5,
+      "vectorTop5": [
+        "RETIREMENT-015",
+        "RETIREMENT-009-010",
+        "RETIREMENT-008",
+        "RETIREMENT-004",
+        "LSA-036"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-048",
+        "FIXED-TERM-004",
+        "LSA-DECREE-010",
+        "LSA-002",
+        "EQUAL-EMPLOYMENT-002"
+      ],
+      "ms": 703
+    },
+    {
+      "id": "T04",
+      "group": "임금",
+      "question": "임금을 줄 때 임금명세서에 어떤 내용을 적어서 줘야 하나요?",
+      "expected": [
+        "LSA-048"
+      ],
+      "primary": "LSA-048",
+      "topCosine": 0.7623,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "LSA-DECREE-027-2",
+        "LSA-048",
+        "LSA-DECREE-027",
+        "MINIMUM-WAGE-011",
+        "LSA-DECREE-023"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "MINIMUM-WAGE-010",
+        "LSA-RULE-003",
+        "LSA-DECREE-028",
+        "LSA-DECREE-026",
+        "LSA-RULE-015"
+      ],
+      "ms": 695
+    },
+    {
+      "id": "T05",
+      "group": "휴가·근로시간",
+      "question": "연차휴가 사용촉진은 어떤 절차로 해야 쓰지 않은 연차를 보상하지 않아도 되나요?",
+      "expected": [
+        "LSA-061"
+      ],
+      "primary": "LSA-061",
+      "topCosine": 0.7952,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-061",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-060",
+        "LSA-062",
+        "FIXED-TERM-004"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-DECREE-011",
+        "EQUAL-EMPLOYMENT-DECREE-016-5",
+        "EQUAL-EMPLOYMENT-DECREE-016-8",
+        "LSA-DECREE-009-APPX2",
+        "EQUAL-EMPLOYMENT-RULE-009"
+      ],
+      "ms": 654
+    },
+    {
+      "id": "T06",
+      "group": "휴가·근로시간",
+      "question": "회사가 회계연도 기준으로 연차를 주는데, 퇴사할 때 입사일 기준으로 다시 계산해야 하나요?",
+      "expected": [
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "primary": "MOEL-FISCAL-LEAVE-001",
+      "topCosine": 0.7998,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-FISCAL-LEAVE-001",
+        "RETIREMENT-015",
+        "RETIREMENT-020",
+        "LSA-060",
+        "LSA-026"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-DECREE-043-2",
+        "LSA-018",
+        "LSA-DECREE-029",
+        "LSA-061",
+        "LSA-037"
+      ],
+      "ms": 640
+    },
+    {
+      "id": "T07",
+      "group": "휴가·근로시간",
+      "question": "휴게시간은 근무시간이 몇 시간일 때 얼마나 줘야 하나요?",
+      "expected": [
+        "LSA-054"
+      ],
+      "primary": "LSA-054",
+      "topCosine": 0.7881,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "LSA-059",
+        "LSA-054",
+        "LSA-050",
+        "LSA-051-2",
+        "LSA-060"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 628
+    },
+    {
+      "id": "T08",
+      "group": "직장 내 괴롭힘",
+      "question": "법에서 말하는 직장 내 괴롭힘은 어떤 행위를 말하나요?",
+      "expected": [
+        "LSA-076-2"
+      ],
+      "primary": "LSA-076-2",
+      "topCosine": 0.8049,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-076-2",
+        "LSA-076-3",
+        "EQUAL-EMPLOYMENT-014",
+        "EQUAL-EMPLOYMENT-012-013",
+        "EQUAL-EMPLOYMENT-RULE-009"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-015",
+        "EQUAL-EMPLOYMENT-019-6",
+        "LSA-003-005",
+        "EQUAL-EMPLOYMENT-037",
+        "FIXED-TERM-002"
+      ],
+      "ms": 654
+    },
+    {
+      "id": "T09",
+      "group": "직장 내 괴롭힘",
+      "question": "직장 내 괴롭힘 신고를 받으면 사용자는 어떤 순서로 무엇을 해야 하나요?",
+      "expected": [
+        "LSA-076-3"
+      ],
+      "primary": "LSA-076-3",
+      "topCosine": 0.8142,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-076-3",
+        "EQUAL-EMPLOYMENT-014",
+        "LSA-076-2",
+        "EQUAL-EMPLOYMENT-RULE-005-2",
+        "EQUAL-EMPLOYMENT-012-013"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-070",
+        "LSA-093",
+        "LSA-DECREE-010",
+        "EQUAL-EMPLOYMENT-019-6",
+        "LSA-RULE-008-2"
+      ],
+      "ms": 738
+    },
+    {
+      "id": "T10",
+      "group": "직장 내 괴롭힘",
+      "question": "직장 내 괴롭힘을 신고한 직원에게 불리한 처우를 해도 되나요?",
+      "expected": [
+        "LSA-076-3"
+      ],
+      "primary": "LSA-076-3",
+      "topCosine": 0.7878,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-076-3",
+        "LSA-076-2",
+        "EQUAL-EMPLOYMENT-014",
+        "EQUAL-EMPLOYMENT-012-013",
+        "EQUAL-EMPLOYMENT-RULE-009"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-037",
+        "EQUAL-EMPLOYMENT-002",
+        "EQUAL-EMPLOYMENT-018-4",
+        "EQUAL-EMPLOYMENT-018-3",
+        "EQUAL-EMPLOYMENT-022-2-P2"
+      ],
+      "ms": 663
+    },
+    {
+      "id": "T11",
+      "group": "직장 내 괴롭힘",
+      "question": "직장 내 성희롱 예방 교육은 1년에 몇 번 해야 하고 어떤 내용이 들어가야 하나요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-DECREE-003",
+        "EQUAL-EMPLOYMENT-012-013"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-DECREE-003",
+      "topCosine": 0.8237,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-DECREE-003",
+        "EQUAL-EMPLOYMENT-012-013",
+        "EQUAL-EMPLOYMENT-RULE-005-2",
+        "EQUAL-EMPLOYMENT-014",
+        "EQUAL-EMPLOYMENT-RULE-009"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-019-6",
+        "RETIREMENT-008",
+        "RETIREMENT-015",
+        "LSA-071",
+        "LSA-076-2"
+      ],
+      "ms": 678
+    }
+  ]
+}
