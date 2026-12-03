@@ -16,6 +16,7 @@ test('connection presets: Qwen default, Gemini with own key, custom', async ({ p
       body: JSON.stringify({ data: [{ id: 'models/gemini-3.5-flash-lite' }, { id: 'models/gemini-3.5-flash' }] }) });
   });
   await page.goto('/');
+  await page.getByRole('button', { name: /연결 설정/ }).click();
   const address = page.getByLabel('API 주소 (/v1까지)');
   const model = page.getByLabel('모델명');
   const key = page.getByLabel(/^API 키/);
@@ -41,6 +42,8 @@ test('connection presets: Qwen default, Gemini with own key, custom', async ({ p
   // switching back clears the key; reload keeps the chosen preset but not the key
   await page.getByLabel('Gemini (본인 API 키)').check();
   await page.reload();
+  await expect(page.locator('.conn-chip')).toContainText('Gemini (키 필요)');
+  await page.getByRole('button', { name: /연결 설정/ }).click();
   await expect(page.getByLabel('Gemini (본인 API 키)')).toBeChecked();
   await expect(page.getByLabel(/^API 키/)).toHaveValue('');
 
