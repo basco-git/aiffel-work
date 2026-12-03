@@ -8,6 +8,9 @@ import { detectAndCalculate, formatCalcForPrompt } from '../shared/calc.mjs';
 import type { FeedbackStore } from './feedbackStore';
 
 export const ANSWER_SAMPLING = { temperature: 0, max_tokens: 1500 } as const;
+/** Which retrieved sources went into the prompt and which the answer cited (shown in the side list). */
+export interface AnswerUse { contextIds: string[]; citedIds: string[] }
+const SETTINGS_KINDS = new Set(['connection', 'auth', 'not_found', 'config']);
 
 type GenStatus = 'idle' | 'generating' | 'done' | 'stopped' | 'error';
 interface JudgeState { status: 'idle' | 'running' | 'done' | 'error' | 'skipped'; result?: any; raw?: any; input?: any; error?: string; omitted?: string[] }
@@ -29,9 +32,10 @@ async function copy(value: unknown, setMsg: (m: string) => void, label: string) 
   catch { setMsg('클립보드 접근이 제한됐습니다.'); }
 }
 
-export default function AnswerPanel({ result, runId, connection, corpusDigest, store, onSaved, onOpenChunk }: {
+export default function AnswerPanel({ result, runId, connection, corpusDigest, store, onSaved, onOpenChunk, onOpenSettings, onUse }: {
   result: SearchResult; runId: number; connection: Connection; corpusDigest: string;
   store: FeedbackStore; onSaved: () => void; onOpenChunk: (c: Chunk) => void;
+  onOpenSettings?: () => void; onUse?: (use: AnswerUse) => void;
 }) {
   const [status, setStatus] = useState<GenStatus>('idle');
   const [text, setText] = useState('');
@@ -107,6 +111,13 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
   const byId = new Map(context.map((c) => [c.id, c]));
   const chunkOf = (id: string) => result.results.find((r) => r.chunk.id === id)?.chunk;
   const refusal = looksLikeRefusal(text);
+  const citedKey = citations.cited.join(',');
+  const contextKey = context.map((c) => c.id).join(',');
+  useEffect(() => {
+    onUse?.({ contextIds: contextKey ? contextKey.split(',') : [], citedIds: citedKey ? citedKey.split(',') : [] });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [citedKey, contextKey]);
+  const settingsButton = onOpenSettings && <button type="button" className="secondary" onClick={onOpenSettings}>연결 설정 열기</button>;
 
   const calcBox = calc && <div className="calc-box" role="note">
     <h3>앱 계산기 결과 <span className="note">(코드로 계산 · 모델이 계산하지 않음)</span></h3>
@@ -119,22 +130,23 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
   if (!configured) {
     return <section className="answer-card" aria-labelledby="answer-heading"><h2 id="answer-heading">답변</h2>
       {calcBox}
-      <p className="note">API 주소와 모델명을 입력하면 검색된 근거로 답변을 생성합니다. 지금은 근거 검색만 수행했습니다.</p></section>;
+      <p className="note">답변 모델이 연결되지 않아 근거 검색만 했습니다. 찾은 근거는 왼쪽 목록에서 볼 수 있습니다.</p>
+      {settingsButton}</section>;
   }
 
   return <section className="answer-card" aria-labelledby="answer-heading" aria-busy={status === 'generating'}>
     <div className="answer-head">
-      <div><p className="eyebrow">GENERATED ANSWER · {connection.model}</p><h2 id="answer-heading">답변</h2></div>
+      <div><h2 id="answer-heading">답변</h2>
+        <p className="note">{connection.model} · 근거 {context.length}개로 작성
+          {result.weakEvidence ? ' · "근거 부족" 지시 포함' : ''}
+          {elapsed != null ? ` · ${(elapsed / 1000).toFixed(1)}초` : ''}
+          {omitted.length ? ` · 서버가 거부해 뺀 옵션: ${omitted.join(', ')}` : ''}</p></div>
       <div className="answer-actions">
         {status === 'generating'
           ? <button type="button" className="secondary" onClick={stop}>답변 중지</button>
           : <button type="button" className="secondary" onClick={generate}>다시 생성</button>}
       </div>
     </div>
-    <p className="note">근거 {context.length}개를 프롬프트에 넣었습니다(검색 순서 그대로).
-      {result.weakEvidence ? ' 검색 유사도가 낮아 "근거 부족" 지시를 함께 보냈습니다.' : ''}
-      {elapsed != null ? ` · ${(elapsed / 1000).toFixed(1)}초` : ''}
-      {omitted.length ? ` · 서버가 거부해 뺀 옵션: ${omitted.join(', ')}` : ''}</p>
 
     {calcBox}
     {status === 'generating' && !text && <p className="progress-line" role="status">
@@ -150,7 +162,8 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
       <strong>답변을 완성하지 못했습니다.</strong><p>{error.message}</p>
       {KIND_HINT[error.kind] && <p>{KIND_HINT[error.kind]}</p>}
       {text && <p>여기까지 받은 부분 답변은 위에 그대로 둡니다.</p>}
-      <button type="button" className="secondary" onClick={generate}>다시 시도</button></div>}
+      <div className="banner-actions"><button type="button" className="secondary" onClick={generate}>다시 시도</button>
+        {SETTINGS_KINDS.has(error.kind) && settingsButton}</div></div>}
 
     {(text || status !== 'generating') && context.length > 0 && <div className="evidence-split">
       <div className="split-box">
@@ -181,15 +194,44 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
   </section>;
 }
 
-function AnswerText({ text, known, onOpen }: { text: string; known: Map<string, unknown>; onOpen: (id: string) => void }) {
+/** Inline: [ID] citations become buttons (unknown IDs are flagged), **bold** becomes <strong>. */
+function Inline({ text, known, onOpen }: { text: string; known: Map<string, unknown>; onOpen: (id: string) => void }) {
   const parts = text.split(/(\[[A-Z][A-Z0-9-]*(?:\s*[,，·]\s*[A-Z][A-Z0-9-]*)*\])/g);
-  return <p className="answer-body">{parts.map((part, i) => {
+  return <>{parts.map((part, i) => {
     const m = part.match(/^\[(.*)\]$/);
-    if (!m) return <Fragment key={i}>{part}</Fragment>;
+    if (!m) return <Fragment key={i}>{part.split(/(\*\*[^*]+\*\*)/g).map((s, j) =>
+      /^\*\*[^*]+\*\*$/.test(s) ? <strong key={j}>{s.slice(2, -2)}</strong> : <Fragment key={j}>{s}</Fragment>)}</Fragment>;
     return <Fragment key={i}>{m[1].split(/\s*[,，·]\s*/).map((id) => known.has(id)
-      ? <button key={id} type="button" className="cite" onClick={() => onOpen(id)} title="근거 상세 열기">{id}</button>
+      ? <button key={id} type="button" className="cite" onClick={() => onOpen(id)} title="근거 원문 열기">{id}</button>
       : <mark key={id} className="bad-cite" title="프롬프트에 없던 ID">{id}?</mark>)}</Fragment>;
-  })}</p>;
+  })}</>;
+}
+
+/** Light Markdown for model answers: headings, bullet/numbered lists, paragraphs. No HTML is ever injected. */
+function AnswerText({ text, known, onOpen }: { text: string; known: Map<string, unknown>; onOpen: (id: string) => void }) {
+  const blocks: { kind: 'h' | 'p' | 'ul' | 'ol' | 'hr'; items: string[] }[] = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.trimEnd();
+    const h = line.match(/^\s*#{1,6}\s+(.*)$/);
+    const ul = line.match(/^\s*[-*•]\s+(.*)$/);
+    const ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    const last = blocks[blocks.length - 1];
+    if (!line.trim()) { blocks.push({ kind: 'p', items: [] }); continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { blocks.push({ kind: 'hr', items: [] }); continue; }
+    if (h) { blocks.push({ kind: 'h', items: [h[1]] }); continue; }
+    if (ul) { if (last?.kind === 'ul') last.items.push(ul[1]); else blocks.push({ kind: 'ul', items: [ul[1]] }); continue; }
+    if (ol) { if (last?.kind === 'ol') last.items.push(ol[1]); else blocks.push({ kind: 'ol', items: [ol[1]] }); continue; }
+    if (last?.kind === 'p' && last.items.length) last.items.push(line.trim());
+    else blocks.push({ kind: 'p', items: [line.trim()] });
+  }
+  const inline = (s: string) => <Inline text={s} known={known} onOpen={onOpen} />;
+  return <div className="answer-body">{blocks.filter((b) => b.kind === 'hr' || b.items.length).map((b, i) => {
+    if (b.kind === 'h') return <h4 key={i}>{inline(b.items[0])}</h4>;
+    if (b.kind === 'hr') return <hr key={i} />;
+    if (b.kind === 'ul') return <ul key={i}>{b.items.map((t, j) => <li key={j}>{inline(t)}</li>)}</ul>;
+    if (b.kind === 'ol') return <ol key={i}>{b.items.map((t, j) => <li key={j}>{inline(t)}</li>)}</ol>;
+    return <p key={i}>{b.items.map((t, j) => <Fragment key={j}>{j > 0 && <br />}{inline(t)}</Fragment>)}</p>;
+  })}</div>;
 }
 
 function JudgeView({ judge }: { judge: JudgeState }) {
@@ -226,8 +268,8 @@ function FeedbackForm({ entry, store, onSaved }: { entry: any; store: FeedbackSt
   };
   const radio = (name: string, value: string, current: string, set: (v: string) => void, label: string) =>
     <label className="radio"><input type="radio" name={`${name}-${entry.answerId}`} value={value} checked={current === value} onChange={() => set(value)} />{label}</label>;
-  return <div className="split-box feedback-box">
-    <h3>③ 사람 피드백 <span className="note">(자동 판정과 별개)</span></h3>
+  return <details className="split-box feedback-box">
+    <summary>이 답변 평가하기 <span className="note">(선택 · 이 브라우저에만 저장)</span></summary>
     <fieldset><legend>이 답변이 도움이 됐나요?</legend>
       {radio('helpful', 'up', helpful, setHelpful, '👍 도움 됨')}{radio('helpful', 'down', helpful, setHelpful, '👎 아쉬움')}</fieldset>
     <fieldset><legend>문장이 읽기 자연스러웠나요?</legend>
@@ -241,5 +283,5 @@ function FeedbackForm({ entry, store, onSaved }: { entry: any; store: FeedbackSt
       질문·답변·판정 결과·내 평가를 이 브라우저(localStorage)에만 저장하는 데 동의합니다. 서버로 보내지 않으며 API 키는 저장하지 않습니다.</label>
     <button type="button" onClick={save} disabled={!helpful}>피드백 저장</button>
     <span className="note" role="status"> {msg}</span>
-  </div>;
+  </details>;
 }

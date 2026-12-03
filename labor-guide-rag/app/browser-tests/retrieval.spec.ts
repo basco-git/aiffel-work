@@ -39,9 +39,13 @@ test('real WebGPU search, sources, vector export, cached reload and mobile layou
   expect(ids.slice(0, 5)).toContain('LSA-060');
   const link = page.locator('.source-card a').first();
   await expect(link).toHaveAttribute('href', /https:\/\/www.law.go.kr\/LSW\/lsInfoR.do/);
-  await page.getByRole('button', { name: '근거 상세', exact: true }).first().click();
+  // the side list opens the source in a dialog, with previous/next navigation
+  await page.locator('.source-card .source-title').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('.full-source')).not.toBeEmpty();
+  await expect(page.getByRole('dialog')).toContainText(`1/${count}`);
+  await page.getByRole('button', { name: '다음 근거' }).click();
+  await expect(page.getByRole('dialog')).toContainText(`2/${count}`);
   await page.getByRole('button', { name: '닫기', exact: true }).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await mkdir('reports', { recursive: true });

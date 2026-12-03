@@ -43,11 +43,16 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
 
   await page.goto('/');
   await expect(page.getByText('검색 준비 완료', { exact: true })).toBeVisible();
+  // API settings live in a dialog opened from the top bar, not in the main flow
+  await expect(page.getByLabel('API 주소 (/v1까지)')).toHaveCount(0);
+  await page.getByRole('button', { name: /연결 설정/ }).click();
   await page.getByLabel('API 주소 (/v1까지)').fill(API);
   await page.getByLabel(/^API 키/).fill(DUMMY_KEY);
   await page.getByLabel('모델명').fill(MODEL);
   await page.getByRole('button', { name: '연결 확인' }).click();
   await expect(page.locator('.conn-status.ok')).toContainText(MODEL);
+  await page.getByRole('button', { name: '닫기', exact: true }).click();
+  await expect(page.locator('.conn-chip')).toContainText(MODEL);
 
   // 1) normal answer — the only real WebGPU embedding run in this test
   await page.getByLabel('인사·노무 질문', { exact: true }).fill(question);
@@ -75,7 +80,12 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
   await expect(page.getByRole('dialog')).toContainText('LSA-060');
   await page.getByRole('button', { name: '닫기', exact: true }).click();
 
+  // side list marks cited / used sources
+  await expect(page.locator('.source-card.is-cited code', { hasText: 'LSA-060' })).toBeVisible();
+  await expect(page.locator('.source-card.is-used')).toHaveCount(7);
+
   // 2) human feedback: consent required, saved locally, shown next to the judge, exported, deleted
+  await page.getByText('이 답변 평가하기').click();
   await page.getByLabel('👍 도움 됨').check();
   await page.getByLabel('자연스러움', { exact: true }).check();
   await page.getByLabel('원문과 일치 확인').check();
@@ -83,6 +93,9 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
   await expect(page.locator('.feedback-box [role="status"]')).toContainText('동의');
   await page.getByLabel(/localStorage\)에만 저장하는 데 동의/).check();
   await page.getByRole('button', { name: '피드백 저장' }).click();
+  await expect(page.locator('.feedback-box [role="status"]')).toContainText('저장했습니다');
+  await expect(page.getByRole('button', { name: /저장된 피드백/ })).toContainText('1');
+  await page.getByRole('button', { name: /저장된 피드백/ }).click();
   await expect(page.locator('.feedback-table tbody tr')).toHaveCount(1);
   await expect(page.locator('.feedback-table tbody tr')).toContainText('85점');
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }));
@@ -92,6 +105,7 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
   await page.getByRole('button', { name: 'JSON 내보내기' }).click();
   const file = await (await download).path();
   expect(file).toBeTruthy();
+  await page.getByRole('button', { name: '닫기', exact: true }).click();
 
   // 3) judge failure keeps the answer
   mode = 'judge-bad';
@@ -118,8 +132,10 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
   await expect(page.getByRole('button', { name: '다시 생성' })).toBeEnabled();
 
   // delete feedback
+  await page.getByRole('button', { name: /저장된 피드백/ }).click();
   await page.locator('.feedback-table').getByRole('button', { name: /피드백 삭제/ }).click();
   await expect(page.locator('.feedback-table')).toHaveCount(0);
+  await page.getByRole('button', { name: '닫기', exact: true }).click();
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
