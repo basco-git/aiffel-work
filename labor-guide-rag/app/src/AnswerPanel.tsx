@@ -4,7 +4,10 @@ import type { Connection } from './ConnectionPanel';
 import { buildMessages, extractCitations, looksLikeRefusal, selectContext } from '../shared/prompt.mjs';
 import { streamWithFallback } from '../shared/llm.mjs';
 import { runJudge } from '../shared/judge.mjs';
+import { detectAndCalculate, formatCalcForPrompt } from '../shared/calc.mjs';
 import type { FeedbackStore } from './feedbackStore';
+
+export const ANSWER_SAMPLING = { temperature: 0, max_tokens: 1500 } as const;
 
 type GenStatus = 'idle' | 'generating' | 'done' | 'stopped' | 'error';
 interface JudgeState { status: 'idle' | 'running' | 'done' | 'error' | 'skipped'; result?: any; raw?: any; input?: any; error?: string; omitted?: string[] }
@@ -44,6 +47,7 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
   const active = useRef(0);
 
   const configured = Boolean(connection.baseUrl.trim() && connection.model.trim());
+  const calc = detectAndCalculate(result.query);
 
   const generate = async () => {
     controller.current?.abort();
@@ -58,10 +62,12 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
     const live = () => active.current === ticket;
     let answer = '';
     try {
-      const messages = buildMessages({ question: result.query, context: ctx, weak: result.weakEvidence });
+      const messages = buildMessages({ question: result.query, context: ctx, weak: result.weakEvidence,
+        calcText: calc ? formatCalcForPrompt(calc) : null });
       const r = await streamWithFallback({
         baseUrl: connection.baseUrl, key: connection.key, model: connection.model, messages, signal: ctrl.signal,
-        extraBody: connection.fastMode ? { chat_template_kwargs: { enable_thinking: false } } : {},
+        // temperature 0 + max_tokens 1500: exp1 removed runaway repetition and mixed scripts (see README 실험 결과).
+        extraBody: { ...ANSWER_SAMPLING, ...(connection.fastMode ? { chat_template_kwargs: { enable_thinking: false } } : {}) },
         onDelta: (_d: string, full: string) => { if (live()) setText(full); },
         onReasoning: (t: string) => { if (live()) setThinking((n) => n + t.length); },
       });
@@ -102,8 +108,17 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
   const chunkOf = (id: string) => result.results.find((r) => r.chunk.id === id)?.chunk;
   const refusal = looksLikeRefusal(text);
 
+  const calcBox = calc && <div className="calc-box" role="note">
+    <h3>앱 계산기 결과 <span className="note">(코드로 계산 · 모델이 계산하지 않음)</span></h3>
+    <p className="calc-result">{calc.title}: <strong>{calc.result}</strong></p>
+    <ul>{calc.steps.map((s) => <li key={s}>{s}</li>)}</ul>
+    <p className="note">전제</p><ul className="note">{calc.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
+    <p className="note">근거: {calc.evidence.join(', ')} · 질문에서 숫자를 읽어 계산했습니다. 전제가 실제와 다르면 결과도 달라집니다.</p>
+  </div>;
+
   if (!configured) {
     return <section className="answer-card" aria-labelledby="answer-heading"><h2 id="answer-heading">답변</h2>
+      {calcBox}
       <p className="note">API 주소와 모델명을 입력하면 검색된 근거로 답변을 생성합니다. 지금은 근거 검색만 수행했습니다.</p></section>;
   }
 
@@ -121,6 +136,7 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
       {elapsed != null ? ` · ${(elapsed / 1000).toFixed(1)}초` : ''}
       {omitted.length ? ` · 서버가 거부해 뺀 옵션: ${omitted.join(', ')}` : ''}</p>
 
+    {calcBox}
     {status === 'generating' && !text && <p className="progress-line" role="status">
       <span className="indicator pulse" />{thinking ? `모델이 생각 중… (${thinking}자)` : '답변을 기다리는 중…'}</p>}
 

@@ -64,6 +64,7 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
   expect(sent.auth).toBe(`Bearer ${DUMMY_KEY}`);
   expect(sent.body.model).toBe(MODEL);
   expect(sent.body.chat_template_kwargs).toEqual({ enable_thinking: false });
+  expect(sent.body).toMatchObject({ temperature: 0, max_tokens: 1500 });
   const userMsg = sent.body.messages[1].content as string;
   expect(userMsg).toMatch(/\[LSA-060 \| [^|\n]+ \| https:\/\/www\.law\.go\.kr\/[^\]\n]+\]/);
   expect((userMsg.match(/^\[[A-Z0-9-]+ \| /gm) ?? []).length).toBe(8);

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T05:35:17.266Z",
+  "generatedAt": "2026-12-03T07:24:39.972Z",
   "device": "webgpu",
   "query": "연차휴가는 몇 년 근속하면 가산되나요?",
-  "firstRunMs": 83011,
-  "cachedRunMs": 70351,
+  "firstRunMs": 129383,
+  "cachedRunMs": 153120,
   "dimensions": 768,
   "vectorNorm": 1,
   "cachedSimilarity": 0.9999999999999997,

@@ -8,7 +8,8 @@ export type ConnectionCheck =
   | { state: 'error'; kind: string; message: string };
 
 const SAVED = 'labor-rag-connection-v1';
-export const DEFAULT_BASE_URL = 'https://gaming-finlike-directive.ngrok-free.dev/v1';
+// Facilitator-run Colab tunnel; changes whenever Colab/ngrok restarts (set in the UI if so).
+export const DEFAULT_BASE_URL = 'https://battery-refusal-riches.ngrok-free.dev/v1';
 export const DEFAULT_MODEL = 'cyankiwi/Qwen3.5-4B-AWQ-4bit';
 
 /** Only the address, model name and settings are persisted. The key stays in memory. */
