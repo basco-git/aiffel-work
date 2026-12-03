@@ -11,6 +11,7 @@
     "embed": "node embed-docs-browser-path.mjs",
     "test": "node --test tests/*.test.mjs",
     "eval": "node eval-retrieval.mjs",
+    "eval:answers": "node run-answer-eval.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

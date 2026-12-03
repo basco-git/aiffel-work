@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-03T05:32:32.365Z",
+  "api": "MOCK (not the real model)",
+  "answerRequests": 5,
+  "judgeRequests": 3,
+  "promptPassages": 8,
+  "checked": [
+    "stream+citations",
+    "invented ID flagged",
+    "judge badge",
+    "feedback consent/save/export/delete",
+    "judge failure keeps answer",
+    "401 banner+retry",
+    "stop keeps UI",
+    "key not persisted",
+    "mobile no overflow"
+  ]
+}

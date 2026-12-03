@@ -3,6 +3,11 @@ import { mkdir, writeFile } from 'node:fs/promises';
 
 const query = '연차휴가는 몇 년 근속하면 가산되나요?';
 
+// Retrieval tests must not reach a real answer API; generation is covered in answer.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.route(/\/v1\/(models|chat\/completions)$/, (route) => route.abort());
+});
+
 test('real WebGPU search, sources, vector export, cached reload and mobile layout', async ({ page }) => {
   const errors: string[] = [];
   const modelRequests: string[] = [];
@@ -16,16 +21,16 @@ test('real WebGPU search, sources, vector export, cached reload and mobile layou
   await expect(page.getByText('검색 준비 완료', { exact: true })).toBeVisible();
   await page.getByLabel('인사·노무 질문', { exact: true }).fill(query);
   const tick = Date.now();
-  await page.getByRole('button', { name: '근거 검색' }).click();
+  await page.getByRole('button', { name: '질문하기' }).click();
   await expect(page.getByRole('button', { name: '검색 취소' })).toBeVisible();
-  await page.locator('.results, .error-banner').first().waitFor({ state: 'visible', timeout: 840_000 });
-  await expect(page.locator('.error-banner')).toHaveCount(0);
+  await page.locator('.results, [data-role="search-error"]').first().waitFor({ state: 'visible', timeout: 840_000 });
+  await expect(page.locator('[data-role="search-error"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /찾은 근거 후보/ })).toBeVisible();
   const firstRunMs = Date.now() - tick;
   const count = await page.locator('.source-card').count();
   expect(count).toBeGreaterThanOrEqual(10);
   expect(count).toBeLessThanOrEqual(15);
-  await expect(page.locator('.error-banner')).toHaveCount(0);
+  await expect(page.locator('[data-role="search-error"]')).toHaveCount(0);
   const vector = await page.evaluate(() => (window as any).questionVector);
   expect(vector).toHaveLength(768);
   expect(vector.every(Number.isFinite)).toBe(true);
@@ -49,9 +54,9 @@ test('real WebGPU search, sources, vector export, cached reload and mobile layou
   await expect(page.getByText('검색 준비 완료', { exact: true })).toBeVisible();
   await page.getByLabel('인사·노무 질문', { exact: true }).fill(query);
   const cachedTick = Date.now();
-  await page.getByRole('button', { name: '근거 검색' }).click();
-  await page.locator('.results, .error-banner').first().waitFor({ state: 'visible', timeout: 300_000 });
-  await expect(page.locator('.error-banner')).toHaveCount(0);
+  await page.getByRole('button', { name: '질문하기' }).click();
+  await page.locator('.results, [data-role="search-error"]').first().waitFor({ state: 'visible', timeout: 300_000 });
+  await expect(page.locator('[data-role="search-error"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /찾은 근거 후보/ })).toBeVisible();
   const cachedRunMs = Date.now() - cachedTick;
   const cachedVector = await page.evaluate(() => (window as any).questionVector);
@@ -78,7 +83,7 @@ test('invalid vectorstore shows recoverable error, not successful retrieval', as
   await page.goto('/');
   await expect(page.getByRole('alert')).toContainText('일치하지 않습니다');
   await expect(page.getByRole('button', { name: '다시 시도', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: '근거 검색' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '질문하기' })).toBeDisabled();
 });
 
 test('cancel terminates model loading and keeps the UI responsive', async ({ page }) => {
@@ -90,8 +95,8 @@ test('cancel terminates model loading and keeps the UI responsive', async ({ pag
   await page.goto('/');
   await expect(page.getByText('검색 준비 완료', { exact: true })).toBeVisible();
   await page.getByLabel('인사·노무 질문', { exact: true }).fill(query);
-  await page.getByRole('button', { name: '근거 검색' }).click();
+  await page.getByRole('button', { name: '질문하기' }).click();
   await page.getByRole('button', { name: '검색 취소', exact: true }).click();
-  await expect(page.getByRole('button', { name: '근거 검색' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: '질문하기' })).toBeEnabled();
   await expect(page.getByLabel('인사·노무 질문', { exact: true })).toHaveValue(query);
 });
