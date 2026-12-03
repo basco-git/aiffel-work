@@ -57,6 +57,14 @@ test('non-calculation and incomplete questions are not calculated', () => {
   }
 });
 
+test('prompt block lists only evidence IDs that are in the prompt context', () => {
+  const c = detectAndCalculate('통상시급 18,000원인 근로자가 이번 주 연장근로를 3시간 했습니다(상시 20명 사업장). 지급할 금액은?');
+  assert.deepEqual(c.evidence, ['LSA-056', 'LSA-011', 'LSA-DECREE-007-APPX1']);
+  assert.match(formatCalcForPrompt(c, ['LSA-053', 'LSA-056']), /근거 조문 ID: LSA-056$/m);
+  assert.doesNotMatch(formatCalcForPrompt(c, ['LSA-053']), /근거 조문 ID/);
+  assert.match(formatCalcForPrompt(c), /LSA-011/); // no context given → unchanged
+});
+
 test('missing size is stated as an assumption, not silently ignored', () => {
   const c = detectAndCalculate('시급 10,000원인 직원이 2시간 연장근로를 했습니다. 얼마를 줘야 하나요?');
   assert.equal(c.result, '30,000원 (가산분만 10,000원)');

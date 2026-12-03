@@ -13,6 +13,7 @@ on:
       - 'yolo-ocr/ocr-test*.png'
       - 'yolo-ocr/outputs/**'
       - 'retention-planner/site/**'
+      - 'labor-guide-rag/app/**'
       - '.github/workflows/deploy-cargame.yml'
   workflow_dispatch:
 
@@ -49,6 +50,15 @@ jobs:
           pnpm test
           pnpm build
 
+      # Labor-law RAG chatbot: static app (vectors in public/, embedding model from
+      # Hugging Face at runtime, answers via the API address the visitor enters).
+      - name: Build labor-guide-rag
+        working-directory: labor-guide-rag/app
+        run: |
+          npm ci
+          npm test
+          npm run build
+
       - name: Prepare site
         run: |
           mkdir -p _site
@@ -66,6 +76,7 @@ jobs:
           mkdir -p _site/retention-planner
           cp -r retention-planner/site/. _site/retention-planner/
           rm -rf _site/retention-planner/mock
+          cp -r labor-guide-rag/app/dist _site/labor-guide-rag
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

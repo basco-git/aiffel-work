@@ -137,8 +137,14 @@ export function detectAndCalculate(question) {
   return null;
 }
 
-export function formatCalcForPrompt(calc) {
+/**
+ * Prompt block for the calculator result. Only evidence IDs that are actually in the prompt context
+ * are listed; otherwise the model cites IDs whose text it never saw (seen in exp4: LSA-011).
+ * @param {any} calc @param {string[] | null} contextIds
+ */
+export function formatCalcForPrompt(calc, contextIds = null) {
+  const ids = contextIds ? calc.evidence.filter((id) => contextIds.includes(id)) : calc.evidence;
   return [`[앱 계산 결과 | ${calc.title} | 코드로 계산한 값]`, `결과: ${calc.result}`,
     ...calc.steps.map((s) => `- ${s}`), '전제:', ...calc.assumptions.map((a) => `- ${a}`),
-    `근거 조문 ID: ${calc.evidence.join(', ')}`].join('\n');
+    ...(ids.length ? [`근거 조문 ID: ${ids.join(', ')}`] : [])].join('\n');
 }

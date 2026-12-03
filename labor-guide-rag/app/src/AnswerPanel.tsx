@@ -63,7 +63,7 @@ export default function AnswerPanel({ result, runId, connection, corpusDigest, s
     let answer = '';
     try {
       const messages = buildMessages({ question: result.query, context: ctx, weak: result.weakEvidence,
-        calcText: calc ? formatCalcForPrompt(calc) : null });
+        calcText: calc ? formatCalcForPrompt(calc, ctx.map((c) => c.id)) : null });
       const r = await streamWithFallback({
         baseUrl: connection.baseUrl, key: connection.key, model: connection.model, messages, signal: ctrl.signal,
         // temperature 0 + max_tokens 1500: exp1 removed runaway repetition and mixed scripts (see README 실험 결과).

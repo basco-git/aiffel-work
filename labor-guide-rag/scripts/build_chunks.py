@@ -41,6 +41,11 @@ APPENDIX_UNITS = {
 }
 EXPIRED_NOTE = ("시점 주의: 원문 말미의 주석에 따라 법 제53조제3항에 관한 부분은 "
                 "2022년 12월 31일까지만 유효했다. 해당 부분을 현재 유효한 근거로 사용하지 않는다.")
+# Inline expiry marks (experiment 5): a note only at the top was not enough for the
+# small model, which read the expired paragraph body as current law. The mark is put
+# right before the expired paragraph in `text` only; `original_text` stays verbatim.
+EXPIRED_MARK = "[현재 효력 없음 · 2022.12.31.까지만 유효] "
+INLINE_EXPIRED = {("lsa", "53"): ["③", "⑥"]}
 RELATIONS = {  # id -> related ids (resolved against the final corpus)
     "LSA-011": ["LSA-DECREE-007-APPX1", "LSA-DECREE-007-2"],
     "LSA-017": ["LSA-DECREE-008", "LSA-DECREE-008-2", "FIXED-TERM-017"],
@@ -95,6 +100,11 @@ def make_chunk(cid, source, articles, status, extra_text="", extra_label=None):
         warnings.append("참고: 제55조 원문 말미의 시행일 단계 규정은 2020·2021·2022년 날짜이며, 수집일(2026-12-03) 기준 이미 도래한 날짜이다.")
     header = f"{data['title']} · {' · '.join(labels)} · 원문 발췌"
     body = "\n\n".join(originals + ([extra_text] if extra_text else []))
+    for article in articles:
+        for para in INLINE_EXPIRED.get((source, article), []):
+            if body.count("\n" + para + " ") != 1:
+                raise ValueError(f"Expired paragraph {para} not found exactly once: {source}:{article}")
+            body = body.replace("\n" + para + " ", "\n" + EXPIRED_MARK + para + " ")
     if len(header) + len(body) < 125:
         # Context from the text itself only: provisions/laws the original cites.
         cited = []
