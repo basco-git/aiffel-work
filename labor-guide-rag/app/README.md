@@ -62,6 +62,27 @@ node check-retrieval.mjs --compare "연차휴가는 몇 년 근속하면 가산�
 - 브라우저 테스트는 첫 실행에 모델 다운로드 시간이 필요합니다. `reports/`에 실행 수치, `test-results/`에 디버그 화면을 저장합니다. 후자는 git 제외입니다.
 - 아직 수행하지 않은 시험이나 측정치를 성공으로 간주하지 않습니다. 실제 결과와 제약은 프로젝트 상위 README에 기록합니다.
 
+## 답변 생성·자동 판정·사람 피드백
+
+- 화면 위 「답변 생성 API 연결」에 OpenAI 호환 주소(`/v1`까지)·키·모델명을 넣습니다. 주소·모델명·근거 개수만 이 브라우저에 저장하고 **키는 저장하지 않습니다**(새로고침하면 다시 입력). 원격 주소는 https만, http는 localhost만 허용합니다.
+- 「질문하기」: 브라우저에서 검색 → 앞쪽 근거 N개(기본 8)를 `[ID | section | URL] 본문` 형식으로 프롬프트에 넣어 스트리밍 답변 → 같은 서버·모델로 자동 판정.
+- 답변 속 `[ID]`는 근거 상세 버튼이 되고, 프롬프트에 없던 ID는 `ID?`로 표시합니다. 출처 확인·자동 판정·사람 피드백은 서로 다른 칸에 둡니다.
+- 「빠른 답변」은 `chat_template_kwargs.enable_thinking=false`를 보냅니다. 서버가 400으로 거부하면 빼고 한 번 재시도하고 화면에 표시합니다. 판정도 `response_format` → `chat_template_kwargs` 순서로 빼며 재시도합니다.
+- 사람 피드백은 동의한 경우에만 이 브라우저 localStorage에 저장되고, 표에서 자동 판정과 나란히 보이며 JSON으로 내보내거나 지울 수 있습니다. 다른 기기의 피드백과 자동으로 합쳐지지 않습니다.
+
+### 고정 질문 실험 (실제 서버 필요)
+
+```powershell
+node run-answer-eval.mjs --base https://<서버>/v1 --model <모델명> --key local --label baseline
+node run-answer-eval.mjs --base https://<서버>/v1 --model <모델명> --key local --k 4 --label k4
+```
+
+`eval/answer-eval.json`의 Q1~Q9(자료 안·경계·밖 각 3개, **사용자 승인 전 초안**)를 앱과 같은 검색·프롬프트·판정으로 실행하고 `reports/experiments/`에 저장합니다. 변수: `--k`(근거 개수), `--no-bm25`, `--no-fast`. 키는 `--key`나 `LLM_API_KEY` 환경 변수로만 받고 파일에 쓰지 않습니다. 자동 값만 내므로 루브릭 수동 채점은 따로 기록합니다.
+
+### 검증 범위
+
+`tests/generation.test.mjs`(15개)와 `browser-tests/answer.spec.ts`는 **모의 API**로 스트리밍·인용 처리·오류 분류·중지·판정 검증·피드백 저장을 확인합니다. 실제 모델의 답변 품질·거절 동작은 이것으로 검증되지 않습니다.
+
 ## 배포 관련
 
 상대 `base`와 `import.meta.env.BASE_URL`로 정적 파일을 불러옵니다. 향후 기존 GitHub Pages 배포를 덮어쓰지 않도록 워크플로 통합 후 배포해야 합니다. 로컬 개발 주소를 실제 제출용 배포 URL로 사용하지 않습니다.
