@@ -61,6 +61,8 @@ export async function runJudge({ baseUrl, key, model, question, context, answer,
   const input = { question, context: context.map(({ id, section, url, text }) => ({ id, section, url, text })), answer };
   const attempts = [
     { omitted: [], body: { response_format: { type: 'json_object' }, chat_template_kwargs: { enable_thinking: false } }, suffix: '' },
+    // Servers that reject vendor keys (e.g. Gemini OpenAI-compat) still support JSON mode.
+    { omitted: ['chat_template_kwargs'], body: { response_format: { type: 'json_object' } }, suffix: '' },
     { omitted: ['response_format'], body: { chat_template_kwargs: { enable_thinking: false } }, suffix: '\n\nJSON 객체 하나로만 답하세요.' },
     { omitted: ['response_format', 'chat_template_kwargs'], body: {}, suffix: '\n\nJSON 객체 하나로만 답하세요.' },
   ];

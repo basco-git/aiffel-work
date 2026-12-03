@@ -77,7 +77,15 @@ node check-retrieval.mjs --compare "연차휴가는 몇 년 근속하면 가산�
 node run-answer-eval.mjs --base https://<서버>/v1 --model <모델명> --key local --label baseline
 node run-answer-eval.mjs --base https://<서버>/v1 --model <모델명> --key local --temperature 0 --max-tokens 1500 --calc --label exp2
 node compare-experiments.mjs baseline exp1 exp2   # 자동 지표 표 → reports/experiment-comparison.md
+
+# Gemini(OpenAI 호환). 키는 사용자 환경변수 GEMINI_API_KEY에서 읽음
+$env:GEMINI_API_KEY = [Environment]::GetEnvironmentVariable('GEMINI_API_KEY','User')
+node run-answer-eval.mjs --base https://generativelanguage.googleapis.com/v1beta/openai --model gemini-3.5-flash-lite --key-env GEMINI_API_KEY --temperature 0 --max-tokens 1500 --calc --pause-ms 4000 --label exp3
+# 기존 답변은 그대로 두고 판정 모델만 바꿔 다시 채점
+node rejudge.mjs exp2-temp0-max1500-calc --base https://generativelanguage.googleapis.com/v1beta/openai --model gemini-3.5-flash-lite --key-env GEMINI_API_KEY --pause-ms 4000
 ```
+
+판정을 다른 서버·모델로 하려면 `--judge-base`, `--judge-model`, `--judge-key-env`를 씁니다. 429·503은 15초씩 늘려 최대 4번 다시 시도합니다.
 
 `eval/answer-eval.json`의 Q01~Q14(사용자 질문 Q01~Q10 포함, 계산 문항은 기대값 정규식 포함)를 앱과 같은 검색·프롬프트·판정으로 실행하고 `reports/experiments/`에 저장합니다. 변수: `--k`(근거 개수), `--no-bm25`, `--no-fast`, `--temperature`, `--max-tokens`, `--calc`(계산기), `--only Q05,Q06`. 스크립트는 지정하지 않은 옵션을 보내지 않으므로, 앱과 같은 조건은 `--temperature 0 --max-tokens 1500 --calc`입니다. 키는 `--key`나 `LLM_API_KEY` 환경 변수로만 받고 파일에 쓰지 않습니다. 자동 값만 내므로 루브릭 수동 채점은 따로 기록합니다.
 
