@@ -99,7 +99,16 @@ test('cancel terminates model loading and keeps the UI responsive', async ({ pag
   await page.goto('/');
   await expect(page.getByText('검색 준비 완료', { exact: true })).toBeVisible();
   await page.getByLabel('인사·노무 질문', { exact: true }).fill(query);
-  await page.getByRole('button', { name: '질문하기' }).click();
+  const input = page.getByLabel('인사·노무 질문', { exact: true });
+  await input.press('End');
+  await input.press('Shift+Enter');
+  await expect(input).toHaveValue(query + '\n');
+  await input.dispatchEvent('keydown', { key: 'Enter', code: 'Enter', isComposing: true });
+  await expect(page.getByRole('button', { name: '검색 취소', exact: true })).toHaveCount(0);
+  await input.dispatchEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 229 });
+  await expect(page.getByRole('button', { name: '검색 취소', exact: true })).toHaveCount(0);
+  await input.fill(query);
+  await input.press('Enter');
   await page.getByRole('button', { name: '검색 취소', exact: true }).click();
   await expect(page.getByRole('button', { name: '질문하기' })).toBeEnabled();
   await expect(page.getByLabel('인사·노무 질문', { exact: true })).toHaveValue(query);

@@ -70,6 +70,33 @@
       "sha256": "6b4468e6461277721d651bfecece5f5ca48ed396ed934e44b44d1be5d69ad056",
       "page_count": 270,
       "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "equal-employment",
+      "title": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률",
+      "version_effective_date": "20261127",
+      "retrieved_at": "2026-12-03T20:51:16+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286255&efYd=20261127&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "b961411476e4bac42ff4b8bbdd4f22e560b541e27d796c6758dd23fa6eb8986d",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "equal-employment-decree",
+      "title": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령",
+      "version_effective_date": "20261127",
+      "retrieved_at": "2026-12-03T20:51:17+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=291659&efYd=20261127&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "9fa941d1c7b5744aed9512bade276f920aded4683f6b53b2263db75d9f744c8c",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "equal-employment-rule",
+      "title": "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행규칙",
+      "version_effective_date": "20260918",
+      "retrieved_at": "2026-12-03T20:51:18+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=288939&efYd=20260918&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "4f18380db5dd138f17cf86ac3c37d46ca9bdc3f427e7dd4c448b6ccfd3188945",
+      "status": "extracted_pending_legal_review"
     }
   ],
   "errors": []

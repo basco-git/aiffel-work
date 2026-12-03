@@ -168,11 +168,15 @@ export default function App() {
         <div className="ask">
           <form className="search-form" onSubmit={(event) => { event.preventDefault(); search(); }}>
             <label htmlFor="question" className="sr-only">인사·노무 질문</label>
-            <textarea id="question" placeholder="궁금한 노무 내용을 입력하세요. Ctrl+Enter로 전송" value={query}
+            <textarea id="question" placeholder="궁금한 노무 내용을 입력하세요. Enter로 전송" value={query}
               onChange={(e) => setQuery(e.target.value)} maxLength={3000} rows={2} disabled={busy}
-              onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); search(); } }} />
+              onKeyDown={(e) => {
+                // IME Enter confirms a Korean syllable, not a request to submit.
+                if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
+                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); search(); }
+              }} />
             <div className="form-actions">
-              <span className="hint">Ctrl+Enter로 질문 · 실제 직원 이름·급여 등 개인정보는 넣지 마세요</span>
+              <span className="hint">Enter로 질문 · Shift+Enter로 줄바꿈 · 개인정보는 넣지 마세요</span>
               {busy ? <button key="cancel" type="button" className="secondary" onClick={(e) => { e.preventDefault(); cancel(); }}>검색 취소</button>
                 : <button key="submit" type="submit" disabled={!info || !query.trim()}>질문하기</button>}
             </div>
@@ -192,7 +196,7 @@ export default function App() {
         {!result && <section className="empty-state" aria-label="이용 방법">
           <div className="welcome-mark" aria-hidden="true">§</div>
           <h2>노무의 질문, 근거부터 찾다.</h2>
-          <p className="welcome-sub">공개 법령 {info?.count ?? 118}개 조문을 검색해 답변과 출처를 함께 보여드립니다.</p>
+          <p className="welcome-sub">공개 법령 {info?.count ?? '…'}개 조문을 검색해 답변과 출처를 함께 보여드립니다.</p>
           <ol className="steps">
             <li><strong>질문하기</strong><span>상황을 한두 문장으로 적어 주세요. 예시를 눌러도 됩니다.</span></li>
             <li><strong>근거 확인</strong><span>찾은 조문이 왼쪽 목록에 나옵니다. 누르면 원문이 열립니다.</span></li>
@@ -215,7 +219,7 @@ export default function App() {
       </section>
 
       <aside className={`sidebar ${sourcesOpen ? 'mobile-open' : ''}`} aria-label={result ? '찾은 근거 후보' : '이용 안내'}>
-        <div className="sidebar-title"><h2>근거 자료</h2><button type="button" className="sidebar-close ghost" onClick={() => setSourcesOpen(false)}>닫기</button><span className="count">{rows.length || info?.count || 118}</span></div>
+        <div className="sidebar-title"><h2>근거 자료</h2><button type="button" className="sidebar-close ghost" onClick={() => setSourcesOpen(false)}>닫기</button><span className="count">{rows.length || info?.count || '…'}</span></div>
         <div className="sidebar-scroll">
         {result ? <section className="results" aria-labelledby="results-heading">
           <div className="side-head"><h2 id="results-heading">찾은 근거 후보 <span>{rows.length}</span></h2>
@@ -247,10 +251,10 @@ export default function App() {
           </details>
         </section> : <section className="guide">
           <h2>다룰 수 있는 질문</h2>
-          <ul><li>근로계약·기간제</li><li>임금·근로시간·연장근로</li><li>연차휴가·취업규칙</li><li>해고 예고·퇴직금</li></ul>
-          <p className="note">근로기준법·시행령·시행규칙, 기간제법, 최저임금법, 퇴직급여법 조문과 고용노동부 상담 1건을 검색합니다.</p>
+          <ul><li>근로계약·기간제</li><li>임금·근로시간·연장근로</li><li>연차휴가·취업규칙</li><li>해고 예고·퇴직금</li><li>여성 보호·출산·배우자 휴가</li><li>육아휴직·가족돌봄·성희롱 방지</li></ul>
+          <p className="note">근로기준법과 남녀고용평등법·하위법령, 기간제법, 최저임금법, 퇴직급여법 조문과 고용노동부 상담 1건을 검색합니다.</p>
           <h2>아직 없는 자료</h2>
-          <p className="note">출산·육아·일가정 양립(여성 보호), 고용지원정책(기업 지원 제도). 이런 질문에는 "자료에서 찾을 수 없음"이 맞는 답입니다.</p>
+          <p className="note">기업 지원사업 공고·신청 조건, 고용보험 급여의 구체적인 지원금액, 일부 별표의 질환·직종 목록은 아직 없습니다. 자료가 없는 부분은 답변을 보류해야 합니다.</p>
         </section>}
         <p className="legal">답변 모델은 틀릴 수 있습니다. 출처 원문을 직접 확인하세요. 대부분의 조문은 사람이 검토하기 전의 원문 추출본이며, 개별 사건의 법률·노무 판단을 대체하지 않습니다.</p>
         </div>
@@ -282,9 +286,9 @@ export default function App() {
     <Modal open={helpOpen} onClose={() => setHelpOpen(false)} labelledBy="help-heading" className="help-dialog">
       <div className="dialog-header"><h2 id="help-heading">노무 길잡이 이용 안내</h2><button type="button" className="secondary" onClick={() => setHelpOpen(false)}>닫기</button></div>
       <div className="help-grid">
-        <section><h3>질문하기</h3><p>아래 입력창에 상황을 적어 주세요. 질문 예시를 눌러 시작해도 됩니다.</p><p>첫 검색은 약 314MB 모델을 내려받습니다. 최신 Chrome·Edge와 WebGPU 지원 기기가 필요합니다.</p></section>
+        <section><h3>질문하기</h3><p>아래 입력창에 상황을 적고 Enter로 보내세요. Shift+Enter로 줄을 바꿀 수 있습니다. 한글 입력 중 Enter는 글자 조합만 완료합니다.</p><p>첫 검색은 약 314MB 모델을 내려받습니다. 최신 Chrome·Edge와 WebGPU 지원 기기가 필요합니다.</p></section>
         <section><h3>출처 확인하기</h3><p>왼쪽 목록이나 답변 속 ID를 누르면 조문 팝업이 열립니다. 모바일에서는 왼쪽 § 버튼으로 목록을 여세요.</p><p>검색은 브라우저에서, 답변 생성은 연결한 API 서버에서 이루어집니다.</p></section>
-        <section><h3>주의할 점</h3><p>답변과 자동 점수는 법률적 정확성을 보장하지 않습니다. 실제 직원의 개인정보는 입력하지 마세요.</p><p>여성 보호·출산·육아, 기업 지원 제도 자료는 별도로 수집하지 않았습니다.</p></section>
+        <section><h3>주의할 점</h3><p>답변과 자동 점수는 법률적 정확성을 보장하지 않습니다. 실제 직원의 개인정보는 입력하지 마세요.</p><p>출산·육아·가족돌봄 법령은 추가했지만 기업 지원사업·고용보험 급여액·일부 별표는 아직 없습니다.</p></section>
       </div>
     </Modal>
   </div>;

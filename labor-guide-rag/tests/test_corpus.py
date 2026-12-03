@@ -57,6 +57,11 @@ class CorpusTests(unittest.TestCase):
                 self.assertFalse(item["has_future_markup"], c["id"])
                 texts.append(item["text"])
             self.assertEqual(c["original_text"], "\n".join(texts), c["id"])
+            self.assertEqual(c["source_sha256"], source["sha256"], c["id"])
+            if "fragment_text" in c:
+                self.assertIn(c["fragment_text"], c["original_text"], c["id"])
+                self.assertIn(c["fragment_text"], c["text"], c["id"])
+                continue
             # Inline expiry marks are the only additions allowed inside the original body.
             unmarked = c["text"].replace(EXPIRED_MARK, "")
             for text in texts:
@@ -115,7 +120,7 @@ class CorpusTests(unittest.TestCase):
     def test_source_manifest(self):
         manifest = load("data/source-manifest.json")
         self.assertEqual(manifest["errors"], [])
-        self.assertEqual(len(manifest["sources"]), 8)
+        self.assertEqual(len(manifest["sources"]), 11)
         for entry in manifest["sources"]:
             source = load(f'data/sources/{entry["id"]}.json')
             self.assertRegex(source["sha256"], r"^[0-9a-f]{64}$")
@@ -129,6 +134,20 @@ class CorpusTests(unittest.TestCase):
         reviews = load("data/seed-source-reviews.json")
         for source, digest in reviews["sha256"].items():
             self.assertEqual(digest, load(f"data/sources/{source}.json")["sha256"])
+
+    def test_b_domain_sources_and_complete_fragments(self):
+        chunks = {c["id"]: c for c in load("app/public/chunks.json")}
+        for cid in ("EQUAL-EMPLOYMENT-018-2", "EQUAL-EMPLOYMENT-018-3", "EQUAL-EMPLOYMENT-018-4",
+                    "EQUAL-EMPLOYMENT-019", "EQUAL-EMPLOYMENT-DECREE-009-4"):
+            self.assertIn(cid, chunks)
+        article = chunks["EQUAL-EMPLOYMENT-022-2-P1"]
+        fragments = [chunks[f"EQUAL-EMPLOYMENT-022-2-P{i}"]["fragment_text"] for i in (1, 2)]
+        self.assertEqual("\n".join(fragments), article["original_text"])
+        spouse = chunks["EQUAL-EMPLOYMENT-018-4"]
+        self.assertIn("최초 3일은 유급", spouse["text"])
+        self.assertIn("20일 이내", spouse["text"])
+        self.assertIn("최초 4일은 유급", chunks["EQUAL-EMPLOYMENT-018-3"]["text"])
+        self.assertIn("별표 3", chunks["EQUAL-EMPLOYMENT-RULE-014-2"]["warnings"][0])
 
     def test_counsel_not_mislabeled_as_law(self):
         counsel = load("data/sources/moel-fiscal-leave.json")

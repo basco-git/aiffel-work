@@ -1,5 +1,5 @@
 {
-  "chunk_count": 118,
+  "chunk_count": 180,
   "seed_ids": [
     "FIXED-TERM-004",
     "LSA-011",
@@ -18,10 +18,13 @@
     "LSA-DECREE-007-2"
   ],
   "by_source": {
+    "equal-employment": 26,
+    "equal-employment-decree": 25,
+    "equal-employment-rule": 6,
     "fixed-term": 9,
     "fixed-term-decree": 3,
-    "lsa": 56,
-    "lsa-decree": 25,
+    "lsa": 59,
+    "lsa-decree": 27,
     "lsa-rule": 9,
     "minimum-wage": 8,
     "moel-fiscal-leave": 1,
@@ -29,7 +32,7 @@
   },
   "status_counts": {
     "source_checked_pending_domain_review": 15,
-    "verbatim_extract_unreviewed": 103
+    "verbatim_extract_unreviewed": 165
   },
   "skipped": [],
   "unresolved_related": [],
@@ -62,6 +65,14 @@
     "RETIREMENT-009-010": [
       "9",
       "10"
+    ],
+    "EQUAL-EMPLOYMENT-009-010": [
+      "9",
+      "10"
+    ],
+    "EQUAL-EMPLOYMENT-012-013": [
+      "12",
+      "13"
     ]
   },
   "notes": [
