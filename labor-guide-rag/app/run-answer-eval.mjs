@@ -85,7 +85,7 @@ try {
     row.expectedValue = q.expected_value ?? null;
     try {
       const t1 = performance.now();
-      const r = await withRetry(() => streamWithFallback({ baseUrl, key, model, messages: buildMessages({ question: q.q, context, weak: search.weakEvidence, calcText: calc ? formatCalcForPrompt(calc) : null }),
+      const r = await withRetry(() => streamWithFallback({ baseUrl, key, model, messages: buildMessages({ question: q.q, context, weak: search.weakEvidence, calcText: calc ? formatCalcForPrompt(calc, row.contextIds) : null }),
         extraBody: { ...sampling, ...(fast ? { chat_template_kwargs: { enable_thinking: false } } : {}) } }), `${q.id} 답변`);
       row.answer = r.text; row.answerMs = Math.round(performance.now() - t1); row.omittedOptions = r.omittedOptions;
       const cites = extractCitations(r.text, row.contextIds);

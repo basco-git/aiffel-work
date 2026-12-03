@@ -22,7 +22,7 @@ const parts = [];
 for (const row of report.rows.filter((r) => !ids || ids.split(',').includes(r.id))) {
   const context = row.contextIds.map((id) => byId[id]);
   const calc = report.settings.calculator ? detectAndCalculate(row.question) : null;
-  const msgs = buildMessages({ question: row.question, context, weak: row.weak, now: '(실행 시각)', calcText: calc ? formatCalcForPrompt(calc) : null });
+  const msgs = buildMessages({ question: row.question, context, weak: row.weak, now: '(실행 시각)', calcText: calc ? formatCalcForPrompt(calc, row.contextIds) : null });
   const chars = msgs.reduce((s, m) => s + m.content.length, 0);
   parts.push(`# ${row.id} (${chars.toLocaleString()}자, 근거 ${context.length}개)\n\n${msgs.map((m) => `## ${m.role}\n\n${m.content}`).join('\n\n')}`);
 }

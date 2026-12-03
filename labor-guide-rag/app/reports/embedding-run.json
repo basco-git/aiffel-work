@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T04:45:46.326Z",
+  "generatedAt": "2026-12-03T08:36:34.166Z",
   "configDigest": "509852cf62384f5454227812b0153080ca7369d52da3cb2704aee49bb86bf192",
-  "corpusDigest": "914430ab8bedb4152fc096b0cff5d064bb5e48deb5245f86219458bbb81f38ed",
+  "corpusDigest": "14af367e41a6d7bba40238ae24cda2f9856c5f0e42244ffe644e208615ad8e31",
   "chunks": 118,
   "dimensions": 768,
   "modelId": "onnx-community/embeddinggemma-2-ONNX",
   "revision": "daa72c51243991dfcaf9f9137d2c573d8f7790c0",
   "dtype": "q8",
   "device": "cpu",
-  "durationMs": 408011
+  "durationMs": 704736
 }

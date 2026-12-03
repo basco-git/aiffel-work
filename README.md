@@ -19,6 +19,6 @@
 | 13 | retention-planner | 누구를, 누가 면담해야 퇴사를 막나: 가상 직원 9천 명으로 위험 예측·업리프트·HR 전문가 규칙을 비교하고 면담 예산 순이익을 계산하는 시뮬레이터 | [실행](https://basco-git.github.io/aiffel-work/retention-planner/?example=1) | [폴더](retention-planner/) |
 | 14 | TalkTalk (해커톤) | 사내 업무용 채팅 서비스: 5명이 4일 동안 만든 실시간 채널·DM·스레드 채팅에 AI 대화 요약·검색·할 일 추출을 더함 | [실행](https://talk-talk-gold.vercel.app) | [저장소](https://github.com/benjy89a/TalkTalk) |
 | 15 | my-work-practice (교안 22) | 회고·HR 분석·할 일 추출·블로그의 업무 규칙을 안내판으로 연결하고 읽기와 규칙 준수를 비교하는 실습 | - | [폴더](my-work-practice/) |
-| 16 | labor-guide-rag (메인퀘스트) | 근로기준법 중심 인사·노무 RAG 챗봇 구축·배포·평가 (진행 중) | - | [폴더](labor-guide-rag/) |
+| 16 | labor-guide-rag (메인퀘스트) | 근로기준법 중심 인사·노무 RAG 챗봇: 법령 118개 청크를 브라우저에서 검색하고 근거를 붙여 답변, 모델·컨텍스트 실험 기록 | [실행](https://basco-git.github.io/aiffel-work/labor-guide-rag/) | [폴더](labor-guide-rag/) |
 
 과제 진행 내용, 확인 장면, 회고는 각 프로젝트 폴더의 README에 있습니다.

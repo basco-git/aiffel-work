@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPIRED_MARK = "[현재 효력 없음 · 2022.12.31.까지만 유효] "  # same as scripts/build_chunks.py
 
 
 def load(relative):
@@ -56,8 +57,10 @@ class CorpusTests(unittest.TestCase):
                 self.assertFalse(item["has_future_markup"], c["id"])
                 texts.append(item["text"])
             self.assertEqual(c["original_text"], "\n".join(texts), c["id"])
+            # Inline expiry marks are the only additions allowed inside the original body.
+            unmarked = c["text"].replace(EXPIRED_MARK, "")
             for text in texts:
-                self.assertIn(text, c["text"], c["id"])
+                self.assertIn(text, unmarked, c["id"])
             self.assertEqual(c["source_sha256"], source["sha256"], c["id"])
 
     def test_only_seeds_marked_as_read(self):
@@ -84,6 +87,11 @@ class CorpusTests(unittest.TestCase):
         c = by_id["LSA-053"]
         self.assertIn("2022년 12월 31일까지 유효", c["original_text"])
         self.assertIn("현재 유효한 추가 연장근로 근거로 사용하지 않는다", c["text"])
+        # marked right at the expired paragraphs, not only in the top note
+        self.assertIn("\n" + EXPIRED_MARK + "③ 상시 30명 미만", c["text"])
+        self.assertIn("\n" + EXPIRED_MARK + "⑥ 제3항은", c["text"])
+        self.assertNotIn(EXPIRED_MARK, c["original_text"])
+        self.assertEqual(sum(ch["text"].count(EXPIRED_MARK) for ch in by_id.values()), 2)
         for cid in ("LSA-DECREE-008-2", "LSA-DECREE-022"):
             self.assertIn("2022년 12월 31일까지 유효", by_id[cid]["original_text"], cid)
             self.assertTrue(by_id[cid]["warnings"], cid)
