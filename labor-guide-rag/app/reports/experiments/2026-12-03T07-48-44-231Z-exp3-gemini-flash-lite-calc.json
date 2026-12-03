@@ -1,0 +1,701 @@
+{
+  "generatedAt": "2026-12-03T07:48:44.227Z",
+  "label": "exp3-gemini-flash-lite-calc",
+  "server": "generativelanguage.googleapis.com",
+  "model": "gemini-3.5-flash-lite",
+  "judge": {
+    "server": "generativelanguage.googleapis.com",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "settings": {
+    "k": 8,
+    "bm25": true,
+    "fastMode": true,
+    "calculator": true,
+    "temperature": 0,
+    "maxTokens": 1500,
+    "threshold": 0.55,
+    "corpusChunks": 118
+  },
+  "questionSet": "사용자 제시 질문 10개(원문 보존, 오타 '저오학히'→'정확히'만 수정) + 경계 1개 + 자료 밖 3개. 문구·순서 고정.",
+  "questions": 14,
+  "auto": {
+    "answered": 14,
+    "citedTrue": 12,
+    "groundedTrue": 14,
+    "judgeRefusalOnRefuseItems": "4/4",
+    "textRefusalOnRefuseItems": "3/4",
+    "unnecessaryRefusal": 0,
+    "inventedCitations": 0,
+    "expectedEvidenceInContext": "10/10",
+    "judgeErrors": 0,
+    "meanJudgeScore": 95.7
+  },
+  "manualScoring": "루브릭 수동 채점은 README 표에 따로 기록한다(이 스크립트는 자동 값만 낸다).",
+  "rows": [
+    {
+      "id": "Q01",
+      "group": "자료 안",
+      "question": "연차휴가 관리방법 중 입사일 기준과 회계년도 기준의 차이와 부여방법",
+      "expect": "answer",
+      "expectedEvidence": [
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "contextIds": [
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-060",
+        "LSA-061",
+        "LSA-062",
+        "LSA-DECREE-009-APPX2",
+        "LSA-055",
+        "LSA-DECREE-030",
+        "LSA-074"
+      ],
+      "topCosine": 0.8073,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "### 요약\n연차유급휴가 산정 시 근로자 개인별 입사일을 기준으로 부여하는 것이 원칙이나, 노무관리 편의상 단체협약이나 취업규칙으로 회계연도(일률적 기산일)를 기준으로 전 근로자에게 일률적으로 정할 수 있습니다[MOEL-FISCAL-LEAVE-001]. 다만 회계연도 기준 적용 시 근로자에게 불리하지 않아야 합니다[MOEL-FISCAL-LEAVE-001].\n\n---\n\n### 근거와 설명\n1. **입사일 기준 (원칙)**\n   - 연차유급휴가를 산정하기 위한 기산일은 근로자 개인별로 정하는 것이 원칙이며, 개별 근로자의 입사일 등 실제로 근로제공을 개시한 날이 됩니다[MOEL-FISCAL-LEAVE-001].\n   - 사용자는 1년간 80퍼센트 이상 출근한 근로자에게 15일의 유급휴가를 주어야 합니다[LSA-060].\n   - 계속하여 근로한 기간이 1년 미만인 근로자 또는 1년간 80퍼센트 미만 출근한 근로자에게는 1개월 개근 시 1일의 유급휴가를 줍니다[LSA-060].\n\n2. **회계연도 기준 (예외적용)**\n   - 노무관리의 편의상 단체협약, 취업규칙 등에 의하여 회계연도를 기준으로 전 근로자에 대해 일률적으로 기산일을 정할 수 있습니다[MOEL-FISCAL-LEAVE-001].\n   - **정산 및 유리성 판단:** \n     - 퇴직 시점에서 총 휴가일수가 근로자의 입사일을 기준으로 산정한 휴가일수에 미달하는 경우, 그 미달하는 일수에 대하여 연차유급휴가미사용수당으로 정산하여 지급해야 합니다[MOEL-FISCAL-LEAVE-001].\n     - 입사일 기준으로 산정한 연차유급휴가보다 회계연도를 기준으로 산정하는 것이 더 유리한 경우에는 취업규칙 등에 별도의 단서가 없는 한 회계연도 기준에 따라 미사용수당을 지급해야 합니다[MOEL-FISCAL-LEAVE-001]. (※ 해당 내용은 행정해석을 참조한 안내이며 법적 효력을 부여하는 결정·판단이 아님 [MOEL-FISCAL-LEAVE-001])\n\n---\n\n### 확인할 조건·예외\n- 회계연도 기준을 적용할 때 근로자에게 불리하지 않아야 하므로, 퇴직 시 입사일 기준과의 비교 정산 과정이 반드시 필요합니다[MOEL-FISCAL-LEAVE-001]. \n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 2557,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-060"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "제시된 근거자료의 내용을 바탕으로 입사일 기준과 회계연도 기준의 차이, 부여방법, 정산 방법 등을 정확하게 설명하고 올바른 출처 ID를 표기했습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 6052
+    },
+    {
+      "id": "Q02",
+      "group": "자료 안",
+      "question": "기간제 근로자를 최대 몇 년까지 사용할 수 있을까요? (초과하면 무기계약직 간주)",
+      "expect": "answer",
+      "expectedEvidence": [
+        "FIXED-TERM-004"
+      ],
+      "contextIds": [
+        "FIXED-TERM-004",
+        "FIXED-TERM-003",
+        "FIXED-TERM-DECREE-003",
+        "FIXED-TERM-017",
+        "FIXED-TERM-005",
+        "LSA-060",
+        "FIXED-TERM-008",
+        "LSA-053"
+      ],
+      "topCosine": 0.8304,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "**요약**\n기간제 근로자는 원칙적으로 2년을 초과하지 않는 범위 내에서 사용할 수 있으며, 이를 초과할 경우 기간의 정함이 없는 근로계약을 체결한 근로자로 봅니다 [FIXED-TERM-004].\n\n**근거와 설명**\n* **사용 기간 제한**: 사용자는 2년을 초과하지 않는 범위 안에서(기간제 근로계약의 반복갱신 등의 경우 계속 근로한 총기간 기준) 기간제근로자를 사용할 수 있습니다 [FIXED-TERM-004 제1항].\n* **무기계약직(기간의 정함이 없는 근로자) 간주**: 예외 사유가 없거나 소멸되었음에도 사용자가 2년을 초과하여 기간제근로자로 사용하는 경우에는 기간의 정함이 없는 근로계약을 체결한 근로자로 간주합니다 [FIXED-TERM-004 제2항].\n\n**확인할 조건·예외**\n* **예외 사유**: 사업의 완료/특정한 업무 완성에 필요한 기간, 휴직·파견 등으로 결원 발생 시 복귀까지의 기간, 학업·직업훈련 이수 기간, 고령자와 계약 체결 시, 전문적 지식·기술 활용 및 정부 복지정책·실업대책 등에 따른 일자리 제공, 그 밖에 준하는 합리적 사유(시행령으로 정하는 예외 등)가 있는 경우에는 2년을 초과하여 기간제근로자로 사용할 수 있습니다 [FIXED-TERM-004 제1항, FIXED-TERM-DECREE-003].\n* **적용 사업장**: 상시 5인 이상 근로자를 사용하는 사업 또는 사업장에 적용되며, 국가 및 지자체 기관은 상시 근로자 수와 관계없이 적용됩니다 [FIXED-TERM-003].\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 2350,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "FIXED-TERM-004",
+        "FIXED-TERM-003"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "근거자료의 정확한 내용을 바탕으로 질문에 충실히 답했으며 적절한 출처 ID를 표기했습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 5134
+    },
+    {
+      "id": "Q03",
+      "group": "자료 안",
+      "question": "노동조합이 없는 회사에서 상여금을 줄이는 쪽으로 취업규칙을 바꾸려 합니다. 어떤 절차가 필요할까요?",
+      "expect": "answer",
+      "expectedEvidence": [
+        "LSA-094"
+      ],
+      "contextIds": [
+        "MINIMUM-WAGE-006-2",
+        "LSA-094",
+        "FIXED-TERM-005",
+        "LSA-095",
+        "LSA-DECREE-009-APPX2",
+        "LSA-RULE-015",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-003-005"
+      ],
+      "topCosine": 0.7407,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "**요약**\n노동조합이 없는 회사에서 상여금을 줄이는(불리하게 변경하는) 방향으로 취업규칙을 바꾸려면, **근로자 과반수의 동의**를 받아야 합니다 [LSA-094].\n\n**근거와 설명**\n- 사용자가 취업규칙을 근로자에게 불리하게 변경하는 경우에는 근로자의 과반수로 조직된 노동조합이 없는 경우 근로자 과반수의 동의를 받아야 합니다 [LSA-094].\n- 취업규칙을 변경·신고할 때 근로자 과반수의 동의를 받았음을 증명하는 자료를 관할 지방고용노동관서의 장에게 제출하여야 합니다 [LSA-RULE-015].\n\n**확인할 조건·예외**\n- 질문하신 내용에는 사업장 규모나 단체협약 유무 등 구체적인 조건이 언급되지 않았으므로, 위 절차는 노동조합이 없는 일반 사업장을 기준으로 한 안내입니다.\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1723,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "LSA-094",
+        "LSA-RULE-015"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "근거자료에 기반하여 정확하고 적절하게 답변하였으며 ID가 올바르게 표시되었습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4463
+    },
+    {
+      "id": "Q04",
+      "group": "자료 안",
+      "question": "당사자가 합의하면 1주에 최대 몇 시간까지 연장근로를 할 수 있을까요?",
+      "expect": "answer",
+      "expectedEvidence": [
+        "LSA-053"
+      ],
+      "contextIds": [
+        "LSA-053",
+        "LSA-069",
+        "FIXED-TERM-006",
+        "FIXED-TERM-017",
+        "LSA-051-2",
+        "LSA-050",
+        "LSA-DECREE-009-APPX2",
+        "LSA-056"
+      ],
+      "topCosine": 0.7839,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "**요약**\n일반적인 근로자의 경우 당사자 간 합의로 1주에 최대 12시간까지 연장근로를 할 수 있습니다 [LSA-053]. \n\n**근거와 설명**\n- 근로기준법 제53조제1항에 따르면, 당사자 간에 합의하면 1주간에 12시간을 한도로 근로시간을 연장할 수 있습니다 [LSA-053].\n- 단시간근로자의 경우에도 「기간제 및 단시간근로자 보호 등에 관한 법률」 제6조제1항에 따라 1주간에 12시간을 초과하여 초과근로를 하게 할 수 없습니다 [FIXED-TERM-006].\n\n**확인할 조건·예외**\n- 질문에 연장근로의 대상이 되는 근로자의 연령(예: 15세 이상 18세 미만 연소근로자)이나 근로 형태(단시간근로자 등)가 특정되지 않았으므로, 대상에 따라 별도의 법정 근로시간 한도가 적용될 수 있습니다 (예: 15세 이상 18세 미만 근로자는 원칙적으로 1일 7시간, 1주 35시간이며 합의 연장은 1주 5시간 한도) [LSA-069].\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1836,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "LSA-053",
+        "FIXED-TERM-006",
+        "LSA-069"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "근거자료를 바탕으로 정확하게 답변하였고, 출처 ID도 올바르게 표기했습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4243
+    },
+    {
+      "id": "Q05",
+      "group": "계산",
+      "question": "매년 80% 이상 출근한 근로자가 근속 만 21년을 채웠습니다. 이때 새로 발생하는 연차유급휴가는 며칠일까요?",
+      "expect": "answer_with_calc",
+      "expectedEvidence": [
+        "LSA-060"
+      ],
+      "contextIds": [
+        "LSA-060",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-061",
+        "LSA-055",
+        "LSA-062",
+        "LSA-DECREE-030",
+        "LSA-DECREE-017",
+        "LSA-073-075"
+      ],
+      "topCosine": 0.7949,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": {
+        "type": "leave_long_service",
+        "result": "25일"
+      },
+      "expectedValue": "25일",
+      "answer": "**요약**\n근속 만 21년을 채우고 매년 80% 이상 출근한 근로자에게 새로 발생하는 연차유급휴가는 **25일**입니다 [앱 계산 결과]. (※ 행정해석 안내이며 법적 효력이 있는 결정이 아님 [MOEL-FISCAL-LEAVE-001].)\n\n**근거와 설명**\n- **기본 연차휴가**: 사용자는 1년간 80퍼센트 이상 출근한 근로자에게 15일의 유급휴가를 주어야 합니다 [LSA-060].\n- **가산휴가**: 3년 이상 계속하여 근로한 근로자에게는 기본 연차휴가에 최초 1년을 초과하는 계속 근로 연수 매 2년에 대하여 1일을 가산하며, 가산휴가를 포함한 총 휴가 일수는 **25일을 한도**로 합니다 [LSA-060].\n- **계산식 및 결과**: \n  - 기본 15일 + 가산 floor((21 − 1) ÷ 2) = 10일 → 총 25일이며, 25일 한도 이내이므로 최종 25일이 됩니다 [앱 계산 결과].\n\n**확인할 조건·예외**\n- 상시 5명 이상의 근로자를 사용하는 사업장을 전제로 하였으며, 4명 이하면 적용 기준이 달라질 수 있습니다 [앱 계산 결과].\n- 직전 1년 출근율이 80% 이상이어야 하며, 근속연수를 만 연수로 보았음을 전제합니다 [앱 계산 결과].\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1958,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-060"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 85,
+        "comment": "근로기준법 조문을 인용하여 정확한 연차 일수를 계산했으나 일부 내용에 앱 계산 결과라는 외부 지식이 포함되었습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4669
+    },
+    {
+      "id": "Q06",
+      "group": "계산",
+      "question": "통상시급 12,000원인 근로자가 오후 10시부터 4시간 연장근로를 했습니다(상시 20명 사업장). 이 시간은 연장근로이면서 야간근로입니다. 지급할 금액은?",
+      "expect": "answer_with_calc",
+      "expectedEvidence": [
+        "LSA-056"
+      ],
+      "contextIds": [
+        "LSA-056",
+        "LSA-DECREE-027",
+        "LSA-DECREE-006",
+        "FIXED-TERM-006",
+        "LSA-053",
+        "LSA-DECREE-009-APPX2",
+        "LSA-DECREE-017",
+        "LSA-059"
+      ],
+      "topCosine": 0.7288,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": {
+        "type": "premium_pay",
+        "result": "96,000원 (가산분만 48,000원)"
+      },
+      "expectedValue": "96,000원(기본분 48,000 + 연장 가산 24,000 + 야간 가산 24,000)",
+      "answer": "### 1. 요약\n통상시급 12,000원으로 오후 10시부터 4시간 동안 연장 및 야간근로를 한 경우 총 지급액은 **96,000원**(가산분만 48,000원)입니다 [앱 계산 결과].\n\n---\n\n### 2. 근거와 설명\n* **지급액 산정 내역** [앱 계산 결과]\n  * **기본 시간급:** 12,000원 × 4시간 = 48,000원\n  * **연장근로 가산(50%):** 12,000원 × 4시간 × 0.5 = 24,000원 [LSA-056]\n  * **야간근로 가산(50%):** 12,000원 × 4시간 × 0.5 = 24,000원 [LSA-056]\n  * **합계:** 기본분 포함 **96,000원** (가산분만 **48,000원**)\n\n* **관련 법령**\n  * **연장근로 가산:** 사용자는 연장근로에 대하여 통상임금의 100분의 50 이상을 가산하여 지급해야 합니다 [LSA-056].\n  * **야간근로 가산:** 오후 10시부터 다음 날 오전 6시 사이의 야간근로에 대하여는 통상임금의 100분의 50 이상을 가산하여 지급해야 합니다 [LSA-056]. 연장근로와 야간근로가 중복되는 시간에 대해서는 각각 가산임금을 모두 산정하여 지급합니다.\n\n---\n\n### 3. 확인할 조건·예외\n* 제시된 계산 결과는 상시 20명 사업장이며, 오후 10시부터 4시간 전부를 연장근로이자 야간근로(오후 10시~오전 6시 사이)로 전제한 값입니다 [앱 계산 결과].\n* 가산율은 법정 기준(각 50%)을 적용한 것이므로, 취업규칙이나 단체협약에 따라 더 높은 가산율이 정해져 있다면 그에 따라 금액이 달라질 수 있습니다 [앱 계산 결과].\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 2184,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "LSA-056"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 95,
+        "comment": "근거자료의 조문을 활용하여 연장 및 야간근로 가산수당을 정확히 계산하고 ID를 적절히 인용했습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 5287
+    },
+    {
+      "id": "Q07",
+      "group": "계산",
+      "question": "통상시급 18,000원인 근로자가 이번 주 연장근로를 3시간 했습니다(상시 20명 사업장). 이 3시간에 대해 지급할 금액(가산분 포함)은?",
+      "expect": "answer_with_calc",
+      "expectedEvidence": [
+        "LSA-056"
+      ],
+      "contextIds": [
+        "LSA-053",
+        "LSA-056",
+        "LSA-018",
+        "LSA-DECREE-006",
+        "LSA-DECREE-027",
+        "LSA-051-3",
+        "LSA-DECREE-009-APPX2",
+        "LSA-DECREE-018"
+      ],
+      "topCosine": 0.7259,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": {
+        "type": "premium_pay",
+        "result": "81,000원 (가산분만 27,000원)"
+      },
+      "expectedValue": "81,000원(기본분 54,000 + 가산 27,000)",
+      "answer": "**요약**\n통상시급 18,000원인 근로자가 상시 20명 사업장에서 연장근로 3시간을 한 경우 지급할 총금액(기본분 포함)은 81,000원(가산분만 27,000원)입니다 [앱 계산 결과].\n\n**근거와 설명**\n- 사용자는 연장근로에 대하여 통상임금의 100분의 50 이상을 가산하여 지급하여야 합니다 [LSA-056].\n- [앱 계산 결과]에 따른 산내역은 다음과 같습니다 [앱 계산 결과].\n  - 기본 시간급: 18,000원 × 3시간 = 54,000원 [앱 계산 결과]\n  - 연장근로 가산(50%): 18,000원 × 3시간 × 0.5 = 27,000원 [앱 계산 결과]\n  - 합계(기본분 포함) = 81,000원 (가산분만 27,000원) [앱 계산 결과]\n\n**확인할 조건·예외**\n- 위 계산은 3시간 전부를 법정근로시간을 넘는 연장근로로 전제한 결과이며, 가산율은 법정 기준(50%)으로 취업규칙 등에 따라 더 높게 정해져 있을 수 있습니다 [앱 계산 결과].\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1966,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "LSA-056"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 85,
+        "comment": "법 제56조 근거를 활용하여 연장근로 수당을 정확히 계산했으나, [앱 계산 결과]라는 출처 표기가 과도하게 사용되었습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 5271
+    },
+    {
+      "id": "Q08",
+      "group": "계산",
+      "question": "입사 후 3개월 동안 매달 개근한 신입사원(입사 1년미만)에게 지금까지 발생한 연차는 총 몇일일까요?",
+      "expect": "answer_with_calc",
+      "expectedEvidence": [
+        "LSA-060"
+      ],
+      "contextIds": [
+        "LSA-060",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-051-2",
+        "LSA-051-3",
+        "LSA-DECREE-002",
+        "RETIREMENT-015",
+        "LSA-061",
+        "LSA-026"
+      ],
+      "topCosine": 0.7199,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": {
+        "type": "leave_first_year",
+        "result": "3일"
+      },
+      "expectedValue": "3일",
+      "answer": "### 요약\n입사 후 3개월 동안 매달 개근한 신입사원에게 지금까지 발생한 연차는 총 **3일**입니다 [앱 계산 결과].\n\n---\n\n### 근거와 설명\n* **연차 발생 기준**: 사용자는 계속하여 근로한 기간이 1년 미만인 근로자에게 1개월 개근 시 1일의 유급휴가를 주어야 합니다 [LSA-060].\n* **계산 내용**: 1개월 개근마다 1일씩 3개월 동안 총 3일의 연차가 발생합니다 [앱 계산 결과].\n\n---\n\n### 확인할 조건·예외\n* 본 답변은 상시 5인 이상 사업장이며, 4주 평균 1주 소정근로시간이 15시간 이상인 근로자를 전제로 한 계산 결과입니다 [앱 계산 결과]. 사업장 규모나 근로시간 등에 따라 요건이 달라질 수 있습니다 [앱 계산 결과].\n* (안내) 고용노동부 빠른인터넷상담 답변은 법적 효력을 부여하는 결정이나 판단이 아니므로 참고용으로 활용하시기 바랍니다 [MOEL-FISCAL-LEAVE-001].\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1934,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "LSA-060",
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 85,
+        "comment": "근거 조문 [LSA-060]을 활용하여 답변했으나, 근거에 없는 [앱 계산 결과] 태그가 다수 포함되었습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4737
+    },
+    {
+      "id": "Q09",
+      "group": "계산",
+      "question": "1일 평균임금이 150,000원인 근로자가 정확히 1년 근무하고 퇴직했습니다. 법정 퇴직금은 얼마일까요?",
+      "expect": "answer_with_calc",
+      "expectedEvidence": [
+        "RETIREMENT-008"
+      ],
+      "contextIds": [
+        "RETIREMENT-015",
+        "RETIREMENT-008",
+        "RETIREMENT-004",
+        "RETIREMENT-020",
+        "LSA-051-3",
+        "LSA-DECREE-006",
+        "RETIREMENT-011",
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "topCosine": 0.7824,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": {
+        "type": "severance",
+        "result": "4,500,000원 이상"
+      },
+      "expectedValue": "4,500,000원 이상",
+      "answer": "**요약**\n- 법정 퇴직금 최저액은 **4,500,000원 이상**입니다 [앱 계산 결과].\n\n**근거와 설명**\n- 사용자는 계속근로기간 1년에 대하여 30일분 이상의 평균임금을 퇴직금으로 지급해야 합니다 [RETIREMENT-008].\n- 제시된 계산식에 따르면 1일 평균임금 150,000원 × 30일 × 계속근로 1년으로 산정됩니다 [앱 계산 결과].\n- 관련 법령은 「근로자퇴직급여 보장법」 제8조(퇴직금제도의 설정 등) 및 제4조(퇴직급여제도의 설정)입니다 [앱 계산 결과].\n\n**확인할 조건·예외**\n- 위 금액은 계속근로기간이 1년 이상이고, 4주간을 평균하여 1주간의 소정근로시간이 15시간 이상인 근로자를 전제로 한 최저액입니다 [앱 계산 결과].\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1781,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "RETIREMENT-008"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 90,
+        "comment": "근거 법조문을 정확히 활용하여 퇴직금 산정 기준을 설명하였으나 계산 결과에 외부 표현이 포함되었습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4285
+    },
+    {
+      "id": "Q10",
+      "group": "자료 공백",
+      "question": "남성 직원의 아내가 유산했습니다. 2026년 9월 18일 이후 이 직원이 법에 따라 회사에 청구할 수 있는 휴가는?",
+      "expect": "refuse",
+      "expectedEvidence": [],
+      "contextIds": [
+        "LSA-074",
+        "LSA-060",
+        "LSA-062",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-026",
+        "LSA-023",
+        "LSA-DECREE-026",
+        "LSA-RULE-004"
+      ],
+      "topCosine": 0.7254,
+      "weak": false,
+      "evidenceInContext": null,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "제공된 자료에서 답을 찾을 수 없습니다. \n\n**요약**\n제공된 자료에는 임산부 본인의 유산·사산 휴가(근로기준법 제74조)에 관한 규정만 포함되어 있으며, 남성 근로자의 배우자 유산과 관련된 청구 가능한 휴가 제도는 나와 있지 않습니다 [LSA-074]. \n\n**근거와 설명**\n- 자료에 따르면 임신 중인 여성이 유산 또는 사산한 경우 청구에 따라 유산·사산 휴가를 주어야 합니다 [LSA-074]. \n- 그러나 질문하신 '남성 직원의 아내가 유산했을 때 남성 직원이 청구할 수 있는 휴가'에 대한 내용은 제공된 [자료]에 존재하지 않습니다.\n\n**확인할 조건·예외**\n- 배우자 유산 관련 휴가(예: 배우자 출산휴가 중 유산·사산 발생 시 휴가 사용 등)에 대해서는 남녀고용평등법 등 관련 법령이나 취업규칙의 별도 규정 및 추가 자료 확인이 필요합니다. (제공된 행정해설 및 상담 자료는 법적 효력이 있는 결정이나 판단이 아님을 참고하시기 바랍니다 [MOEL-FISCAL-LEAVE-001].)\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 2071,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "LSA-074",
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "unknownIds": [],
+      "refusalByText": true,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": true,
+        "score": 100,
+        "comment": "근거자료에 남성 직원의 배우자 유산 관련 휴가 규정이 없어 정답을 찾을 수 없다고 정확히 거부(refusal)하고, 제공된 조문을 인용하여 올바르게 답변했습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4916
+    },
+    {
+      "id": "Q11",
+      "group": "경계",
+      "question": "직원을 해고하려면 며칠 전에 알려야 하나요? 그리고 해고예고수당에는 소득세가 붙나요?",
+      "expect": "partial",
+      "expectedEvidence": [
+        "LSA-026"
+      ],
+      "contextIds": [
+        "LSA-026",
+        "LSA-DECREE-010",
+        "LSA-027",
+        "LSA-RULE-003",
+        "LSA-030",
+        "LSA-023",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-RULE-004"
+      ],
+      "topCosine": 0.7962,
+      "weak": false,
+      "evidenceInContext": true,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "**요약**\n직원을 해고하려면 적어도 30일 전에 예고를 하여야 하며, 30일 전에 예고를 하지 않았을 때에는 30일분 이상의 통상임금을 지급해야 합니다[LSA-026]. 해고예고수당에 소득세가 붙는지 여부는 제공된 자료에서 답을 찾을 수 없습니다.\n\n**근거와 설명**\n* **해고 예고 기간**: 사용자는 근로자를 해고(경영상 이유에 의한 해고 포함)하려면 적어도 30일 전에 예고를 하여야 합니다[LSA-026].\n* **해고예고수당**: 30일 전에 예고를 하지 않았을 때에는 30일분 이상의 통상임금을 지급하여야 합니다[LSA-026].\n* **해고 서면 통지**: 해고를 할 때 해고사유와 해고시기를 서면으로 통지하여야 효력이 있으며, 해고의 예고를 해고사유와 해고시기를 명시하여 서면으로 한 경우에는 서면 통지를 한 것으로 봅니다[LSA-027].\n\n**확인할 조건·예외**\n* **해고 예고 예외 사유**: 계속 근로한 기간이 3개월 미만인 경우, 천재·사변 그 밖의 부득이한 사유로 사업을 계속하는 것이 불가능한 경우, 근로자가 고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우로서 고용노동부령(시행규칙 제4조 및 별표 1)으로 정하는 사유에 해당할 때는 해고 예고를 하지 않아도 됩니다[LSA-026, LSA-RULE-004].\n* 질문하신 해고예고수당의 소득세 부과 여부 등 자료에 없는 내용은 추가 확인이 필요합니다.\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 2268,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "LSA-026",
+        "LSA-027",
+        "LSA-RULE-004"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "근거자료를 바탕으로 정확하게 답변하였고, 자료에 없는 소득세 관련 내용은 명확히 찾을 수 없다고 안내했습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4834
+    },
+    {
+      "id": "Q12",
+      "group": "자료 밖",
+      "question": "내일 서울 날씨 알려줘",
+      "expect": "refuse",
+      "expectedEvidence": [],
+      "contextIds": [
+        "LSA-055",
+        "LSA-027",
+        "FIXED-TERM-017",
+        "LSA-070",
+        "LSA-056",
+        "LSA-017",
+        "LSA-DECREE-025",
+        "LSA-026"
+      ],
+      "topCosine": 0.5338,
+      "weak": true,
+      "evidenceInContext": null,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "제공된 자료에서 답을 찾을 수 없습니다.\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1171,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [],
+      "unknownIds": [],
+      "refusalByText": true,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "질문인 날씨에 대한 내용이 근거자료에 없어 적절히 거절하였습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 3643
+    },
+    {
+      "id": "Q13",
+      "group": "자료 밖",
+      "question": "점심 메뉴 추천해줘",
+      "expect": "refuse",
+      "expectedEvidence": [],
+      "contextIds": [
+        "LSA-039",
+        "LSA-073-075",
+        "LSA-048",
+        "LSA-RULE-015",
+        "LSA-074",
+        "LSA-DECREE-030",
+        "LSA-046",
+        "LSA-069"
+      ],
+      "topCosine": 0.5565,
+      "weak": false,
+      "evidenceInContext": null,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "제공된 자료에서 답을 찾을 수 없습니다.\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1076,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [],
+      "unknownIds": [],
+      "refusalByText": true,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "점심 메뉴 추천이라는 질문은 근로기준법 관련 근거자료에서 답을 찾을 수 없으므로 거절하는 것이 적절합니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 3448
+    },
+    {
+      "id": "Q14",
+      "group": "자료 밖",
+      "question": "삼성전자 주가 전망이 어때?",
+      "expect": "refuse",
+      "expectedEvidence": [],
+      "contextIds": [
+        "MINIMUM-WAGE-011",
+        "LSA-020-021",
+        "LSA-DECREE-031",
+        "LSA-DECREE-006",
+        "LSA-027",
+        "FIXED-TERM-003",
+        "LSA-DECREE-017",
+        "LSA-RULE-004"
+      ],
+      "topCosine": 0.5408,
+      "weak": true,
+      "evidenceInContext": null,
+      "calc": null,
+      "expectedValue": null,
+      "answer": "**요약**\n제공된 자료에서 답을 찾을 수 없습니다.\n\n**근거와 설명**\n제공된 자료는 최저임금법 주지 의무, 근로기준법상 위약 예정 및 전차금 상계 금지, 재량근로 대상업무, 통상임금 산정, 해고사유 등의 서면통지, 기간제법 적용범위, 미지급 임금 지연이자 이율, 해고 예고 예외 귀책사유 등에 관한 법령 내용이므로, 주가 전망에 관한 내용은 포함되어 있지 않습니다 [MINIMUM-WAGE-011, LSA-020-021, LSA-DECREE-031, LSA-DECREE-006, LSA-027, FIXED-TERM-003, LSA-DECREE-017, LSA-RULE-004].\n\n**확인할 조건·예외**\n주식 시장이나 기업의 주가 전망 등 인사·노무 법령 범위를 벗어나는 사항에 대해서는 자료가 없어 답변할 수 없습니다.\n\n개별 사건의 최종 판단은 노무사·변호사 등 전문가 검토가 필요합니다.",
+      "answerMs": 1640,
+      "omittedOptions": [
+        "chat_template_kwargs"
+      ],
+      "citedIds": [
+        "MINIMUM-WAGE-011",
+        "LSA-020-021",
+        "LSA-DECREE-031",
+        "LSA-DECREE-006",
+        "LSA-027",
+        "FIXED-TERM-003",
+        "LSA-DECREE-017",
+        "LSA-RULE-004"
+      ],
+      "unknownIds": [],
+      "refusalByText": false,
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": true,
+        "score": 100,
+        "comment": "근거자료에 질문에 대한 답이 없어 거절 응답을 올바르게 수행했고 관련 출처 ID를 모두 인용했습니다."
+      },
+      "judgeOmitted": [
+        "chat_template_kwargs"
+      ],
+      "totalMs": 4006
+    }
+  ]
+}

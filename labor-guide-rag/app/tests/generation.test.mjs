@@ -156,13 +156,23 @@ test('judge: wrong types, out-of-range score, truncation are judge errors', asyn
 
 test('judge: 400 drops response_format then thinking option, adds JSON-only instruction', async () => {
   const bodies = [];
-  const fetchImpl = async (_u, init) => { bodies.push(JSON.parse(init.body)); return bodies.length < 3 ? new Response('bad', { status: 400 }) : judgeOk(good)(); };
+  const fetchImpl = async (_u, init) => { bodies.push(JSON.parse(init.body)); return bodies.length < 4 ? new Response('bad', { status: 400 }) : judgeOk(good)(); };
   const r = await runJudge({ ...judgeArgs, fetchImpl });
   assert.deepEqual(r.omittedOptions, ['response_format', 'chat_template_kwargs']);
   assert.equal(bodies[0].response_format.type, 'json_object');
   assert.equal(bodies[0].temperature, 0);
   assert.equal(bodies[0].stream, false);
-  assert.match(bodies[2].messages[0].content, /JSON 객체 하나로만 답하세요/);
+  assert.match(bodies[3].messages[0].content, /JSON 객체 하나로만 답하세요/);
+});
+
+test('judge: server rejecting only chat_template_kwargs keeps JSON mode (Gemini-style)', async () => {
+  const bodies = [];
+  const fetchImpl = async (_u, init) => { const b = JSON.parse(init.body); bodies.push(b);
+    return 'chat_template_kwargs' in b ? new Response('Unknown name "chat_template_kwargs"', { status: 400 }) : judgeOk(good)(); };
+  const r = await runJudge({ ...judgeArgs, fetchImpl });
+  assert.deepEqual(r.omittedOptions, ['chat_template_kwargs']);
+  assert.equal(bodies.length, 2);
+  assert.equal(bodies[1].response_format.type, 'json_object');
 });
 
 function memoryStorage() { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; }

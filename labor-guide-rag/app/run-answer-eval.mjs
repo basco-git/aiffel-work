@@ -5,7 +5,8 @@
  *
  *   node run-answer-eval.mjs --base https://…/v1 --model <id> [--key local]
  *        [--k 8] [--no-bm25] [--no-fast] [--label baseline] [--only Q1,Q7]
- * The key is read from --key or the LLM_API_KEY env var and is never written to disk.
+ *        [--key-env GEMINI_API_KEY] [--judge-base … --judge-model … --judge-key-env …] [--pause-ms 4000]
+ * Keys come from env vars (--key-env / --judge-key-env), --key, or LLM_API_KEY; never written to disk.
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
@@ -25,7 +26,26 @@ const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i 
 const flag = (name) => args.includes(`--${name}`);
 const baseUrl = opt('base');
 const model = opt('model');
-const key = opt('key', process.env.LLM_API_KEY ?? '');
+// Keys: --key-env NAME reads process.env[NAME] (preferred), else --key, else LLM_API_KEY. Never written to disk.
+const keyFrom = (envOpt, keyOpt, fallback) => (opt(envOpt) ? process.env[opt(envOpt)] ?? '' : opt(keyOpt, fallback));
+const key = keyFrom('key-env', 'key', process.env.LLM_API_KEY ?? '');
+// Judge may use a different server/model (e.g. a stronger model judging the 4B answers).
+const judgeBase = opt('judge-base', null) ?? baseUrl;
+const judgeModel = opt('judge-model', null) ?? model;
+const judgeKey = opt('judge-base', null) ? keyFrom('judge-key-env', 'judge-key', '') : key;
+const pauseMs = Number(opt('pause-ms', '0'));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Retry transient errors (429 rate limit, 5xx overload) with backoff; other errors propagate. */
+async function withRetry(fn, what) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (!['rate_limit', 'server'].includes(e.kind) || e.partialText || i >= 4) throw e;
+      const wait = 15000 * (i + 1);
+      console.log(`  ${what}: ${e.kind}, ${wait / 1000}s 후 재시도 (${i + 1}/4)`);
+      await sleep(wait);
+    }
+  }
+}
 const k = Number(opt('k', '8'));
 const useBm25 = !flag('no-bm25');
 const fast = !flag('no-fast');
@@ -65,13 +85,13 @@ try {
     row.expectedValue = q.expected_value ?? null;
     try {
       const t1 = performance.now();
-      const r = await streamWithFallback({ baseUrl, key, model, messages: buildMessages({ question: q.q, context, weak: search.weakEvidence, calcText: calc ? formatCalcForPrompt(calc) : null }),
-        extraBody: { ...sampling, ...(fast ? { chat_template_kwargs: { enable_thinking: false } } : {}) } });
+      const r = await withRetry(() => streamWithFallback({ baseUrl, key, model, messages: buildMessages({ question: q.q, context, weak: search.weakEvidence, calcText: calc ? formatCalcForPrompt(calc) : null }),
+        extraBody: { ...sampling, ...(fast ? { chat_template_kwargs: { enable_thinking: false } } : {}) } }), `${q.id} 답변`);
       row.answer = r.text; row.answerMs = Math.round(performance.now() - t1); row.omittedOptions = r.omittedOptions;
       const cites = extractCitations(r.text, row.contextIds);
       row.citedIds = cites.cited; row.unknownIds = cites.unknown; row.refusalByText = looksLikeRefusal(r.text);
       try {
-        const j = await runJudge({ baseUrl, key, model, question: q.q, context, answer: r.text });
+        const j = await withRetry(() => runJudge({ baseUrl: judgeBase, key: judgeKey, model: judgeModel, question: q.q, context, answer: r.text }), `${q.id} 판정`);
         row.judge = j.result; row.judgeOmitted = j.omittedOptions;
       } catch (e) { row.judgeError = `${e.kind ?? 'error'}: ${e.message}`; }
     } catch (e) {
@@ -79,6 +99,7 @@ try {
     }
     row.totalMs = Math.round(performance.now() - t0);
     rows.push(row);
+    if (pauseMs) await sleep(pauseMs);
     console.log(`${q.id} ${row.answerError ? 'ERROR ' + row.answerError : `refusal=${row.refusalByText} cited=${row.citedIds.length} judge=${row.judge?.score ?? row.judgeError}`}`);
   }
 } finally { await engine.dispose(); }
@@ -86,6 +107,7 @@ try {
 const count = (f) => rows.filter(f).length;
 const summary = {
   generatedAt: new Date().toISOString(), label, server: new URL(baseUrl).host, model,
+  judge: { server: new URL(judgeBase).host, model: judgeModel },
   settings: { k, bm25: useBm25, fastMode: fast, calculator: useCalc, temperature: temperature ?? 'server default', maxTokens: maxTokens ?? 'unset', threshold: config.weakEvidenceThreshold, corpusChunks: chunks.length },
   questionSet: set.status, questions: rows.length,
   auto: {
