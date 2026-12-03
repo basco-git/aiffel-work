@@ -10,6 +10,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "embed": "node embed-docs-browser-path.mjs",
     "test": "node --test tests/*.test.mjs",
+    "eval": "node eval-retrieval.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

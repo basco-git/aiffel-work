@@ -6,6 +6,8 @@ export interface Chunk {
   source_title: string;
   version_effective_date: string;
   review_status: string;
+  source_type?: string;
+  related_ids?: string[];
   warnings?: string[];
   vector?: number[];
 }
