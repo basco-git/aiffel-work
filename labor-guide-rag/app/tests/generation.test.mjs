@@ -112,6 +112,23 @@ test('400 retries once without optional server options', async () => {
   assert.ok(!('chat_template_kwargs' in bodies[1]));
 });
 
+test('400 drops vendor option first and keeps temperature/max_tokens; then drops all', async () => {
+  const bodies = [];
+  const ok = async (_u, init) => { bodies.push(JSON.parse(init.body)); return bodies.length === 1 ? new Response('bad', { status: 400 }) : sse([delta('ok')]); };
+  const extraBody = { temperature: 0, max_tokens: 1500, chat_template_kwargs: { enable_thinking: false } };
+  const r = await streamWithFallback({ baseUrl: BASE, model: 'm', messages: [], extraBody, fetchImpl: ok });
+  assert.deepEqual(r.omittedOptions, ['chat_template_kwargs']);
+  assert.equal(bodies[1].temperature, 0); assert.equal(bodies[1].max_tokens, 1500);
+  assert.ok(!('chat_template_kwargs' in bodies[1]));
+
+  const b2 = [];
+  const strict = async (_u, init) => { b2.push(JSON.parse(init.body)); return b2.length < 3 ? new Response('bad', { status: 400 }) : sse([delta('ok')]); };
+  const r2 = await streamWithFallback({ baseUrl: BASE, model: 'm', messages: [], extraBody, fetchImpl: strict });
+  assert.equal(b2.length, 3);
+  assert.deepEqual(r2.omittedOptions, ['temperature', 'max_tokens', 'chat_template_kwargs']);
+  assert.ok(!('temperature' in b2[2]));
+});
+
 test('model list: ids returned, HTML (ngrok page) rejected', async () => {
   const json = async () => new Response(JSON.stringify({ data: [{ id: 'cyankiwi/Qwen3.5-4B-AWQ-4bit' }] }), { headers: { 'content-type': 'application/json' } });
   assert.deepEqual(await listModels({ baseUrl: BASE, fetchImpl: json }), ['cyankiwi/Qwen3.5-4B-AWQ-4bit']);

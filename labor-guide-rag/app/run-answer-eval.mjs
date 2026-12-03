@@ -17,6 +17,7 @@ import { hybridSearch } from './shared/retrieval.mjs';
 import { buildMessages, extractCitations, looksLikeRefusal, selectContext } from './shared/prompt.mjs';
 import { streamWithFallback } from './shared/llm.mjs';
 import { runJudge } from './shared/judge.mjs';
+import { detectAndCalculate, formatCalcForPrompt } from './shared/calc.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
@@ -28,8 +29,14 @@ const key = opt('key', process.env.LLM_API_KEY ?? '');
 const k = Number(opt('k', '8'));
 const useBm25 = !flag('no-bm25');
 const fast = !flag('no-fast');
+const useCalc = flag('calc');
 const label = opt('label', `k${k}${useBm25 ? '' : '-nobm25'}${fast ? '' : '-thinking'}`);
 const only = opt('only', '')?.split(',').filter(Boolean);
+const temperature = opt('temperature', null) === null ? null : Number(opt('temperature'));
+const maxTokens = opt('max-tokens', null) === null ? null : Number(opt('max-tokens'));
+if (temperature !== null && !(temperature >= 0 && temperature <= 2)) throw new Error('--temperature 는 0~2');
+if (maxTokens !== null && !(Number.isInteger(maxTokens) && maxTokens > 0)) throw new Error('--max-tokens 는 양의 정수');
+const sampling = { ...(temperature !== null ? { temperature } : {}), ...(maxTokens !== null ? { max_tokens: maxTokens } : {}) };
 if (!baseUrl || !model) throw new Error('--base 와 --model 이 필요합니다.');
 if (!Number.isInteger(k) || k < 1 || k > 15) throw new Error('--k 는 1~15 정수여야 합니다.');
 
@@ -53,10 +60,13 @@ try {
     const row = { id: q.id, group: q.group, question: q.q, expect: q.expect, expectedEvidence: q.evidence,
       contextIds: context.map((c) => c.id), topCosine: Number(search.topSimilarity.toFixed(4)), weak: search.weakEvidence };
     row.evidenceInContext = q.evidence.length ? q.evidence.every((id) => row.contextIds.includes(id)) : null;
+    const calc = useCalc ? detectAndCalculate(q.q) : null;
+    row.calc = calc ? { type: calc.type, result: calc.result } : null;
+    row.expectedValue = q.expected_value ?? null;
     try {
       const t1 = performance.now();
-      const r = await streamWithFallback({ baseUrl, key, model, messages: buildMessages({ question: q.q, context, weak: search.weakEvidence }),
-        extraBody: fast ? { chat_template_kwargs: { enable_thinking: false } } : {} });
+      const r = await streamWithFallback({ baseUrl, key, model, messages: buildMessages({ question: q.q, context, weak: search.weakEvidence, calcText: calc ? formatCalcForPrompt(calc) : null }),
+        extraBody: { ...sampling, ...(fast ? { chat_template_kwargs: { enable_thinking: false } } : {}) } });
       row.answer = r.text; row.answerMs = Math.round(performance.now() - t1); row.omittedOptions = r.omittedOptions;
       const cites = extractCitations(r.text, row.contextIds);
       row.citedIds = cites.cited; row.unknownIds = cites.unknown; row.refusalByText = looksLikeRefusal(r.text);
@@ -76,7 +86,7 @@ try {
 const count = (f) => rows.filter(f).length;
 const summary = {
   generatedAt: new Date().toISOString(), label, server: new URL(baseUrl).host, model,
-  settings: { k, bm25: useBm25, fastMode: fast, threshold: config.weakEvidenceThreshold, corpusChunks: chunks.length },
+  settings: { k, bm25: useBm25, fastMode: fast, calculator: useCalc, temperature: temperature ?? 'server default', maxTokens: maxTokens ?? 'unset', threshold: config.weakEvidenceThreshold, corpusChunks: chunks.length },
   questionSet: set.status, questions: rows.length,
   auto: {
     answered: count((r) => !r.answerError),

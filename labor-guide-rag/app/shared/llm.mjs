@@ -169,6 +169,15 @@ export async function streamWithFallback(options) {
     return { ...(await streamChat(options)), omittedOptions: [] };
   } catch (error) {
     if (error.kind !== 'bad_request' || !Object.keys(options.extraBody ?? {}).length || error.partialText) throw error;
+    // Vendor-specific keys (e.g. vLLM/Qwen chat_template_kwargs) go first; keep standard sampling if possible.
+    const { chat_template_kwargs: vendor, ...standard } = options.extraBody;
+    if (vendor !== undefined && Object.keys(standard).length) {
+      try {
+        return { ...(await streamChat({ ...options, extraBody: standard })), omittedOptions: ['chat_template_kwargs'] };
+      } catch (e2) {
+        if (e2.kind !== 'bad_request' || e2.partialText) throw e2;
+      }
+    }
     const omitted = Object.keys(options.extraBody);
     return { ...(await streamChat({ ...options, extraBody: {} })), omittedOptions: omitted };
   }

@@ -67,21 +67,23 @@ node check-retrieval.mjs --compare "연차휴가는 몇 년 근속하면 가산�
 - 화면 위 「답변 생성 API 연결」에 OpenAI 호환 주소(`/v1`까지)·키·모델명을 넣습니다. 주소·모델명·근거 개수만 이 브라우저에 저장하고 **키는 저장하지 않습니다**(새로고침하면 다시 입력). 원격 주소는 https만, http는 localhost만 허용합니다.
 - 「질문하기」: 브라우저에서 검색 → 앞쪽 근거 N개(기본 8)를 `[ID | section | URL] 본문` 형식으로 프롬프트에 넣어 스트리밍 답변 → 같은 서버·모델로 자동 판정.
 - 답변 속 `[ID]`는 근거 상세 버튼이 되고, 프롬프트에 없던 ID는 `ID?`로 표시합니다. 출처 확인·자동 판정·사람 피드백은 서로 다른 칸에 둡니다.
-- 「빠른 답변」은 `chat_template_kwargs.enable_thinking=false`를 보냅니다. 서버가 400으로 거부하면 빼고 한 번 재시도하고 화면에 표시합니다. 판정도 `response_format` → `chat_template_kwargs` 순서로 빼며 재시도합니다.
+- 답변 요청은 항상 `temperature: 0`, `max_tokens: 1500`을 보냅니다(실험 1에서 반복 폭주·외국 문자 섞임이 사라짐). 「빠른 답변」은 `chat_template_kwargs.enable_thinking=false`를 추가로 보냅니다. 서버가 400으로 거부하면 먼저 `chat_template_kwargs`만 빼고, 그래도 거부하면 추가 옵션을 모두 빼고 재시도하며 뺀 옵션을 화면에 표시합니다.
+- 계산 질문(근속 연차, 1년 미만 연차, 연장·야간·휴일 가산임금, 퇴직금 최저액)은 `shared/calc.mjs`가 질문의 숫자로 계산해 화면의 「앱 계산기 결과」 칸에 계산식·전제와 함께 보이고, 같은 값을 `[앱 계산 결과]`로 프롬프트에 넣어 모델은 설명만 합니다. 필요한 숫자가 없으면 계산하지 않습니다. 판정도 `response_format` → `chat_template_kwargs` 순서로 빼며 재시도합니다.
 - 사람 피드백은 동의한 경우에만 이 브라우저 localStorage에 저장되고, 표에서 자동 판정과 나란히 보이며 JSON으로 내보내거나 지울 수 있습니다. 다른 기기의 피드백과 자동으로 합쳐지지 않습니다.
 
 ### 고정 질문 실험 (실제 서버 필요)
 
 ```powershell
 node run-answer-eval.mjs --base https://<서버>/v1 --model <모델명> --key local --label baseline
-node run-answer-eval.mjs --base https://<서버>/v1 --model <모델명> --key local --k 4 --label k4
+node run-answer-eval.mjs --base https://<서버>/v1 --model <모델명> --key local --temperature 0 --max-tokens 1500 --calc --label exp2
+node compare-experiments.mjs baseline exp1 exp2   # 자동 지표 표 → reports/experiment-comparison.md
 ```
 
-`eval/answer-eval.json`의 Q1~Q9(자료 안·경계·밖 각 3개, **사용자 승인 전 초안**)를 앱과 같은 검색·프롬프트·판정으로 실행하고 `reports/experiments/`에 저장합니다. 변수: `--k`(근거 개수), `--no-bm25`, `--no-fast`. 키는 `--key`나 `LLM_API_KEY` 환경 변수로만 받고 파일에 쓰지 않습니다. 자동 값만 내므로 루브릭 수동 채점은 따로 기록합니다.
+`eval/answer-eval.json`의 Q01~Q14(사용자 질문 Q01~Q10 포함, 계산 문항은 기대값 정규식 포함)를 앱과 같은 검색·프롬프트·판정으로 실행하고 `reports/experiments/`에 저장합니다. 변수: `--k`(근거 개수), `--no-bm25`, `--no-fast`, `--temperature`, `--max-tokens`, `--calc`(계산기), `--only Q05,Q06`. 스크립트는 지정하지 않은 옵션을 보내지 않으므로, 앱과 같은 조건은 `--temperature 0 --max-tokens 1500 --calc`입니다. 키는 `--key`나 `LLM_API_KEY` 환경 변수로만 받고 파일에 쓰지 않습니다. 자동 값만 내므로 루브릭 수동 채점은 따로 기록합니다.
 
 ### 검증 범위
 
-`tests/generation.test.mjs`(15개)와 `browser-tests/answer.spec.ts`는 **모의 API**로 스트리밍·인용 처리·오류 분류·중지·판정 검증·피드백 저장을 확인합니다. 실제 모델의 답변 품질·거절 동작은 이것으로 검증되지 않습니다.
+`tests/calc.test.mjs`(8개)는 계산기 규칙과 사용자 계산 질문 5개의 기대값을 확인합니다. `tests/generation.test.mjs`와 `browser-tests/answer.spec.ts`는 **모의 API**로 스트리밍·인용 처리·오류 분류·중지·판정 검증·피드백 저장을 확인합니다. 실제 모델의 답변 품질·거절 동작은 이것으로 검증되지 않습니다.
 
 ## 배포 관련
 
