@@ -45,9 +45,9 @@
 
 ## 구현 시 지켜야 할 과제 설정
 
-- 문서와 질문 모두 `onnx-community/embeddinggemma-300m-ONNX` 사용.
-- Node·브라우저에서 동일 토크나이저, 모델 리비전, `model_no_gather_q4.onnx`와 외부 가중치 사용.
-- `last_hidden_state`에 attention mask를 적용한 mean pooling 후 L2 정규화.
+- 교육 과정에서 대체 허용을 사용자가 확인하여 문서·질문 모두 `onnx-community/embeddinggemma-2-ONNX`로 변경. 상세 설정은 `EMBEDDING.md`와 `app/public/embedding-config.json`.
+- Node·브라우저에서 동일 토크나이저·리비전·q4 텍스트 모델과 외부 가중치 사용. 이미지·음성 인코더는 제외.
+- 최종 768차원 `sentence_embedding` 사용, L2 정규화 검증. 기존 모델의 `last_hidden_state` 수동 평균 풀링은 적용하지 않음.
 - 배포 경로의 JSON은 `import.meta.env.BASE_URL` 기준으로 로드.
 - 프롬프트는 자료에만 근거, `[ID]` 인용, KST 시각, 근거가 약할 때의 안내를 포함.
 - API 키는 코드·번들·README·`VITE_` 변수에 넣지 않음. 주소·모델명만 기본 localStorage 저장.
@@ -56,6 +56,8 @@
 - Pages 화면이 배포되어 있어도 답변과 판정에는 실행 중인 API 서버가 필요함.
 
 ## 인터뷰 미결정 사항
+
+- 추가 확정: PR #61 병합 확인. 모델 대체 허용 확인 후 EmbeddingGemma 2 선택. 실행·속도·검색 품질은 아직 검증 전.
 
 1. PRD 초안 검토 및 과거 법령의 체계적 수집 여부(기본 제안: 현재 시행법 우선, 미확보 과거 버전은 적용 불가 안내).
 2. 저장소는 확정. 기존 저장소의 다른 앱 배포에 영향 없는 Pages 통합 방식 확인 필요.

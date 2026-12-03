@@ -14,6 +14,17 @@ def load(relative):
 
 
 class CorpusTests(unittest.TestCase):
+    def test_embedding_model_contract(self):
+        config = load("app/public/embedding-config.json")
+        self.assertEqual(config["modelId"], "onnx-community/embeddinggemma-2-ONNX")
+        self.assertRegex(config["revision"], r"^[0-9a-f]{40}$")
+        self.assertEqual(config["dimensions"], 768)
+        self.assertTrue(config["textOnly"])
+        self.assertEqual(config["output"], "sentence_embedding")
+        self.assertEqual(config["batchSize"], 1)
+        self.assertEqual(config["overflowPolicy"], "reject_and_rechunk")
+        self.assertFalse(config["runtimeVerified"])
+
     def test_seed_shape_and_unique_ids(self):
         chunks = load("app/public/chunks.json")
         self.assertEqual(len(chunks), 15)
