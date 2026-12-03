@@ -150,7 +150,7 @@ export default function App() {
       {QUESTION_GROUPS.map((g) => <button key={g.id} className={`rail-button domain-menu ${sidebarMode === 'questions' && questionDomain === g.id ? 'active' : ''}`}
         type="button" aria-label={`${g.name} 추천 질문 열기`} aria-pressed={sidebarMode === 'questions' && questionDomain === g.id}
         onClick={() => browseQuestions(g.id)} title={g.description}>
-        <DomainIcon domain={g.id} /><span>{g.name}</span>
+        <DomainIcon domain={g.id} /><span>{g.short}</span>
       </button>)}
       <span className="rail-year">2026</span>
     </nav>
@@ -180,7 +180,7 @@ export default function App() {
             <button type="button" className="ghost" onClick={() => setHelpOpen(true)}>이용 안내</button></div></div>
         <div className="ask">
           <div className="composer-tools"><button type="button" className="question-shortcut" onClick={() => browseQuestions()} aria-label="추천 질문 모음 열기">추천 질문 <span>{QUESTION_COUNT}</span><span aria-hidden="true">⌃</span></button>
-            <span>A 근로조건 · B 출산·육아 · C 기업지원</span></div>
+            <span>근로계약 · 임금 · 휴가 · 괴롭힘 · 모성보호 · 정부지원</span></div>
           <form className="search-form" onSubmit={(event) => { event.preventDefault(); search(); }}>
             <label htmlFor="question" className="sr-only">인사·노무 질문</label>
             <textarea ref={questionInput} id="question" placeholder="궁금한 노무 내용을 입력하세요. Enter로 전송" value={query}
@@ -298,7 +298,7 @@ export default function App() {
       <div className="dialog-header"><h2 id="help-heading">노무 길잡이 이용 안내</h2><button type="button" className="secondary" onClick={() => setHelpOpen(false)}>닫기</button></div>
       <div className="help-grid">
         <section><h3>질문하기</h3><p>아래 입력창에 상황을 적고 Enter로 보내세요. Shift+Enter로 줄을 바꿀 수 있습니다. 한글 입력 중 Enter는 글자 조합만 완료합니다.</p><p>첫 검색은 약 314MB 모델을 내려받습니다. 최신 Chrome·Edge와 WebGPU 지원 기기가 필요합니다.</p></section>
-        <section><h3>질문과 출처 찾기</h3><p>왼쪽 분야 메뉴나 입력창 위 추천 질문 버튼에서 A·B·C 질문을 골라 보세요. 답변 후에도 다시 고를 수 있습니다. 근거는 위쪽 「근거 목록」이나 답변 속 ID로 엽니다.</p><p>검색은 브라우저에서, 답변 생성은 연결한 API 서버에서 이루어집니다.</p></section>
+        <section><h3>질문과 출처 찾기</h3><p>왼쪽 분야 메뉴나 입력창 위 추천 질문 버튼에서 여섯 분야(근로계약·임금·휴가·괴롭힘·모성보호·정부지원)의 질문을 골라 보세요. 답변 후에도 다시 고를 수 있습니다. 근거는 위쪽 「근거 목록」이나 답변 속 ID로 엽니다.</p><p>검색은 브라우저에서, 답변 생성은 연결한 API 서버에서 이루어집니다.</p></section>
         <section><h3>주의할 점</h3><p>답변과 자동 점수는 법률적 정확성을 보장하지 않습니다. 실제 직원의 개인정보는 입력하지 마세요.</p><p>기업지원은 2026년 공식 안내책자 기준입니다. 신청 전에 최신 공고·예산·개별 자격을 재확인하세요. 고용보험 개인 급여액과 일부 별표는 아직 없습니다.</p></section>
       </div>
     </Modal>
