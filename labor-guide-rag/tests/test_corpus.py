@@ -28,34 +28,81 @@ class CorpusTests(unittest.TestCase):
         self.assertFalse(config["thresholdCalibrated"])
         self.assertEqual(config["browserBaselineDevice"], "webgpu")
 
-    def test_seed_shape_and_unique_ids(self):
-        chunks = load("app/public/chunks.json")
-        self.assertEqual(len(chunks), 15)
-        self.assertEqual(len({c["id"] for c in chunks}), len(chunks))
-        for c in chunks:
-            for field in ("id", "text", "url", "section", "source_sha256", "review_status"):
-                self.assertTrue(c[field], (c["id"], field))
-            self.assertGreaterEqual(len(c["text"]), 120)
-            self.assertEqual(urlparse(c["url"]).hostname, "www.law.go.kr")
+    SEED_IDS = {"LSA-011", "LSA-017", "LSA-018", "LSA-043", "LSA-048", "LSA-050", "LSA-053",
+                "LSA-055", "LSA-056", "LSA-060", "LSA-061", "LSA-093", "LSA-094",
+                "FIXED-TERM-004", "LSA-DECREE-007-2"}
 
-    def test_seed_originals_match_snapshots(self):
+    def test_corpus_shape_and_unique_ids(self):
+        chunks = load("app/public/chunks.json")
+        self.assertGreater(len(chunks), 100)
+        self.assertEqual(len({c["id"] for c in chunks}), len(chunks))
+        self.assertTrue(self.SEED_IDS <= {c["id"] for c in chunks})
+        for c in chunks:
+            for field in ("id", "text", "url", "section", "source_sha256", "review_status", "source_type"):
+                self.assertTrue(c[field], (c["id"], field))
+            self.assertGreaterEqual(len(c["text"]), 120, c["id"])
+            self.assertLess(len(c["text"]), 2500, c["id"])  # stays far under the 2048-token limit
+            self.assertIn(urlparse(c["url"]).hostname, {"www.law.go.kr", "www.moel.go.kr"})
+            self.assertNotEqual(c["review_status"], "expert_approved")
+
+    def test_originals_match_snapshots_exactly(self):
         for c in load("app/public/chunks.json"):
+            if c["source_type"] != "법령":
+                continue
             source = load(f'data/sources/{c["source_id"]}.json')
-            original = next(a for a in source["articles"] if a["article"] == c["article"])
-            self.assertEqual(c["original_text"], original["text"])
-            self.assertIn(original["text"], c["text"])
-            self.assertEqual(c["source_sha256"], source["sha256"])
-            self.assertFalse(original["has_future_markup"])
+            texts = []
+            for article in c["article"].split(","):
+                item = next(a for a in source["articles"] if a["article"] == article)
+                self.assertFalse(item["has_future_markup"], c["id"])
+                texts.append(item["text"])
+            self.assertEqual(c["original_text"], "\n".join(texts), c["id"])
+            for text in texts:
+                self.assertIn(text, c["text"], c["id"])
+            self.assertEqual(c["source_sha256"], source["sha256"], c["id"])
+
+    def test_only_seeds_marked_as_read(self):
+        for c in load("app/public/chunks.json"):
+            expected = ("source_checked_pending_domain_review" if c["id"] in self.SEED_IDS
+                        else "verbatim_extract_unreviewed")
+            self.assertEqual(c["review_status"], expected, c["id"])
+
+    def test_groups_are_same_source_and_appendices_verified(self):
+        by_id = {c["id"]: c for c in load("app/public/chunks.json")}
+        for cid in ("LSA-003-005", "LSA-020-021", "LSA-041-042", "LSA-047-049", "LSA-073-075",
+                    "LSA-DECREE-020-021", "RETIREMENT-009-010"):
+            self.assertIn(",", by_id[cid]["article"])
+            # the ID prefix names the single source the grouped articles came from
+            self.assertEqual(by_id[cid]["source_id"].upper(), cid.rsplit("-", 2)[0], cid)
+        appx2 = by_id["LSA-DECREE-009-APPX2"]
+        self.assertIn("(단시간근로자의 소정근로시간 ÷ 통상 근로자의 소정근로시간)", appx2["text"])
+        self.assertTrue(any("PDF" in w for w in appx2["warnings"]))
+        self.assertIn("[별표 1]", by_id["LSA-DECREE-007-APPX1"]["text"])
+        self.assertIn("제43조부터 제45조까지", by_id["LSA-DECREE-007-APPX1"]["text"])
 
     def test_expired_extension_not_silently_current(self):
-        c = next(c for c in load("app/public/chunks.json") if c["id"] == "LSA-053")
+        by_id = {c["id"]: c for c in load("app/public/chunks.json")}
+        c = by_id["LSA-053"]
         self.assertIn("2022년 12월 31일까지 유효", c["original_text"])
         self.assertIn("현재 유효한 추가 연장근로 근거로 사용하지 않는다", c["text"])
-        self.assertTrue(c["warnings"])
+        for cid in ("LSA-DECREE-008-2", "LSA-DECREE-022"):
+            self.assertIn("2022년 12월 31일까지 유효", by_id[cid]["original_text"], cid)
+            self.assertTrue(by_id[cid]["warnings"], cid)
+            self.assertIn("현재 유효한 근거로 사용하지 않는다", by_id[cid]["text"], cid)
 
     def test_no_old_one_year_contract_clause(self):
-        for file in ("app/public/chunks.json", "data/chunks-candidate.json"):
-            self.assertNotIn("LSA-016", {c["id"] for c in load(file)})
+        ids = {c["id"] for c in load("app/public/chunks.json")}
+        self.assertNotIn("LSA-016", ids)
+
+    def test_corpus_manifest_consistent(self):
+        manifest = load("data/corpus-manifest.json")
+        chunks = load("app/public/chunks.json")
+        self.assertEqual(manifest["chunk_count"], len(chunks))
+        self.assertEqual(manifest["skipped"], [])
+        self.assertEqual(manifest["unresolved_related"], [])
+        self.assertEqual(sum(manifest["status_counts"].values()), len(chunks))
+        ids = {c["id"] for c in chunks}
+        for c in chunks:
+            self.assertTrue(set(c["related_ids"]) <= ids, c["id"])
 
     def test_source_manifest(self):
         manifest = load("data/source-manifest.json")
@@ -89,17 +136,13 @@ class CorpusTests(unittest.TestCase):
         for number in (1, 2):
             appendix = load(f"data/sources/lsa-decree-appendix-{number}.json")
             self.assertEqual(len(appendix["pages"]), 1)
-        self.assertTrue(all(c["source_type"] == "법령" for c in load("app/public/chunks.json")))
-
-    def test_broad_candidates_separate_from_seed(self):
-        candidates = load("data/chunks-candidate.json")
-        self.assertGreater(len(candidates), 80)
-        self.assertEqual(len(candidates), len({c["id"] for c in candidates}))
-        self.assertEqual(len({c["source_id"] for c in candidates}), 7)
-        review = load("data/chunk-review-queue.json")
-        self.assertEqual(review["candidate_count"], len(candidates))
-        self.assertEqual(len(review["deferred"]), 27)
-        self.assertTrue(all(c["review_status"] != "expert_approved" for c in candidates))
+        chunks = load("app/public/chunks.json")
+        self.assertFalse([c["id"] for c in chunks if c["source_id"] == "moel-guide-2026"])
+        counsel = [c for c in chunks if c["source_type"] != "법령"]
+        self.assertEqual([c["id"] for c in counsel], ["MOEL-FISCAL-LEAVE-001"])
+        self.assertEqual(counsel[0]["source_type"], "공식 인터넷상담")
+        self.assertIn("법적 효력을 부여하는 결정·판단이 아님", counsel[0]["text"])
+        self.assertTrue(counsel[0]["warnings"])
 
 
 if __name__ == "__main__":

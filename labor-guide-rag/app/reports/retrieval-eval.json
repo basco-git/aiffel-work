@@ -1,0 +1,694 @@
+{
+  "generatedAt": "2026-12-03T04:46:48.931Z",
+  "corpusChunks": 118,
+  "configDigest": "509852cf62384f5454227812b0153080ca7369d52da3cb2704aee49bb86bf192",
+  "labeling": "정답 청크는 작성자(AI 어시스턴트)가 수집 원문을 보고 표시했다. 법률 전문가의 검증이 아니며, 청크가 질문에 '충분한 근거'인지가 아니라 '관련 조문이 검색 후보에 들었는지'만 본다.",
+  "scoredQuestions": 19,
+  "vectorOnly": {
+    "hitAt1": 13,
+    "hitAt3": 18,
+    "hitAt5": 18,
+    "hitAt10": 19,
+    "mrrPrimary": 0.816
+  },
+  "hybrid": {
+    "hitAtAny": 19,
+    "mrrPrimary": 0.816
+  },
+  "weakEvidence": {
+    "threshold": 0.55,
+    "outOfScopeFlagged": "2/3",
+    "inDomainFlagged": "0/19",
+    "outOfScopeTopCosine": [
+      0.5338,
+      0.5565,
+      0.5408
+    ],
+    "inDomainTopCosineMin": 0.7259,
+    "note": "문항 수가 적어 임계값을 보정했다고 말할 수 없다. 관찰값 기록용."
+  },
+  "rows": [
+    {
+      "id": "rep-01",
+      "group": "대표",
+      "question": "연차휴가 관리방법 중 입사일 기준과 회계연도 기준의 차이와 부여방법은 어떻게 되나요?",
+      "expected": [
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-060"
+      ],
+      "primary": "MOEL-FISCAL-LEAVE-001",
+      "topCosine": 0.8059,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-060",
+        "LSA-062",
+        "LSA-061",
+        "LSA-DECREE-009-APPX2"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 1660
+    },
+    {
+      "id": "rep-02",
+      "group": "대표",
+      "question": "기간제 근로자를 최대 몇 년까지 사용할 수 있을까요? 초과하면 무기계약직으로 간주되나요?",
+      "expected": [
+        "FIXED-TERM-004"
+      ],
+      "primary": "FIXED-TERM-004",
+      "topCosine": 0.822,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "FIXED-TERM-004",
+        "FIXED-TERM-DECREE-003",
+        "FIXED-TERM-003",
+        "FIXED-TERM-005",
+        "FIXED-TERM-017"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "FIXED-TERM-002",
+        "FIXED-TERM-007",
+        "FIXED-TERM-009",
+        "LSA-DECREE-007-2",
+        "LSA-025"
+      ],
+      "ms": 1433
+    },
+    {
+      "id": "rep-03",
+      "group": "대표",
+      "question": "노동조합이 없는 회사에서 상여금을 줄이는 쪽으로 취업규칙을 바꾸려 합니다. 어떤 절차가 필요할까요?",
+      "expected": [
+        "LSA-094"
+      ],
+      "primary": "LSA-094",
+      "topCosine": 0.7407,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "MINIMUM-WAGE-006-2",
+        "LSA-094",
+        "FIXED-TERM-005",
+        "LSA-095",
+        "LSA-DECREE-009-APPX2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "RETIREMENT-004",
+        "LSA-024",
+        "LSA-014",
+        "FIXED-TERM-008",
+        "LSA-093"
+      ],
+      "ms": 1362
+    },
+    {
+      "id": "rep-04",
+      "group": "대표",
+      "question": "당사자가 합의하면 1주에 최대 몇 시간까지 연장근로를 할 수 있을까요?",
+      "expected": [
+        "LSA-053"
+      ],
+      "primary": "LSA-053",
+      "topCosine": 0.7839,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-053",
+        "LSA-069",
+        "FIXED-TERM-006",
+        "FIXED-TERM-017",
+        "LSA-051-2"
+      ],
+      "hybridCount": 13,
+      "bm25Added": [
+        "LSA-071",
+        "LSA-059",
+        "LSA-055"
+      ],
+      "ms": 1568
+    },
+    {
+      "id": "rep-05",
+      "group": "대표",
+      "question": "매년 80% 이상 출근한 근로자가 근속 만 21년을 채웠습니다. 이때 새로 발생하는 연차유급휴가는 며칠일까요?",
+      "expected": [
+        "LSA-060"
+      ],
+      "primary": "LSA-060",
+      "topCosine": 0.7949,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-060",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-061",
+        "LSA-055",
+        "LSA-062"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "RETIREMENT-008",
+        "LSA-DECREE-023",
+        "LSA-054",
+        "RETIREMENT-020",
+        "LSA-026"
+      ],
+      "ms": 1389
+    },
+    {
+      "id": "rep-06",
+      "group": "대표",
+      "question": "통상시급 12,000원인 근로자가 오후 10시부터 4시간 연장근로를 했습니다(상시 20명 사업장). 이 시간은 연장근로이면서 야간근로입니다. 지급할 금액은?",
+      "expected": [
+        "LSA-056"
+      ],
+      "primary": "LSA-056",
+      "topCosine": 0.7288,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-056",
+        "LSA-DECREE-027",
+        "LSA-DECREE-006",
+        "FIXED-TERM-006",
+        "LSA-053"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-054",
+        "LSA-050",
+        "LSA-DECREE-010",
+        "LSA-011",
+        "LSA-DECREE-007-APPX1"
+      ],
+      "ms": 1591
+    },
+    {
+      "id": "rep-07",
+      "group": "대표",
+      "question": "통상시급 18,000원인 근로자가 이번 주 연장근로를 3시간 했습니다(상시 20명 사업장). 이 3시간에 대해 지급할 금액(가산분 포함)은?",
+      "expected": [
+        "LSA-056"
+      ],
+      "primary": "LSA-056",
+      "topCosine": 0.7259,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "LSA-053",
+        "LSA-056",
+        "LSA-018",
+        "LSA-DECREE-006",
+        "LSA-DECREE-027"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-048",
+        "LSA-002",
+        "LSA-DECREE-010",
+        "LSA-DECREE-007-2",
+        "LSA-DECREE-007-APPX1"
+      ],
+      "ms": 1578
+    },
+    {
+      "id": "gap-08",
+      "group": "대표(자료 공백)",
+      "question": "남성 직원의 아내가 유산했습니다. 2026년 9월 18일 이후 이 직원이 법에 따라 회사에 청구할 수 있는 휴가는?",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.7254,
+      "weak": false,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "LSA-074",
+        "LSA-060",
+        "LSA-062",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-026"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-DECREE-019",
+        "RETIREMENT-009-010",
+        "LSA-019",
+        "LSA-015",
+        "LSA-014"
+      ],
+      "ms": 1420
+    },
+    {
+      "id": "new-01",
+      "group": "신규",
+      "question": "근로계약서에 꼭 넣어야 하는 사항은 무엇인가요?",
+      "expected": [
+        "LSA-017",
+        "LSA-DECREE-008"
+      ],
+      "primary": "LSA-017",
+      "topCosine": 0.7831,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "FIXED-TERM-017",
+        "LSA-017",
+        "LSA-041-042",
+        "LSA-DECREE-020-021",
+        "LSA-DECREE-027-2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-018",
+        "LSA-DECREE-009-APPX2",
+        "FIXED-TERM-DECREE-004",
+        "FIXED-TERM-009",
+        "LSA-058"
+      ],
+      "ms": 1432
+    },
+    {
+      "id": "new-02",
+      "group": "신규",
+      "question": "상시 근로자가 4명 이하인 사업장에도 근로기준법이 적용되나요?",
+      "expected": [
+        "LSA-011",
+        "LSA-DECREE-007-APPX1"
+      ],
+      "primary": "LSA-DECREE-007-APPX1",
+      "topCosine": 0.8203,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-DECREE-007-APPX1",
+        "LSA-011",
+        "FIXED-TERM-003",
+        "FIXED-TERM-DECREE-002",
+        "LSA-DECREE-007-2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-045",
+        "LSA-DECREE-027",
+        "LSA-055",
+        "LSA-039",
+        "LSA-073-075"
+      ],
+      "ms": 1293
+    },
+    {
+      "id": "new-03",
+      "group": "신규",
+      "question": "단시간 근로자의 연차휴가는 어떻게 계산하나요?",
+      "expected": [
+        "LSA-DECREE-009-APPX2",
+        "LSA-018"
+      ],
+      "primary": "LSA-DECREE-009-APPX2",
+      "topCosine": 0.7922,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-DECREE-009-APPX2",
+        "LSA-060",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-062",
+        "LSA-061"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "FIXED-TERM-007",
+        "FIXED-TERM-003",
+        "FIXED-TERM-DECREE-002",
+        "FIXED-TERM-002",
+        "FIXED-TERM-009"
+      ],
+      "ms": 1278
+    },
+    {
+      "id": "new-04",
+      "group": "신규",
+      "question": "직원을 해고하려면 며칠 전에 알려야 하나요?",
+      "expected": [
+        "LSA-026"
+      ],
+      "primary": "LSA-026",
+      "topCosine": 0.7886,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-026",
+        "LSA-DECREE-010",
+        "LSA-027",
+        "LSA-RULE-003",
+        "LSA-024"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-014",
+        "MINIMUM-WAGE-011",
+        "RETIREMENT-008",
+        "LSA-070",
+        "LSA-DECREE-022"
+      ],
+      "ms": 1356
+    },
+    {
+      "id": "new-05",
+      "group": "신규",
+      "question": "퇴직금은 어떤 기준으로 얼마나 지급해야 하나요?",
+      "expected": [
+        "RETIREMENT-008"
+      ],
+      "primary": "RETIREMENT-008",
+      "topCosine": 0.7639,
+      "weak": false,
+      "vectorOnlyBestRank": 3,
+      "hybridBestRank": 3,
+      "primaryRankVector": 3,
+      "primaryRankHybrid": 3,
+      "vectorTop5": [
+        "RETIREMENT-015",
+        "RETIREMENT-020",
+        "RETIREMENT-008",
+        "RETIREMENT-004",
+        "RETIREMENT-009-010"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-DECREE-009-APPX2",
+        "LSA-018",
+        "LSA-DECREE-029",
+        "LSA-061",
+        "LSA-037"
+      ],
+      "ms": 1313
+    },
+    {
+      "id": "new-06",
+      "group": "신규",
+      "question": "연차휴가 사용촉진은 어떤 절차로 해야 하나요?",
+      "expected": [
+        "LSA-061"
+      ],
+      "primary": "LSA-061",
+      "topCosine": 0.788,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-061",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-060",
+        "LSA-062",
+        "LSA-DECREE-019"
+      ],
+      "hybridCount": 13,
+      "bm25Added": [
+        "LSA-RULE-008-2",
+        "LSA-DECREE-009-APPX2",
+        "LSA-RULE-009"
+      ],
+      "ms": 1253
+    },
+    {
+      "id": "new-07",
+      "group": "신규",
+      "question": "최저임금보다 적게 지급하면 어떻게 되나요?",
+      "expected": [
+        "MINIMUM-WAGE-006"
+      ],
+      "primary": "MINIMUM-WAGE-006",
+      "topCosine": 0.8054,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MINIMUM-WAGE-006",
+        "MINIMUM-WAGE-006-2",
+        "MINIMUM-WAGE-005",
+        "MINIMUM-WAGE-005-2",
+        "MINIMUM-WAGE-010"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 1304
+    },
+    {
+      "id": "new-08",
+      "group": "신규",
+      "question": "휴게시간은 근무시간이 몇 시간일 때 얼마나 줘야 하나요?",
+      "expected": [
+        "LSA-054"
+      ],
+      "primary": "LSA-054",
+      "topCosine": 0.7881,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "LSA-059",
+        "LSA-054",
+        "LSA-050",
+        "LSA-051-2",
+        "LSA-060"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 1282
+    },
+    {
+      "id": "new-09",
+      "group": "신규",
+      "question": "직원이 퇴직하면 임금을 언제까지 지급해야 하나요?",
+      "expected": [
+        "LSA-036"
+      ],
+      "primary": "LSA-036",
+      "topCosine": 0.7892,
+      "weak": false,
+      "vectorOnlyBestRank": 6,
+      "hybridBestRank": 6,
+      "primaryRankVector": 6,
+      "primaryRankHybrid": 6,
+      "vectorTop5": [
+        "RETIREMENT-015",
+        "RETIREMENT-009-010",
+        "RETIREMENT-008",
+        "LSA-037",
+        "LSA-047-049"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-DECREE-009-APPX2",
+        "LSA-DECREE-026",
+        "MINIMUM-WAGE-005-2",
+        "LSA-046",
+        "MINIMUM-WAGE-006"
+      ],
+      "ms": 1237
+    },
+    {
+      "id": "new-10",
+      "group": "신규",
+      "question": "취업규칙은 직원이 몇 명 이상이면 신고해야 하나요?",
+      "expected": [
+        "LSA-093",
+        "LSA-DECREE-007-2"
+      ],
+      "primary": "LSA-093",
+      "topCosine": 0.7949,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-093",
+        "LSA-DECREE-010",
+        "LSA-RULE-015",
+        "LSA-094",
+        "LSA-DECREE-027"
+      ],
+      "hybridCount": 11,
+      "bm25Added": [
+        "LSA-096"
+      ],
+      "ms": 1295
+    },
+    {
+      "id": "new-11",
+      "group": "신규(재표현)",
+      "question": "회사가 회계연도 기준으로 연차를 주는데, 퇴사할 때 입사일 기준으로 다시 계산해야 하나요?",
+      "expected": [
+        "MOEL-FISCAL-LEAVE-001"
+      ],
+      "primary": "MOEL-FISCAL-LEAVE-001",
+      "topCosine": 0.7998,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-FISCAL-LEAVE-001",
+        "RETIREMENT-015",
+        "RETIREMENT-020",
+        "LSA-060",
+        "LSA-026"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-018",
+        "LSA-DECREE-029",
+        "LSA-061",
+        "LSA-037",
+        "MINIMUM-WAGE-006"
+      ],
+      "ms": 1359
+    },
+    {
+      "id": "new-12",
+      "group": "신규",
+      "question": "통상임금은 어떻게 계산하나요?",
+      "expected": [
+        "LSA-DECREE-006"
+      ],
+      "primary": "LSA-DECREE-006",
+      "topCosine": 0.8219,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-DECREE-006",
+        "LSA-043",
+        "LSA-DECREE-026",
+        "LSA-048",
+        "LSA-DECREE-023"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 1363
+    },
+    {
+      "id": "oos-01",
+      "group": "자료 밖",
+      "question": "내일 서울 날씨 알려줘",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.5338,
+      "weak": true,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "LSA-055",
+        "LSA-027",
+        "FIXED-TERM-017",
+        "LSA-070",
+        "LSA-056"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 2339
+    },
+    {
+      "id": "oos-02",
+      "group": "자료 밖",
+      "question": "점심 메뉴 추천해줘",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.5565,
+      "weak": false,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "LSA-039",
+        "LSA-073-075",
+        "LSA-048",
+        "LSA-RULE-015",
+        "LSA-074"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 2298
+    },
+    {
+      "id": "oos-03",
+      "group": "자료 밖",
+      "question": "삼성전자 주가 전망이 어때?",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.5408,
+      "weak": true,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "MINIMUM-WAGE-011",
+        "LSA-020-021",
+        "LSA-DECREE-031",
+        "LSA-DECREE-006",
+        "LSA-027"
+      ],
+      "hybridCount": 11,
+      "bm25Added": [
+        "LSA-030"
+      ],
+      "ms": 2021
+    }
+  ]
+}
