@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildMessages, extractCitations, selectContext, looksLikeRefusal, REFUSAL, formatPassage } from '../shared/prompt.mjs';
-import { streamChat, streamWithFallback, listModels, normalizeBaseUrl, LlmError } from '../shared/llm.mjs';
+import { streamChat, streamWithFallback, listModels, normalizeBaseUrl, LlmError, requestHeaders } from '../shared/llm.mjs';
 import { runJudge, parseJudgeContent } from '../shared/judge.mjs';
 import { createFeedbackStore } from '../shared/feedback.mjs';
 
@@ -65,8 +65,15 @@ test('stream joins content only, reasoning kept separate, byte-split frames hand
   assert.deepEqual(seen, ['연차는 ', '15일 [LSA-060]']);
   assert.equal(sent.url, `${BASE}/chat/completions`);
   assert.equal(sent.init.headers.Authorization, 'Bearer local');
-  assert.equal(sent.init.headers['ngrok-skip-browser-warning'], '1');
+  assert.ok(!('ngrok-skip-browser-warning' in sent.init.headers), 'non-ngrok host gets no ngrok header');
   assert.equal(JSON.parse(sent.init.body).stream, true);
+});
+
+test('ngrok header only for ngrok hosts (Gemini rejects it in CORS preflight)', () => {
+  assert.equal(requestHeaders('k', 'https://battery-refusal-riches.ngrok-free.dev/v1')['ngrok-skip-browser-warning'], '1');
+  assert.equal(requestHeaders('k', 'https://x.ngrok.app/v1')['ngrok-skip-browser-warning'], '1');
+  assert.ok(!('ngrok-skip-browser-warning' in requestHeaders('k', 'https://generativelanguage.googleapis.com/v1beta/openai')));
+  assert.ok(!('ngrok-skip-browser-warning' in requestHeaders('k', 'https://evil-ngrok-free.dev.example.com/v1')));
 });
 
 test('stream without [DONE] is truncated and keeps partial text; error frame surfaced', async () => {

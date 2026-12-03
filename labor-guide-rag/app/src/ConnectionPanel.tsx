@@ -11,6 +11,23 @@ const SAVED = 'labor-rag-connection-v1';
 // Facilitator-run Colab tunnel; changes whenever Colab/ngrok restarts (set in the UI if so).
 export const DEFAULT_BASE_URL = 'https://battery-refusal-riches.ngrok-free.dev/v1';
 export const DEFAULT_MODEL = 'cyankiwi/Qwen3.5-4B-AWQ-4bit';
+export const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/openai';
+export const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+
+/** Connection presets. Selecting one fills address/model and clears the in-memory key. */
+export const PRESETS = [
+  { id: 'facilitator', label: '퍼실리테이터 서버 (Qwen 4B)', baseUrl: DEFAULT_BASE_URL, model: DEFAULT_MODEL,
+    keyPlaceholder: '아무 값(예: local)',
+    note: '키 없이 바로 쓸 수 있습니다. Colab 서버가 꺼져 있거나 주소가 바뀌면 연결되지 않습니다.' },
+  { id: 'gemini', label: 'Gemini (본인 API 키)', baseUrl: GEMINI_BASE_URL, model: GEMINI_MODEL,
+    keyPlaceholder: 'Google AI Studio에서 발급한 키',
+    note: '평가에서 답변 품질이 가장 좋았던 설정입니다. 키는 이 탭의 메모리에만 있고 저장하지 않습니다(새로고침하면 다시 입력). 무료 등급에서는 입력이 Google 서비스 개선에 쓰일 수 있습니다.' },
+] as const;
+export type PresetId = (typeof PRESETS)[number]['id'] | 'custom';
+export function presetOf(c: Pick<Connection, 'baseUrl'>): PresetId {
+  const url = c.baseUrl.trim().replace(/\/+$/, '');
+  return PRESETS.find((p) => p.baseUrl === url)?.id ?? 'custom';
+}
 
 /** Only the address, model name and settings are persisted. The key stays in memory. */
 export function loadConnection(): Connection {
@@ -30,6 +47,8 @@ export default function ConnectionPanel({ value, onChange, check, onCheck }: {
   value: Connection; onChange: (c: Connection) => void; check: ConnectionCheck; onCheck: (c: ConnectionCheck) => void;
 }) {
   const [open, setOpen] = useState(true);
+  const preset = presetOf(value);
+  const activePreset = PRESETS.find((p) => p.id === preset);
   const update = (patch: Partial<Connection>) => {
     const next = { ...value, ...patch };
     onChange(next); persist(next);
@@ -52,10 +71,20 @@ export default function ConnectionPanel({ value, onChange, check, onCheck }: {
     </div>
     <ConnectionStatus check={check} model={value.model} />
     {open && <div className="connection-grid">
+      <fieldset className="preset-group">
+        <legend>연결 방식</legend>
+        {PRESETS.map((p) => <label key={p.id} className="checkbox">
+          <input type="radio" name="preset" value={p.id} checked={preset === p.id}
+            onChange={() => update({ baseUrl: p.baseUrl, model: p.model, key: '' })} />{p.label}</label>)}
+        <label className="checkbox"><input type="radio" name="preset" value="custom" checked={preset === 'custom'}
+          onChange={() => update({ baseUrl: '', key: '' })} />직접 입력 (OpenAI 호환 서버)</label>
+        {activePreset && <p className="note preset-note">{activePreset.note}
+          {activePreset.id === 'gemini' && <> 키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a></>}</p>}
+      </fieldset>
       <label>API 주소 (/v1까지)
         <input type="url" value={value.baseUrl} onChange={(e) => update({ baseUrl: e.target.value })} placeholder="https://…/v1" spellCheck={false} /></label>
       <label>API 키 (메모리에만 보관, 저장하지 않음)
-        <input type="password" value={value.key} onChange={(e) => update({ key: e.target.value })} placeholder="Colab 서버는 아무 값(예: local)" autoComplete="off" /></label>
+        <input type="password" value={value.key} onChange={(e) => update({ key: e.target.value })} placeholder={activePreset?.keyPlaceholder ?? '서버가 요구하면 입력'} autoComplete="off" /></label>
       <label>모델명
         <input type="text" value={value.model} onChange={(e) => update({ model: e.target.value })} spellCheck={false} /></label>
       <label>프롬프트에 넣을 근거 개수
@@ -65,7 +94,7 @@ export default function ConnectionPanel({ value, onChange, check, onCheck }: {
         빠른 답변(모델 추론 단계 끄기 · 서버가 거부하면 자동으로 빼고 재시도)</label>
       <div className="connection-actions">
         <button type="button" onClick={verify} disabled={check.state === 'checking'}>{check.state === 'checking' ? '확인 중…' : '연결 확인'}</button>
-        <span className="note">질문과 검색된 근거가 위 서버로 전송됩니다. 실제 직원 이름·급여 등 개인정보를 넣지 마세요.</span>
+        <span className="note">질문과 검색된 근거가 위 서버로 전송됩니다{preset === 'gemini' ? '(Google)' : ''}. 실제 직원 이름·급여 등 개인정보를 넣지 마세요.</span>
       </div>
     </div>}
   </section>;

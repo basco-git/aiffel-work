@@ -18,11 +18,18 @@ export function normalizeBaseUrl(value) {
   return url.href.replace(/\/+$/, '');
 }
 
-export function requestHeaders(key) {
-  const h = { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' };
+/**
+ * The ngrok header skips ngrok's browser warning page, but other APIs (e.g. Gemini) reject it in the CORS
+ * preflight (403), so it is only sent to ngrok hosts.
+ */
+export function requestHeaders(key, base = '') {
+  const h = { 'Content-Type': 'application/json' };
+  if (/\.ngrok(-free)?\.(app|dev|io)$/.test(hostOf(base))) h['ngrok-skip-browser-warning'] = '1';
   if (key) h.Authorization = `Bearer ${key}`;
   return h;
 }
+
+function hostOf(base) { try { return new URL(base).hostname; } catch { return ''; } }
 
 export function httpError(status, retryAfter, detail = '') {
   const tail = detail ? ` (서버 응답: ${detail.slice(0, 160)})` : '';
@@ -69,12 +76,13 @@ export async function listModels({ baseUrl, key, signal, fetchImpl = fetch, time
   const base = normalizeBaseUrl(baseUrl);
   const c = combine(signal, timeoutMs);
   try {
-    const response = await send(`${base}/models`, { headers: requestHeaders(key) }, fetchImpl, c.signal);
+    const response = await send(`${base}/models`, { headers: requestHeaders(key, base) }, fetchImpl, c.signal);
     if (!response.ok) throw httpError(response.status, response.headers.get('retry-after'), await readError(response));
     const type = response.headers.get('content-type') ?? '';
     if (!type.includes('json')) throw new LlmError('connection', 'JSON 대신 다른 형식(HTML 등)이 왔습니다. ngrok 안내 페이지이거나 주소가 틀렸을 수 있습니다.');
     const body = await response.json();
-    return (body.data ?? []).map((m) => m.id).filter((id) => typeof id === 'string');
+    // Gemini's OpenAI-compatible list returns "models/<id>" while chat accepts "<id>".
+    return (body.data ?? []).map((m) => m.id).filter((id) => typeof id === 'string').map((id) => id.replace(/^models\//, ''));
   } finally { c.clear(); }
 }
 
@@ -97,7 +105,7 @@ export async function streamChat({ baseUrl, key, model, messages, extraBody = {}
   let done = false;
   try {
     const response = await send(`${base}/chat/completions`, {
-      method: 'POST', headers: requestHeaders(key),
+      method: 'POST', headers: requestHeaders(key, base),
       body: JSON.stringify({ model, messages, stream: true, ...extraBody }),
     }, fetchImpl, c.signal);
     if (!response.ok) throw httpError(response.status, response.headers.get('retry-after'), await readError(response));

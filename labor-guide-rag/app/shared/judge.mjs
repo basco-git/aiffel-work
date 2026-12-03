@@ -74,7 +74,7 @@ export async function runJudge({ baseUrl, key, model, question, context, answer,
     let response;
     try {
       response = await fetchImpl(`${base}/chat/completions`, {
-        method: 'POST', headers: requestHeaders(key), signal: merged,
+        method: 'POST', headers: requestHeaders(key, base), signal: merged,
         body: JSON.stringify({ model, stream: false, temperature: 0,
           messages: [{ role: 'user', content: prompt + attempt.suffix }], ...attempt.body }),
       });
