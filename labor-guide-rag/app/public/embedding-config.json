@@ -1,0 +1,21 @@
+{
+  "modelId": "onnx-community/embeddinggemma-2-ONNX",
+  "revision": "daa72c51243991dfcaf9f9137d2c573d8f7790c0",
+  "dimensions": 768,
+  "dtype": "q4",
+  "textOnly": true,
+  "output": "sentence_embedding",
+  "normalization": "l2",
+  "queryPrefix": "task: search result | query: ",
+  "documentTemplate": "title: {section} | text: {text}",
+  "transformersJsVersion": "4.3.2",
+  "nodeDevice": "cpu",
+  "browserBaselineDevice": "wasm",
+  "browserAlternativeDevice": "webgpu",
+  "maxInputTokens": 2048,
+  "overflowPolicy": "reject_and_rechunk",
+  "batchSize": 1,
+  "weakEvidenceThreshold": 0.55,
+  "runtimeVerified": false,
+  "thresholdCalibrated": false
+}
