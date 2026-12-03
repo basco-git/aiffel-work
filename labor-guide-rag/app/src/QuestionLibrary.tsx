@@ -1,10 +1,5 @@
 import { QUESTION_COUNT, QUESTION_GROUPS, type QuestionDomain } from './questions';
 
-interface Props {
-  selected: QuestionDomain | 'all'; onSelectGroup: (id: QuestionDomain | 'all') => void;
-  onSelect: (question: string) => void; disabled: boolean;
-}
-
 const ICON_PATHS: Record<QuestionDomain, string> = {
   contract: 'M7 3h7l4 4v14H7z M14 3v4h4 M9.5 12h5 M9.5 16h5',
   wage: 'M3 7h18v10H3z M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M6 10v4 M18 10v4',
@@ -18,23 +13,35 @@ export function DomainIcon({ domain }: { domain: QuestionDomain }) {
   return <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={ICON_PATHS[domain]} /></svg>;
 }
 
-export default function QuestionLibrary({ selected, onSelectGroup, onSelect, disabled }: Props) {
+interface PickerProps {
+  selected: QuestionDomain | 'all'; onSelectGroup: (id: QuestionDomain | 'all') => void;
+  onSelect: (question: string) => void; onClose: () => void; disabled: boolean;
+}
+
+/** Content of the recommended-question popup: topic tabs + question cards. Picking a question closes the popup. */
+export default function QuestionLibrary({ selected, onSelectGroup, onSelect, onClose, disabled }: PickerProps) {
   const groups = QUESTION_GROUPS.filter((g) => selected === 'all' || g.id === selected);
-  return <section className="question-library" aria-label="추천 질문 모음">
-    <div className="question-filters" role="group" aria-label="추천 질문 분야">
-      <button type="button" aria-pressed={selected === 'all'} onClick={() => onSelectGroup('all')}>전체 {QUESTION_COUNT}</button>
-      {QUESTION_GROUPS.map((g) => <button type="button" key={g.id} aria-pressed={selected === g.id} onClick={() => onSelectGroup(g.id)}>{g.name} {g.questions.length}</button>)}
+  return <div className="picker">
+    <div className="picker-head">
+      <div><h2 id="questions-heading">추천 질문</h2>
+        <p className="note">질문을 누르면 입력창에 채워지고 이 창이 닫힙니다. 상황에 맞게 고쳐서 보내세요.</p></div>
+      <button type="button" className="picker-close" aria-label="추천 질문 닫기" onClick={onClose}>✕</button>
     </div>
-    <p className="note library-tip">궁금한 질문을 고른 뒤 내용을 바꿔 질문하세요. 답변을 본 뒤에도 이 목록을 다시 열 수 있습니다.</p>
-    {groups.map((g) => <section className="question-category" data-domain={g.id} key={g.id}>
-      <h3><span className={`domain-badge domain-${g.id}`}><DomainIcon domain={g.id} /></span>{g.name}<span>{g.questions.length}개</span></h3>
-      <p className="note">{g.description}</p>
-      {g.id === 'support' && <p className="policy-hint">2026년 공식 안내책자 기준 · 신청 전 최신 공고 재확인</p>}
-      <ul>{g.questions.map((q) => <li key={q.id}><button type="button" disabled={disabled} title={q.question} onClick={() => onSelect(q.question)}>
-        <strong>{q.title}</strong><span>{q.question}</span>
-      </button></li>)}</ul>
-    </section>)}
-  </section>;
+    <div className="picker-tabs" role="group" aria-label="추천 질문 분야">
+      <button type="button" aria-pressed={selected === 'all'} onClick={() => onSelectGroup('all')}>전체 <span>{QUESTION_COUNT}</span></button>
+      {QUESTION_GROUPS.map((g) => <button type="button" key={g.id} data-domain={g.id} aria-pressed={selected === g.id} onClick={() => onSelectGroup(g.id)}>
+        <DomainIcon domain={g.id} />{g.name} <span>{g.questions.length}</span></button>)}
+    </div>
+    <div className="picker-body question-library" aria-label="추천 질문 모음">
+      {groups.map((g) => <section className="question-category" data-domain={g.id} key={g.id}>
+        <h3><span className={`domain-badge domain-${g.id}`}><DomainIcon domain={g.id} /></span>{g.name}<small>{g.description}</small></h3>
+        {g.id === 'support' && <p className="policy-hint">2026년 공식 안내책자 기준 · 신청 전 최신 공고 재확인</p>}
+        <ul>{g.questions.map((q) => <li key={q.id}><button type="button" disabled={disabled} title={q.question} onClick={() => onSelect(q.question)}>
+          <strong>{q.title}</strong><span>{q.question}</span>
+        </button></li>)}</ul>
+      </section>)}
+    </div>
+  </div>;
 }
 
 /** First-screen starters: the same number from every field so no field looks bigger than the others. */

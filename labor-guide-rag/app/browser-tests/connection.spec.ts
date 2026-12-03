@@ -73,8 +73,9 @@ test('compact workspace: reading size persists, settings stay in modal, mobile d
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.sidebar')).not.toBeVisible();
   await page.getByRole('button', { name: '추천 질문 모음 열기' }).click();
-  await expect(page.locator('.sidebar')).toBeVisible();
-  await page.getByRole('button', { name: '사이드 메뉴 닫기' }).click({ position: { x: 320, y: 200 } });
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: '추천 질문 닫기' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.sidebar')).not.toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const box = await page.getByRole('button', { name: '질문하기' }).boundingBox();
