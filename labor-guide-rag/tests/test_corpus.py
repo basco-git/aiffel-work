@@ -23,7 +23,10 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(config["output"], "sentence_embedding")
         self.assertEqual(config["batchSize"], 1)
         self.assertEqual(config["overflowPolicy"], "reject_and_rechunk")
-        self.assertFalse(config["runtimeVerified"])
+        self.assertEqual(config["dtype"], "q8")  # q4/WASM lacks GatherBlockQuantized support
+        self.assertTrue(config["runtimeVerified"])
+        self.assertFalse(config["thresholdCalibrated"])
+        self.assertEqual(config["browserBaselineDevice"], "webgpu")
 
     def test_seed_shape_and_unique_ids(self):
         chunks = load("app/public/chunks.json")

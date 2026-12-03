@@ -3,6 +3,11 @@ data/raw/
 __pycache__/
 app/node_modules/
 app/dist/
+app/.cache/
+app/test-results/
+app/playwright-report/
+app/*.tsbuildinfo
+app/public/*.tmp
 app/public/question-vector.json
 .env
 .env.*
