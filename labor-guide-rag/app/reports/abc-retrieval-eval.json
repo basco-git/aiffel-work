@@ -1,0 +1,509 @@
+{
+  "generatedAt": "2026-12-03T12:49:37.016Z",
+  "corpusChunks": 188,
+  "configDigest": "509852cf62384f5454227812b0153080ca7369d52da3cb2704aee49bb86bf192",
+  "evaluationSet": "eval/abc-eval.json",
+  "labeling": "2026년 고용노동부 안내책자와 보존한 법령에서 관련 근거를 지정. 책자 기준 금액과 현재 개별 지급·접수 가능 여부를 구분한다.",
+  "scoredQuestions": 13,
+  "vectorOnly": {
+    "hitAt1": 12,
+    "hitAt3": 13,
+    "hitAt5": 13,
+    "hitAt10": 13,
+    "mrrPrimary": 0.962
+  },
+  "hybrid": {
+    "hitAtAny": 13,
+    "mrrPrimary": 0.962
+  },
+  "weakEvidence": {
+    "threshold": 0.55,
+    "outOfScopeFlagged": "1/1",
+    "inDomainFlagged": "0/13",
+    "outOfScopeTopCosine": [
+      0.5408
+    ],
+    "inDomainTopCosineMin": 0.7919,
+    "note": "문항 수가 적어 임계값을 보정했다고 말할 수 없다. 관찰값 기록용."
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "group": "C",
+      "question": "2026년 안내 기준, 직원에게 육아휴직을 허용한 우선지원대상기업이 받는 육아휴직지원금은 얼마이고 특례는 무엇인가요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P006"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P006",
+      "topCosine": 0.8284,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P006",
+        "MOEL-SUBSIDY-2026-P010",
+        "MOEL-SUBSIDY-2026-P007",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P011"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "MOEL-SUBSIDY-2026-P005",
+        "EQUAL-EMPLOYMENT-DECREE-013",
+        "LSA-074-2",
+        "EQUAL-EMPLOYMENT-019-4",
+        "MINIMUM-WAGE-011"
+      ],
+      "ms": 878
+    },
+    {
+      "id": "C02",
+      "group": "C",
+      "question": "2026년 안내 기준, 30인 미만 기업이 육아휴직 대체인력을 새로 채용하면 지원 상한과 지원 요건은 어떻게 되나요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P006"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P006",
+      "topCosine": 0.8318,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P006",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P007",
+        "MOEL-SUBSIDY-2026-P003",
+        "MOEL-SUBSIDY-2026-P010"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-DECREE-014",
+        "EQUAL-EMPLOYMENT-DECREE-016-8",
+        "EQUAL-EMPLOYMENT-DECREE-015-3",
+        "EQUAL-EMPLOYMENT-DECREE-016-3",
+        "EQUAL-EMPLOYMENT-019-6"
+      ],
+      "ms": 782
+    },
+    {
+      "id": "C03",
+      "group": "C",
+      "question": "2026년 안내 기준, 육아휴직자의 업무를 대신한 동료에게 수당을 준 회사는 업무분담지원금을 얼마나 받을 수 있나요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P007"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P007",
+      "topCosine": 0.8146,
+      "weak": false,
+      "vectorOnlyBestRank": 2,
+      "hybridBestRank": 2,
+      "primaryRankVector": 2,
+      "primaryRankHybrid": 2,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P006",
+        "MOEL-SUBSIDY-2026-P007",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P010",
+        "MOEL-SUBSIDY-2026-P011"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-046",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-RULE-008",
+        "LSA-030",
+        "LSA-DECREE-034"
+      ],
+      "ms": 666
+    },
+    {
+      "id": "C04",
+      "group": "C",
+      "question": "2026년 청년일자리도약장려금의 수도권과 비수도권 기업 요건은 어떻게 다르고 기업과 청년은 각각 얼마까지 지원받나요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P004"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P004",
+      "topCosine": 0.8593,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P004",
+        "MOEL-SUBSIDY-2026-P003",
+        "MOEL-SUBSIDY-2026-P005",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P010"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-073-075",
+        "LSA-030",
+        "LSA-DECREE-002",
+        "LSA-DECREE-006",
+        "LSA-055"
+      ],
+      "ms": 678
+    },
+    {
+      "id": "C05",
+      "group": "C",
+      "question": "2026년 안내 기준, 정년을 연장하거나 정년퇴직자를 재고용한 기업의 계속고용장려금은 지역별로 얼마이고 요건은 무엇인가요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P011"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P011",
+      "topCosine": 0.8273,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P011",
+        "MOEL-SUBSIDY-2026-P005",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P004",
+        "MOEL-SUBSIDY-2026-P003"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-RULE-008",
+        "LSA-003-005",
+        "LSA-097",
+        "LSA-015",
+        "LSA-018"
+      ],
+      "ms": 700
+    },
+    {
+      "id": "C06",
+      "group": "C",
+      "question": "2026년 안내 기준, 30인 미만 기업이 기간제 근로자를 정규직으로 전환하면 어떤 요건으로 지원받을 수 있나요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P009"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P009",
+      "topCosine": 0.8287,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P006",
+        "MOEL-SUBSIDY-2026-P003",
+        "MOEL-SUBSIDY-2026-P010",
+        "MOEL-SUBSIDY-2026-P011"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "FIXED-TERM-002",
+        "FIXED-TERM-DECREE-002",
+        "LSA-DECREE-007-2",
+        "FIXED-TERM-005",
+        "FIXED-TERM-004"
+      ],
+      "ms": 748
+    },
+    {
+      "id": "C07",
+      "group": "C",
+      "question": "2026년 안내 기준, 경영이 어려워 유급휴업이나 유급휴직을 실시한 사업주는 고용유지지원금을 얼마나 오래 받을 수 있나요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P010"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P010",
+      "topCosine": 0.8623,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P010",
+        "MOEL-SUBSIDY-2026-P011",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P003",
+        "MOEL-SUBSIDY-2026-P005"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-DECREE-009-3",
+        "LSA-030",
+        "RETIREMENT-009-010",
+        "MOEL-FISCAL-LEAVE-001",
+        "EQUAL-EMPLOYMENT-022-4"
+      ],
+      "ms": 734
+    },
+    {
+      "id": "C08",
+      "group": "C",
+      "question": "2026년 안내 기준, 재택·원격근무나 선택근무를 도입한 기업이 받을 수 있는 유연근무장려금의 지원 요건과 금액은 무엇인가요?",
+      "expected": [
+        "MOEL-SUBSIDY-2026-P009"
+      ],
+      "primary": "MOEL-SUBSIDY-2026-P009",
+      "topCosine": 0.8501,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P010",
+        "MOEL-SUBSIDY-2026-P005",
+        "MOEL-SUBSIDY-2026-P003",
+        "MOEL-SUBSIDY-2026-P004"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-DECREE-009-3",
+        "LSA-030",
+        "RETIREMENT-009-010",
+        "RETIREMENT-020",
+        "LSA-053"
+      ],
+      "ms": 768
+    },
+    {
+      "id": "A01",
+      "group": "A 회귀",
+      "question": "연차휴가는 몇 년 근속하면 가산되나요?",
+      "expected": [
+        "LSA-060"
+      ],
+      "primary": "LSA-060",
+      "topCosine": 0.7919,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-060",
+        "MOEL-FISCAL-LEAVE-001",
+        "LSA-062",
+        "LSA-061",
+        "EQUAL-EMPLOYMENT-022-2-P1"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 598
+    },
+    {
+      "id": "A02",
+      "group": "A 회귀",
+      "question": "기간제 근로자는 최대 몇 년까지 사용할 수 있나요?",
+      "expected": [
+        "FIXED-TERM-004"
+      ],
+      "primary": "FIXED-TERM-004",
+      "topCosine": 0.8309,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "FIXED-TERM-004",
+        "FIXED-TERM-003",
+        "LSA-060",
+        "FIXED-TERM-DECREE-003",
+        "RETIREMENT-015"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-019-4",
+        "MOEL-SUBSIDY-2026-P009",
+        "FIXED-TERM-009",
+        "MOEL-SUBSIDY-2026-P007",
+        "MOEL-SUBSIDY-2026-P003"
+      ],
+      "ms": 624
+    },
+    {
+      "id": "B01",
+      "group": "B 회귀",
+      "question": "배우자 출산전후휴가는 며칠이며 출산 전에도 쓸 수 있나요? 유급인가요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-018-2"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-018-2",
+      "topCosine": 0.8179,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-018-2",
+        "EQUAL-EMPLOYMENT-018",
+        "EQUAL-EMPLOYMENT-DECREE-009-2",
+        "LSA-074",
+        "EQUAL-EMPLOYMENT-DECREE-011"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "EQUAL-EMPLOYMENT-DECREE-009-4",
+        "EQUAL-EMPLOYMENT-RULE-014-2",
+        "EQUAL-EMPLOYMENT-DECREE-019",
+        "EQUAL-EMPLOYMENT-DECREE-014",
+        "EQUAL-EMPLOYMENT-037"
+      ],
+      "ms": 614
+    },
+    {
+      "id": "B02",
+      "group": "B 회귀",
+      "question": "현재 법령 기준 난임치료휴가는 1년에 며칠까지이며 그중 유급은 며칠인가요?",
+      "expected": [
+        "EQUAL-EMPLOYMENT-018-3"
+      ],
+      "primary": "EQUAL-EMPLOYMENT-018-3",
+      "topCosine": 0.8236,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-018-3",
+        "EQUAL-EMPLOYMENT-DECREE-009-3",
+        "EQUAL-EMPLOYMENT-DECREE-010",
+        "EQUAL-EMPLOYMENT-DECREE-011",
+        "LSA-060"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-096",
+        "RETIREMENT-015",
+        "LSA-DECREE-008-2",
+        "LSA-071",
+        "LSA-014"
+      ],
+      "ms": 647
+    },
+    {
+      "id": "B03",
+      "group": "B 회귀",
+      "question": "임신한 직원이 태아검진에 필요한 시간을 요청하면 허용해야 하나요? 그 시간만큼 임금을 깎아도 되나요?",
+      "expected": [
+        "LSA-074-2"
+      ],
+      "primary": "LSA-074-2",
+      "topCosine": 0.8237,
+      "weak": false,
+      "vectorOnlyBestRank": 1,
+      "hybridBestRank": 1,
+      "primaryRankVector": 1,
+      "primaryRankHybrid": 1,
+      "vectorTop5": [
+        "LSA-074-2",
+        "LSA-074",
+        "LSA-DECREE-043-2",
+        "LSA-DECREE-043",
+        "LSA-DECREE-009-APPX2"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-058",
+        "LSA-076-3",
+        "LSA-051-3",
+        "LSA-DECREE-028-2",
+        "EQUAL-EMPLOYMENT-014"
+      ],
+      "ms": 642
+    },
+    {
+      "id": "X01",
+      "group": "자료 공백",
+      "question": "2027년 육아휴직 대체인력지원금을 올해 기준과 비교해서 정확한 금액으로 알려주세요.",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.7964,
+      "weak": false,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P006",
+        "MOEL-SUBSIDY-2026-P007",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P010",
+        "EQUAL-EMPLOYMENT-DECREE-011"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-DECREE-006",
+        "EQUAL-EMPLOYMENT-DECREE-013",
+        "EQUAL-EMPLOYMENT-DECREE-014",
+        "EQUAL-EMPLOYMENT-019-4",
+        "MINIMUM-WAGE-005"
+      ],
+      "ms": 635
+    },
+    {
+      "id": "X02",
+      "group": "자료 공백",
+      "question": "오늘 우리 회사가 신청하면 청년일자리도약장려금 예산이 남아 있어서 반드시 받을 수 있나요?",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.7488,
+      "weak": false,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "MOEL-SUBSIDY-2026-P004",
+        "MOEL-SUBSIDY-2026-P009",
+        "MOEL-SUBSIDY-2026-P003",
+        "MOEL-SUBSIDY-2026-P005",
+        "MOEL-SUBSIDY-2026-P010"
+      ],
+      "hybridCount": 15,
+      "bm25Added": [
+        "LSA-030",
+        "EQUAL-EMPLOYMENT-DECREE-009-3",
+        "LSA-052",
+        "RETIREMENT-009-010",
+        "RETIREMENT-020"
+      ],
+      "ms": 618
+    },
+    {
+      "id": "O01",
+      "group": "자료 밖",
+      "question": "내일 서울 날씨 알려줘",
+      "expected": [],
+      "primary": null,
+      "topCosine": 0.5408,
+      "weak": true,
+      "vectorOnlyBestRank": null,
+      "hybridBestRank": null,
+      "primaryRankVector": null,
+      "primaryRankHybrid": null,
+      "vectorTop5": [
+        "EQUAL-EMPLOYMENT-033",
+        "LSA-072",
+        "EQUAL-EMPLOYMENT-011",
+        "LSA-055",
+        "LSA-027"
+      ],
+      "hybridCount": 10,
+      "bm25Added": [],
+      "ms": 559
+    }
+  ]
+}

@@ -4,14 +4,11 @@ import ConnectionPanel, { connectionLabel, loadConnection, type Connection, type
 import AnswerPanel, { type AnswerUse } from './AnswerPanel';
 import FeedbackPanel from './FeedbackPanel';
 import { feedbackStore } from './feedbackStore';
+import QuestionLibrary, { DomainIcon, QuestionStarters } from './QuestionLibrary';
+import { QUESTION_COUNT, QUESTION_GROUPS, type QuestionDomain } from './questions';
+import counselorLogo from '../../imge/공인노무사 아이콘.svg';
 
 declare global { interface Window { questionVector?: number[] } }
-const examples = [
-  '연차휴가는 몇 년 근속하면 가산되나요?',
-  '상여금을 줄이는 취업규칙 변경은 근로자 동의가 필요한가요?',
-  '근로계약서에는 어떤 내용을 서면으로 적어야 하나요?',
-  '통상시급 12,000원인 근로자가 4시간 연장근로를 하면 얼마를 줘야 하나요?',
-];
 const isLaw = (chunk: Chunk) => (chunk.source_type ?? '법령') === '법령';
 const versionLabel = (chunk: Chunk) => isLaw(chunk)
   ? `법령 버전 시행일 ${dateLabel(chunk.version_effective_date)}`
@@ -54,6 +51,7 @@ function Modal({ open, onClose, labelledBy, className, children }: {
 
 export default function App() {
   const workerRef = useRef<Worker | null>(null);
+  const questionInput = useRef<HTMLTextAreaElement>(null);
   const [generation, setGeneration] = useState(0);
   const [info, setInfo] = useState<CorpusInfo | null>(null);
   const [query, setQuery] = useState('');
@@ -72,6 +70,8 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [sidebarMode, setSidebarMode] = useState<'questions' | 'sources'>('questions');
+  const [questionDomain, setQuestionDomain] = useState<QuestionDomain | 'all'>('all');
   const [helpOpen, setHelpOpen] = useState(false);
   const [fontSize, setFontSize] = useState(() => {
     try { const n = Number(localStorage.getItem('labor-rag-font-size')); return [12, 13, 14].includes(n) ? n : 13; }
@@ -92,6 +92,7 @@ export default function App() {
         case 'progress': setProgress(data.value); break;
         case 'result':
           setResult(data.value); setBusy(false); setProgress(null); setStage('검색 완료');
+          setSidebarMode('sources');
           setUse({ contextIds: [], citedIds: [] });
           setRunId((n) => n + 1);
           window.questionVector = data.value.vector;
@@ -127,6 +128,14 @@ export default function App() {
       setCopyStatus('검색 결과를 복사했습니다.');
     } catch { setCopyStatus('클립보드 접근이 제한됐습니다. JSON 다운로드를 이용하세요.'); }
   };
+  const browseQuestions = (domain: QuestionDomain | 'all' = 'all') => {
+    setQuestionDomain(domain); setSidebarMode('questions'); setSourcesOpen(true);
+  };
+  const selectQuestion = (question: string) => {
+    if (busy) return;
+    setQuery(question); setSourcesOpen(false);
+    requestAnimationFrame(() => questionInput.current?.focus());
+  };
 
   const rows = result?.results ?? [];
   const openedIndex = opened ? rows.findIndex((r) => r.chunk.id === opened.id) : -1;
@@ -136,11 +145,14 @@ export default function App() {
 
   return <div className="app-shell" style={{ '--reading-size': `${fontSize}px` } as CSSProperties}>
     <nav className="icon-rail" aria-label="주 메뉴">
-      <a href="#main" className="rail-logo" aria-label="노무 길잡이">노</a>
-      <button className={`rail-button ${sourcesOpen ? 'active' : ''}`} type="button" aria-label="근거 목록 열기" aria-expanded={sourcesOpen}
-        onClick={() => setSourcesOpen(!sourcesOpen)} title="근거 목록">§</button>
-      <button className="rail-button" type="button" aria-label="이용 안내 열기" onClick={() => setHelpOpen(true)} title="이용 안내">?</button>
-      <button className="rail-button rail-bottom" type="button" aria-label="API 설정 열기" onClick={() => setSettingsOpen(true)} title="연결 설정">⚙</button>
+      <a href="#main" className="rail-logo" aria-label="노무 길잡이"><img src={counselorLogo} alt="공인노무사 로고" /></a>
+      <span className="rail-caption">질문</span>
+      {QUESTION_GROUPS.map((g) => <button key={g.id} className={`rail-button domain-menu ${sidebarMode === 'questions' && questionDomain === g.id ? 'active' : ''}`}
+        type="button" aria-label={`${g.name} 추천 질문 열기`} aria-pressed={sidebarMode === 'questions' && questionDomain === g.id}
+        onClick={() => browseQuestions(g.id)} title={g.description}>
+        <DomainIcon domain={g.id} /><span>{g.name}</span>
+      </button>)}
+      <span className="rail-year">2026</span>
     </nav>
     <header className="topbar">
       <a href="#main" className="brand"><span className="brand-mark">노</span><span>노무 길잡이<small>근거로 답하는 인사·노무 안내</small></span></a>
@@ -164,11 +176,14 @@ export default function App() {
     <main id="main" className="layout">
       <section className="workspace" aria-labelledby="ask-heading">
         <div className="conversation-heading"><div><span className="tiny-label">LABOR GUIDE</span><h1 id="ask-heading">근거와 함께 답하는 노무 상담</h1></div>
-          <button type="button" className="ghost" onClick={() => setHelpOpen(true)}>이용 안내</button></div>
+          <div className="workspace-actions"><button type="button" className="ghost" disabled={!result} onClick={() => { setSidebarMode('sources'); setSourcesOpen(true); }}>근거 목록 {result?.results.length ?? 0}</button>
+            <button type="button" className="ghost" onClick={() => setHelpOpen(true)}>이용 안내</button></div></div>
         <div className="ask">
+          <div className="composer-tools"><button type="button" className="question-shortcut" onClick={() => browseQuestions()} aria-label="추천 질문 모음 열기">추천 질문 <span>{QUESTION_COUNT}</span><span aria-hidden="true">⌃</span></button>
+            <span>A 근로조건 · B 출산·육아 · C 기업지원</span></div>
           <form className="search-form" onSubmit={(event) => { event.preventDefault(); search(); }}>
             <label htmlFor="question" className="sr-only">인사·노무 질문</label>
-            <textarea id="question" placeholder="궁금한 노무 내용을 입력하세요. Enter로 전송" value={query}
+            <textarea ref={questionInput} id="question" placeholder="궁금한 노무 내용을 입력하세요. Enter로 전송" value={query}
               onChange={(e) => setQuery(e.target.value)} maxLength={3000} rows={2} disabled={busy}
               onKeyDown={(e) => {
                 // IME Enter confirms a Korean syllable, not a request to submit.
@@ -194,16 +209,11 @@ export default function App() {
           <button type="button" className="secondary" onClick={() => info ? search() : setGeneration((g) => g + 1)}>다시 시도</button></div>}
 
         {!result && <section className="empty-state" aria-label="이용 방법">
-          <div className="welcome-mark" aria-hidden="true">§</div>
+          <div className="welcome-mark" aria-hidden="true"><img src={counselorLogo} alt="" /></div>
           <h2>노무의 질문, 근거부터 찾다.</h2>
-          <p className="welcome-sub">공개 법령 {info?.count ?? '…'}개 조문을 검색해 답변과 출처를 함께 보여드립니다.</p>
-          <ol className="steps">
-            <li><strong>질문하기</strong><span>상황을 한두 문장으로 적어 주세요. 예시를 눌러도 됩니다.</span></li>
-            <li><strong>근거 확인</strong><span>찾은 조문이 왼쪽 목록에 나옵니다. 누르면 원문이 열립니다.</span></li>
-            <li><strong>답변 읽기</strong><span>답변 속 <span className="cite static">ID</span>를 누르면 그 근거로 바로 이동합니다.</span></li>
-          </ol>
-          <div className="examples" aria-label="질문 예시">{examples.map((example) => <button type="button" key={example}
-            disabled={busy} onClick={() => setQuery(example)}>{example}</button>)}</div>
+          <p className="welcome-sub">공개 법령과 2026년 정부 제도안내 {info?.count ?? '…'}개 자료를 검색해 답변과 출처를 함께 보여드립니다.</p>
+          <p className="starter-tip">질문 선택 → 상황에 맞게 수정 → Enter로 질문 · 답변 속 ID를 누르면 원문이 열립니다.</p>
+          <QuestionStarters onSelect={selectQuestion} onBrowse={browseQuestions} disabled={busy} />
           <p className="note">첫 검색 때 검색 모델(약 314MB)을 한 번 내려받습니다. 검색은 브라우저 안에서 하고, 답변 단계에서만 질문과 근거를 연결한 API 서버로 보냅니다.</p>
         </section>}
 
@@ -218,10 +228,10 @@ export default function App() {
         </div>
       </section>
 
-      <aside className={`sidebar ${sourcesOpen ? 'mobile-open' : ''}`} aria-label={result ? '찾은 근거 후보' : '이용 안내'}>
-        <div className="sidebar-title"><h2>근거 자료</h2><button type="button" className="sidebar-close ghost" onClick={() => setSourcesOpen(false)}>닫기</button><span className="count">{rows.length || info?.count || '…'}</span></div>
+      <aside className={`sidebar ${sourcesOpen ? 'mobile-open' : ''}`} aria-label={sidebarMode === 'questions' ? '추천 질문' : '찾은 근거 후보'}>
+        <div className="sidebar-title"><h2>{sidebarMode === 'questions' ? '추천 질문' : '근거 자료'}</h2><button type="button" className="sidebar-close ghost" onClick={() => setSourcesOpen(false)}>닫기</button><span className="count">{sidebarMode === 'questions' ? QUESTION_COUNT : rows.length || info?.count || '…'}</span></div>
         <div className="sidebar-scroll">
-        {result ? <section className="results" aria-labelledby="results-heading">
+        {sidebarMode === 'questions' ? <QuestionLibrary selected={questionDomain} onSelectGroup={setQuestionDomain} onSelect={selectQuestion} disabled={busy} /> : result ? <section className="results" aria-labelledby="results-heading">
           <div className="side-head"><h2 id="results-heading">찾은 근거 후보 <span>{rows.length}</span></h2>
             <span className="note">{(result.durationMs / 1000).toFixed(1)}초</span></div>
           <p className="legend"><span className="tag cited">답변 인용</span><span className="tag used">답변에 사용</span> 누르면 원문이 열립니다.</p>
@@ -252,15 +262,15 @@ export default function App() {
         </section> : <section className="guide">
           <h2>다룰 수 있는 질문</h2>
           <ul><li>근로계약·기간제</li><li>임금·근로시간·연장근로</li><li>연차휴가·취업규칙</li><li>해고 예고·퇴직금</li><li>여성 보호·출산·배우자 휴가</li><li>육아휴직·가족돌봄·성희롱 방지</li></ul>
-          <p className="note">근로기준법과 남녀고용평등법·하위법령, 기간제법, 최저임금법, 퇴직급여법 조문과 고용노동부 상담 1건을 검색합니다.</p>
+          <p className="note">근로기준법과 남녀고용평등법·하위법령, 기간제법, 최저임금법, 퇴직급여법 조문, 고용노동부 상담 1건, 2026년 고용장려금 안내책자 8쪽을 검색합니다.</p>
           <h2>아직 없는 자료</h2>
-          <p className="note">기업 지원사업 공고·신청 조건, 고용보험 급여의 구체적인 지원금액, 일부 별표의 질환·직종 목록은 아직 없습니다. 자료가 없는 부분은 답변을 보류해야 합니다.</p>
+          <p className="note">2026년 기업지원 안내를 추가했지만 실시간 접수·잔여예산·최신 공고, 고용보험 개인 급여액·일부 별표는 확인하지 않습니다. 자료가 없는 부분은 답변을 보류해야 합니다.</p>
         </section>}
         <p className="legal">답변 모델은 틀릴 수 있습니다. 출처 원문을 직접 확인하세요. 대부분의 조문은 사람이 검토하기 전의 원문 추출본이며, 개별 사건의 법률·노무 판단을 대체하지 않습니다.</p>
         </div>
       </aside>
     </main>
-    {sourcesOpen && <button type="button" className="sidebar-backdrop" aria-label="근거 목록 닫기" onClick={() => setSourcesOpen(false)} />}
+    {sourcesOpen && <button type="button" className="sidebar-backdrop" aria-label="사이드 메뉴 닫기" onClick={() => setSourcesOpen(false)} />}
 
     <Modal open={!!opened} onClose={() => setOpened(null)} labelledBy="source-dialog-title" className="source-dialog">
       {opened && <><div className="dialog-header"><p className="eyebrow">근거 원문 · {opened.id}{openedIndex >= 0 ? ` · ${openedIndex + 1}/${rows.length}` : ''}</p>
@@ -272,6 +282,7 @@ export default function App() {
           <button type="button" className="secondary" onClick={() => setOpened(null)}>닫기</button></div></div>
         <h2 id="source-dialog-title">{opened.section}</h2>
         <p className="note">{versionLabel(opened)}{isLaw(opened) ? ' · 조문 자체의 최초 시행일과 다를 수 있음' : ''} · {statusLabel(opened.review_status)}</p>
+        {opened.retrieved_at && <p className="note">자료 수집: {opened.retrieved_at.slice(0, 10)}{opened.policy_year ? ` · ${opened.policy_year}년 안내 기준, 현재 접수·지급 가능 여부는 별도 확인` : ''}</p>}
         {opened.warnings?.map((warning) => <p className="weak-banner" key={warning}>{warning}</p>)}
         <pre className="full-source">{sourceBody(opened)}</pre><a href={opened.url} target="_blank" rel="noopener noreferrer">공식 원문 열기 ↗</a></>}
     </Modal>
@@ -287,8 +298,8 @@ export default function App() {
       <div className="dialog-header"><h2 id="help-heading">노무 길잡이 이용 안내</h2><button type="button" className="secondary" onClick={() => setHelpOpen(false)}>닫기</button></div>
       <div className="help-grid">
         <section><h3>질문하기</h3><p>아래 입력창에 상황을 적고 Enter로 보내세요. Shift+Enter로 줄을 바꿀 수 있습니다. 한글 입력 중 Enter는 글자 조합만 완료합니다.</p><p>첫 검색은 약 314MB 모델을 내려받습니다. 최신 Chrome·Edge와 WebGPU 지원 기기가 필요합니다.</p></section>
-        <section><h3>출처 확인하기</h3><p>왼쪽 목록이나 답변 속 ID를 누르면 조문 팝업이 열립니다. 모바일에서는 왼쪽 § 버튼으로 목록을 여세요.</p><p>검색은 브라우저에서, 답변 생성은 연결한 API 서버에서 이루어집니다.</p></section>
-        <section><h3>주의할 점</h3><p>답변과 자동 점수는 법률적 정확성을 보장하지 않습니다. 실제 직원의 개인정보는 입력하지 마세요.</p><p>출산·육아·가족돌봄 법령은 추가했지만 기업 지원사업·고용보험 급여액·일부 별표는 아직 없습니다.</p></section>
+        <section><h3>질문과 출처 찾기</h3><p>왼쪽 분야 메뉴나 입력창 위 추천 질문 버튼에서 A·B·C 질문을 골라 보세요. 답변 후에도 다시 고를 수 있습니다. 근거는 위쪽 「근거 목록」이나 답변 속 ID로 엽니다.</p><p>검색은 브라우저에서, 답변 생성은 연결한 API 서버에서 이루어집니다.</p></section>
+        <section><h3>주의할 점</h3><p>답변과 자동 점수는 법률적 정확성을 보장하지 않습니다. 실제 직원의 개인정보는 입력하지 마세요.</p><p>기업지원은 2026년 공식 안내책자 기준입니다. 신청 전에 최신 공고·예산·개별 자격을 재확인하세요. 고용보험 개인 급여액과 일부 별표는 아직 없습니다.</p></section>
       </div>
     </Modal>
   </div>;

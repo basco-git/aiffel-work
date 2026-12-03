@@ -66,15 +66,15 @@ test('compact workspace: reading size persists, settings stay in modal, mobile d
   await page.reload();
   await expect(font).toHaveValue('12');
   await expect(page.locator('.search-form textarea')).toHaveCSS('font-size', '12px');
-  await page.getByRole('button', { name: '이용 안내 열기' }).click();
+  await page.getByRole('button', { name: '이용 안내', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('노무 길잡이 이용 안내');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.sidebar')).not.toBeVisible();
-  await page.getByRole('button', { name: '근거 목록 열기' }).click();
+  await page.getByRole('button', { name: '추천 질문 모음 열기' }).click();
   await expect(page.locator('.sidebar')).toBeVisible();
-  await page.getByRole('button', { name: '근거 목록 닫기' }).click({ position: { x: 320, y: 200 } });
+  await page.getByRole('button', { name: '사이드 메뉴 닫기' }).click({ position: { x: 320, y: 200 } });
   await expect(page.locator('.sidebar')).not.toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const box = await page.getByRole('button', { name: '질문하기' }).boundingBox();
