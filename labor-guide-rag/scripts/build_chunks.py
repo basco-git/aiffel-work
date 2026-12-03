@@ -183,6 +183,44 @@ def counsel_chunk():
     }
 
 
+def policy_chunks():
+    """Only explicitly selected, visually compared official booklet pages.
+
+    Keep the page text verbatim and the source PDF hash locked. These are dated
+    programme summaries, never current eligibility decisions or law articles.
+    """
+    source = kst_label("moel-subsidies-2026")
+    review = json.loads((ROOT / "data/c-source-reviews.json").read_text(encoding="utf-8"))
+    if source["sha256"] != review["sha256"]:
+        raise ValueError("C booklet changed: visually recheck selected pages before building")
+    chunks = []
+    for selection in review["pages"]:
+        number = selection["pdf_page"]
+        original = source["pages"][number - 1]["text"]
+        title = selection["topics"]
+        warnings = [
+            "시점·범위 주의: 2026년 고용장려금 안내책자 발췌다. 수집일 현재의 최신 변경, 접수 마감·잔여예산·개별 자격은 실시간 확인하지 않았다. 신청 전 고용24 또는 관할 고용센터에서 재확인한다.",
+            "지원액은 확정 지급액이 아니라 원문에 적힌 상한·요건·지원기간에 따른다. 근로자 급여와 사업주 지원금을 구분하고, 다른 지원금과의 중복 가능성을 추측하지 않는다.",
+        ]
+        if number == 9:
+            warnings.append("원문 표기 주의: 정규직 전환 표의 금액·한도 행에도 '지원기간'이라고 표기되어 있다. 행 내용과 원본 PDF를 대조해야 하며 표제만으로 기간을 추정하지 않는다.")
+        section = f"2026년 고용장려금 · {title} · PDF {number}쪽"
+        chunks.append({
+            "id": f"MOEL-SUBSIDY-2026-P{number:03}",
+            "text": section + "\n" + "\n".join(warnings) + "\n" + original,
+            "url": source["url"] + f"#page={number}", "section": section,
+            "source_id": source["id"], "source_type": "공식 제도안내", "institution": source["institution"],
+            "article": "", "source_title": source["title"],
+            "version_effective_date": "2026년 안내책자 (법령 시행일 아님)",
+            "retrieved_at": source["retrieved_at"], "source_sha256": source["sha256"],
+            "original_text": original, "warnings": warnings, "review_status": "verbatim_extract_unreviewed",
+            "related_ids": [], "limitations": source["limitations"], "policy_year": 2026,
+            "domain": "C", "pdf_page": number, "applicant": "제도별 사업주·근로자 구분은 본문 참조",
+            "application_deadline": None, "live_availability_checked": False,
+        })
+    return chunks
+
+
 def build():
     grouped = {(src, a) for _, (src, arts) in GROUPS.items() for a in arts}
     appended = {(src, art) for _, (src, art, _, _) in APPENDIX_UNITS.items()}
@@ -202,6 +240,7 @@ def build():
     for cid, spec in APPENDIX_UNITS.items():
         chunks.append(appendix_chunk(cid, *spec))
     chunks.append(counsel_chunk())
+    chunks.extend(policy_chunks())
     # Family-care article is too long for one passage. Keep its exact original
     # in provenance, but embed two contiguous paragraph fragments (no paraphrase).
     split_chunks = []

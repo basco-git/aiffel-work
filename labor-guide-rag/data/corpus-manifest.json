@@ -1,5 +1,5 @@
 {
-  "chunk_count": 180,
+  "chunk_count": 188,
   "seed_ids": [
     "FIXED-TERM-004",
     "LSA-011",
@@ -28,11 +28,12 @@
     "lsa-rule": 9,
     "minimum-wage": 8,
     "moel-fiscal-leave": 1,
+    "moel-subsidies-2026": 8,
     "retirement": 7
   },
   "status_counts": {
     "source_checked_pending_domain_review": 15,
-    "verbatim_extract_unreviewed": 165
+    "verbatim_extract_unreviewed": 173
   },
   "skipped": [],
   "unresolved_related": [],

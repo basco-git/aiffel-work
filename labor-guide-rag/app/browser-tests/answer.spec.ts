@@ -64,6 +64,15 @@ test('answer flow with mock API: stream, citations, judge, feedback, errors, sto
   await expect(page.locator('.judge-score strong')).toHaveText('85');
   await expect(page.locator('[data-role="search-error"]')).toHaveCount(0);
 
+  // Recommended questions remain reachable after a response; browsing does not regenerate it.
+  await page.getByRole('button', { name: '추천 질문 모음 열기' }).click();
+  await expect(page.locator('.question-library .question-category li')).toHaveCount(24);
+  await page.getByRole('button', { name: '기업지원 추천 질문 열기' }).click();
+  await expect(page.locator('.question-library .question-category[data-domain="C"] li')).toHaveCount(8);
+  await expect(page.locator('.answer-body')).toContainText('25일이 한도');
+  expect(answerBodies).toHaveLength(1);
+  await page.getByRole('button', { name: /^근거 목록 / }).click();
+
   // request contract: header + ID | section | URL in prompt, judge options
   const sent = answerBodies[0];
   expect(sent.auth).toBe(`Bearer ${DUMMY_KEY}`);

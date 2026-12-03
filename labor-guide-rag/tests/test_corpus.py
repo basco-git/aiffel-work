@@ -165,11 +165,27 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(len(appendix["pages"]), 1)
         chunks = load("app/public/chunks.json")
         self.assertFalse([c["id"] for c in chunks if c["source_id"] == "moel-guide-2026"])
-        counsel = [c for c in chunks if c["source_type"] != "법령"]
+        counsel = [c for c in chunks if c["source_type"] == "공식 인터넷상담"]
         self.assertEqual([c["id"] for c in counsel], ["MOEL-FISCAL-LEAVE-001"])
         self.assertEqual(counsel[0]["source_type"], "공식 인터넷상담")
         self.assertIn("법적 효력을 부여하는 결정·판단이 아님", counsel[0]["text"])
         self.assertTrue(counsel[0]["warnings"])
+
+    def test_c_policies_preserve_selected_pages_and_year(self):
+        source = load("data/sources/moel-subsidies-2026.json")
+        review = load("data/c-source-reviews.json")
+        self.assertEqual(source["sha256"], review["sha256"])
+        policies = [c for c in load("app/public/chunks.json") if c.get("domain") == "C"]
+        self.assertEqual({c["pdf_page"] for c in policies}, {p["pdf_page"] for p in review["pages"]})
+        self.assertTrue(set(review["excluded_pages"]).isdisjoint(c["pdf_page"] for c in policies))
+        for c in policies:
+            self.assertEqual(c["source_type"], "공식 제도안내")
+            self.assertEqual(c["policy_year"], 2026)
+            self.assertIsNone(c["application_deadline"])
+            self.assertFalse(c["live_availability_checked"])
+            self.assertEqual(c["original_text"], source["pages"][c["pdf_page"] - 1]["text"])
+            self.assertIn(c["original_text"], c["text"])
+            self.assertIn("최신 변경", c["warnings"][0])
 
 
 if __name__ == "__main__":
