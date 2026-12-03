@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import type { Chunk, CorpusInfo, SearchResult } from './types';
 import ConnectionPanel, { connectionLabel, loadConnection, type Connection, type ConnectionCheck } from './ConnectionPanel';
 import AnswerPanel, { type AnswerUse } from './AnswerPanel';
@@ -71,6 +71,12 @@ export default function App() {
   const [feedbackVersion, setFeedbackVersion] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [fontSize, setFontSize] = useState(() => {
+    try { const n = Number(localStorage.getItem('labor-rag-font-size')); return [12, 13, 14].includes(n) ? n : 13; }
+    catch { return 13; }
+  });
   const [use, setUse] = useState<AnswerUse>({ contextIds: [], citedIds: [] });
 
   useEffect(() => {
@@ -128,10 +134,23 @@ export default function App() {
   const feedbackCount = feedbackStore.list().length;
   const connState = check.state === 'ok' ? (check.modelFound ? 'ok' : 'warn') : check.state === 'error' ? 'bad' : 'idle';
 
-  return <>
+  return <div className="app-shell" style={{ '--reading-size': `${fontSize}px` } as CSSProperties}>
+    <nav className="icon-rail" aria-label="주 메뉴">
+      <a href="#main" className="rail-logo" aria-label="노무 길잡이">노</a>
+      <button className={`rail-button ${sourcesOpen ? 'active' : ''}`} type="button" aria-label="근거 목록 열기" aria-expanded={sourcesOpen}
+        onClick={() => setSourcesOpen(!sourcesOpen)} title="근거 목록">§</button>
+      <button className="rail-button" type="button" aria-label="이용 안내 열기" onClick={() => setHelpOpen(true)} title="이용 안내">?</button>
+      <button className="rail-button rail-bottom" type="button" aria-label="API 설정 열기" onClick={() => setSettingsOpen(true)} title="연결 설정">⚙</button>
+    </nav>
     <header className="topbar">
       <a href="#main" className="brand"><span className="brand-mark">노</span><span>노무 길잡이<small>근거로 답하는 인사·노무 안내</small></span></a>
       <nav className="top-actions" aria-label="설정">
+        <label className="font-control">글자
+          <select aria-label="글자 크기" value={fontSize} onChange={(e) => {
+            const n = Number(e.target.value); setFontSize(n);
+            try { localStorage.setItem('labor-rag-font-size', String(n)); } catch { /* optional preference */ }
+          }}><option value={12}>작게</option><option value={13}>기본</option><option value={14}>크게</option></select>
+        </label>
         <button type="button" className="conn-chip" onClick={() => setSettingsOpen(true)}
           title="답변을 만드는 API 서버를 고르거나 바꿉니다">
           <span className={`dot ${connState}`} aria-hidden="true" />
@@ -144,12 +163,12 @@ export default function App() {
 
     <main id="main" className="layout">
       <section className="workspace" aria-labelledby="ask-heading">
+        <div className="conversation-heading"><div><span className="tiny-label">LABOR GUIDE</span><h1 id="ask-heading">근거와 함께 답하는 노무 상담</h1></div>
+          <button type="button" className="ghost" onClick={() => setHelpOpen(true)}>이용 안내</button></div>
         <div className="ask">
-          <h1 id="ask-heading" className={result ? 'sr-only' : ''}>노무 질문, 근거부터 확인하세요</h1>
-          {!result && <p className="ask-sub">근로기준법 등 공개 법령 {info?.count ?? 118}개 조문에서 근거를 찾고, 그 근거만으로 답합니다.</p>}
           <form className="search-form" onSubmit={(event) => { event.preventDefault(); search(); }}>
             <label htmlFor="question" className="sr-only">인사·노무 질문</label>
-            <textarea id="question" placeholder="예: 근로계약서에 꼭 적어야 할 내용은 무엇인가요?" value={query}
+            <textarea id="question" placeholder="궁금한 노무 내용을 입력하세요. Ctrl+Enter로 전송" value={query}
               onChange={(e) => setQuery(e.target.value)} maxLength={3000} rows={2} disabled={busy}
               onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); search(); } }} />
             <div className="form-actions">
@@ -165,11 +184,15 @@ export default function App() {
           </div>
         </div>
 
+        <div className="conversation-scroll" aria-label="질문과 답변">
         {error && <div className="error-banner" role="alert" data-role="search-error"><strong>검색을 완료하지 못했습니다.</strong><p>{error}</p>
           <p>검색 모델은 WebGPU가 필요합니다(최신 Chrome·Edge, 지원 GPU). 이전 검색 결과는 유지됩니다.</p>
           <button type="button" className="secondary" onClick={() => info ? search() : setGeneration((g) => g + 1)}>다시 시도</button></div>}
 
         {!result && <section className="empty-state" aria-label="이용 방법">
+          <div className="welcome-mark" aria-hidden="true">§</div>
+          <h2>노무의 질문, 근거부터 찾다.</h2>
+          <p className="welcome-sub">공개 법령 {info?.count ?? 118}개 조문을 검색해 답변과 출처를 함께 보여드립니다.</p>
           <ol className="steps">
             <li><strong>질문하기</strong><span>상황을 한두 문장으로 적어 주세요. 예시를 눌러도 됩니다.</span></li>
             <li><strong>근거 확인</strong><span>찾은 조문이 왼쪽 목록에 나옵니다. 누르면 원문이 열립니다.</span></li>
@@ -181,16 +204,19 @@ export default function App() {
         </section>}
 
         {result && <>
-          <p className="last-query"><span>질문</span>{result.query}</p>
+          <div className="question-message"><span className="message-avatar" aria-hidden="true">나</span><div><span className="message-label">내 질문</span><p className="last-query">{result.query}</p></div></div>
           {result.weakEvidence && <div className="weak-banner" role="note"><strong>근거가 약할 수 있습니다.</strong>
             <p>질문과 가까운 조문을 찾지 못했습니다. 자료 밖의 내용일 수 있으니 답변을 그대로 믿지 마세요.</p></div>}
           <AnswerPanel result={result} runId={runId} connection={connection} corpusDigest={info?.corpusDigest ?? ''}
             store={feedbackStore} onSaved={() => setFeedbackVersion((v) => v + 1)} onOpenChunk={setOpened}
             onOpenSettings={() => setSettingsOpen(true)} onUse={setUse} />
         </>}
+        </div>
       </section>
 
-      <aside className="sidebar" aria-label={result ? '찾은 근거 후보' : '이용 안내'}>
+      <aside className={`sidebar ${sourcesOpen ? 'mobile-open' : ''}`} aria-label={result ? '찾은 근거 후보' : '이용 안내'}>
+        <div className="sidebar-title"><h2>근거 자료</h2><button type="button" className="sidebar-close ghost" onClick={() => setSourcesOpen(false)}>닫기</button><span className="count">{rows.length || info?.count || 118}</span></div>
+        <div className="sidebar-scroll">
         {result ? <section className="results" aria-labelledby="results-heading">
           <div className="side-head"><h2 id="results-heading">찾은 근거 후보 <span>{rows.length}</span></h2>
             <span className="note">{(result.durationMs / 1000).toFixed(1)}초</span></div>
@@ -227,9 +253,10 @@ export default function App() {
           <p className="note">출산·육아·일가정 양립(여성 보호), 고용지원정책(기업 지원 제도). 이런 질문에는 "자료에서 찾을 수 없음"이 맞는 답입니다.</p>
         </section>}
         <p className="legal">답변 모델은 틀릴 수 있습니다. 출처 원문을 직접 확인하세요. 대부분의 조문은 사람이 검토하기 전의 원문 추출본이며, 개별 사건의 법률·노무 판단을 대체하지 않습니다.</p>
+        </div>
       </aside>
     </main>
-    <footer className="page-footer">노무 길잡이 · 공개 자료 기반 정보 안내 도구 · 개별 사건의 전문적인 법률·노무 판단을 대체하지 않습니다.</footer>
+    {sourcesOpen && <button type="button" className="sidebar-backdrop" aria-label="근거 목록 닫기" onClick={() => setSourcesOpen(false)} />}
 
     <Modal open={!!opened} onClose={() => setOpened(null)} labelledBy="source-dialog-title" className="source-dialog">
       {opened && <><div className="dialog-header"><p className="eyebrow">근거 원문 · {opened.id}{openedIndex >= 0 ? ` · ${openedIndex + 1}/${rows.length}` : ''}</p>
@@ -252,5 +279,13 @@ export default function App() {
     <Modal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} labelledBy="feedback-heading" className="feedback-dialog">
       <FeedbackPanel store={feedbackStore} version={feedbackVersion} onChange={() => setFeedbackVersion((v) => v + 1)} onClose={() => setFeedbackOpen(false)} />
     </Modal>
-  </>;
+    <Modal open={helpOpen} onClose={() => setHelpOpen(false)} labelledBy="help-heading" className="help-dialog">
+      <div className="dialog-header"><h2 id="help-heading">노무 길잡이 이용 안내</h2><button type="button" className="secondary" onClick={() => setHelpOpen(false)}>닫기</button></div>
+      <div className="help-grid">
+        <section><h3>질문하기</h3><p>아래 입력창에 상황을 적어 주세요. 질문 예시를 눌러 시작해도 됩니다.</p><p>첫 검색은 약 314MB 모델을 내려받습니다. 최신 Chrome·Edge와 WebGPU 지원 기기가 필요합니다.</p></section>
+        <section><h3>출처 확인하기</h3><p>왼쪽 목록이나 답변 속 ID를 누르면 조문 팝업이 열립니다. 모바일에서는 왼쪽 § 버튼으로 목록을 여세요.</p><p>검색은 브라우저에서, 답변 생성은 연결한 API 서버에서 이루어집니다.</p></section>
+        <section><h3>주의할 점</h3><p>답변과 자동 점수는 법률적 정확성을 보장하지 않습니다. 실제 직원의 개인정보는 입력하지 마세요.</p><p>여성 보호·출산·육아, 기업 지원 제도 자료는 별도로 수집하지 않았습니다.</p></section>
+      </div>
+    </Modal>
+  </div>;
 }

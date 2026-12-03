@@ -9,7 +9,7 @@ export type ConnectionCheck =
 
 const SAVED = 'labor-rag-connection-v1';
 // Facilitator-run Colab tunnel; changes whenever Colab/ngrok restarts (set in the UI if so).
-export const DEFAULT_BASE_URL = 'https://battery-refusal-riches.ngrok-free.dev/v1';
+export const DEFAULT_BASE_URL = 'https://gaming-finlike-directive.ngrok-free.dev/v1';
 export const DEFAULT_MODEL = 'cyankiwi/Qwen3.5-4B-AWQ-4bit';
 export const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/openai';
 export const GEMINI_MODEL = 'gemini-3.5-flash-lite';
@@ -48,6 +48,7 @@ export function connectionLabel(c: Connection): string {
   const p = presetOf(c);
   if (p === 'facilitator') return 'Qwen 4B (퍼실리테이터)';
   if (p === 'gemini') return c.key ? `Gemini · ${c.model}` : 'Gemini (키 필요)';
+  if (c.baseUrl.includes('battery-refusal-riches.ngrok-free.dev')) return '개인 Colab · Qwen 4B';
   return c.baseUrl.trim() ? (c.model.trim() || '모델명 없음') : '미설정';
 }
 
