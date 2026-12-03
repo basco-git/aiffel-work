@@ -1,0 +1,16 @@
+[
+  {
+    "id": "lsa-decree-appendix-1",
+    "title": "[별표 1] 상시 4명 이하의 근로자를 사용하는 사업 또는 사업장에 적용하는 법 규정(제7조 관련)",
+    "sha256": "02b9522854d9eb74c6bc3288ef97e210ab417174cc7ae28e2eb981efb5bbeb44",
+    "viewer_url": "https://www.law.go.kr/LSW/lsBylContentsInfoR.do?bylSeq=17137717&chrClsCd=010202",
+    "status": "extracted_pending_table_review"
+  },
+  {
+    "id": "lsa-decree-appendix-2",
+    "title": "[별표 2] 단시간근로자의 근로조건 결정기준 등에 관한 사항(제9조제1항 관련)",
+    "sha256": "67b16dab2b8fdc26ad253c1bc03a2fb8a141c59b05633f93e29503843eba0fee",
+    "viewer_url": "https://www.law.go.kr/LSW/lsBylContentsInfoR.do?bylSeq=17137719&chrClsCd=010202",
+    "status": "extracted_pending_table_review"
+  }
+]

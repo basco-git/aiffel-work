@@ -1,0 +1,9 @@
+{
+  "reviewed_at": "2026-12-03",
+  "scope": "초기 15개 조문의 수집 원문 대조. 전문가 법률 검토·앱 평가 아님.",
+  "sha256": {
+    "lsa": "f3a1d1b348a0ef289092206789c2289af988276fdbda644bebdd1b17be83cca1",
+    "lsa-decree": "ab4fb03ae1091949cad58e9968881c9a3c7ff0c0fe4f9a6c59e60af1120e5962",
+    "fixed-term": "468d83289e4a3ad4490e8f3996d4489411a59aa013a153caadef16ebc6618f4b"
+  }
+}
