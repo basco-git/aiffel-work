@@ -7,6 +7,13 @@ const examples = [
   '상여금을 줄이는 취업규칙 변경은 근로자 동의가 필요한가요?',
   '근로계약서에는 어떤 내용을 서면으로 적어야 하나요?',
 ];
+const isLaw = (chunk: Chunk) => (chunk.source_type ?? '법령') === '법령';
+const versionLabel = (chunk: Chunk) => isLaw(chunk)
+  ? `법령 버전 시행일 ${dateLabel(chunk.version_effective_date)}`
+  : `${chunk.source_type} · ${chunk.version_effective_date}`;
+const statusLabel = (status: string) => status === 'source_checked_pending_domain_review'
+  ? '원문 대조 완료 · 전문가 검토 전'
+  : status === 'verbatim_extract_unreviewed' ? '원문 기계 추출 · 사람 검토 전' : status;
 const dateLabel = (value: string) => /^\d{8}$/.test(value)
   ? `${value.slice(0, 4)}.${value.slice(4, 6)}.${value.slice(6, 8)}` : value;
 
@@ -95,7 +102,7 @@ export default function App() {
         <div className="scope-card"><h2>현재 확인할 수 있는 것</h2>
           <p>질문의 의미와 같은 표기를 함께 찾아, 관련 조문과 출처를 공개합니다.</p>
           <ul><li>근로계약·기간제</li><li>임금·근로시간</li><li>연차휴가·취업규칙</li></ul>
-          <span className="note">초기 {info?.count ?? 15}개 청크로 동작 점검 중입니다.<br />A 전체 코퍼스는 확장·검토 중입니다.</span>
+          <span className="note">현재 {info?.count ?? '…'}개 청크(근로기준법·시행령·시행규칙·기간제법·최저임금법·퇴직급여법 조문과 공식 상담 1건)를 검색합니다.<br />대부분 사람이 읽고 검토하기 전의 원문 추출본입니다. 출산·육아·지원정책 자료는 아직 없습니다.</span>
         </div>
         <div className="roadmap"><span className="current">01 근거 검색</span><span>02 답변·출처·Judge</span><span>03 피드백·재순위 비교</span></div>
         <p className="legal">현재 화면은 답변 생성기가 아닙니다. 검색 점수는 법률적 정확성이나 적용 가능성을 보장하지 않습니다.</p>
@@ -147,7 +154,7 @@ export default function App() {
             <h3><button type="button" className="source-title" onClick={() => setOpened(row.chunk)}>{row.chunk.section}</button></h3>
             <p className="excerpt">{row.chunk.text.slice(0, 220)}{row.chunk.text.length > 220 ? '…' : ''}</p>
             {row.chunk.warnings?.length ? <p className="source-warning">유효기간 주의사항 포함 — 상세에서 확인</p> : null}
-            <div className="source-footer"><span>법령 버전 시행일 {dateLabel(row.chunk.version_effective_date)}</span>
+            <div className="source-footer"><span>{versionLabel(row.chunk)} · {statusLabel(row.chunk.review_status)}</span>
               <button type="button" className="text-button" onClick={() => setOpened(row.chunk)}>근거 상세</button>
               <a href={row.chunk.url} target="_blank" rel="noopener noreferrer">공식 원문 ↗</a></div>
           </li>)}</ol>
@@ -159,8 +166,8 @@ export default function App() {
     <dialog ref={modal} onClose={() => setOpened(null)} onCancel={() => setOpened(null)} aria-labelledby="source-dialog-title">
       {opened && <><div className="dialog-header"><p className="eyebrow">SOURCE DETAIL · {opened.id}</p>
         <button type="button" className="secondary" onClick={() => setOpened(null)}>닫기</button></div>
-        <h2 id="source-dialog-title">{opened.section}</h2><p className="note">법령 버전 시행일 {dateLabel(opened.version_effective_date)} · 조문 자체의 최초 시행일과 다를 수 있음</p>
-        <p className="note">원문 대조 상태: {opened.review_status} · 전문가 검토·답변 품질 보증 아님</p>
+        <h2 id="source-dialog-title">{opened.section}</h2><p className="note">{versionLabel(opened)}{isLaw(opened) ? ' · 조문 자체의 최초 시행일과 다를 수 있음' : ''}</p>
+        <p className="note">검토 상태: {statusLabel(opened.review_status)} · 전문가 검토·답변 품질 보증 아님</p>
         {opened.warnings?.map((warning) => <p className="weak-banner" key={warning}>{warning}</p>)}
         <pre className="full-source">{opened.text}</pre><a href={opened.url} target="_blank" rel="noopener noreferrer">공식 원문 열기 ↗</a></>}
     </dialog>

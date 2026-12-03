@@ -1,7 +1,11 @@
-"""Build 15 source-checked seed chunks and a broader A-domain review queue.
+"""Build the expanded A-domain corpus from collected official snapshots.
 
-No embeddings are generated here. Candidate chunks must not be mistaken for
-legally approved production data. Preserve article bodies and expiry notices.
+Rules: verbatim official text only (no paraphrase, no added legal content).
+Short provisions are grouped with same-source topical neighbours; nothing is
+merged across different laws. Expiry notes are kept and flagged. Chunks are
+machine-extracted and matched to the snapshots; only a human/expert review can
+move them beyond `verbatim_extract_unreviewed`.
+No embeddings are generated here (see app/embed-docs-browser-path.mjs).
 """
 
 import json
@@ -20,58 +24,171 @@ SELECTED = {
     "minimum-wage": "3 5 5-2 6 6-2 7 10 11".split(),
     "retirement": "3 4 8 9 10 11 15 20".split(),
 }
-RELATIONS = {
-    ("lsa", "11"): [("lsa-decree", "7"), ("lsa-decree", "7-2")],
-    ("lsa", "17"): [("lsa-decree", "8"), ("lsa-decree", "8-2"), ("fixed-term", "17")],
-    ("lsa", "18"): [("lsa-decree", "9"), ("fixed-term", "6")],
-    ("lsa", "26"): [("lsa-rule", "4")],
-    ("lsa", "48"): [("lsa-decree", "27"), ("lsa-decree", "27-2")],
-    ("lsa", "53"): [("lsa", "50"), ("lsa", "59"), ("lsa-rule", "9")],
-    ("lsa", "55"): [("lsa-decree", "30"), ("lsa", "18")],
-    ("lsa", "56"): [("lsa", "11"), ("lsa-decree", "6")],
-    ("lsa", "60"): [("lsa", "11"), ("lsa", "18"), ("lsa", "61"), ("lsa", "62")],
-    ("lsa", "63"): [("lsa-decree", "34"), ("lsa-rule", "10")],
-    ("lsa", "94"): [("lsa", "93"), ("lsa-rule", "15")],
-    ("fixed-term", "4"): [("fixed-term", "3"), ("fixed-term-decree", "3")],
+# Topical groups of short provisions: same source only, replacing the singles.
+GROUPS = {
+    "LSA-003-005": ("lsa", ["3", "4", "5"]),
+    "LSA-020-021": ("lsa", ["20", "21"]),
+    "LSA-041-042": ("lsa", ["41", "42"]),
+    "LSA-047-049": ("lsa", ["47", "49"]),
+    "LSA-073-075": ("lsa", ["73", "75"]),
+    "LSA-DECREE-020-021": ("lsa-decree", ["20", "21"]),
+    "RETIREMENT-009-010": ("retirement", ["9", "10"]),
+}
+# Provisions bundled with their official appendix (kept as one legal unit).
+APPENDIX_UNITS = {
+    "LSA-DECREE-007-APPX1": ("lsa-decree", "7", "lsa-decree-appendix-1", 1),
+    "LSA-DECREE-009-APPX2": ("lsa-decree", "9", "lsa-decree-appendix-2", 2),
+}
+EXPIRED_NOTE = ("시점 주의: 원문 말미의 주석에 따라 법 제53조제3항에 관한 부분은 "
+                "2022년 12월 31일까지만 유효했다. 해당 부분을 현재 유효한 근거로 사용하지 않는다.")
+RELATIONS = {  # id -> related ids (resolved against the final corpus)
+    "LSA-011": ["LSA-DECREE-007-APPX1", "LSA-DECREE-007-2"],
+    "LSA-017": ["LSA-DECREE-008", "LSA-DECREE-008-2", "FIXED-TERM-017"],
+    "LSA-018": ["LSA-DECREE-009-APPX2", "FIXED-TERM-006"],
+    "LSA-026": ["LSA-RULE-004"],
+    "LSA-048": ["LSA-DECREE-027", "LSA-DECREE-027-2"],
+    "LSA-053": ["LSA-050", "LSA-059", "LSA-RULE-009", "LSA-DECREE-008-2"],
+    "LSA-055": ["LSA-DECREE-030", "LSA-018"],
+    "LSA-056": ["LSA-011", "LSA-DECREE-006"],
+    "LSA-060": ["LSA-011", "LSA-018", "LSA-061", "LSA-062", "LSA-DECREE-009-APPX2",
+                "LSA-DECREE-033", "MOEL-FISCAL-LEAVE-001"],
+    "LSA-063": ["LSA-DECREE-034", "LSA-RULE-010"],
+    "LSA-094": ["LSA-093", "LSA-RULE-015"],
+    "LSA-028": ["LSA-RULE-005"],
+    "FIXED-TERM-004": ["FIXED-TERM-003", "FIXED-TERM-DECREE-003"],
+    "MOEL-FISCAL-LEAVE-001": ["LSA-060", "LSA-061", "LSA-094", "RETIREMENT-009-010"],
 }
 
 
+def kst_label(source):
+    return json.loads((ROOT / f"data/sources/{source}.json").read_text(encoding="utf-8"))
+
+
 def chunk_id(source, article):
-    return source.upper() + "-" + article.split("-")[0].zfill(3) + (
-        "-" + article.split("-")[1] if "-" in article else "")
+    head = article.split("-")
+    return source.upper() + "-" + head[0].zfill(3) + ("-" + head[1] if len(head) > 1 else "")
 
 
-def make_chunk(source, article, source_checked=False):
-    data = json.loads((ROOT / f"data/sources/{source}.json").read_text(encoding="utf-8"))
-    if source_checked:
-        reviews = json.loads((ROOT / "data/seed-source-reviews.json").read_text(encoding="utf-8"))
-        if reviews["sha256"].get(source) != data["sha256"]:
-            raise ValueError(f"{source}: source changed since review; recheck before publishing seed")
-    item = next(a for a in data["articles"] if a["article"] == article)
-    if item["has_future_markup"]:
-        raise ValueError(f"Future provision requires review: {source}:{article}")
-    original = item["text"]
-    title_match = re.match(r"제\d+조(?:의\d+)?\(([^)]+)\)", original)
-    section = data["title"] + " " + (title_match[0] if title_match else original.split("\n")[0])
+def article_text(data, article):
+    return next(a for a in data["articles"] if a["article"] == article)
+
+
+def label(text):
+    return re.match(r"제\d+조(?:의\d+)?\([^)]*\)", text)[0]
+
+
+def make_chunk(cid, source, articles, status, extra_text="", extra_label=None):
+    data = kst_label(source)
+    items = [article_text(data, a) for a in articles]
+    for it in items:
+        if it["has_future_markup"]:
+            raise ValueError(f"Future provision requires review: {source}:{it['article']}")
+    originals = [it["text"] for it in items]
+    labels = [label(o) for o in originals] + ([extra_label] if extra_label else [])
     warnings = []
-    if source == "lsa" and article == "53":
+    joined = "\n".join(originals)
+    if source == "lsa" and "53" in articles:
         warnings.append("시점 주의: 아래 제53조제3항·제6항은 원문 말미에 2022년 12월 31일까지 유효하다고 명시되어 있으므로 현재 유효한 추가 연장근로 근거로 사용하지 않는다.")
-    if "까지 유효" in original and not warnings:
-        warnings.append("유효기간 제한이 포함된 원문이다. 현재 적용 여부를 부칙과 대조하기 전 단정하지 않는다.")
-    text = data["title"] + " 원문 발췌\n" + "\n".join(warnings + [original])
+    elif "법 제53조제3항에 관한 부분은 2022년 12월 31일까지 유효함" in joined:
+        warnings.append(EXPIRED_NOTE)
+    if source == "lsa" and "55" in articles:
+        warnings.append("참고: 제55조 원문 말미의 시행일 단계 규정은 2020·2021·2022년 날짜이며, 수집일(2026-12-03) 기준 이미 도래한 날짜이다.")
+    header = f"{data['title']} · {' · '.join(labels)} · 원문 발췌"
+    body = "\n\n".join(originals + ([extra_text] if extra_text else []))
+    if len(header) + len(body) < 125:
+        # Context from the text itself only: provisions/laws the original cites.
+        cited = []
+        for ref in re.findall(r"「[^」]+」|(?<!\S)(?:법 )?제\d+조(?:의\d+)?", joined):
+            ref = ref.strip()
+            if ref not in cited and not any(ref.replace("법 ", "") in l for l in labels):
+                cited.append(ref)
+        if cited:
+            header += " · 원문이 인용한 규정: " + ", ".join(cited)
+    text = header + "\n" + ("\n".join(warnings) + "\n" if warnings else "") + body
     return {
-        "id": chunk_id(source, article), "text": text,
-        "url": data["body_url"], "section": section,
+        "id": cid, "text": text, "url": data["body_url"], "section": f"{data['title']} {' · '.join(labels)}",
         "source_id": source, "source_type": "법령", "institution": "국가법령정보센터",
-        "article": article, "source_title": data["title"],
+        "article": ",".join(articles), "source_title": data["title"],
         "version_effective_date": data["version_effective_date"],
         "retrieved_at": data["retrieved_at"], "source_sha256": data["sha256"],
-        "original_text": original, "warnings": warnings,
-        "review_status": "source_checked_pending_domain_review" if source_checked else "pending_source_and_domain_review",
-        "related_ids": [chunk_id(s, a) for s, a in RELATIONS.get((source, article), [])],
+        "original_text": "\n".join(originals), "warnings": warnings, "review_status": status,
+        "related_ids": [],
         "limitations": ["법령 버전 시행일은 이 조문 자체의 최초 시행일과 다를 수 있음",
-                        "관련 ID는 확장 코퍼스에만 존재하거나 검토 대기일 수 있음"],
+                        "기계 추출한 원문 그대로이며 사람이 읽고 검토하기 전 단계일 수 있음"],
     }
+
+
+def appendix_chunk(cid, source, article, appendix_id, number):
+    data = kst_label(source)
+    appendix = kst_label(appendix_id)
+    page = appendix["pages"][0]["text"].strip()
+    warnings = []
+    if number == 2:
+        lines = page.split("\n")
+        hits = [i for i, l in enumerate(lines) if l.startswith("통상 근로자의 연차휴가일수")]
+        if len(hits) != 1:
+            raise ValueError("Appendix 2 formula line not found exactly once")
+        lines[hits[0]] = "통상 근로자의 연차휴가일수 × (단시간근로자의 소정근로시간 ÷ 통상 근로자의 소정근로시간) × 8시간"
+        page = "\n".join(lines)
+        warnings.append("표기 주의: PDF의 분수식은 텍스트 추출 시 순서가 섞여, 공식 PDF 화면과 대조해 ÷ 표기로 옮겼다. 계산에 쓰기 전 원문 PDF로 확인한다.")
+    chunk = make_chunk(cid, source, [article], "verbatim_extract_unreviewed",
+                       extra_text=page, extra_label=f"별표 {number}")
+    chunk["warnings"] += warnings
+    if warnings:
+        head, _, rest = chunk["text"].partition("\n")
+        chunk["text"] = head + "\n" + "\n".join(warnings) + "\n" + rest
+    chunk["appendix_id"] = appendix_id
+    chunk["appendix_sha256"] = appendix["sha256"]
+    chunk["appendix_pdf_url"] = appendix["download_url"]
+    chunk["section"] += "(별표 포함)"
+    return chunk
+
+
+def counsel_chunk():
+    c = kst_label("moel-fiscal-leave")
+    label_text = ("고용노동부 빠른인터넷상담 답변 · 입사일·회계연도 기준 연차 부여와 퇴직 정산 "
+                  "(행정해석을 참조한 안내이며 법적 효력을 부여하는 결정·판단이 아님, 게시일 미확인)")
+    return {
+        "id": "MOEL-FISCAL-LEAVE-001", "text": label_text + "\n" + c["answer"], "url": c["url"],
+        "section": "고용노동부 빠른인터넷상담 · 입사일·회계연도 기준 연차 부여와 퇴직 정산",
+        "source_id": "moel-fiscal-leave", "source_type": "공식 인터넷상담", "institution": c["institution"],
+        "article": "", "source_title": c["title"], "version_effective_date": "게시일 미확인",
+        "retrieved_at": c["retrieved_at"], "source_sha256": c["sha256"], "original_text": c["answer"],
+        "warnings": ["법령이 아닌 인터넷상담 답변이다. 별도의 법적 효력을 부여하는 결정이나 판단이 아니며, 인용된 과거 회시의 원문과 이후 변경 여부는 확인하지 않았다."],
+        "review_status": "verbatim_extract_unreviewed", "related_ids": [],
+        "limitations": ["게시일을 화면에서 확인하지 못함", "개별 사실관계에 따라 해석이 달라질 수 있음"],
+    }
+
+
+def build():
+    grouped = {(src, a) for _, (src, arts) in GROUPS.items() for a in arts}
+    appended = {(src, art) for _, (src, art, _, _) in APPENDIX_UNITS.items()}
+    chunks = []
+    for source, articles in SELECTED.items():
+        for article in articles:
+            if (source, article) in grouped or (source, article) in appended:
+                continue
+            status = ("source_checked_pending_domain_review" if article in SEED.get(source, [])
+                      else "verbatim_extract_unreviewed")
+            try:
+                chunks.append(make_chunk(chunk_id(source, article), source, [article], status))
+            except (ValueError, StopIteration) as exc:
+                chunks.append({"id": chunk_id(source, article), "skipped": str(exc)})
+    for cid, (source, articles) in GROUPS.items():
+        chunks.append(make_chunk(cid, source, articles, "verbatim_extract_unreviewed"))
+    for cid, spec in APPENDIX_UNITS.items():
+        chunks.append(appendix_chunk(cid, *spec))
+    chunks.append(counsel_chunk())
+    skipped = [c for c in chunks if "skipped" in c]
+    chunks = [c for c in chunks if "skipped" not in c]
+    ids = {c["id"] for c in chunks}
+    unresolved = []
+    for c in chunks:
+        wanted = RELATIONS.get(c["id"], [])
+        c["related_ids"] = [r for r in wanted if r in ids]
+        unresolved += [{"id": c["id"], "missing_related": r} for r in wanted if r not in ids]
+    chunks.sort(key=lambda c: (c["source_id"], c["id"]))
+    return chunks, skipped, unresolved
 
 
 def write(path, data):
@@ -80,29 +197,31 @@ def write(path, data):
 
 
 def main():
-    seed = [make_chunk(s, a, True) for s, articles in SEED.items() for a in articles]
-    if len(seed) != 15 or any(len(c["text"]) < 120 for c in seed):
-        raise ValueError("Seed corpus must contain 15 chunks, each >= 120 chars")
-    candidates, deferred = [], []
-    for source, articles in SELECTED.items():
-        for article in articles:
-            try:
-                chunk = make_chunk(source, article, article in SEED.get(source, []))
-                if len(chunk["original_text"]) < 120:
-                    deferred.append({"id": chunk["id"], "reason": "원문이 120자 미만: 동일 주제 맥락과의 결합을 검토해야 함"})
-                else:
-                    candidates.append(chunk)
-            except (ValueError, StopIteration) as exc:
-                deferred.append({"id": chunk_id(source, article), "reason": str(exc)})
-    write(ROOT / "app/public/chunks.json", seed)
-    write(ROOT / "data/chunks-candidate.json", candidates)
-    write(ROOT / "data/chunk-review-queue.json", {
-        "seed_count": len(seed), "candidate_count": len(candidates),
-        "deferred": deferred,
-        "notes": ["Seed is for pipeline validation, not complete A coverage.",
-                  "Candidates are NOT automatically published to app/public.",
-                  "Guide and appendices require layout/addenda review before chunking."]})
-    print(f"seed={len(seed)}, candidates={len(candidates)}, deferred={len(deferred)}")
+    reviews = json.loads((ROOT / "data/seed-source-reviews.json").read_text(encoding="utf-8"))
+    chunks, skipped, unresolved = build()
+    for src, digest in reviews["sha256"].items():
+        if kst_label(src)["sha256"] != digest:
+            raise ValueError(f"{src}: source changed since seed review; recheck before publishing")
+    short = [c["id"] for c in chunks if len(c["text"]) < 120]
+    if short or len({c["id"] for c in chunks}) != len(chunks):
+        raise ValueError(f"Chunks under 120 chars or duplicate IDs: {short}")
+    seeds = {chunk_id(s, a) for s, arts in SEED.items() for a in arts}
+    if not seeds <= {c["id"] for c in chunks}:
+        raise ValueError("Seed chunk missing from corpus")
+    write(ROOT / "app/public/chunks.json", chunks)
+    by_source = {}
+    for c in chunks:
+        by_source.setdefault(c["source_id"], []).append(c["id"])
+    write(ROOT / "data/corpus-manifest.json", {
+        "chunk_count": len(chunks), "seed_ids": sorted(seeds),
+        "by_source": {k: len(v) for k, v in by_source.items()},
+        "status_counts": {s: sum(c["review_status"] == s for c in chunks) for s in {c["review_status"] for c in chunks}},
+        "skipped": skipped, "unresolved_related": unresolved,
+        "groups": {k: v[1] for k, v in GROUPS.items()},
+        "notes": ["Machine-extracted verbatim text; only seed chunks were read by the author.",
+                  "Guide PDF (270 pages) is not chunked: extracted text has layout/control-character problems.",
+                  "Nothing here is expert-reviewed legal advice."]})
+    print(f"chunks={len(chunks)}, skipped={len(skipped)}, unresolved_related={len(unresolved)}, by_source={ {k: len(v) for k, v in by_source.items()} }")
 
 
 if __name__ == "__main__":

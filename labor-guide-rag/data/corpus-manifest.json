@@ -1,0 +1,72 @@
+{
+  "chunk_count": 118,
+  "seed_ids": [
+    "FIXED-TERM-004",
+    "LSA-011",
+    "LSA-017",
+    "LSA-018",
+    "LSA-043",
+    "LSA-048",
+    "LSA-050",
+    "LSA-053",
+    "LSA-055",
+    "LSA-056",
+    "LSA-060",
+    "LSA-061",
+    "LSA-093",
+    "LSA-094",
+    "LSA-DECREE-007-2"
+  ],
+  "by_source": {
+    "fixed-term": 9,
+    "fixed-term-decree": 3,
+    "lsa": 56,
+    "lsa-decree": 25,
+    "lsa-rule": 9,
+    "minimum-wage": 8,
+    "moel-fiscal-leave": 1,
+    "retirement": 7
+  },
+  "status_counts": {
+    "source_checked_pending_domain_review": 15,
+    "verbatim_extract_unreviewed": 103
+  },
+  "skipped": [],
+  "unresolved_related": [],
+  "groups": {
+    "LSA-003-005": [
+      "3",
+      "4",
+      "5"
+    ],
+    "LSA-020-021": [
+      "20",
+      "21"
+    ],
+    "LSA-041-042": [
+      "41",
+      "42"
+    ],
+    "LSA-047-049": [
+      "47",
+      "49"
+    ],
+    "LSA-073-075": [
+      "73",
+      "75"
+    ],
+    "LSA-DECREE-020-021": [
+      "20",
+      "21"
+    ],
+    "RETIREMENT-009-010": [
+      "9",
+      "10"
+    ]
+  },
+  "notes": [
+    "Machine-extracted verbatim text; only seed chunks were read by the author.",
+    "Guide PDF (270 pages) is not chunked: extracted text has layout/control-character problems.",
+    "Nothing here is expert-reviewed legal advice."
+  ]
+}
