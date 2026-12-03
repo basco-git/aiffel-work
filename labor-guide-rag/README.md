@@ -12,6 +12,7 @@
 - [과제 순서별 진행 계획·대표 질문](PLAN.md)
 - 실행 URL: 미배포
 - 설계 PR: https://github.com/basco-git/aiffel-work/pull/60 (병합 완료)
+- 자료 확보 PR: https://github.com/basco-git/aiffel-work/pull/61 (푸시 완료·병합 대기)
 
 ## 범위와 법적 근간
 
