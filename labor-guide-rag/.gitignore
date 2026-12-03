@@ -1,0 +1,9 @@
+data/raw/
+.venv/
+__pycache__/
+app/node_modules/
+app/dist/
+app/public/question-vector.json
+.env
+.env.*
+!.env.example

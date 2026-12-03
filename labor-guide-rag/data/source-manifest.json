@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "id": "lsa",
+      "title": "근로기준법",
+      "version_effective_date": "20261008",
+      "retrieved_at": "2026-12-03T10:52:42+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285279&efYd=20261008&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "f3a1d1b348a0ef289092206789c2289af988276fdbda644bebdd1b17be83cca1",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "lsa-decree",
+      "title": "근로기준법 시행령",
+      "version_effective_date": "20251023",
+      "retrieved_at": "2026-12-03T10:52:44+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=270551&efYd=20251023&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "ab4fb03ae1091949cad58e9968881c9a3c7ff0c0fe4f9a6c59e60af1120e5962",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "lsa-rule",
+      "title": "근로기준법 시행규칙",
+      "version_effective_date": "20250223",
+      "retrieved_at": "2026-12-03T10:52:46+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=269393&efYd=20250223&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "b922bdc993bb5ba078024dd6f7cf0087328de96b44b12522d007ce698340d690",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "fixed-term",
+      "title": "기간제 및 단시간근로자 보호 등에 관한 법률",
+      "version_effective_date": "20210518",
+      "retrieved_at": "2026-12-03T10:52:47+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=232201&efYd=20210518&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "468d83289e4a3ad4490e8f3996d4489411a59aa013a153caadef16ebc6618f4b",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "fixed-term-decree",
+      "title": "기간제 및 단시간근로자 보호 등에 관한 법률 시행령",
+      "version_effective_date": "20210408",
+      "retrieved_at": "2026-12-03T10:52:48+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=230833&efYd=20210408&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "cf8a614a8a72038222eee82cc500fa9a3856e3241f42aeaa5daab636439504ff",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "minimum-wage",
+      "title": "최저임금법",
+      "version_effective_date": "20200526",
+      "retrieved_at": "2026-12-03T10:52:49+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=218303&efYd=20200526&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "8e49a9ea3c8ff8be13bd1224665893009084f287038a2d70b25b22789802ec65",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "retirement",
+      "title": "근로자퇴직급여 보장법",
+      "version_effective_date": "20260918",
+      "retrieved_at": "2026-12-03T10:52:51+09:00",
+      "body_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284455&efYd=20260918&ancYnChk=0&chrClsCd=010202&efGubun=Y",
+      "sha256": "38f9f4d0e4f590bb91e7a61e40080548d7030a61d8bb2c3f62f5396b06a74c1b",
+      "status": "extracted_pending_legal_review"
+    },
+    {
+      "id": "moel-guide-2026",
+      "title": "2026년 노무관리 가이드북",
+      "retrieved_at": "2026-12-03T10:53:23+09:00",
+      "sha256": "6b4468e6461277721d651bfecece5f5ca48ed396ed934e44b44d1be5d69ad056",
+      "page_count": 270,
+      "status": "extracted_pending_legal_review"
+    }
+  ],
+  "errors": []
+}
