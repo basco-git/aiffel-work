@@ -221,7 +221,25 @@ async function viewNew() {
       <button id="btn-run" class="primary" type="button">실행</button>
     </div>
     <div id="new-msg"></div>
+  </section>
+  <section class="card">
+    <h2>자동 시작(인사 시스템 웹훅)</h2>
+    <p class="hint">인사 시스템에 퇴사가 등록되면 <code>POST /api/webhook/offboarding</code>으로 이벤트가 들어와, 요청문을 쓰지 않아도 실행이 시작됩니다. 시작만 자동이고 인사 DB 반영은 담당자 승인 뒤에만 합니다. 아래 버튼은 가상 인사 시스템이 퇴사 등록 이벤트(강서연 E006, 2026-12-31, 개인 사정, 코드 11, DC형)를 보낸 것처럼 시연합니다.</p>
+    <div class="row"><button id="btn-hook" type="button">퇴사 등록 이벤트 보내기(시연)</button></div>
+    <div id="hook-msg"></div>
   </section>`;
+  document.getElementById("btn-hook").addEventListener("click", async (ev) => {
+    const hm = document.getElementById("hook-msg");
+    ev.target.disabled = true;
+    hm.innerHTML = '<p class="hint">이벤트를 보내는 중입니다</p>';
+    try {
+      const r = await postJson("/api/webhook/demo", {});
+      location.hash = "#/runs/" + encodeURIComponent(r.run_id);
+    } catch (e) {
+      hm.innerHTML = errBox(e.message);
+      ev.target.disabled = false;
+    }
+  });
   const msg = document.getElementById("new-msg");
   document.getElementById("btn-run").addEventListener("click", async (ev) => {
     const text = document.getElementById("req-text").value.trim();
@@ -257,6 +275,11 @@ async function viewNew() {
   }
 }
 
+function triggerTag(t) {
+  if (!t || t === "manual") return "";
+  return `<span class="badge trigger" title="인사 시스템 웹훅으로 자동 시작">${t === "webhook-demo" ? "웹훅(시연)" : "웹훅"}</span> `;
+}
+
 // ---------- 실행 목록 ----------
 async function viewList() {
   $view.innerHTML = '<section class="card"><h2>실행 목록</h2><div id="list-body"><span class="hint">불러오는 중입니다</span></div></section>';
@@ -266,7 +289,7 @@ async function viewList() {
     const rows = await api("/api/runs");
     if (!rows.length) { body.innerHTML = '<p class="hint">아직 실행 기록이 없습니다.</p>'; return; }
     body.innerHTML = '<div class="table-wrap"><table><thead><tr><th>시작 시각</th><th>제목</th><th>상태</th><th class="num">시간</th><th class="num">토큰</th><th class="num">비용</th><th class="num">LLM 호출</th></tr></thead><tbody>' +
-      rows.map((r) => `<tr class="clickable" data-id="${esc(r.run_id)}"><td>${esc(fmtTime(r.created_at))}</td><td>${esc(r.title)}</td><td>${badge(r.status)}</td><td class="num">${esc(fmtMs(r.duration_ms))}</td><td class="num">${esc(r.tokens)}</td><td class="num">${esc(fmtCost(r.cost_usd))}</td><td class="num">${esc(r.llm_calls)}</td></tr>`).join("") +
+      rows.map((r) => `<tr class="clickable" data-id="${esc(r.run_id)}"><td>${esc(fmtTime(r.created_at))}</td><td>${triggerTag(r.trigger)}${esc(r.title)}</td><td>${badge(r.status)}</td><td class="num">${esc(fmtMs(r.duration_ms))}</td><td class="num">${esc(r.tokens)}</td><td class="num">${esc(fmtCost(r.cost_usd))}</td><td class="num">${esc(r.llm_calls)}</td></tr>`).join("") +
       "</tbody></table></div>";
     body.querySelectorAll("tr.clickable").forEach((tr) => tr.addEventListener("click", () => { location.hash = "#/runs/" + encodeURIComponent(tr.dataset.id); }));
   } catch (e) {
@@ -577,7 +600,7 @@ async function viewDetail(runId) {
     const run = d.run, steps = d.steps || [], docs = d.documents || [], pending = d.pending;
     document.body.dataset.route = "detail";
     // ----- 메인 열 -----
-    let h = `<section class="card"><h2>실행 상세 ${badge(run.status)}</h2>
+    let h = `<section class="card"><h2>실행 상세 ${badge(run.status)} ${triggerTag(run.trigger)}</h2>
       <p class="req">${esc(run.request_text)}</p>
       <p class="hint">기준일 ${esc(run.ref_date)} · 시작 ${esc(fmtTime(run.created_at))}</p>`;
     if (run.error) h += '<ul class="warnings"><li>' + esc(typeof run.error === "string" ? run.error : pretty(run.error)) + "</li></ul>";

@@ -17,6 +17,9 @@ MAX_ITERATIONS = 15          # 실행당 LLM 호출 최대 횟수
 MAX_TOKENS_PER_RUN = 60_000  # 실행당 토큰 한도
 MAX_SECONDS_PER_RUN = 180    # 실행당 시간 한도(사람 대기 시간 제외)
 MAX_RUNS_PER_DAY = int(os.getenv("MAX_RUNS_PER_DAY", "50"))
+# 인사 시스템 웹훅 비밀값(비우면 /api/webhook/offboarding은 꺼짐). 공개 시연 버튼(/api/webhook/demo)은 WEBHOOK_DEMO_ENABLED로 켜고 끈다.
+WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
+WEBHOOK_DEMO_ENABLED = os.getenv("WEBHOOK_DEMO_ENABLED", "1") == "1"
 LLM_TIMEOUT = 120
 RETRY_WAITS = [15, 30, 60]   # 429·5xx·연결 오류 재시도 대기(초). 429 본문에 retryDelay가 있으면 그 값을 우선
 MAX_RETRY_DELAY = 120        # retryDelay가 이보다 길면 이 값까지만 기다린다

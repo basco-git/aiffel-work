@@ -156,3 +156,12 @@ tests/
 
 - 모든 계산은 `.claude/skills/hr-offboarding-rules`의 규칙을 따른다.
 - 도구 결과는 항상 `{ "ok": bool, "data"?: {}, "error"?: {"code", "message"} }` 형태다.
+
+## 웹훅 트리거 (2026-12-14 추가)
+
+- `POST /api/webhook/offboarding` 헤더 `X-Webhook-Secret`. 본문 `{event_id, event_type:"employee.resignation_registered", employee_id, resign_date, reason_category, program_loss_code?, note?}`
+  - 200 `{run_id, duplicate:false, employee_id, request_text}` / 같은 event_id 재전송 200 `{run_id, duplicate:true}`
+  - 503 비밀값 미설정, 401 비밀값 불일치, 400 형식 오류(한국어 `detail`), 429 하루 한도
+- `POST /api/webhook/demo` (본문 없음): 고정 시연 이벤트(E006). 403 시연 꺼짐
+- `GET /api/runs` 행과 `GET /api/runs/{id}`의 `run`에 `trigger`: `manual` | `webhook` | `webhook-demo`
+

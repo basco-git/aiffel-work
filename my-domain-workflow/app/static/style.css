@@ -68,6 +68,7 @@ tr.detail td { background: #fafbf9; }
 pre { margin: 0; white-space: pre-wrap; word-break: break-all; font: 12px/1.5 Consolas, monospace; max-height: 320px; overflow: auto; }
 .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .badge { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--gray-bg); color: var(--muted); vertical-align: middle; }
+.badge.trigger { background: #e8eef6; color: #2c4a6e; margin-right: 4px; }
 .badge.done { background: var(--brand-soft); color: var(--brand); }
 .badge.waiting_input, .badge.waiting_approval, .badge.paused { background: var(--warn-bg); color: var(--warn-ink); }
 .badge.failed, .badge.rejected, .badge.limit_exceeded { background: var(--err-bg); color: var(--err-ink); }
