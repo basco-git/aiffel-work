@@ -1,0 +1,845 @@
+{
+ "_comment": "가상 직원 데이터(실제 개인정보 아님). 금액 단위 원. eval/build_employees.py로 생성.",
+ "employees": [
+  {
+   "employee_id": "E001",
+   "name": "박지훈",
+   "department": "개발팀",
+   "hire_date": "2023-06-01",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 3135000,
+   "leave": {
+    "granted": 15,
+    "used": 10
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 4070000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 4070000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 4070000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E002",
+   "name": "최하늘",
+   "department": "마케팅팀",
+   "hire_date": "2026-02-16",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 2508000,
+   "leave": {
+    "granted": 10,
+    "used": 6
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-09",
+     "amount": 1630000,
+     "days": 15
+    },
+    {
+     "month": "2026-10",
+     "amount": 3260000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 3260000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 1577419,
+     "days": 15
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E003",
+   "name": "정다은",
+   "department": "영업팀",
+   "hire_date": "2022-03-02",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 2926000,
+   "leave": {
+    "granted": 15,
+    "used": 12
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 3800000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 3800000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 3800000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E004",
+   "name": "오세진",
+   "department": "디자인팀",
+   "hire_date": "2025-09-01",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 2717000,
+   "leave": {
+    "granted": 11,
+    "used": 4
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 2710000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 2710000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 2710000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E005",
+   "name": "한도윤",
+   "department": "재무팀",
+   "hire_date": "2021-01-04",
+   "status": "재직",
+   "hr_resign_date": "2026-10-20",
+   "monthly_ordinary_wage": 3344000,
+   "leave": {
+    "granted": 15,
+    "used": 15
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-07",
+     "amount": 1540000,
+     "days": 11
+    },
+    {
+     "month": "2026-08",
+     "amount": 4340000,
+     "days": 31
+    },
+    {
+     "month": "2026-09",
+     "amount": 4340000,
+     "days": 30
+    },
+    {
+     "month": "2026-10",
+     "amount": 2800000,
+     "days": 20
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E006",
+   "name": "강서연",
+   "department": "인사팀",
+   "hire_date": "2022-07-01",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 3135000,
+   "leave": {
+    "granted": 15,
+    "used": 8
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 4070000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 4070000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 4070000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "DC",
+    "annual_wage_total": 48000000,
+    "dc_paid": 2500000
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E007",
+   "name": "윤재호",
+   "department": "IT인프라팀",
+   "hire_date": "2020-05-11",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 3553000,
+   "leave": {
+    "granted": 15,
+    "used": 9
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 4610000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 4610000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 4610000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "미회수"
+    },
+    {
+     "name": "VPN",
+     "status": "미회수"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "미회수"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": false,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E008",
+   "name": "김민수",
+   "department": "개발팀",
+   "hire_date": "2021-09-01",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 3135000,
+   "leave": {
+    "granted": 15,
+    "used": 6
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 4070000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 4070000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 4070000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E009",
+   "name": "김민수",
+   "department": "영업팀",
+   "hire_date": "2024-02-01",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 2717000,
+   "leave": {
+    "granted": 15,
+    "used": 13
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 3530000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 3530000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 3530000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E010",
+   "name": "송유진",
+   "department": "총무팀",
+   "hire_date": "2023-03-02",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 2717000,
+   "leave": {
+    "granted": 15,
+    "used": 10
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 3530000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 3530000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 3530000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 0,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E011",
+   "name": "임태성",
+   "department": "생산팀",
+   "hire_date": "2019-04-01",
+   "status": "재직",
+   "hr_resign_date": "2026-12-30",
+   "monthly_ordinary_wage": 3344000,
+   "leave": {
+    "granted": 15,
+    "used": 7
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 4340000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 4340000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 4340000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 6000000,
+   "bonus_regular": true,
+   "prev_year_leave_pay": 1200000,
+   "retirement_plan": {
+    "type": "퇴직금"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  },
+  {
+   "employee_id": "E012",
+   "name": "노지호",
+   "department": "물류팀",
+   "hire_date": "2018-08-16",
+   "status": "재직",
+   "hr_resign_date": null,
+   "monthly_ordinary_wage": 3135000,
+   "leave": {
+    "granted": 15,
+    "used": 5
+   },
+   "wages_last_3m": [
+    {
+     "month": "2026-10",
+     "amount": 4070000,
+     "days": 31
+    },
+    {
+     "month": "2026-11",
+     "amount": 4070000,
+     "days": 30
+    },
+    {
+     "month": "2026-12",
+     "amount": 4070000,
+     "days": 31
+    }
+   ],
+   "bonus_12m": 2000000,
+   "bonus_regular": false,
+   "prev_year_leave_pay": 0,
+   "retirement_plan": {
+    "type": "DB"
+   },
+   "accounts": [
+    {
+     "name": "메일",
+     "status": "회수완료"
+    },
+    {
+     "name": "ERP",
+     "status": "회수완료"
+    },
+    {
+     "name": "VPN",
+     "status": "회수완료"
+    }
+   ],
+   "equipment": [
+    {
+     "name": "노트북",
+     "status": "회수완료"
+    },
+    {
+     "name": "출입카드",
+     "status": "회수완료"
+    }
+   ],
+   "handover_done": true,
+   "report_status": {
+    "health": "미신고",
+    "pension": "미신고",
+    "employment": "미신고",
+    "industrial": "미신고"
+   },
+   "loss_code": null,
+   "settlement": null
+  }
+ ]
+}

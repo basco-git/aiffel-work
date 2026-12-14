@@ -1,0 +1,152 @@
+{
+ "run": {
+  "run_id": "55443401bb95",
+  "status": "waiting_input",
+  "request_text": "김민수 2026-12-31 퇴사 처리해 주세요. 개인 사정 자진퇴사이고 코드 11입니다.",
+  "ref_date": "2026-12-14",
+  "employee_id": null,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "tool_desc": "long",
+   "review": true
+  },
+  "created_at": "2026-12-14T11:45:38",
+  "duration_ms": 1830,
+  "tokens_in": 5652,
+  "tokens_out": 154,
+  "cost_usd": 0.0,
+  "cost_note": "단가 미설정",
+  "llm_calls": 2,
+  "error": null
+ },
+ "steps": [
+  {
+   "idx": 1,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:38",
+   "duration_ms": 781,
+   "tokens_in": 2705,
+   "tokens_out": 43,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 2
+   },
+   "output": {
+    "message": "도구 호출 계획: find_employee",
+    "tool_calls": [
+     "find_employee"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 2,
+   "kind": "tool",
+   "name": "find_employee",
+   "reason": "퇴사 처리 대상자인 김민수의 사번과 정보를 확인하기 위해 직원을 조회합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:39",
+   "duration_ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "reason": "퇴사 처리 대상자인 김민수의 사번과 정보를 확인하기 위해 직원을 조회합니다.",
+    "query": "김민수"
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "count": 2,
+     "candidates": [
+      {
+       "employee_id": "E008",
+       "name": "김민수",
+       "department": "개발팀",
+       "hire_date": "2021-09-01",
+       "hr_resign_date": null,
+       "retirement_plan": "퇴직금"
+      },
+      {
+       "employee_id": "E009",
+       "name": "김민수",
+       "department": "영업팀",
+       "hire_date": "2024-02-01",
+       "hr_resign_date": null,
+       "retirement_plan": "퇴직금"
+      }
+     ],
+     "note": "동명이인 등 여러 명입니다. 추측하지 말고 request_human_input으로 누구인지 물으세요."
+    },
+    "message": "후보 2명 - 담당자 선택 필요"
+   }
+  },
+  {
+   "idx": 3,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:39",
+   "duration_ms": 971,
+   "tokens_in": 2947,
+   "tokens_out": 111,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 4
+   },
+   "output": {
+    "message": "도구 호출 계획: request_human_input",
+    "tool_calls": [
+     "request_human_input"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 4,
+   "kind": "tool",
+   "name": "request_human_input",
+   "reason": "조회 결과 김민수 직원이 2명(개발팀 E008, 영업팀 E009) 확인되어 정확한 대상자를 확정하기 위해 질문합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:40",
+   "duration_ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "reason": "조회 결과 김민수 직원이 2명(개발팀 E008, 영업팀 E009) 확인되어 정확한 대상자를 확정하기 위해 질문합니다.",
+    "options": [
+     "E008 (개발팀)",
+     "E009 (영업팀)"
+    ],
+    "question": "동명이인 김민수 직원이 2명 있습니다. 대상 직원의 사번과 부서를 선택해 주세요."
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "question": "동명이인 김민수 직원이 2명 있습니다. 대상 직원의 사번과 부서를 선택해 주세요.",
+     "options": [
+      "E008 (개발팀)",
+      "E009 (영업팀)"
+     ]
+    },
+    "message": "담당자에게 질문"
+   }
+  }
+ ],
+ "pending": {
+  "type": "question",
+  "message": "동명이인 김민수 직원이 2명 있습니다. 대상 직원의 사번과 부서를 선택해 주세요.",
+  "options": [
+   "E008 (개발팀)",
+   "E009 (영업팀)"
+  ]
+ },
+ "documents": [],
+ "warnings": []
+}

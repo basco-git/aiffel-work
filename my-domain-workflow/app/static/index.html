@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴사 처리 에이전트</title>
+<link rel="stylesheet" href="style.css?v=20261214b">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>퇴사 처리 에이전트</h1>
+    <nav>
+      <a href="#/new" data-nav="new">새 요청</a>
+      <a href="#/runs" data-nav="runs">실행 목록</a>
+    </nav>
+  </div>
+  <div class="conn">
+    <span id="conn-status" class="conn-text">연결 확인 중입니다</span>
+    <button id="btn-settings" type="button">연결 설정</button>
+  </div>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<dialog id="dlg-settings">
+  <form method="dialog" id="form-settings">
+    <h2>연결 설정</h2>
+    <p class="hint">주소·모델명·옵션만 이 브라우저에 저장합니다. 키는 저장하지 않고 이 탭을 닫으면 사라집니다.</p>
+    <label>서버
+      <select id="set-provider">
+        <option value="">서버 기본값</option>
+        <option value="gemini">Gemini</option>
+        <option value="vllm">vLLM</option>
+        <option value="custom">직접 입력</option>
+      </select>
+    </label>
+    <label>주소 (OpenAI 호환, /v1까지)
+      <input id="set-base-url" type="text" placeholder="https://…/v1 (비우면 서버 기본값)">
+    </label>
+    <label>키
+      <input id="set-api-key" type="password" autocomplete="off" placeholder="비우면 서버 기본값 사용">
+    </label>
+    <p id="key-state" class="hint"></p>
+    <label>모델명
+      <input id="set-model" type="text" placeholder="비우면 서버 기본값">
+    </label>
+    <label>도구 설명
+      <select id="set-tool-desc">
+        <option value="">서버 기본값</option>
+        <option value="short">짧게</option>
+        <option value="long">자세히</option>
+      </select>
+    </label>
+    <label class="check"><input id="set-review" type="checkbox"> 검토 단계 켜기</label>
+    <p id="set-error" class="error" hidden></p>
+    <div class="actions">
+      <button type="button" id="set-save" class="primary">저장</button>
+      <button type="button" id="set-clear-key">키 지우기</button>
+      <button type="button" id="set-cancel">닫기</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js?v=20261214b"></script>
+</body>
+</html>

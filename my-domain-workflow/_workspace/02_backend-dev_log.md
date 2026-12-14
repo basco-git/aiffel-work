@@ -1,0 +1,11 @@
+# backend-dev 진행 기록
+- 환경: python 3.15는 패키지 설치 불가(uv 관리) -> `py -3.14`로 설치·실행. 시험 명령 `py -3.14 -m pytest`
+- 1단계 완료: 테스트 12개 통과 (app/tools/calc.py, tests/test_calc.py)
+- 2단계 완료: data/employees.json(12명), eval/build_scenarios.py -> eval/scenarios.json(S1-S10, 금액은 calc 계산값). 참고: S5 퇴직금은 데이터의 wages_last_3m(고정 10~12월)을 그대로 씀
+- 3단계 완료: schemas/registry/hr_data/documents/store/config 작성, 시험 18개 통과(tests/test_registry.py 추가)
+- 4·5단계 완료: llm.py, agent.py, store.py + 가짜 LLM(tests/fake_llm.py) 시험. 전체 37개 통과
+- 6·7단계 완료: main.py, eval/run_eval.py, 시험 42개 통과. 다음: 실제 Gemini S1 1회
+- 리더 규칙 변경 반영(통상임금 하한, 월 기준 15일, bonus_regular, 데이터 기간 현실화, DC 이자 문구, 원문 미확인 표시), 시나리오 재생성. 전체 46개 통과. 실제 Gemini S1 1회: 성공, 12.4초, 입력 23087/출력 497 토큰, LLM 7회(변경 전 데이터 기준)
+- 리더 수정 4건(F1~F3, 26 세부코드·허위코드 경고·S11) + month_end_note 문구 반영
+- QA-1~3 반영(edits 검증·재계산, 원자적 승인, 지연 생성+lifespan 복구). 전체 69개 통과
+- MCP 서버(mcp_server.py, tests/test_mcp_server.py, docs/mcp.md) 추가, 74개 통과
