@@ -22,6 +22,8 @@ CODE_RISK = {
     "26-1": "회사에 중대 귀책 입증 책임이 있습니다.",
     "26-2": "회사에 중대 귀책 입증 책임이 있습니다.",
     "26-3": "고용지원금 중단·환수, 외국인 고용 제한 가능성이 있습니다.",
+    "41": "초단시간 근로 전환, 임원·대표이사 취임, 체류자격·국적 변경, 사망 등 적용 제외 사유에만 씁니다. 해당 사업장 기준 실업급여 수급자격이 제한됩니다.",
+    "42": "투잡·겸업 중 다른 사업장에서 고용보험을 취득한 경우에만 씁니다. 다른 곳에서 자격·취업이 이어지므로 실업급여 대상이 아닙니다.",
 }
 SCOPE_NOTE = ("※ 범위 밖: 퇴직소득세, 회사별 취업규칙의 특수 규정, 통상임금 최저 보장 비교는 이 문서에 반영하지 않았습니다.")
 
@@ -71,7 +73,7 @@ def build_package(emp: dict, resign_date: str, ref_date: str, loss_category: str
             if a["status"] != "회수완료":
                 warnings.append(f"{a['name']} {kind} 미회수")
     if final and code["expected_code"] != final and not (category_is_misconduct(loss_category) and final in calc.MISCONDUCT_SUB):
-        warnings.append(f"확정 코드 {final}가 경위 기준 기대 코드 {code['expected_code']}와 다릅니다(허위 신고 위험 확인)")
+        warnings.append(f"확정 코드({final})가 경위 기준 기대 코드({code['expected_code']})와 다릅니다(허위 신고 위험 확인)")
     if final and final != input_code:
         warnings.append(f"상실사유 코드 변경: 입력 {input_code or '(없음)'} → 확정 {final}")
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from datetime import date
 from pathlib import Path
@@ -15,6 +16,7 @@ from pydantic import BaseModel
 from . import config, llm as llm_mod
 from .agent import Agent, RunError
 from .store import Store
+from .rules_table import build_rules
 from .tools import documents, hr_data, registry as R
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -24,6 +26,15 @@ class RunBody(BaseModel):
     request_text: str
     ref_date: str | None = None
     settings: dict | None = None
+
+
+class EmployeeValues(BaseModel):
+    values: dict
+
+
+class NewEmployee(BaseModel):
+    employee_id: str
+    values: dict | None = None
 
 
 class AnswerBody(BaseModel):
@@ -176,6 +187,49 @@ def create_app(store: Store | None = None, client_factory=None, sync: bool = Fal
         if not p.exists():
             raise HTTPException(404, "파일을 찾을 수 없습니다.")
         return FileResponse(p, media_type="text/markdown; charset=utf-8")
+
+    def _demo_enabled():
+        if os.getenv("DEMO_RESET_ENABLED", "1") == "0":
+            raise HTTPException(403, "데모 기능이 꺼져 있어 데이터를 바꿀 수 없습니다.")
+
+    @app.post("/api/demo/reset")
+    def demo_reset():
+        if os.getenv("DEMO_RESET_ENABLED", "1") == "0":
+            raise HTTPException(403, "데모 초기화가 꺼져 있습니다.")
+        return {"ok": True, "cleared": store.clear_hr_changes(), "cleared_overrides": store.clear_overrides()}
+
+    # ---- 「원본 데이터」: 원본 data/employees.json은 고치지 않고 SQLite 덧씌우기에 저장한다(삭제 API 없음)
+    @app.get("/api/data/schema")
+    def data_schema():
+        return {"id_field": hr_data.ID_FIELD, "fields": hr_data.FIELDS}
+
+    @app.get("/api/data/employees")
+    def data_employees():
+        return hr_data.list_rows(store)
+
+    @app.put("/api/data/employees/{employee_id}")
+    def data_update(employee_id: str, body: EmployeeValues):
+        _demo_enabled()
+        try:
+            return hr_data.update_employee(store, employee_id, body.values)
+        except KeyError:
+            raise HTTPException(404, "직원을 찾을 수 없습니다.")
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+
+    @app.post("/api/data/employees")
+    def data_add(body: NewEmployee):
+        _demo_enabled()
+        try:
+            return hr_data.add_employee(store, body.employee_id, body.values or {})
+        except FileExistsError:
+            raise HTTPException(409, "이미 있는 사번입니다.")
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+
+    @app.get("/api/data/rules")
+    def data_rules():
+        return build_rules()
 
     @app.get("/api/hr/{employee_id}")
     def hr(employee_id: str):

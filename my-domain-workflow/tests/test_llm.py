@@ -62,7 +62,41 @@ def test_retry_uses_retry_delay_and_label(monkeypatch):
         c.chat([{"role": "user", "content": "x"}])
     except llm.LLMError as e:
         assert "[분당 한도]" in e.message
-    assert waits == [12.0, 12.0, 12.0]
+    assert waits == [15, 30, 60]  # retryDelay(12초)가 기본 대기보다 짧으면 기본 대기를 지킨다(F4)
+
+
+def test_retry_delay_zero_still_waits(monkeypatch):
+    import httpx
+
+    class R:
+        status_code = 429
+        text = '{"error":{"message":"Quota exceeded ... GenerateRequestsPerMinute","details":[{"retryDelay":"0s"}]}}'
+
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: R())
+    waits = []
+    c = llm.LLMClient({"provider": "custom", "base_url": "https://x.test/v1", "model": "m"}, sleep=waits.append)
+    try:
+        c.chat([{"role": "user", "content": "x"}])
+    except llm.LLMError:
+        pass
+    assert waits == [15, 30, 60]
+
+
+def test_retry_delay_longer_than_base_is_followed(monkeypatch):
+    import httpx
+
+    class R:
+        status_code = 429
+        text = '{"error":{"message":"GenerateRequestsPerMinute","details":[{"retryDelay":"45s"}]}}'
+
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: R())
+    waits = []
+    c = llm.LLMClient({"provider": "custom", "base_url": "https://x.test/v1", "model": "m"}, sleep=waits.append)
+    try:
+        c.chat([{"role": "user", "content": "x"}])
+    except llm.LLMError:
+        pass
+    assert waits == [45.0, 45.0, 60]
 
 
 def test_daily_limit_label_before_truncation(monkeypatch):

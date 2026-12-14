@@ -235,8 +235,11 @@ def check_contract() -> None:
             problems.append(f"{label}: app.js가 읽지만 응답에 없음 {sorted(used - have)}")
     rows = c.get("/api/runs").json()
     vl = js_region(js, "async function viewList", "// ---------- 실행 상세")
-    if used_keys(vl, "r") - set(rows[0]):
-        problems.append(f"목록 행: 응답에 없음 {sorted(used_keys(vl, 'r') - set(rows[0]))}")
+    # 같은 구역의 데모 초기화·원본 데이터 함수도 변수 r을 쓰므로 그 응답 키도 허용한다(2026-12-14 리더 수정)
+    have_r = set(rows[0]) | set(c.post("/api/demo/reset").json())
+    have_r |= set(c.get("/api/data/employees").json()[0])
+    if used_keys(vl, "r") - have_r:
+        problems.append(f"목록 행: 응답에 없음 {sorted(used_keys(vl, 'r') - have_r)}")
     ex = c.get("/api/examples").json()
     vn = js_region(js, "async function viewNew", "// ---------- 실행 목록")
     if {"title", "request_text"} - set(ex[0]):

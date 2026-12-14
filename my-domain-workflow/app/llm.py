@@ -142,7 +142,9 @@ class LLMClient:
             if kind == "fatal":
                 raise LLMError("fatal", last)
             if attempt < len(config.RETRY_WAITS):
-                wait = min(delay, config.MAX_RETRY_DELAY) if delay is not None else config.RETRY_WAITS[attempt]
+                # 429 본문의 retryDelay가 0초처럼 짧게 오면 곧바로 3회를 소진한다(F4). 기본 대기보다 짧게는 기다리지 않는다.
+                base = config.RETRY_WAITS[attempt]
+                wait = min(max(delay, base), config.MAX_RETRY_DELAY) if delay is not None else base
                 self.sleep(wait)
         raise LLMError("transient", last + " (재시도 3회 소진)")
 
