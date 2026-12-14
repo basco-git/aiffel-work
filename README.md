@@ -20,5 +20,6 @@
 | 14 | TalkTalk (해커톤) | 사내 업무용 채팅 서비스: 5명이 4일 동안 만든 실시간 채널·DM·스레드 채팅에 AI 대화 요약·검색·할 일 추출을 더함 | [실행](https://talk-talk-gold.vercel.app) | [저장소](https://github.com/benjy89a/TalkTalk) |
 | 15 | my-work-practice (교안 22) | 회고·HR 분석·할 일 추출·블로그의 업무 규칙을 안내판으로 연결하고 읽기와 규칙 준수를 비교하는 실습 | - | [폴더](my-work-practice/) |
 | 16 | labor-guide-rag (메인퀘스트) | 근로기준법 중심 인사·노무 RAG 챗봇: 법령 118개 청크를 브라우저에서 검색하고 근거를 붙여 답변, 모델·컨텍스트 실험 기록 | [실행](https://basco-git.github.io/aiffel-work/labor-guide-rag/) | [폴더](labor-guide-rag/) |
+| 17 | Offboarding agent (메인퀘스트 5) | 퇴사 처리 에이전트: 연차·퇴직금·DC 정산, 4대보험 상실신고 기한, 상실코드 검토를 도구로 계산하고 담당자 승인 뒤에만 반영, 실행 로그·평가·MCP 서버 | [실행](https://offboarding-agent-5096.onrender.com) | [폴더](my-domain-workflow/) |
 
 과제 진행 내용, 확인 장면, 회고는 각 프로젝트 폴더의 README에 있습니다.
