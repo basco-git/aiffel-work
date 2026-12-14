@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS steps(
   run_id TEXT, idx INTEGER, kind TEXT, name TEXT, reason TEXT, input_json TEXT, output_json TEXT, ok INTEGER,
   started_at TEXT, duration_ms INTEGER, tokens_in INTEGER, tokens_out INTEGER, cost_usd REAL,
   PRIMARY KEY(run_id, idx));
+CREATE TABLE IF NOT EXISTS employee_overrides(
+  employee_id TEXT PRIMARY KEY, fields_json TEXT, added INTEGER DEFAULT 0, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS hr_changes(
   id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT, employee_id TEXT, created_at TEXT,
   before_json TEXT, after_json TEXT);
@@ -133,6 +135,42 @@ class Store:
             r = self.conn.execute("SELECT * FROM hr_changes WHERE employee_id=? ORDER BY id DESC LIMIT 1",
                                   (employee_id,)).fetchone()
         return json.loads(r["after_json"]) if r else None
+
+    def clear_hr_changes(self) -> int:
+        """데모 초기화: 반영 기록(hr_changes)만 지운다. 실행 기록(runs)은 그대로."""
+        with self.lock:
+            n = self.conn.execute("SELECT COUNT(*) FROM hr_changes").fetchone()[0]
+            self.conn.execute("DELETE FROM hr_changes")
+            self.conn.commit()
+            return n
+
+    # ---- employee_overrides: 원본(data/employees.json) 위에 덧씌우는 수정·추가 직원
+    def all_overrides(self) -> dict:
+        with self.lock:
+            rows = self.conn.execute("SELECT * FROM employee_overrides ORDER BY rowid").fetchall()
+        return {r["employee_id"]: {"fields": json.loads(r["fields_json"]), "added": bool(r["added"]),
+                                   "updated_at": r["updated_at"]} for r in rows}
+
+    def set_override(self, employee_id: str, fields: dict, added: bool = False):
+        with self.lock:
+            self.conn.execute(
+                "INSERT INTO employee_overrides(employee_id,fields_json,added,updated_at) VALUES(?,?,?,?) "
+                "ON CONFLICT(employee_id) DO UPDATE SET fields_json=excluded.fields_json, added=excluded.added, "
+                "updated_at=excluded.updated_at",
+                (employee_id, json.dumps(fields, ensure_ascii=False), 1 if added else 0, now_iso()))
+            self.conn.commit()
+
+    def delete_override(self, employee_id: str):
+        with self.lock:
+            self.conn.execute("DELETE FROM employee_overrides WHERE employee_id=?", (employee_id,))
+            self.conn.commit()
+
+    def clear_overrides(self) -> int:
+        with self.lock:
+            n = self.conn.execute("SELECT COUNT(*) FROM employee_overrides").fetchone()[0]
+            self.conn.execute("DELETE FROM employee_overrides")
+            self.conn.commit()
+            return n
 
     def count_hr_changes(self) -> int:
         with self.lock:

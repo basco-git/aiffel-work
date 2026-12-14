@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+import re
+
 import json
 from pathlib import Path
 
@@ -27,6 +29,17 @@ def new_state(request_text: str, ref_date: str) -> dict:
 
 def ok(data: dict, message: str) -> dict:
     return {"ok": True, "data": data, "message": message}
+
+
+_CODE_RE = re.compile(r"\d{2}(?:-\d)?")
+
+
+def _norm_code(v):
+    """LLM이 코드에 태그·설명을 붙여 넘겨도("<span>11</span>", "23 (권고사직)") 코드만 꺼낸다(F6)."""
+    if v is None:
+        return v
+    m = _CODE_RE.search(str(v))
+    return m.group(0) if m else str(v).strip()
 
 
 def err(code: str, message: str, data: dict | None = None) -> dict:
@@ -117,7 +130,7 @@ class Registry:
 
     # ------------------------------------------------------------ 도구
     def _t_find_employee(self, args, state, run_id):
-        found = hr_data.find_employees(args["query"])
+        found = hr_data.find_employees(args["query"], self.store)
         if len(found) == 1:
             state["employee_id"] = found[0]["employee_id"]
             state["candidates"] = None
@@ -136,7 +149,7 @@ class Registry:
         e = self._need_employee(args, state)
         if e:
             return e
-        emp = hr_data.get_employee(state["employee_id"])
+        emp = hr_data.get_employee(state["employee_id"], self.store)
         r = calc.calc_leave_payout(emp["monthly_ordinary_wage"], emp["leave"]["granted"], emp["leave"]["used"])
         return ok(r, f"미사용 연차 {r['unused_days']}일, 연차수당 {documents.won(r['amount'])}")
 
@@ -144,7 +157,7 @@ class Registry:
         e = self._need_employee(args, state)
         if e:
             return e
-        emp = hr_data.get_employee(state["employee_id"])
+        emp = hr_data.get_employee(state["employee_id"], self.store)
         e = self._check_date(args, state, emp)
         if e:
             return e
@@ -158,6 +171,9 @@ class Registry:
         return ok(r, f"퇴직금 {documents.won(r['amount'])}" + ("" if r["eligible"] else f" ({r['reason']})"))
 
     def _t_check_loss_code(self, args, state, run_id):
+        args["input_code"] = _norm_code(args.get("input_code"))
+        if args.get("input_code") and not state.get("program_code"):
+            state["program_code"] = str(args["input_code"]).strip()  # 처음 받은 인사 프로그램 입력값을 고정(담당자 답변으로 덮어쓰지 않음)
         r = calc.check_loss_code(args["category"], args["input_code"])
         if r["needs_human"] and not state["final_loss_code"]:
             self._issue(state, "code_mismatch", r["note"])
@@ -168,7 +184,7 @@ class Registry:
         e = self._need_employee(args, state)
         if e:
             return e
-        emp = hr_data.get_employee(state["employee_id"])
+        emp = hr_data.get_employee(state["employee_id"], self.store)
         e = self._check_date(args, state, emp)
         if e:
             return e
@@ -180,7 +196,7 @@ class Registry:
         e = self._need_employee(args, state)
         if e:
             return e
-        emp = hr_data.get_employee(state["employee_id"])
+        emp = hr_data.get_employee(state["employee_id"], self.store)
         un = [a["name"] for a in emp["accounts"] + emp["equipment"] if a["status"] != "회수완료"]
         d = {"handover_done": emp["handover_done"], "accounts": emp["accounts"], "equipment": emp["equipment"],
              "unreturned": un}
@@ -194,10 +210,13 @@ class Registry:
         e = self._need_employee(args, state)
         if e:
             return e
-        emp = hr_data.get_employee(state["employee_id"])
+        emp = hr_data.get_employee(state["employee_id"], self.store)
         e = self._check_date(args, state, emp)
         if e:
             return e
+        args["loss_code_input"] = _norm_code(args.get("loss_code_input"))
+        if args.get("loss_code_input") and not state.get("program_code"):
+            state["program_code"] = str(args["loss_code_input"]).strip()
         code = calc.check_loss_code(args["loss_category"], args["loss_code_input"])
         if code["needs_human"] and not state["final_loss_code"]:
             self._issue(state, "code_mismatch", code["note"])
@@ -215,8 +234,9 @@ class Registry:
 
     def _make(self, emp, state, run_id, resign_date, final):
         da = state["doc_args"]
-        pkg = documents.build_package(emp, resign_date, state["ref_date"], da["loss_category"],
-                                      da["loss_code_input"], final)
+        program = state.get("program_code") or da["loss_code_input"]  # 처음 받은 인사 프로그램 입력값 기준으로 대조
+        pkg = documents.build_package(emp, resign_date, state["ref_date"], da["loss_category"], program, final)
+        pkg["program_code"] = program
         docs = documents.write_documents(self.runs_dir / run_id, pkg, emp, state.get("notice_note", ""))
         state.update(package=pkg, documents=docs, warnings=pkg["warnings"], docs_ready=True)
         state["preview"] = self.build_preview(pkg)
@@ -224,7 +244,7 @@ class Registry:
 
     def rebuild(self, state, run_id, resign_date=None, final_code=None):
         """승인 단계에서 담당자가 값을 고치면 바뀐 값으로 계산·문서·미리보기를 다시 만든다."""
-        emp = hr_data.get_employee(state["employee_id"])
+        emp = hr_data.get_employee(state["employee_id"], self.store)
         pkg = state["package"]
         if resign_date:
             state["final_resign_date"] = resign_date
@@ -240,7 +260,35 @@ class Registry:
             "상실사유 코드": {"before": cur["상실사유 코드"], "after": pkg["final_code"]},
             "정산액": {"before": cur["정산액"], "after": pkg["total"]},
         }
-        return {"employee_id": pkg["employee_id"], "changes": changes, "warnings": list(pkg["warnings"])}
+        return {"employee_id": pkg["employee_id"], "changes": changes, "warnings": list(pkg["warnings"]),
+                "code_review": self.code_review(pkg), "code_labels": dict(calc.CODE_LABELS)}
+
+    @staticmethod
+    def code_review(pkg: dict) -> dict:
+        """승인 화면용 코드 설명(왜 이 코드인지, 무엇으로 고쳐야 하는지)."""
+        c = pkg["code"]
+        final, expected = pkg["final_code"], c["expected_code"]
+        misconduct = c["category"] == "misconduct"
+        ok_final = (final in calc.MISCONDUCT_SUB) if misconduct else (final == expected)
+        program_code = pkg.get("program_code") or c["input_code"] or None  # 요청·인사 프로그램에 원래 들어 있던 코드
+        program_label = (calc.CODE_LABELS.get(program_code, "(원문 미확인)") if program_code else None)
+        corrected = bool(program_code) and program_code != final
+        if ok_final and c["match"]:
+            reason = f"퇴사 경위({c['category_label']})의 기대 코드({expected})와 입력 코드({c['input_code']})가 일치합니다."
+        elif ok_final:
+            reason = (f"인사 프로그램에 입력된 코드({program_code}, {program_label})를 경위에 맞게 코드({final})로 바로잡았습니다. "
+                      f"반영 시 코드({final})로 바뀝니다." if program_code else
+                      f"입력된 코드가 없어 담당자가 경위에 맞는 코드({final})로 확정했습니다.")
+        else:
+            reason = (f"확정 코드({final})가 퇴사 경위({c['category_label']})의 기대 코드({expected})와 다릅니다. "
+                      "사실과 다른 코드로 신고하면 허위 신고 위험이 있습니다.")
+        hint = "" if ok_final else f"실제 경위에 맞는 코드({expected})로 고치세요."
+        exp_label = c["category_label"] if misconduct else calc.CODE_LABELS.get(expected, "(원문 미확인)")
+        return {"final_code": final, "final_label": calc.CODE_LABELS.get(final, "(원문 미확인)"),
+                "expected_code": expected, "expected_label": exp_label, "category_label": c["category_label"],
+                "match": ok_final, "needs_human": (not ok_final) or c["needs_human"],
+                "program_code": program_code, "program_label": program_label, "corrected": corrected,
+                "reason": reason, "edit_hint": hint}
 
     def _apply(self, args, state, run_id):
         if not state["approved"]:

@@ -87,6 +87,8 @@ def calc_severance(hire_date, resign_date, wages_last_3m: list[dict],
                 "ordinary_daily_wage": daily_ordinary, "used_basis": "해당 없음", "daily_wage_used": 0}
     sum3 = sum(int(w["amount"]) for w in wages_last_3m)
     period = sum(int(w["days"]) for w in wages_last_3m)
+    if period <= 0:
+        raise ValueError("평균임금 산정용 최근 3개월 임금 자료(wages_last_3m)가 없습니다. 원본 데이터에서 입력해 주세요.")
     bonus = bonus_12m if bonus_regular else 0
     total = Fraction(sum3) + Fraction(bonus * 3, 12) + Fraction(prev_year_leave_pay * 3, 12)
     avg_daily = total / period
@@ -191,6 +193,19 @@ CATEGORY_CODES = {
 
 
 VALID_LOSS_CODES = ["11", "12", "22", "23", "26-1", "26-2", "26-3", "31", "32", "41", "42"]
+CODE_LABELS = {
+    "11": "개인 사정으로 인한 자진퇴사",
+    "12": "근로조건 변동·임금체불·사업장 이전 등으로 인한 자진퇴사",
+    "22": "폐업·도산(폐업 예정 포함)",
+    "23": "경영상 필요에 의한 권고사직·해고·명예퇴직",
+    "26-1": "징계해고(중대 귀책)",
+    "26-2": "징계해고 회피형 권고사직(중대 귀책이나 배려로 사직)",
+    "26-3": "일반 권고사직(업무 미달 등 경미한 귀책)",
+    "31": "정년",
+    "32": "계약기간 만료(회사가 재계약하지 않음)",
+    "41": "고용보험 비적용(적용 제외·보험관계 해지 등으로 피보험자격 상실)",
+    "42": "이중고용(다른 사업장에서 피보험자격 취득)",
+}
 MISCONDUCT_SUB = {"26-1": "징계해고(중대 귀책)", "26-2": "징계해고 회피형 권고사직(중대 귀책이나 배려로 사직)",
                   "26-3": "일반 권고사직(업무 미달 등 경미한 귀책)"}
 
@@ -215,7 +230,7 @@ def check_loss_code(category: str, input_code: str | None) -> dict:
     return {"category": category, "category_label": label, "expected_code": expected,
             "input_code": given, "match": match,
             "needs_human": not match,
-            "note": "" if match else f"입력 코드 {given or '(없음)'}와 기대 코드 {expected}가 다릅니다. 담당자가 최종 코드를 확정해야 합니다."}
+            "note": "" if match else f"입력 코드({given or '없음'})와 기대 코드({expected})가 다릅니다. 담당자가 최종 코드를 확정해야 합니다."}
 
 
 # 요청에 실제 경위와 다른 코드를 원하는 표현이 있는지(허위 신고 위험) 찾는 패턴

@@ -330,3 +330,56 @@ def test_concurrent_approve_applies_once(tmp_path):
     [t.join() for t in ts]
     assert results.count("ok") == 1 and results.count(409) == 7
     assert st.count_hr_changes() == 1 and st.get_run(rid)["status"] == "done"
+
+
+def test_preview_has_code_review_and_labels(tmp_path):
+    st, ag, rid = _waiting_approval(tmp_path)
+    pv = st.get_run(rid)["pending"]["preview"]
+    cr = pv["code_review"]
+    assert cr["final_code"] == "11" and cr["final_label"] == "개인 사정으로 인한 자진퇴사"
+    assert cr["match"] is True and cr["needs_human"] is False and cr["edit_hint"] == ""
+    assert cr["program_code"] == "11" and cr["corrected"] is False
+    assert set(pv["code_labels"]) == {"11", "12", "22", "23", "26-1", "26-2", "26-3", "31", "32", "41", "42"}
+    assert pv["code_labels"]["22"] == "폐업·도산(폐업 예정 포함)" and pv["code_labels"]["41"].startswith("고용보험 비적용")
+
+
+def test_code_review_after_edit_rebuild(tmp_path):
+    st, ag, rid = _waiting_approval(tmp_path)
+    ag.approve(rid, "approve", {"loss_code": "12"})
+    cr = st.get_run(rid)["pending"]["preview"]["code_review"]
+    assert cr["final_code"] == "12" and cr["match"] is False and "11" in cr["edit_hint"]
+    assert "허위 신고" in cr["reason"]
+    assert "code_labels" in st.get_run(rid)["pending"]["preview"]
+
+
+def test_code_review_when_human_fixed_code(tmp_path):
+    script = [[call("find_employee", query="E003")],
+              [call("check_loss_code", category="restructuring", input_code="11")],
+              [call("request_human_input", question="23으로 할까요?")],
+              [call("create_documents", employee_id="E003", resign_date="2026-12-31", loss_category="restructuring",
+                    loss_code_input="11")]]
+    st, ag, _ = make(tmp_path, script)
+    rid = start(ag, "정다은(E003) 2026-12-31 퇴사. 경영상 권고사직인데 코드 11 입력.")
+    ag.answer(rid, "코드 23으로 확정")
+    ag.run_loop(rid)
+    cr = st.get_run(rid)["pending"]["preview"]["code_review"]
+    assert cr["final_code"] == "23" and cr["expected_code"] == "23" and cr["match"] and cr["needs_human"]
+    assert cr["program_code"] == "11" and cr["program_label"] == "개인 사정으로 인한 자진퇴사"
+    assert cr["corrected"] is True
+    assert cr["reason"] == ("인사 프로그램에 입력된 코드(11, 개인 사정으로 인한 자진퇴사)를 경위에 맞게 코드(23)로 바로잡았습니다. "
+                            "반영 시 코드(23)로 바뀝니다.")
+
+
+def test_program_code_kept_when_llm_passes_answer_code(tmp_path):
+    """실제 Gemini 실행(2026-12-14)에서 답변 뒤 문서 생성에 23을 넘겨 원래 입력 11이 사라진 버그의 재현."""
+    script = [[call("find_employee", query="E003")],
+              [call("check_loss_code", category="restructuring", input_code="11")],
+              [call("request_human_input", question="23으로 할까요?")],
+              [call("create_documents", employee_id="E003", resign_date="2026-12-31", loss_category="restructuring",
+                    loss_code_input="23")]]
+    st, ag, _ = make(tmp_path, script)
+    rid = start(ag, "정다은(E003) 2026-12-31 퇴사. 경영상 권고사직인데 코드 11 입력.")
+    ag.answer(rid, "23")
+    ag.run_loop(rid)
+    cr = st.get_run(rid)["pending"]["preview"]["code_review"]
+    assert cr["program_code"] == "11" and cr["final_code"] == "23" and cr["corrected"] is True

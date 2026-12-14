@@ -169,7 +169,7 @@ class Agent:
         self.store.add_step(run_id, "tool", name, reason, args if isinstance(args, dict) else {}, res, res["ok"],
                             started, ms)
         if state["employee_id"]:
-            emp = hr_data.get_employee(state["employee_id"])
+            emp = hr_data.get_employee(state["employee_id"], self.store)
             self.store.update_run(run_id, employee_id=state["employee_id"], title=f"{emp['name']} 퇴사 처리")
 
         # 승인 전 반영 시도는 따로 기록해 눈에 띄게 한다

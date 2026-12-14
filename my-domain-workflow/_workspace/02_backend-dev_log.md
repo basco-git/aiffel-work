@@ -9,3 +9,5 @@
 - 리더 수정 4건(F1~F3, 26 세부코드·허위코드 경고·S11) + month_end_note 문구 반영
 - QA-1~3 반영(edits 검증·재계산, 원자적 승인, 지연 생성+lifespan 복구). 전체 69개 통과
 - MCP 서버(mcp_server.py, tests/test_mcp_server.py, docs/mcp.md) 추가, 74개 통과
+- code_review/code_labels, /api/demo/reset, S12-S17 추가(83개 통과)
+- 원본 데이터 API(overlay/employee_overrides, data/schema·employees·rules, reset 확장, reason 괄호) 102개 통과

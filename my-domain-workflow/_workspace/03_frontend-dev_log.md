@@ -27,3 +27,22 @@
 - 실행 로그에서 answer_conflict·rebuild_after_edit·limit_exceeded·llm_error 단계 행을 주의 색으로 표시.
 - run.error는 상단 경고 목록으로 표시(태그 그대로).
 - 미확인: 브라우저 실제 동작, "퇴사일" 항목 이름이 백엔드와 같은지.
+
+## 배치·코드 설명·초기화 수정 (리더 지시, ?v=20261214c)
+- 실행 상세를 2열로 바꿈. 메인: 요청 문장·상태·경고, 질문·승인 패널, 상실사유 코드 검토, 변경 값 표, 결과 문서, 반영 결과. 사이드(좁은 화면에선 아래): 수치(시간·토큰·비용·호출), 단계 막대, 실행 로그(기본 접힘), 연결 설정 버튼(상세 화면에서는 상단 버튼을 숨김).
+- preview.code_review·code_labels 사용(없으면 생략·코드만 표시, 기본 뜻 표는 PRD 7항 기준 보조). 값 고쳐서 승인은 기본 접힘, match=false 또는 needs_human이면 펼치고 edit_hint 강조.
+- 실행 목록 아래 [데모 데이터 초기화](두 번 클릭, POST /api/demo/reset, cleared 건수 표시, 오류는 detail 표시).
+- 미확인: code_review 필드 이름이 backend-dev 확정본과 같은지, 브라우저 동작.
+
+## 원본 데이터 #/data (리더 지시, ?v=20261214d)
+- 상단 메뉴 "원본 데이터", 탭 [직원 데이터]·[계산·법령 기준(읽기 전용)], 안내 한 줄, [데모 데이터 초기화](공용 함수, 두 번 클릭, cleared_overrides 표시).
+- 직원 표: 사번·이름 열 고정, 수정됨(modified_fields)·추가 표시, 반영 상태 열, [수정]은 행 아래 폼(schema 기반), [직원 추가], 삭제 없음. 오류 detail은 폼 옆에 표시.
+- 기준 표: 항목|기준|근거|확인 상태, "미확인" 포함 시 빨간 강조.
+- 가정(백엔드 확정 전, 함수에 모아 둠): schema는 배열 또는 {fields:[{key|path|name, label, type, options}]}, employees는 배열 또는 {employees:[]}, 행에 modified_fields(키 배열)·added, 반영 상태는 hr 객체, 저장은 PUT·추가는 POST /api/data/employees 본문 {employee_id, fields:{키:값}}, rules는 배열 또는 {rules:[]}와 키 item/rule/basis/status. 점 경로(leave.granted 등)는 getPath로 읽되 저장 때는 평평한 키로 보냄.
+- 미확인: 위 가정 전부, 브라우저 동작.
+- (갱신) 백엔드 확정 모양(api-contract.md 「원본 데이터 API」)에 맞춰 #/data 재작성: values·modified_fields·original·added·hr_state 사용, 수정은 PUT /api/data/employees/{id} {values:{바뀐 키만}}, 추가는 POST {employee_id, values}, wages·items는 행 추가·삭제 편집기, rules는 tables·columns대로 그리고 status "미확인" 강조. 앞의 가정 목록은 무효.
+
+## 수정 3건 (?v=20261214e)
+- 변경 값 표의 금액 항목(정산액 등)을 "18,322,063원" 형식으로, 원본 데이터 표의 금액 칸(임금·상여·DC 등)도 천 단위 쉼표와 "원".
+- 질문 패널 선택지가 코드면 "23 경영상 필요…"처럼 뜻 표시(전송 값은 코드 그대로).
+- code_review.corrected가 true면 "인사 프로그램 입력값 → 바로잡은 코드" 줄을 주의 색으로 표시(program_code·program_label·corrected, 없으면 생략).

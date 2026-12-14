@@ -67,3 +67,11 @@ def test_26_risk_text_in_code_review(tmp_path):
     assert r["ok"], r
     text = (tmp_path / "r1" / "code_review.md").read_text(encoding="utf-8")
     assert "고용지원금 중단·환수" in text and "원문 미확인" in text
+
+
+def test_norm_code_strips_markup():
+    from app.tools.registry import _norm_code
+    assert _norm_code("<span>11</span>") == "11"
+    assert _norm_code("23 (권고사직)") == "23"
+    assert _norm_code("26-3") == "26-3"
+    assert _norm_code(None) is None

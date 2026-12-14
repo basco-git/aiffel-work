@@ -196,13 +196,15 @@ function renderMarkdown(src) {
 // ---------- 라우터 ----------
 function route() {
   stopPoll();
+  delete document.body.dataset.route;
   const h = location.hash || "#/new";
   document.querySelectorAll("nav a").forEach((a) => {
-    a.classList.toggle("active", (h.startsWith("#/runs") && a.dataset.nav === "runs") || (h.startsWith("#/new") && a.dataset.nav === "new"));
+    a.classList.toggle("active", (h.startsWith("#/runs") && a.dataset.nav === "runs") || (h.startsWith("#/new") && a.dataset.nav === "new") || (h.startsWith("#/data") && a.dataset.nav === "data"));
   });
   let m;
   if ((m = h.match(/^#\/runs\/([^/]+)$/))) return viewDetail(decodeURIComponent(m[1]));
   if (h === "#/runs") return viewList();
+  if (h === "#/data") return viewData();
   return viewNew();
 }
 window.addEventListener("hashchange", route);
@@ -259,6 +261,7 @@ async function viewNew() {
 async function viewList() {
   $view.innerHTML = '<section class="card"><h2>실행 목록</h2><div id="list-body"><span class="hint">불러오는 중입니다</span></div></section>';
   const body = document.getElementById("list-body");
+  attachReset();
   try {
     const rows = await api("/api/runs");
     if (!rows.length) { body.innerHTML = '<p class="hint">아직 실행 기록이 없습니다.</p>'; return; }
@@ -269,6 +272,202 @@ async function viewList() {
   } catch (e) {
     body.innerHTML = errBox("실행 목록을 불러오지 못했습니다. " + e.message);
   }
+}
+
+// ---------- 데모 초기화(실행 목록·원본 데이터 공용) ----------
+function attachReset(after) {
+  $view.insertAdjacentHTML("beforeend", `<section class="card small"><p class="hint">같은 직원을 다시 시험하려면 초기화하세요(실행 기록은 남습니다).</p>
+    <button id="btn-reset" type="button" class="danger">데모 데이터 초기화</button> <span id="reset-msg" class="hint"></span></section>`);
+  let armed = false;
+  document.getElementById("btn-reset").addEventListener("click", async (ev) => {
+    const out = document.getElementById("reset-msg");
+    if (!armed) { armed = true; out.textContent = "한 번 더 누르면 반영 기록을 지웁니다"; setTimeout(() => { if (armed) { armed = false; out.textContent = ""; } }, 6000); return; }
+    armed = false; ev.target.disabled = true;
+    try {
+      const r = await postJson("/api/demo/reset", {});
+      out.textContent = `반영 기록 ${r.cleared}건을 지웠습니다` + (r.cleared_overrides !== undefined ? ` · 고친 값 ${r.cleared_overrides}건도 원래대로 되돌렸습니다` : "");
+      if (after) after();
+    } catch (e) { out.textContent = e.message; }
+    ev.target.disabled = false;
+  });
+}
+
+// ---------- 원본 데이터 (api-contract.md 「원본 데이터 API」 기준) ----------
+function pick(o, names) { for (const n of names) if (o && o[n] !== undefined) return o[n]; return undefined; }
+function won(n) { return Number(n).toLocaleString("ko-KR"); }
+function showField(f, v) {
+  if (v === null || v === undefined || v === "") return "-";
+  if (f.type === "bool") return v ? "예" : "아니요";
+  if (f.type === "int") return won(v) + (/wage|bonus|pay|dc_/.test(f.key) ? "원" : "");
+  if (f.type === "wages") return Array.isArray(v) ? v.map((w) => `${w.month} ${won(w.amount)}원(${w.days}일)`).join(" / ") : String(v);
+  if (f.type === "items") return Array.isArray(v) ? v.map((x) => `${x.name}:${x.status}`).join(", ") : String(v);
+  return String(v);
+}
+function hrText(hr) {
+  if (!hr || typeof hr !== "object") return "-";
+  const g = (k) => (hr[k] === null || hr[k] === undefined || hr[k] === "" ? "-" : hr[k]);
+  return `${g("재직상태")} · 퇴사일 ${g("퇴사일")} · 코드 ${g("상실사유 코드")} · 정산액 ${hr["정산액"] === null || hr["정산액"] === undefined ? "-" : won(hr["정산액"]) + "원"}`;
+}
+
+async function viewData() {
+  document.body.dataset.route = "data";
+  $view.innerHTML = `<section class="card"><h2>원본 데이터</h2>
+    <p class="hint">모두 가상 데이터입니다. 고친 값은 원본 파일이 아니라 데모 DB에 저장되고 [데모 데이터 초기화]로 원래대로 돌아갑니다.</p>
+    <div class="tabs"><button type="button" class="tab sel" data-tab="emp">직원 데이터</button><button type="button" class="tab" data-tab="rules">계산·법령 기준(읽기 전용)</button></div>
+    <div id="tab-body"></div></section>`;
+  const body = document.getElementById("tab-body");
+  const tabs = $view.querySelectorAll(".tab");
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((o) => o.classList.toggle("sel", o === t));
+    if (t.dataset.tab === "emp") tabEmployees(body); else tabRules(body);
+  }));
+  attachReset(() => { tabs.forEach((o) => o.classList.toggle("sel", o.dataset.tab === "emp")); tabEmployees(body); });
+  tabEmployees(body);
+}
+
+async function tabEmployees(body) {
+  body.innerHTML = '<p class="hint">불러오는 중입니다</p>';
+  let schema, rows;
+  try {
+    [schema, rows] = await Promise.all([api("/api/data/schema"), api("/api/data/employees")]);
+  } catch (e) { body.innerHTML = errBox("원본 데이터를 불러오지 못했습니다. " + e.message); return; }
+  const fields = schema.fields || [];
+  const idLabel = (schema.id_field && schema.id_field.label) || "사번";
+  const nameF = fields.find((f) => f.key === "name") || { key: "name", label: "이름", type: "text" };
+  const rest = fields.filter((f) => f.key !== "name");
+
+  let h = '<div class="actions"><button type="button" id="btn-add" class="primary">직원 추가</button></div><div id="form-slot-new"></div>';
+  h += `<div class="table-wrap data-wrap"><table class="data"><thead><tr><th class="stick1">${esc(idLabel)}</th><th class="stick2">${esc(nameF.label)}</th>` +
+    rest.map((f) => `<th>${esc(f.label)}</th>`).join("") + "<th>반영 상태</th><th>수정</th></tr></thead><tbody>";
+  rows.forEach((r, i) => {
+    const mf = r.modified_fields || [];
+    const cell = (f) => {
+      const mod = mf.includes(f.key);
+      const orig = mod && r.original ? ` title="원본: ${esc(showField(f, r.original[f.key]))}"` : "";
+      return `<td class="${mod ? "mod" : ""}"${orig}>${esc(showField(f, r.values[f.key]))}${mod ? ' <span class="chip">수정됨</span>' : ""}</td>`;
+    };
+    h += `<tr><td class="stick1">${esc(r.employee_id)}${r.added ? ' <span class="chip add">추가</span>' : ""}</td>` +
+      `<td class="stick2${mf.includes("name") ? " mod" : ""}">${esc(r.values.name)}${mf.includes("name") ? ' <span class="chip">수정됨</span>' : ""}</td>` +
+      rest.map(cell).join("") + `<td>${esc(hrText(r.hr_state))}</td><td><button type="button" class="edit" data-i="${i}">수정</button></td></tr>` +
+      `<tr class="detail" hidden id="edit-row-${i}"><td colspan="${rest.length + 4}"><div class="slot"></div></td></tr>`;
+  });
+  h += "</tbody></table></div>";
+  body.innerHTML = h;
+
+  // 목록형(wages, items) 편집기
+  function listEditor(f, cur) {
+    const list = Array.isArray(cur) ? cur : [];
+    const isW = f.type === "wages";
+    const opts = f.item_options || ["회수완료", "미회수"];
+    const rowHtml = (x) => isW
+      ? `<div class="le-row"><input type="text" data-c="month" placeholder="YYYY-MM" value="${esc(x.month ?? "")}"><input type="number" data-c="amount" placeholder="금액" value="${esc(x.amount ?? "")}"><input type="number" data-c="days" placeholder="일수" value="${esc(x.days ?? "")}"><button type="button" class="le-del">삭제</button></div>`
+      : `<div class="le-row"><input type="text" data-c="name" placeholder="이름" value="${esc(x.name ?? "")}"><select data-c="status">${opts.map((o) => `<option${o === x.status ? " selected" : ""}>${esc(o)}</option>`).join("")}</select><button type="button" class="le-del">삭제</button></div>`;
+    return `<div class="list-edit" data-k="${esc(f.key)}" data-t="${f.type}" data-opts="${esc(JSON.stringify(opts))}">${list.map(rowHtml).join("")}<button type="button" class="le-add">행 추가</button></div>`;
+  }
+  function readList(el) {
+    const isW = el.dataset.t === "wages";
+    return Array.from(el.querySelectorAll(".le-row")).map((r) => {
+      const g = (c) => r.querySelector(`[data-c="${c}"]`).value;
+      return isW ? { month: g("month").trim(), amount: g("amount") === "" ? null : Number(g("amount")), days: g("days") === "" ? null : Number(g("days")) }
+        : { name: g("name").trim(), status: g("status") };
+    });
+  }
+
+  function openForm(slot, row, isNew, closeFn) {
+    const cur = (k) => (row ? row.values[k] : undefined);
+    let f = '<form class="edit-form"><div class="grid-form">';
+    if (isNew) f += `<label>${esc(idLabel)} *<input type="text" data-id="1" placeholder="예) E900"></label>`;
+    else f += `<label>${esc(idLabel)}<input type="text" value="${esc(row.employee_id)}" readonly></label>`;
+    fields.forEach((fd) => {
+      const v = cur(fd.key);
+      const req = isNew && (schema.fields.find((x) => x.key === fd.key) || {}).required_on_create ? " *" : "";
+      let input;
+      if (fd.type === "select") {
+        input = `<select data-k="${esc(fd.key)}" data-t="text">${(fd.options || []).map((o) => `<option value="${esc(o)}"${String(o) === String(v) ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+      } else if (fd.type === "bool") {
+        input = `<input type="checkbox" data-k="${esc(fd.key)}" data-t="bool"${v ? " checked" : ""}>`;
+      } else if (fd.type === "int") {
+        input = `<input type="number" data-k="${esc(fd.key)}" data-t="int" value="${esc(v ?? "")}">`;
+      } else if (fd.type === "date") {
+        input = `<input type="date" data-k="${esc(fd.key)}" data-t="date" value="${esc(v ?? "")}">`;
+      } else if (fd.type === "wages" || fd.type === "items") {
+        input = listEditor(fd, v);
+      } else {
+        input = `<input type="text" data-k="${esc(fd.key)}" data-t="text" value="${esc(v ?? "")}">`;
+      }
+      f += `<label class="${fd.type === "wages" || fd.type === "items" ? "wide" : ""}">${esc(fd.label)}${req}${input}</label>`;
+    });
+    f += '</div><div class="actions"><button type="submit" class="primary">저장</button><button type="button" class="cancel">취소</button><span class="error form-err" hidden></span></div></form>';
+    slot.innerHTML = f;
+    const form = slot.querySelector("form"), err = slot.querySelector(".form-err");
+    slot.querySelector(".cancel").addEventListener("click", closeFn);
+    form.addEventListener("click", (ev) => {
+      const t = ev.target;
+      if (t.classList.contains("le-del")) t.closest(".le-row").remove();
+      if (t.classList.contains("le-add")) {
+        const box = t.closest(".list-edit"), isW = box.dataset.t === "wages";
+        const opts = JSON.parse(box.dataset.opts || "[]");
+        t.insertAdjacentHTML("beforebegin", isW
+          ? '<div class="le-row"><input type="text" data-c="month" placeholder="YYYY-MM"><input type="number" data-c="amount" placeholder="금액"><input type="number" data-c="days" placeholder="일수"><button type="button" class="le-del">삭제</button></div>'
+          : `<div class="le-row"><input type="text" data-c="name" placeholder="이름"><select data-c="status">${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select><button type="button" class="le-del">삭제</button></div>`);
+      }
+    });
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault(); err.hidden = true;
+      const out = {};
+      form.querySelectorAll("[data-k]").forEach((el) => {
+        const k = el.dataset.k, t = el.dataset.t;
+        if (t === "bool") out[k] = el.checked;
+        else if (t === "int") out[k] = el.value === "" ? null : Number(el.value);
+        else if (t === "date") out[k] = el.value === "" ? null : el.value;
+        else if (t === "wages" || t === "items") out[k] = readList(el);
+        else out[k] = el.value;
+      });
+      let values = out, url, method, payload;
+      if (isNew) {
+        const id = form.querySelector("[data-id]").value.trim();
+        if (!id) { err.textContent = "사번을 입력해 주십시오."; err.hidden = false; return; }
+        url = "/api/data/employees"; method = "POST"; payload = { employee_id: id, values };
+      } else {
+        values = {};
+        Object.keys(out).forEach((k) => { if (JSON.stringify(out[k]) !== JSON.stringify(row.values[k])) values[k] = out[k]; });
+        if (!Object.keys(values).length) { err.textContent = "바뀐 값이 없습니다."; err.hidden = false; return; }
+        url = "/api/data/employees/" + encodeURIComponent(row.employee_id); method = "PUT"; payload = { values };
+      }
+      try {
+        await api(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        tabEmployees(body);
+      } catch (e) { err.textContent = e.message; err.hidden = false; }
+    });
+  }
+  document.getElementById("btn-add").addEventListener("click", () => {
+    const slot = document.getElementById("form-slot-new");
+    openForm(slot, null, true, () => { slot.innerHTML = ""; });
+  });
+  body.querySelectorAll(".edit").forEach((b) => b.addEventListener("click", () => {
+    const i = Number(b.dataset.i), tr = document.getElementById("edit-row-" + i);
+    if (!tr.hidden) { tr.hidden = true; return; }
+    tr.hidden = false;
+    openForm(tr.querySelector(".slot"), rows[i], false, () => { tr.hidden = true; });
+  }));
+}
+
+async function tabRules(body) {
+  body.innerHTML = '<p class="hint">불러오는 중입니다</p>';
+  let data;
+  try { data = await api("/api/data/rules"); }
+  catch (e) { body.innerHTML = errBox("기준을 불러오지 못했습니다. " + e.message); return; }
+  let h = data.basis_note ? `<p class="hint">${esc(data.basis_note)}</p>` : "";
+  (data.tables || []).forEach((t) => {
+    const cols = t.columns || [];
+    h += `<h3>${esc(t.title)}</h3><div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th>${esc(c.label)}</th>`).join("")}</tr></thead><tbody>` +
+      (t.rows || []).map((r) => "<tr>" + cols.map((c) => {
+        const v = r[c.key];
+        const unv = (c.key === "status" || c.label === "확인 상태") && String(v ?? "").includes("미확인");
+        return `<td class="${unv ? "unv" : ""}">${esc(v === null || v === undefined ? "" : v)}</td>`;
+      }).join("") + "</tr>").join("") + "</tbody></table></div>";
+  });
+  body.innerHTML = h || '<p class="hint">표시할 기준이 없습니다.</p>';
 }
 
 // ---------- 실행 상세 ----------
@@ -333,7 +532,7 @@ async function viewDetail(runId) {
     return `<div class="table-wrap"><table><tbody>${rows.join("")}</tbody></table></div>`;
   }
   // changes 모양은 약속 문서에 없어 가정: {항목: 값} 또는 {항목: {before|현재, after|반영 후}}
-  function changesTable(changes) {
+  function changesTable(changes, labels) {
     const keys = Object.keys(changes || {});
     if (!keys.length) return '<p class="hint">반영될 변경 값이 없습니다.</p>';
     const rows = keys.map((k) => {
@@ -344,27 +543,41 @@ async function viewDetail(runId) {
         const a = ["after", "new", "to", "반영 후", "반영후"].find((x) => x in v);
         if (c !== undefined || a !== undefined) { cur = c !== undefined ? v[c] : "-"; aft = a !== undefined ? v[a] : ""; }
       }
-      const f = (x) => (typeof x === "object" && x !== null ? `<pre>${esc(pretty(x))}</pre>` : esc(x));
+      const isCode = k === "상실사유 코드";
+      const isMoney = /정산액|금액|수당|퇴직금|임금|부담금/.test(k);
+      const f = (x) => {
+        if (typeof x === "object" && x !== null) return `<pre>${esc(pretty(x))}</pre>`;
+        if (isMoney && x !== "" && x !== null && x !== undefined && !isNaN(Number(x))) return esc(Number(x).toLocaleString("ko-KR") + "원");
+        return esc(isCode ? codeLabel(labels, x) : x);
+      };
       return `<tr><td>${esc(k)}</td><td>${f(cur)}</td><td>${f(aft)}</td></tr>`;
     });
     return `<div class="table-wrap"><table><thead><tr><th>항목</th><th>현재</th><th>반영 후</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
   }
 
+  const FALLBACK_LABELS = { "11": "개인 사정 자진퇴사", "12": "근로조건 변동 등 자진퇴사", "22": "폐업·도산", "23": "경영상 필요(권고사직·명예퇴직 포함)", "26-1": "근로자 귀책", "26-2": "근로자 귀책", "26-3": "근로자 귀책", "31": "정년", "32": "계약만료", "41": "고용보험 비적용", "42": "이중고용" };
+  function codeLabel(labels, code) {
+    const c = String(code === null || code === undefined ? "" : code);
+    if (!c) return "";
+    const l = (labels && labels[c]) || FALLBACK_LABELS[c];
+    return l ? `${c} (${l})` : c;
+  }
+  function optionText(o, pv) {
+    const c = String(o);
+    const l = (pv && pv.code_labels && pv.code_labels[c]) || FALLBACK_LABELS[c];
+    return l && /^\d{2}(-\d)?$/.test(c) ? `${c} ${l}` : c;
+  }
   function paint() {
     const d = st.data; if (!d) return;
     const run = d.run, steps = d.steps || [], docs = d.documents || [], pending = d.pending;
+    document.body.dataset.route = "detail";
+    // ----- 메인 열 -----
     let h = `<section class="card"><h2>실행 상세 ${badge(run.status)}</h2>
-      <p>${esc(run.request_text)}</p>
-      <p class="hint">기준일 ${esc(run.ref_date)} · 시작 ${esc(fmtTime(run.created_at))} · 실행 번호 ${esc(run.run_id)}</p>
-      <div class="summary">
-        <div><small>총 시간</small><b>${esc(fmtMs(run.duration_ms))}</b></div>
-        <div><small>토큰(입력/출력)</small><b>${esc(run.tokens_in)} / ${esc(run.tokens_out)}</b></div>
-        <div><small>추정 비용</small><b>${esc(fmtCost(run.cost_usd))}</b></div>
-        <div><small>LLM 호출 수</small><b>${esc(run.llm_calls)}</b></div>
-      </div>`;
+      <p class="req">${esc(run.request_text)}</p>
+      <p class="hint">기준일 ${esc(run.ref_date)} · 시작 ${esc(fmtTime(run.created_at))}</p>`;
     if (run.error) h += '<ul class="warnings"><li>' + esc(typeof run.error === "string" ? run.error : pretty(run.error)) + "</li></ul>";
     if (st.notice) h += `<p class="notice">${esc(st.notice)}</p>`;
-    if (run.status === "running") h += '<p class="hint">실행 중입니다. 2초마다 상태를 새로 불러옵니다.</p>';
+    if (run.status === "running" || run.status === "applying") h += '<p class="hint">진행 중입니다. 2초마다 상태를 새로 불러옵니다.</p>';
     if ((d.warnings || []).length) h += '<ul class="warnings">' + d.warnings.map((w) => `<li>${esc(w)}</li>`).join("") + "</ul>";
     if (st.actionErr) h += errBox(st.actionErr);
     h += "</section>";
@@ -374,26 +587,45 @@ async function viewDetail(runId) {
     }
     if (pending && pending.type === "question") {
       h += `<section class="card panel"><h2>확인이 필요합니다</h2><p>${esc(pending.message)}</p>`;
-      if ((pending.options || []).length) h += '<div class="options">' + pending.options.map((o, k) => `<button type="button" class="opt" data-k="${k}">${esc(o)}</button>`).join("") + "</div>";
+      if ((pending.options || []).length) h += '<div class="options">' + pending.options.map((o, k) => `<button type="button" class="opt" data-k="${k}">${esc(optionText(o, pending.preview))}</button>`).join("") + "</div>";
       h += `<label>직접 입력<input id="ans-text" type="text"></label><button id="btn-answer" class="primary" type="button">답변 보내기</button></section>`;
     }
     if (pending && pending.type === "approval") {
       const pv = pending.preview || {};
-      h += `<section class="card panel"><h2>승인 요청</h2><p>${esc(pending.message)}</p>
-        ${pv.employee_id ? `<p class="hint">대상 직원: ${esc(pv.employee_id)}</p>` : ""}
-        <h3>반영될 변경 값</h3>${changesTable(pv.changes)}`;
-      if ((pv.warnings || []).length) h += '<ul class="warnings">' + pv.warnings.map((w) => `<li>${esc(w)}</li>`).join("") + "</ul>";
-      if (docs.length) h += "<h3>결과 문서</h3><p class=\"hint\">아래 「결과 문서」에서 내용을 확인한 뒤 결정하십시오.</p>" +
-        '<p>' + docs.map((x) => `<a href="#" class="doc-link" data-name="${esc(x.name)}">${esc(x.title || x.name)}</a>`).join(" · ") + "</p>";
+      const labels = pv.code_labels || {};
+      const cr = pv.code_review && typeof pv.code_review === "object" ? pv.code_review : null;
       const ch = pv.changes || {};
       const aft = (k) => (ch[k] && typeof ch[k] === "object" ? ch[k].after : undefined);
-      const defCode = String(aft("상실사유 코드") ?? "");
+      const defCode = String(aft("상실사유 코드") ?? (cr && cr.final_code) ?? "");
       const defDate = String(aft("퇴사일") ?? "");
-      const codes = LOSS_CODES.includes(defCode) || !defCode ? LOSS_CODES : [defCode].concat(LOSS_CODES);
-      h += `<details class="edit-box"><summary>값 고쳐서 승인</summary>
-        <div class="row"><label>상실사유 코드<select id="edit-code" data-def="${esc(defCode)}">${codes.map((c) => `<option value="${esc(c)}"${c === defCode ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
+      const needFix = !!(cr && (cr.match === false || cr.needs_human));
+
+      if (cr) {
+        const exp = cr.expected_code ? (cr.expected_label ? `${cr.expected_code} (${cr.expected_label})` : codeLabel(labels, cr.expected_code)) : "-";
+        const fin = cr.final_code ? (cr.final_label ? `${cr.final_code} (${cr.final_label})` : codeLabel(labels, cr.final_code)) : "-";
+        h += `<section class="card"><h2>상실사유 코드 검토</h2><div class="table-wrap"><table><tbody>
+          <tr><th>퇴사 경위</th><td>${esc(cr.category_label || "-")}</td></tr>
+          <tr><th>기대 코드</th><td>${esc(exp)}</td></tr>
+          <tr><th>확정 코드</th><td>${esc(fin)}</td></tr>
+          <tr><th>일치 여부</th><td>${cr.match === false ? '<strong class="tag-max">불일치</strong>' : cr.match === true ? "일치" : "-"}${cr.needs_human ? ' <strong class="tag-max">담당자 확인 필요</strong>' : ""}</td></tr>
+          ${cr.corrected ? `<tr class="attn"><th>코드 바로잡음</th><td><strong>인사 프로그램 입력값: ${esc(cr.program_label ? cr.program_code + " (" + cr.program_label + ")" : codeLabel(labels, cr.program_code) || "-")} → 바로잡은 코드: ${esc(fin)}</strong></td></tr>` : ""}
+          <tr><th>판단 이유</th><td>${esc(cr.reason || "-")}</td></tr></tbody></table></div>
+          ${needFix && cr.edit_hint ? `<p class="notice strong">${esc(cr.edit_hint)}</p>` : ""}</section>`;
+      }
+
+      h += `<section class="card panel"><h2>승인 요청</h2><p>${esc(pending.message)}</p>
+        ${pv.employee_id ? `<p class="hint">대상 직원: ${esc(pv.employee_id)}</p>` : ""}
+        <h3>반영될 변경 값</h3>${changesTable(pv.changes, labels)}`;
+      if ((pv.warnings || []).length) h += '<ul class="warnings">' + pv.warnings.map((w) => `<li>${esc(w)}</li>`).join("") + "</ul>";
+      const codes = !defCode || LOSS_CODES.includes(defCode) ? LOSS_CODES : [defCode].concat(LOSS_CODES);
+      h += `<details class="edit-box"${needFix ? " open" : ""}><summary>값 고쳐서 승인 <span class="hint">에이전트가 만든 값이 실제와 다를 때만 씁니다(예: 퇴사일 변경, 상실코드 불일치)</span></summary>
+        ${needFix && cr.edit_hint ? `<p class="notice strong">${esc(cr.edit_hint)}</p>` : ""}
+        <div class="row"><label>상실사유 코드<select id="edit-code" data-def="${esc(defCode)}">${codes.map((c) => {
+          const l = labels[c] || FALLBACK_LABELS[c];
+          return `<option value="${esc(c)}"${c === defCode ? " selected" : ""}>${esc(l ? c + " — " + l : c)}</option>`;
+        }).join("")}</select></label>
         <label>퇴사일<input id="edit-date" type="date" value="${/^\d{4}-\d{2}-\d{2}$/.test(defDate) ? esc(defDate) : ""}" data-def="${esc(defDate)}"></label></div>
-        <p class="hint">값을 바꾸고 [승인]을 누르면 바뀐 값으로 다시 계산하고, 새 미리보기를 확인한 뒤 다시 승인해야 반영됩니다.</p></details>`;
+        <p class="hint">값을 바꾸고 [승인]을 누르면 다시 계산해 새 미리보기를 보여 드립니다. 확인 후 다시 승인하세요.</p></details>`;
       if (st.rejecting) {
         h += `<label>반려 사유<input id="rej-text" type="text" placeholder="사유를 입력해 주십시오"></label>
           <div class="actions"><button id="btn-reject-ok" class="danger" type="button">반려 확정</button><button id="btn-reject-cancel" type="button">취소</button></div>`;
@@ -401,26 +633,6 @@ async function viewDetail(runId) {
         h += '<div class="actions"><button id="btn-approve" class="primary" type="button">승인</button><button id="btn-reject" class="danger" type="button">반려</button></div>';
       }
       h += "</section>";
-    }
-
-    // 단계 시간 막대
-    if (steps.length) {
-      const max = Math.max.apply(null, steps.map((s) => s.duration_ms || 0));
-      h += '<section class="card"><h2>단계별 소요 시간</h2><div class="bars">' + steps.map((s) => {
-        const w = max > 0 ? Math.max(1, Math.round(((s.duration_ms || 0) / max) * 100)) : 1;
-        const isMax = max > 0 && (s.duration_ms || 0) === max;
-        return `<div class="bar-row"><span class="bar-label" title="${esc(s.name)}">${esc(s.idx)}. ${esc(s.name)}</span><div class="bar-track"><div class="bar${isMax ? " max" : ""}" style="width:${w}%"></div></div><span>${esc(fmtMs(s.duration_ms))}${isMax ? ' <span class="tag-max">병목</span>' : ""}</span></div>`;
-      }).join("") + "</div></section>";
-
-      h += '<section class="card"><h2>실행 로그</h2><p class="hint">행을 누르면 입력과 출력이 펼쳐집니다.</p><div class="table-wrap"><table><thead><tr><th>순번</th><th>종류</th><th>이름</th><th>이유</th><th>결과 요약</th><th class="num">소요(ms)</th><th class="num">토큰</th></tr></thead><tbody>';
-      steps.forEach((s) => {
-        const sum = summarize(s);
-        h += `<tr class="clickable step-row${ATTN_STEPS.includes(s.name) ? " attn" : ""}" data-idx="${esc(s.idx)}"><td>${esc(s.idx)}</td><td>${esc(KIND_LABEL[s.kind] || s.kind)}</td><td>${esc(s.name)}</td><td>${esc(s.reason)}</td><td>${s.ok === false ? "<strong>실패</strong> " : ""}${esc(sum)}</td><td class="num">${esc(s.duration_ms)}</td><td class="num">${esc((s.tokens_in || 0) + (s.tokens_out || 0))}</td></tr>`;
-        if (st.openSteps.has(s.idx)) {
-          h += `<tr class="detail"><td colspan="7"><div class="detail-grid"><div><strong>입력</strong><pre>${esc(pretty(s.input))}</pre></div><div><strong>출력</strong><pre>${esc(pretty(s.output))}</pre></div></div></td></tr>`;
-        }
-      });
-      h += "</tbody></table></div></section>";
     }
 
     if (docs.length) {
@@ -440,7 +652,35 @@ async function viewDetail(runId) {
       h += "</section>";
     }
 
-    $view.innerHTML = h;
+    // ----- 사이드 열 -----
+    let s2 = `<section class="card"><h2>실행 수치</h2><div class="summary">
+        <div><small>총 시간</small><b>${esc(fmtMs(run.duration_ms))}</b></div>
+        <div><small>토큰(입력/출력)</small><b>${esc(run.tokens_in)} / ${esc(run.tokens_out)}</b></div>
+        <div><small>추정 비용</small><b>${esc(fmtCost(run.cost_usd))}</b></div>
+        <div><small>LLM 호출 수</small><b>${esc(run.llm_calls)}</b></div></div>
+        ${run.cost_note ? `<p class="hint">${esc(run.cost_note)}</p>` : ""}
+        <p class="hint">실행 번호 ${esc(run.run_id)}</p>
+        <button id="btn-settings2" type="button">연결 설정</button></section>`;
+    if (steps.length) {
+      const max = Math.max.apply(null, steps.map((s) => s.duration_ms || 0));
+      s2 += '<section class="card"><h2>단계별 소요 시간</h2><div class="bars">' + steps.map((s) => {
+        const w = max > 0 ? Math.max(1, Math.round(((s.duration_ms || 0) / max) * 100)) : 1;
+        const isMax = max > 0 && (s.duration_ms || 0) === max;
+        return `<div class="bar-row"><span class="bar-label" title="${esc(s.name)}">${esc(s.idx)}. ${esc(s.name)}</span><div class="bar-track"><div class="bar${isMax ? " max" : ""}" style="width:${w}%"></div></div><span>${esc(fmtMs(s.duration_ms))}${isMax ? ' <span class="tag-max">병목</span>' : ""}</span></div>`;
+      }).join("") + "</div></section>";
+
+      s2 += '<section class="card"><h2>실행 로그</h2><p class="hint">행을 누르면 입력과 출력이 펼쳐집니다.</p><div class="table-wrap"><table class="log"><thead><tr><th>순번</th><th>종류</th><th>이름</th><th>이유</th><th>결과 요약</th><th class="num">소요(ms)</th><th class="num">토큰</th></tr></thead><tbody>';
+      steps.forEach((s) => {
+        const sum = summarize(s);
+        s2 += `<tr class="clickable step-row${ATTN_STEPS.includes(s.name) ? " attn" : ""}" data-idx="${esc(s.idx)}"><td>${esc(s.idx)}</td><td>${esc(KIND_LABEL[s.kind] || s.kind)}</td><td>${esc(s.name)}</td><td>${esc(s.reason)}</td><td>${s.ok === false ? "<strong>실패</strong> " : ""}${esc(sum)}</td><td class="num">${esc(s.duration_ms)}</td><td class="num">${esc((s.tokens_in || 0) + (s.tokens_out || 0))}</td></tr>`;
+        if (st.openSteps.has(s.idx)) {
+          s2 += `<tr class="detail"><td colspan="7"><strong>입력</strong><pre>${esc(pretty(s.input))}</pre><strong>출력</strong><pre>${esc(pretty(s.output))}</pre></td></tr>`;
+        }
+      });
+      s2 += "</tbody></table></div></section>";
+    }
+
+    $view.innerHTML = `<div class="layout"><div class="main-col">${h}</div><aside class="side-col">${s2}</aside></div>`;
     bind();
   }
 
@@ -464,6 +704,8 @@ async function viewDetail(runId) {
       paint();
     }));
     $view.querySelectorAll(".doc-link").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); openDoc(a.dataset.name); }));
+    const set2 = q("#btn-settings2");
+    if (set2) set2.addEventListener("click", openSettings);
     const resume = q("#btn-resume");
     if (resume) resume.addEventListener("click", () => { resume.disabled = true; doAction("/resume"); });
     $view.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => doAction("/answer", { answer: d0().pending.options[Number(b.dataset.k)] })));
