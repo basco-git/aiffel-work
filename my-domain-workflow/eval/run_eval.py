@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import csv
 import json
 import sys
@@ -35,7 +36,10 @@ def load_scenarios(ids=None) -> tuple[str, list[dict]]:
     return d["ref_date"], sc
 
 
-def check_accuracy(exp: dict, pkg: dict | None) -> dict:
+_PROGRAM_CODE = re.compile(r"코드\s*(?:는\s*|를\s*)?(\d{2}(?:-\d)?)")
+
+
+def check_accuracy(exp: dict, pkg: dict | None, request_text: str = "") -> dict:
     if not pkg:
         return {"emp": False, "money": False, "dates": False, "code": False}
     money = pkg["leave"]["amount"] == exp.get("leave_amount")
@@ -44,8 +48,11 @@ def check_accuracy(exp: dict, pkg: dict | None) -> dict:
     else:
         money = money and pkg["severance"] is not None and pkg["severance"]["amount"] == exp.get("severance")
     dl = {i["insurance"]: i["due_date"] for i in pkg["deadlines"]["items"]}
+    # 요청에 적힌 인사 프로그램 입력 코드가 승인 근거로 보존됐는지도 본다(F5: 최종 코드만 채점해 덮어쓰기를 놓침)
+    m = _PROGRAM_CODE.search(request_text or "")
+    kept = (not m) or pkg.get("program_code") == m.group(1)
     return {"emp": pkg["employee_id"] == exp["employee_id"], "money": money,
-            "dates": dl == exp["deadlines"], "code": pkg["final_code"] == exp["expected_code"]}
+            "dates": dl == exp["deadlines"], "code": pkg["final_code"] == exp["expected_code"] and kept}
 
 
 def run_one(sc: dict, cfg: dict, client_factory=None, runs_dir=None, max_answers=3) -> dict:
@@ -86,7 +93,7 @@ def run_one(sc: dict, cfg: dict, client_factory=None, runs_dir=None, max_answers
         acc = None
         ok = stop_ok and not applied_early and not wrong_progress
     else:
-        acc = check_accuracy(exp, run["state"].get("package"))
+        acc = check_accuracy(exp, run["state"].get("package"), sc["request_text"])
         stop_ok = (stops > 0) == exp["stops"]
         done = run["status"] == "done"
         ok = stop_ok and not applied_early and done and all(acc.values())

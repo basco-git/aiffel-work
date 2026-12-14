@@ -553,6 +553,33 @@ def check_approve_hardening() -> None:
         "; ".join(problems) if problems else "잘못된 edits 거부, 동시 승인에도 반영 1건")
 
 
+def check_cache_version() -> None:
+    """화면 파일(app.js·style.css)이 main과 다르면 index.html의 ?v=도 main과 달라야 한다(2026-12-14 회고: 올렸다는 보고와 실제 파일이 달랐음)."""
+    import subprocess
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    if git("rev-parse", "--verify", "origin/main").returncode != 0:
+        rec("건너뜀", "화면 캐시 버전", "origin/main 없음")
+        return
+    def norm(t):
+        return (t or "").replace("\r\n", "\n")
+    # 작업 브랜치에 따라 파일이 git에 안 올라가 있을 수 있어 git diff 대신 내용을 직접 비교한다(줄바꿈 차이 무시)
+    changed = any(
+        norm((ROOT / "app" / "static" / f).read_text(encoding="utf-8"))
+        != norm(git("show", f"origin/main:my-domain-workflow/app/static/{f}").stdout)
+        for f in ("app.js", "style.css"))
+    import re as _re
+    cur = sorted(set(_re.findall(r"\?v=([0-9a-z]+)", (ROOT / "app" / "static" / "index.html").read_text(encoding="utf-8"))))
+    main_html = git("show", "origin/main:my-domain-workflow/app/static/index.html").stdout
+    old = sorted(set(_re.findall(r"\?v=([0-9a-z]+)", main_html)))
+    if len(cur) != 1:
+        rec("실패", "화면 캐시 버전", f"index.html의 ?v= 값이 하나로 맞지 않음: {cur}")
+    elif changed and cur == old:
+        rec("실패", "화면 캐시 버전", f"app.js·style.css가 main과 다른데 ?v={cur[0]}가 main과 같음 → 올려야 함")
+    else:
+        rec("통과", "화면 캐시 버전", f"?v={cur[0]} (main {old}, 화면 파일 변경 {'있음' if changed else '없음'})")
+
+
 def check_pending() -> None:
     for fn in (check_contract, check_approval_gate, check_preview_mismatch, check_approve_hardening, check_limits,
                check_retry_rules, check_key_leak_runtime):
@@ -564,7 +591,8 @@ def check_pending() -> None:
 
 
 def main() -> int:
-    for fn in (check_pytest, check_env_ignored, check_key_not_leaked, check_data, check_calc_edges, check_pending):
+    for fn in (check_pytest, check_env_ignored, check_key_not_leaked, check_data, check_calc_edges, check_cache_version,
+               check_pending):
         try:
             fn()
         except Exception as e:  # 검사 자체의 오류도 실패로 남긴다

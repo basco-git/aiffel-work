@@ -13,9 +13,9 @@ def _code_status(code: str) -> str:
     if code.startswith("26"):
         return "26은 원문(판결문 경유) 일치, 세부 코드 26-1~26-3과 위험 안내는 노무법인 2차 자료(" + UNV + ")"
     if code in ("41", "42"):
-        return "사용자 HR 실무 확인(2026-12-14), 법령 원문 " + UNV
+        return "사용자 HR 실무 확인(2026-12-14), 법령 " + UNV
     if code == "22":
-        return "사용자 HR 실무 확정(2026-12-14), 원문 " + UNV
+        return "사용자 HR 실무 확정(2026-12-14), 법령 " + UNV
     return UNV
 
 
