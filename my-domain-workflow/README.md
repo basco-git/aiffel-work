@@ -1,4 +1,4 @@
-# 퇴사 처리 에이전트 (offboarding-agent)
+# Offboarding agent — 퇴사 처리 에이전트
 
 인사담당자의 **퇴사 처리**를 대신하는 에이전틱 워크플로 서비스입니다. 아이펠 Main Quest 5 과제로 만들었습니다.
 

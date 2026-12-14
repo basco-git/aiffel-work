@@ -132,13 +132,13 @@ async function loadHealth() {
 function renderConn() {
   const el = document.getElementById("conn-status");
   const s = loadSettings();
-  if (!health) { el.textContent = "연결 확인 중입니다"; return; }
-  if (health.error) { el.textContent = "서버 연결 실패: " + health.error; el.className = "conn-text bad"; return; }
-  el.className = "conn-text";
-  const keyText = apiKey ? "직접 입력한 키" : "서버 기본값 사용";
+  const dot = '<i class="dot"></i>';
+  if (!health) { el.className = "chip conn-text"; el.textContent = "연결 확인 중입니다"; return; }
+  if (health.error) { el.className = "chip conn-text bad"; el.innerHTML = dot + esc("서버 연결 실패: " + health.error); return; }
+  el.className = "chip conn-text";
   const provider = s.provider || health.provider || "-";
   const model = s.model || health.model || "-";
-  el.textContent = `서버 ${provider} · 모델 ${model} · 키: ${keyText}` + (s.review ? " · 검토 단계 켬" : "");
+  el.innerHTML = dot + esc(`${provider} · ${model}` + (apiKey ? " · 직접 입력한 키" : "") + (s.review ? " · 검토 단계 켬" : ""));
 }
 
 // ---------- 마크다운(간단) ----------
@@ -277,7 +277,7 @@ async function viewList() {
 // ---------- 데모 초기화(실행 목록·원본 데이터 공용) ----------
 function attachReset(after) {
   $view.insertAdjacentHTML("beforeend", `<section class="card small"><p class="hint">같은 직원을 다시 시험하려면 초기화하세요(실행 기록은 남습니다).</p>
-    <button id="btn-reset" type="button" class="danger">데모 데이터 초기화</button> <span id="reset-msg" class="hint"></span></section>`);
+    <button id="btn-reset" type="button">데모 데이터 초기화</button> <span id="reset-msg" class="hint"></span></section>`);
   let armed = false;
   document.getElementById("btn-reset").addEventListener("click", async (ev) => {
     const out = document.getElementById("reset-msg");
@@ -669,15 +669,20 @@ async function viewDetail(runId) {
         return `<div class="bar-row"><span class="bar-label" title="${esc(s.name)}">${esc(s.idx)}. ${esc(s.name)}</span><div class="bar-track"><div class="bar${isMax ? " max" : ""}" style="width:${w}%"></div></div><span>${esc(fmtMs(s.duration_ms))}${isMax ? ' <span class="tag-max">병목</span>' : ""}</span></div>`;
       }).join("") + "</div></section>";
 
-      s2 += '<section class="card"><h2>실행 로그</h2><p class="hint">행을 누르면 입력과 출력이 펼쳐집니다.</p><div class="table-wrap"><table class="log"><thead><tr><th>순번</th><th>종류</th><th>이름</th><th>이유</th><th>결과 요약</th><th class="num">소요(ms)</th><th class="num">토큰</th></tr></thead><tbody>';
+      s2 += '<section class="card"><h2>실행 로그</h2><p class="hint">단계를 누르면 입력과 출력이 펼쳐집니다.</p><div class="steps">';
       steps.forEach((s) => {
         const sum = summarize(s);
-        s2 += `<tr class="clickable step-row${ATTN_STEPS.includes(s.name) ? " attn" : ""}" data-idx="${esc(s.idx)}"><td>${esc(s.idx)}</td><td>${esc(KIND_LABEL[s.kind] || s.kind)}</td><td>${esc(s.name)}</td><td>${esc(s.reason)}</td><td>${s.ok === false ? "<strong>실패</strong> " : ""}${esc(sum)}</td><td class="num">${esc(s.duration_ms)}</td><td class="num">${esc((s.tokens_in || 0) + (s.tokens_out || 0))}</td></tr>`;
+        const cls = (ATTN_STEPS.includes(s.name) ? " attn" : "") + (s.ok === false ? " fail" : "");
+        const long = String(s.reason || "").length > 90;
+        s2 += `<div class="step step-row${cls}" data-idx="${esc(s.idx)}"><div class="s-head"><span class="s-idx">${esc(s.idx)}</span><span class="tag kind-${esc(s.kind)}">${esc(KIND_LABEL[s.kind] || s.kind)}</span><span class="s-name" title="${esc(s.name)}">${esc(s.name)}</span><span class="s-ms">${esc(fmtMs(s.duration_ms))} · ${esc((s.tokens_in || 0) + (s.tokens_out || 0))}토큰</span></div>` +
+          (s.reason ? `<p class="s-reason${long ? " clamp" : ""}">${esc(s.reason)}</p>${long ? '<button type="button" class="more">펼치기</button>' : ""}` : "") +
+          (sum || s.ok === false ? `<p class="s-sum">${s.ok === false ? "<strong>실패</strong> " : ""}${esc(sum)}</p>` : "");
         if (st.openSteps.has(s.idx)) {
-          s2 += `<tr class="detail"><td colspan="7"><strong>입력</strong><pre>${esc(pretty(s.input))}</pre><strong>출력</strong><pre>${esc(pretty(s.output))}</pre></td></tr>`;
+          s2 += `<div class="s-detail"><strong>입력</strong><pre>${esc(pretty(s.input))}</pre><strong>출력</strong><pre>${esc(pretty(s.output))}</pre></div>`;
         }
+        s2 += "</div>";
       });
-      s2 += "</tbody></table></div></section>";
+      s2 += "</div></section>";
     }
 
     $view.innerHTML = `<div class="layout"><div class="main-col">${h}</div><aside class="side-col">${s2}</aside></div>`;
@@ -698,7 +703,13 @@ async function viewDetail(runId) {
 
   function bind() {
     const q = (sel) => $view.querySelector(sel);
-    $view.querySelectorAll(".step-row").forEach((tr) => tr.addEventListener("click", () => {
+    $view.querySelectorAll(".more").forEach((b) => b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const p = b.previousElementSibling; p.classList.toggle("clamp");
+      b.textContent = p.classList.contains("clamp") ? "펼치기" : "접기";
+    }));
+    $view.querySelectorAll(".step-row").forEach((tr) => tr.addEventListener("click", (ev) => {
+      if (ev.target.closest(".s-detail")) return;
       const idx = Number(tr.dataset.idx);
       if (st.openSteps.has(idx)) st.openSteps.delete(idx); else st.openSteps.add(idx);
       paint();
