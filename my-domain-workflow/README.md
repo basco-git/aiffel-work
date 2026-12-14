@@ -168,6 +168,26 @@ uvicorn app.main:app --port 8000
 - 법령 대조 상태는 [docs/legal-check.md](docs/legal-check.md)에 있습니다. 원문을 확인하지 못한 기준은 결과 문서에 '원문 미확인'으로 표시합니다.
 - 상실코드 26 세부 코드와 코드별 위험 안내는 노무법인 안내 자료(2차 자료)를 근거로 했습니다.
 
+## 자동 트리거: 인사 시스템 웹훅
+
+사람이 요청문을 쓰지 않아도, 인사 시스템에 퇴사가 등록되면 실행이 자동으로 시작됩니다. **시작만 자동이고, 인사 DB 반영은 여전히 담당자 승인 뒤에만 합니다.**
+
+| 항목 | 내용 |
+|---|---|
+| 주소 | `POST /api/webhook/offboarding` (헤더 `X-Webhook-Secret`) |
+| 이벤트 | `{"event_id", "event_type": "employee.resignation_registered", "employee_id", "resign_date", "reason_category", "program_loss_code", "note"}` |
+| 보안 | 비밀값은 환경변수 `WEBHOOK_SECRET`(비우면 웹훅 꺼짐), 시간 차이 없는 비교(`hmac.compare_digest`). 틀리면 401 |
+| 입력 검사 | 없는 직원·날짜 형식·사유 범주·코드 목록을 검사해 400(한국어 사유) |
+| 중복 방지 | 같은 `event_id`는 한 번만 실행(인사 시스템 재전송 대비), 다시 오면 기존 실행 번호를 돌려줌 |
+| 한도 | 하루 실행 한도(`MAX_RUNS_PER_DAY`)를 화면 실행과 함께 셈 |
+| 요청문 | 이벤트 값으로 만들되 **코드는 판정하지 않고 넘깁니다**. 사유와 입력 코드가 맞는지는 기존 도구(`check_loss_code`)가 판단합니다 |
+| 시연 | 공개 배포본에는 비밀값을 알리지 않으므로, 「새 요청」 아래 **[퇴사 등록 이벤트 보내기(시연)]** 버튼(`POST /api/webhook/demo`)이 가상 인사 시스템 역할을 합니다. 실행 목록·상세에 「웹훅」 꼬리표가 붙습니다 |
+| 직접 보내기 | `WEBHOOK_SECRET=... python scripts/send_webhook.py http://localhost:8765 E003 2026-12-31 restructuring 11` |
+
+확인: 테스트 4개(비밀값 없음 503, 틀림 401, 형식 오류 6종 400, 중복 이벤트 1회 실행, 승인 전 반영 0건). 실제 Gemini로 E003(권고사직인데 코드 11) 이벤트를 보내자 코드 불일치를 찾아 **담당자 질문에서 멈췄고**(5.2초), 시연 버튼(E006)은 승인 대기에서 멈췄습니다(7.1초).
+
+![웹훅 시연](docs/images/07-webhook-demo.jpg)
+
 ## Main Quest 5 진행 과정
 
 목표: HR 실무자가 반복하는 퇴사 처리를 계획·도구 호출·승인까지 대신하는 에이전트를 기획·구현·배포·평가한다.
@@ -183,6 +203,7 @@ uvicorn app.main:app --port 8000
 | 7 | 실패 사례 6건(F1-F6) 원인 단계 정리·개선 사이클 6회 | [docs/failure-cases.md](docs/failure-cases.md) |
 | 8 | Render 배포·수용 기준 확인 | S1 승인 반영, S3 코드 바로잡음, S11 허위 코드 멈춤, 초기화 뒤 재처리 |
 | 9 | 확장: MCP 서버(조회·계산 6개만), 하네스 회고(`/harness:evolve`) | [docs/mcp.md](docs/mcp.md), [CLAUDE.md](CLAUDE.md) 변경 이력 |
+| 10 | 확장: 인사 시스템 웹훅 자동 트리거 | 비밀값·중복 방지·승인 유지, 테스트 110개 통과, 실제 Gemini로 웹훅 실행 2건 확인 |
 
 ## 회고 (Main Quest 5)
 

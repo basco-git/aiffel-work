@@ -4,10 +4,11 @@ from __future__ import annotations
 import json
 import os
 import threading
+import uuid
 from datetime import date
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -17,6 +18,7 @@ from . import config, llm as llm_mod
 from .agent import Agent, RunError
 from .store import Store
 from .rules_table import build_rules
+from . import webhook
 from .tools import documents, hr_data, registry as R
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -119,18 +121,52 @@ def create_app(store: Store | None = None, client_factory=None, sync: bool = Fal
             date.fromisoformat(ref)
         except ValueError:
             raise HTTPException(400, "ref_date는 YYYY-MM-DD 형식이어야 합니다.")
-        today = date.today().isoformat()
-        if store.count_runs_on(today) >= config.MAX_RUNS_PER_DAY:
-            raise HTTPException(429, f"하루 실행 한도({config.MAX_RUNS_PER_DAY}건)를 넘었습니다. 내일 다시 시도해 주세요.")
+        _check_daily_limit()
         run_id = agent.create_run(body.request_text, ref, st)
         spawn(run_id)
         return {"run_id": run_id}
+
+    def _check_daily_limit():
+        if store.count_runs_on(date.today().isoformat()) >= config.MAX_RUNS_PER_DAY:
+            raise HTTPException(429, f"하루 실행 한도({config.MAX_RUNS_PER_DAY}건)를 넘었습니다. 내일 다시 시도해 주세요.")
+
+    def _start_from_event(ev: dict, source: str):
+        """웹훅 이벤트로 실행을 시작한다. 같은 event_id는 한 번만 실행한다(인사 시스템 재전송 대비)."""
+        try:
+            emp, text = webhook.validate_event(ev, store)
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        old = store.webhook_run(ev["event_id"])
+        if old:
+            return {"run_id": old, "duplicate": True}
+        _check_daily_limit()
+        run_id = agent.create_run(text, config.default_ref_date(), {})
+        store.add_webhook_event(ev["event_id"], run_id, source)
+        spawn(run_id)
+        return {"run_id": run_id, "duplicate": False, "employee_id": emp["employee_id"], "request_text": text}
+
+    @app.post("/api/webhook/offboarding")
+    def webhook_offboarding(ev: dict, x_webhook_secret: str | None = Header(default=None)):
+        if not config.WEBHOOK_SECRET:
+            raise HTTPException(503, "웹훅이 꺼져 있습니다(WEBHOOK_SECRET 미설정).")
+        if not webhook.secret_ok(config.WEBHOOK_SECRET, x_webhook_secret):
+            raise HTTPException(401, "웹훅 비밀값이 맞지 않습니다.")
+        return _start_from_event(ev, "webhook")
+
+    @app.post("/api/webhook/demo")
+    def webhook_demo():
+        """공개 시연: 서버가 가상 인사 시스템이 되어 퇴사 등록 이벤트 하나를 보낸다(비밀값 없이, 고정 내용)."""
+        if not config.WEBHOOK_DEMO_ENABLED:
+            raise HTTPException(403, "웹훅 시연이 꺼져 있습니다.")
+        ev = dict(webhook.DEMO_EVENT, event_id="demo-" + uuid.uuid4().hex[:10])
+        return _start_from_event(ev, "webhook-demo")
 
     @app.get("/api/runs")
     def list_runs():
         return [{"run_id": r["run_id"], "created_at": r["created_at"], "status": r["status"], "title": r["title"],
                  "duration_ms": r["duration_ms"], "tokens": r["tokens_in"] + r["tokens_out"],
-                 "cost_usd": r["cost_usd"], "llm_calls": r["llm_calls"]} for r in store.list_runs()]
+                 "cost_usd": r["cost_usd"], "llm_calls": r["llm_calls"], "trigger": r["trigger"] or "manual"}
+                for r in store.list_runs()]
 
     def _need(run_id):
         r = store.get_run(run_id)
@@ -146,7 +182,7 @@ def create_app(store: Store | None = None, client_factory=None, sync: bool = Fal
         s = r["settings"]
         return {
             "run": {"run_id": run_id, "status": r["status"], "request_text": r["request_text"],
-                    "ref_date": r["ref_date"], "employee_id": r["employee_id"],
+                    "ref_date": r["ref_date"], "employee_id": r["employee_id"], "trigger": store.trigger_of(run_id) or "manual",
                     "settings": {k: s.get(k) for k in ("provider", "model", "tool_desc", "review")},
                     "created_at": r["created_at"], "duration_ms": r["duration_ms"],
                     "tokens_in": r["tokens_in"], "tokens_out": r["tokens_out"], "cost_usd": r["cost_usd"],

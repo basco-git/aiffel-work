@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS steps(
   PRIMARY KEY(run_id, idx));
 CREATE TABLE IF NOT EXISTS employee_overrides(
   employee_id TEXT PRIMARY KEY, fields_json TEXT, added INTEGER DEFAULT 0, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS webhook_events(
+  event_id TEXT PRIMARY KEY, run_id TEXT, received_at TEXT, source TEXT);
 CREATE TABLE IF NOT EXISTS hr_changes(
   id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT, employee_id TEXT, created_at TEXT,
   before_json TEXT, after_json TEXT);
@@ -83,9 +85,26 @@ class Store:
     def list_runs(self) -> list[dict]:
         with self.lock:
             rows = self.conn.execute(
-                "SELECT run_id,created_at,status,title,duration_ms,tokens_in,tokens_out,cost_usd,llm_calls "
-                "FROM runs ORDER BY created_at DESC, rowid DESC").fetchall()
+                "SELECT r.run_id,r.created_at,r.status,r.title,r.duration_ms,r.tokens_in,r.tokens_out,r.cost_usd,"
+                "r.llm_calls,w.source AS trigger FROM runs r LEFT JOIN webhook_events w ON w.run_id=r.run_id "
+                "ORDER BY r.created_at DESC, r.rowid DESC").fetchall()
         return [dict(r) for r in rows]
+
+    def webhook_run(self, event_id: str) -> str | None:
+        with self.lock:
+            row = self.conn.execute("SELECT run_id FROM webhook_events WHERE event_id=?", (event_id,)).fetchone()
+        return row[0] if row else None
+
+    def add_webhook_event(self, event_id: str, run_id: str, source: str):
+        with self.lock:
+            self.conn.execute("INSERT INTO webhook_events(event_id,run_id,received_at,source) VALUES(?,?,?,?)",
+                              (event_id, run_id, now_iso(), source))
+            self.conn.commit()
+
+    def trigger_of(self, run_id: str) -> str | None:
+        with self.lock:
+            row = self.conn.execute("SELECT source FROM webhook_events WHERE run_id=?", (run_id,)).fetchone()
+        return row[0] if row else None
 
     def count_runs_on(self, day: str) -> int:
         with self.lock:
