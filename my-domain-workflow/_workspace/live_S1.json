@@ -1,0 +1,534 @@
+{
+ "run": {
+  "run_id": "868852fb6410",
+  "status": "waiting_approval",
+  "request_text": "박지훈(E001) 2026-12-31 자로 퇴사합니다. 개인 사정으로 인한 자진퇴사이고 인사 프로그램에 상실사유 코드 11을 입력했습니다. 퇴사 처리를 진행해 주세요.",
+  "ref_date": "2026-12-14",
+  "employee_id": "E001",
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "tool_desc": "long",
+   "review": true
+  },
+  "created_at": "2026-12-14T11:45:30",
+  "duration_ms": 7669,
+  "tokens_in": 23311,
+  "tokens_out": 492,
+  "cost_usd": 0.0,
+  "cost_note": "단가 미설정",
+  "llm_calls": 7,
+  "error": null
+ },
+ "steps": [
+  {
+   "idx": 1,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:30",
+   "duration_ms": 1211,
+   "tokens_in": 2730,
+   "tokens_out": 46,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 2
+   },
+   "output": {
+    "message": "도구 호출 계획: find_employee",
+    "tool_calls": [
+     "find_employee"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 2,
+   "kind": "tool",
+   "name": "find_employee",
+   "reason": "박지훈(E001)의 사번과 직원 정보를 확정하기 위해 조회합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:31",
+   "duration_ms": 2,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "reason": "박지훈(E001)의 사번과 직원 정보를 확정하기 위해 조회합니다.",
+    "query": "E001"
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "count": 1,
+     "employee": {
+      "employee_id": "E001",
+      "name": "박지훈",
+      "department": "개발팀",
+      "hire_date": "2023-06-01",
+      "hr_resign_date": null,
+      "retirement_plan": "퇴직금"
+     }
+    },
+    "message": "직원 확인: 박지훈(E001)"
+   }
+  },
+  {
+   "idx": 3,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:31",
+   "duration_ms": 1109,
+   "tokens_in": 2887,
+   "tokens_out": 51,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 4
+   },
+   "output": {
+    "message": "도구 호출 계획: calc_leave_payout",
+    "tool_calls": [
+     "calc_leave_payout"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 4,
+   "kind": "tool",
+   "name": "calc_leave_payout",
+   "reason": "확정된 직원의 미사용 연차 일수와 미사용 연차수당을 계산합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:32",
+   "duration_ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "reason": "확정된 직원의 미사용 연차 일수와 미사용 연차수당을 계산합니다.",
+    "employee_id": "E001"
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "granted": 15,
+     "used": 10,
+     "unused_days": 5.0,
+     "daily_ordinary_wage": 120000,
+     "amount": 600000
+    },
+    "message": "미사용 연차 5.0일, 연차수당 600,000원"
+   }
+  },
+  {
+   "idx": 5,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:32",
+   "duration_ms": 824,
+   "tokens_in": 3040,
+   "tokens_out": 58,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 6
+   },
+   "output": {
+    "message": "도구 호출 계획: calc_retirement",
+    "tool_calls": [
+     "calc_retirement"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 6,
+   "kind": "tool",
+   "name": "calc_retirement",
+   "reason": "박지훈 직원의 퇴사일에 따른 퇴직금을 계산합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:33",
+   "duration_ms": 1,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "reason": "박지훈 직원의 퇴사일에 따른 퇴직금을 계산합니다.",
+    "employee_id": "E001",
+    "resign_date": "2026-12-31"
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "service_days": 1310,
+     "pay_deadline": "2027-01-15",
+     "eligible": true,
+     "amount": 14289845,
+     "reason": "",
+     "avg_daily_wage": 132717,
+     "wage_total_3m": 12210000,
+     "period_days_3m": 92,
+     "ordinary_daily_wage": 120000,
+     "used_basis": "평균임금",
+     "daily_wage_used": 132717,
+     "bonus_counted": false,
+     "plan_type": "퇴직금"
+    },
+    "message": "퇴직금 14,289,845원"
+   }
+  },
+  {
+   "idx": 7,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:33",
+   "duration_ms": 949,
+   "tokens_in": 3292,
+   "tokens_out": 63,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 8
+   },
+   "output": {
+    "message": "도구 호출 계획: check_loss_code",
+    "tool_calls": [
+     "check_loss_code"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 8,
+   "kind": "tool",
+   "name": "check_loss_code",
+   "reason": "개인사정 자진퇴사의 상실사유 코드(11)가 규칙표와 일치하는지 대조합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:34",
+   "duration_ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "category": "personal_voluntary",
+    "reason": "개인사정 자진퇴사의 상실사유 코드(11)가 규칙표와 일치하는지 대조합니다.",
+    "input_code": "11"
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "category": "personal_voluntary",
+     "category_label": "개인 사정 자진퇴사",
+     "expected_code": "11",
+     "input_code": "11",
+     "match": true,
+     "needs_human": false,
+     "note": ""
+    },
+    "message": "상실사유 코드 일치"
+   }
+  },
+  {
+   "idx": 9,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:34",
+   "duration_ms": 960,
+   "tokens_in": 3448,
+   "tokens_out": 77,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 10
+   },
+   "output": {
+    "message": "도구 호출 계획: calc_loss_report_deadlines",
+    "tool_calls": [
+     "calc_loss_report_deadlines"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 10,
+   "kind": "tool",
+   "name": "calc_loss_report_deadlines",
+   "reason": "퇴사일(2026-12-31) 기준 4대 보험 상실 신고 기한을 계산합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:35",
+   "duration_ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "resign_date": "2026-12-31",
+    "reason": "퇴사일(2026-12-31) 기준 4대 보험 상실 신고 기한을 계산합니다.",
+    "employee_id": "E001"
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "loss_date": "2027-01-01",
+     "ref_date": "2026-12-14",
+     "items": [
+      {
+       "insurance": "health",
+       "label": "건강보험",
+       "due_date": "2027-01-14",
+       "reported": false,
+       "days_left": 31,
+       "state": "여유"
+      },
+      {
+       "insurance": "pension",
+       "label": "국민연금",
+       "due_date": "2027-01-15",
+       "reported": false,
+       "days_left": 32,
+       "state": "여유"
+      },
+      {
+       "insurance": "employment",
+       "label": "고용보험",
+       "due_date": "2027-01-15",
+       "reported": false,
+       "days_left": 32,
+       "state": "여유"
+      },
+      {
+       "insurance": "industrial",
+       "label": "산재보험",
+       "due_date": "2027-01-15",
+       "reported": false,
+       "days_left": 32,
+       "state": "여유"
+      }
+     ],
+     "month_end_resign": true,
+     "month_end_note": "월말 퇴사: 보수적으로 이른 기한 적용",
+     "overdue": [],
+     "imminent": []
+    },
+    "message": "상실일 2027-01-01, 신고 기한 계산 완료"
+   }
+  },
+  {
+   "idx": 11,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:35",
+   "duration_ms": 828,
+   "tokens_in": 3866,
+   "tokens_out": 45,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 12
+   },
+   "output": {
+    "message": "도구 호출 계획: get_offboarding_status",
+    "tool_calls": [
+     "get_offboarding_status"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 12,
+   "kind": "tool",
+   "name": "get_offboarding_status",
+   "reason": "인수인계 및 계정·장비 회수 상태를 조회합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:36",
+   "duration_ms": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "employee_id": "E001",
+    "reason": "인수인계 및 계정·장비 회수 상태를 조회합니다."
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "handover_done": true,
+     "accounts": [
+      {
+       "name": "메일",
+       "status": "회수완료"
+      },
+      {
+       "name": "ERP",
+       "status": "회수완료"
+      },
+      {
+       "name": "VPN",
+       "status": "회수완료"
+      }
+     ],
+     "equipment": [
+      {
+       "name": "노트북",
+       "status": "회수완료"
+      },
+      {
+       "name": "출입카드",
+       "status": "회수완료"
+      }
+     ],
+     "unreturned": []
+    },
+    "message": "미회수 0건"
+   }
+  },
+  {
+   "idx": 13,
+   "kind": "llm",
+   "name": "llm",
+   "reason": "",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:36",
+   "duration_ms": 1443,
+   "tokens_in": 4048,
+   "tokens_out": 152,
+   "cost_usd": 0.0,
+   "input": {
+    "messages": 14
+   },
+   "output": {
+    "message": "도구 호출 계획: create_documents",
+    "tool_calls": [
+     "create_documents"
+    ],
+    "cost_note": "단가 미설정"
+   }
+  },
+  {
+   "idx": 14,
+   "kind": "tool",
+   "name": "create_documents",
+   "reason": "모든 계산과 검증이 완료되어 정산서, 신고일정표, 코드검토 의견, 회수점검표, 퇴직자 안내문을 생성합니다.",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:37",
+   "duration_ms": 17,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {
+    "resign_date": "2026-12-31",
+    "notice_note": "박지훈 님의 퇴사 정산 및 신고 일정이 정상 처리되었습니다. 퇴직금 및 연차수당 지급일과 4대 보험 상실 신고 기한을 확인해 주시기 바랍니다.",
+    "loss_category": "personal_voluntary",
+    "loss_code_input": "11",
+    "reason": "모든 계산과 검증이 완료되어 정산서, 신고일정표, 코드검토 의견, 회수점검표, 퇴직자 안내문을 생성합니다.",
+    "employee_id": "E001"
+   },
+   "output": {
+    "ok": true,
+    "data": {
+     "documents": [
+      {
+       "name": "settlement.md",
+       "title": "퇴사 정산서"
+      },
+      {
+       "name": "report_schedule.md",
+       "title": "4대보험 상실신고 일정표"
+      },
+      {
+       "name": "code_review.md",
+       "title": "상실사유 코드 검토 의견"
+      },
+      {
+       "name": "checklist.md",
+       "title": "인수인계·계정 회수 점검표"
+      },
+      {
+       "name": "notice.md",
+       "title": "퇴직자 안내문"
+      }
+     ],
+     "total": 14889845,
+     "warnings": []
+    },
+    "message": "문서 5종 생성, 경고 0건"
+   }
+  },
+  {
+   "idx": 15,
+   "kind": "system",
+   "name": "review_package",
+   "reason": "결과물과 도구 값 대조",
+   "ok": true,
+   "started_at": "2026-12-14T11:45:37",
+   "duration_ms": 7,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.0,
+   "input": {},
+   "output": {
+    "message": "검토 통과",
+    "issues": []
+   }
+  }
+ ],
+ "pending": {
+  "type": "approval",
+  "options": [
+   "approve",
+   "reject"
+  ],
+  "message": "정산서·신고일정표·코드검토·회수점검표·안내문을 확인하고 승인하면 인사·급여 시스템에 반영합니다.",
+  "preview": {
+   "employee_id": "E001",
+   "changes": {
+    "재직상태": {
+     "before": "재직",
+     "after": "퇴사"
+    },
+    "퇴사일": {
+     "before": null,
+     "after": "2026-12-31"
+    },
+    "상실사유 코드": {
+     "before": null,
+     "after": "11"
+    },
+    "정산액": {
+     "before": null,
+     "after": 14889845
+    }
+   },
+   "warnings": []
+  }
+ },
+ "documents": [
+  {
+   "name": "settlement.md",
+   "title": "퇴사 정산서"
+  },
+  {
+   "name": "report_schedule.md",
+   "title": "4대보험 상실신고 일정표"
+  },
+  {
+   "name": "code_review.md",
+   "title": "상실사유 코드 검토 의견"
+  },
+  {
+   "name": "checklist.md",
+   "title": "인수인계·계정 회수 점검표"
+  },
+  {
+   "name": "notice.md",
+   "title": "퇴직자 안내문"
+  }
+ ],
+ "warnings": []
+}

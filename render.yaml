@@ -23,3 +23,28 @@ services:
         sync: false
       - key: FLASK_SECRET_KEY
         generateValue: true
+
+  # 퇴사 처리 에이전트 (Main Quest 5). GEMINI_API_KEY는 대시보드에서 직접 입력한다.
+  # 무료 플랜은 재시작 때 SQLite(data/app.db)와 결과 문서(runs/)가 지워진다.
+  - type: web
+    name: offboarding-agent
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: my-domain-workflow
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: MAX_RUNS_PER_DAY
+        value: "30"
+      - key: GEMINI_API_KEY
+        sync: false
