@@ -313,7 +313,7 @@ async function viewData() {
   document.body.dataset.route = "data";
   $view.innerHTML = `<section class="card"><h2>원본 데이터</h2>
     <p class="hint">모두 가상 데이터입니다. 고친 값은 원본 파일이 아니라 데모 DB에 저장되고 [데모 데이터 초기화]로 원래대로 돌아갑니다.</p>
-    <div class="tabs"><button type="button" class="tab sel" data-tab="emp">직원 데이터</button><button type="button" class="tab" data-tab="rules">계산·법령 기준(읽기 전용)</button></div>
+    <div class="tabs"><button type="button" class="tab sel" data-tab="emp">직원 데이터</button><button type="button" class="tab" data-tab="rules">계산·법령 기준(읽기 전용)</button><span id="tab-tools" class="tab-tools"></span></div>
     <div id="tab-body"></div></section>`;
   const body = document.getElementById("tab-body");
   const tabs = $view.querySelectorAll(".tab");
@@ -336,7 +336,10 @@ async function tabEmployees(body) {
   const nameF = fields.find((f) => f.key === "name") || { key: "name", label: "이름", type: "text" };
   const rest = fields.filter((f) => f.key !== "name");
 
-  let h = '<div class="actions"><button type="button" id="btn-add" class="primary">직원 추가</button></div><div id="form-slot-new"></div>';
+  // [직원 추가]는 탭 줄 오른쪽 끝에 둔다(사용자 요청 2026-12-14)
+  const tools = document.getElementById("tab-tools");
+  if (tools) tools.innerHTML = '<button type="button" id="btn-add" class="primary">직원 추가</button>';
+  let h = '<div id="form-slot-new"></div>';
   h += `<div class="table-wrap data-wrap"><table class="data"><thead><tr><th class="stick1">${esc(idLabel)}</th><th class="stick2">${esc(nameF.label)}</th>` +
     rest.map((f) => `<th>${esc(f.label)}</th>`).join("") + "<th>반영 상태</th><th>수정</th></tr></thead><tbody>";
   rows.forEach((r, i) => {
@@ -453,6 +456,8 @@ async function tabEmployees(body) {
 }
 
 async function tabRules(body) {
+  const tools = document.getElementById("tab-tools");
+  if (tools) tools.innerHTML = "";
   body.innerHTML = '<p class="hint">불러오는 중입니다</p>';
   let data;
   try { data = await api("/api/data/rules"); }
