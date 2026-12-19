@@ -34,6 +34,12 @@ Actions → **Labor newsletter** → **Run workflow**에서 직접 실행할 수
 중복 실행은 동시에 발송하지 않도록 대기시킵니다.
 자동화를 켜려면 코드와 workflow를 GitHub 기본 브랜치에 올려야 합니다.
 
+추가 일회성 예약: [newsletter-once.yml](../.github/workflows/newsletter-once.yml)은
+**2026-12-19 한국 시간 오후 8시(UTC 11:00)**에 실제 발송하도록 설정했습니다.
+기존 매일 오전 7시 30분 예약과는 별개입니다. cron은 연도를 지정할 수 없어
+실행 시 한국 날짜가 `2026-12-19`인지 확인하며, 다른 날짜·다음 해에는 발송을 건너뜁니다.
+실제 발송 시각은 Actions 대기와 수집·작성·검수 시간만큼 늦어질 수 있습니다.
+
 ## Colab에서 코드만 복사해 실행
 
 `newsletter.py`는 필요한 RSS/API 수집 함수를 모두 포함하므로,
