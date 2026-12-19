@@ -45,7 +45,9 @@ class PublishTests(unittest.TestCase):
         with patch.dict("os.environ", {"DRY_RUN": "0"}):
             with patch.object(workflow, "send") as send:
                 result = workflow.publish({"reports": [verified()]})
-        send.assert_not_called()
+        send.assert_called_once()
+        self.assertIn("검수 통과한 기사가 없습니다", send.call_args.args[0]["content"])
+        self.assertEqual(send.call_args.args[0]["embeds"], [])
         self.assertEqual(result["published_count"], 0)
 
     def test_failed_sends_are_not_counted_and_secrets_not_logged(self):

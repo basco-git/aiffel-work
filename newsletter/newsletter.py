@@ -13,6 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 from datetime import datetime as _ParseDatetime
 from email.utils import parsedate_to_datetime
 from math import isfinite
+from pathlib import Path
 from typing import Annotated, TypedDict
 from urllib.parse import unquote_plus, urlsplit
 from zoneinfo import ZoneInfo
@@ -228,6 +229,8 @@ class NewsletterState(TypedDict, total=False):
     reports: Annotated[list[dict], operator.add]
     verified: list[dict]
     published_count: int
+    publish_failed: bool
+    collection_failed: bool
 
 
 class ReportState(TypedDict):
@@ -277,6 +280,7 @@ def collect(state: NewsletterState, hours: float = 72) -> dict:
     seen = set()
     logs = []
     excluded_count = 0
+    successful_sources = 0
     for source, feed_url in SOURCES:
         try:
             response = requests.get(
@@ -293,6 +297,7 @@ def collect(state: NewsletterState, hours: float = 72) -> dict:
             continue
         if feed.bozo:
             logs.append(f"collect: {source} RSS 파싱 경고 — {feed.bozo_exception}")
+        successful_sources += 1
         for entry in feed.entries:
             published = publication_time(entry)
             if published is None or not cutoff <= published <= now:
@@ -313,6 +318,7 @@ def collect(state: NewsletterState, hours: float = 72) -> dict:
     for source, fetch_articles in API_SOURCES:
         try:
             articles.extend(fetch_articles(hours=hours, now=now))
+            successful_sources += 1
         except (requests.RequestException, ValueError) as exc:
             logs.append(f"collect: {source} 건너뜀 — {exc}")
 
@@ -332,7 +338,8 @@ def collect(state: NewsletterState, hours: float = 72) -> dict:
         f"collect: 최근 {hours}시간 기사 {len(articles)}건 수집(주소 중복 제거), "
         f"제목 키워드(할인·이벤트·웨비나)로 {excluded_count}건 제외."
     )
-    return {"articles": articles, "log": logs}
+    return {"articles": articles, "log": logs,
+            "collection_failed": successful_sources == 0 and bool(SOURCES or API_SOURCES)}
 
 
 def _choose_articles(articles: list[dict], count: int) -> list[dict]:
@@ -797,6 +804,55 @@ def send(payload: dict) -> None:
         raise ValueError("발송 서버가 성공 응답을 반환하지 않았습니다.")
 
 
+def _delivery_day() -> str:
+    return _ParseDatetime.now(KST).date().isoformat()
+
+
+def _load_delivery() -> dict:
+    fresh = {"date": _delivery_day(), "sent_urls": [], "pending_urls": [],
+             "completed": False, "notice_sent": False}
+    filename = os.environ.get("NEWSLETTER_STATE_FILE", "")
+    if not filename or not Path(filename).exists():
+        return fresh
+    try:
+        if Path(filename).stat().st_size > 1048576:
+            raise ValueError("발송 기록 크기 초과.")
+        saved = json.loads(Path(filename).read_text(encoding="utf-8"))
+        if not isinstance(saved, dict) or not isinstance(saved.get("date"), str):
+            raise ValueError("발송 기록 형식 오류.")
+        if saved["date"] != fresh["date"]:
+            return fresh
+        for key in ("sent_urls", "pending_urls"):
+            if not isinstance(saved.get(key), list) or any(not isinstance(item, str) for item in saved[key]):
+                raise ValueError("발송 기록 목록 오류.")
+        if any(type(saved.get(key)) is not bool for key in ("completed", "notice_sent")):
+            raise ValueError("발송 기록 상태 오류.")
+        if "articles" in saved and (not isinstance(saved["articles"], list)
+                                    or any(not isinstance(item, dict) for item in saved["articles"])):
+            raise ValueError("발행 계획 형식 오류.")
+        return saved
+    except (OSError, ValueError, TypeError) as exc:
+        raise ValueError("발송 기록을 읽을 수 없어 중복 방지를 위해 중단합니다.") from exc
+
+
+def _save_delivery(delivery: dict) -> None:
+    filename = os.environ.get("NEWSLETTER_STATE_FILE", "")
+    if not filename or os.environ.get("DRY_RUN") != "0":
+        return
+    path = Path(filename)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(delivery, ensure_ascii=False), encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def _verified_from_plan(articles: list[dict]) -> list[dict]:
+    return [{"source": item.get("source", ""), "url": item.get("url", ""),
+             "published_at": item.get("published_at", ""),
+             "draft": {"headline": item.get("headline", ""), "summary": item.get("summary", ""),
+                       "why": item.get("why", "")}} for item in articles]
+
+
 def publish(state: NewsletterState) -> dict:
     candidates = state.get("verified", [])
     if os.environ.get("DRY_RUN") != "0":
@@ -804,6 +860,16 @@ def publish(state: NewsletterState) -> dict:
             "published_count": 0,
             "log": [f"publish: DRY_RUN 안전 모드 — 검수 통과 {len(candidates)}건, 실제 발송 0건."],
         }
+    if state.get("collection_failed"):
+        return {"published_count": 0, "publish_failed": True,
+                "log": ["publish: 모든 수집 소스가 실패했습니다. '기사 없음'으로 처리하지 않고 재시도를 기다립니다."]}
+    delivery = _load_delivery()
+    if delivery["completed"]:
+        return {"published_count": 0, "publish_failed": False,
+                "log": [f"publish: {delivery['date']} 발행 완료 기록 확인 — 중복 발송 생략."]}
+    if delivery["pending_urls"]:
+        return {"published_count": 0, "publish_failed": True,
+                "log": ["publish: 이전 전송의 수신 여부가 불명확합니다. 중복 방지를 위해 자동 재발송을 중단합니다. Discord 확인이 필요합니다."]}
     logs = []
     sent = 0
     articles = []
@@ -818,20 +884,52 @@ def publish(state: NewsletterState) -> dict:
             "published_at": item.get("published_at", ""),
         }
         if not all(isinstance(payload[key], str) and payload[key].strip()
-                   for key in ("headline", "summary", "why", "url")):
-            logs.append("publish: 필수 발행 값 누락 — 발송 제외.")
-            continue
+                    for key in ("headline", "summary", "why", "url")):
+            return {"published_count": 0, "publish_failed": True,
+                    "log": ["publish: 필수 발행 값 누락 — 발행 실패. 잘못된 빈 발행 기록은 남기지 않습니다."]}
         articles.append(payload)
-    for message in build_messages(articles):
+    if "articles" not in delivery:
+        delivery["articles"] = articles
+        _save_delivery(delivery)
+    articles = delivery["articles"]
+    remaining = [item for item in articles if _article_url_key(item["url"]) not in delivery["sent_urls"]]
+    messages = build_messages(remaining)
+    if not articles:
+        messages = [{
+            "content": f"📰 **{NEWSLETTER_TITLE}**\n📅 {delivery['date']}\n오늘은 검수 통과한 기사가 없습니다.",
+            "embeds": [], "allowed_mentions": {"parse": []},
+        }]
+    offset = 0
+    for message in messages:
+        count = len(message["embeds"])
+        keys = [_article_url_key(item["url"]) for item in remaining[offset:offset + count]]
+        delivery["pending_urls"] = keys or ["__notice_or_header__"]
+        _save_delivery(delivery)
         try:
             send(message)
         except (requests.RequestException, ValueError) as exc:
-            # URL/토큰 등이 들어갈 수 있는 예외 원문은 로그에 노출하지 않는다.
+            # 타임아웃·연결 단절은 서버가 수신했을 수도 있어 자동으로 반복하지 않는다.
+            if isinstance(exc, (requests.HTTPError, ValueError)):
+                delivery["pending_urls"] = []
+            _save_delivery(delivery)
             logs.append(f"publish: Discord 발송 실패 — {type(exc).__name__}. 설정·서버 응답을 확인하세요.")
-            break  # 머리말/중간 메시지 실패 시 뒤의 카드만 따로 보내지 않는다.
-        sent += len(message["embeds"])
+            logs.append(f"publish: 이번 실행 실제 발송 {sent}건. Actions 실패로 처리합니다.")
+            return {"published_count": sent, "publish_failed": True, "log": logs}
+        sent += count
+        offset += count
+        delivery["sent_urls"] = list(dict.fromkeys(delivery["sent_urls"] + keys))
+        delivery["pending_urls"] = []
+        if not articles:
+            delivery["notice_sent"] = True
+            logs.append("publish: 검수 통과 0건 안내 메시지 전송 완료.")
+        delivery["completed"] = delivery["notice_sent"] or all(
+            _article_url_key(item["url"]) in delivery["sent_urls"] for item in articles
+        )
+        _save_delivery(delivery)
+    delivery["completed"] = True
+    _save_delivery(delivery)
     logs.append(f"publish: 검수 통과 {len(candidates)}건 중 실제 발송 {sent}건(서버 성공 응답 기준).")
-    return {"published_count": sent, "log": logs}
+    return {"published_count": sent, "publish_failed": False, "log": logs}
 
 
 NODE_NAMES = ("collect", "select", "report", "verify", "publish")
@@ -869,6 +967,12 @@ graph = build_graph()
 
 def run() -> NewsletterState:
     """매 실행마다 빈 상태로 시작한다. import만으로는 네트워크를 호출하지 않는다."""
+    if os.environ.get("DRY_RUN") == "0":
+        delivery = _load_delivery()
+        if delivery["completed"] or delivery["pending_urls"] or "articles" in delivery:
+            result = _dispatch("publish")({"verified": _verified_from_plan(delivery.get("articles", []))})
+            return result
+        _save_delivery(delivery)
     return graph.invoke({"log": [], "reports": [], "verified": [], "published_count": 0})
 
 
@@ -884,6 +988,8 @@ def main(argv: list[str] | None = None):
     else:
         result = run()
         print("\n".join(result["log"]))
+        if result.get("publish_failed"):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
