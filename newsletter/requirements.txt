@@ -1,0 +1,6 @@
+# Python 3.12 권장. newsletter.py 실행에 필요한 라이브러리만 포함.
+langgraph>=1.0,<2.0
+feedparser>=6.0,<7.0
+requests>=2.32,<3.0
+beautifulsoup4>=4.12,<5.0
+tzdata>=2024.1
