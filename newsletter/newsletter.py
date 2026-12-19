@@ -5,6 +5,7 @@ DRY_RUN이 정확히 '0'일 때만 발송한다. 실행: python newsletter.py
 """
 
 import argparse
+import ipaddress
 import json
 import operator
 import os
@@ -14,7 +15,7 @@ from datetime import datetime as _ParseDatetime
 from email.utils import parsedate_to_datetime
 from math import isfinite
 from typing import Annotated, TypedDict
-from urllib.parse import unquote_plus, urlsplit
+from urllib.parse import unquote_plus, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 import feedparser
@@ -43,6 +44,97 @@ SOURCE_COLORS = {
     "Hugging Face Daily Papers": 0xF1C40F,
     LABOR_API_NAME: 0x8E44AD,
 }
+SOURCE_ICONS = {
+    "매일노동뉴스": "🔵", "참여와혁신": "🟢", "노동과세계": "🔴",
+    "Hugging Face Daily Papers": "🟡", LABOR_API_NAME: "🟣",
+}
+ARTICLE_IMAGE_HOSTS = (
+    "labortoday.co.kr", "laborplus.co.kr", "worknworld.kctu.org",
+    "huggingface.co", "federalregister.gov",
+)
+
+
+def _image_url(value: str, base_url: str = "") -> str:
+    """이미지는 다운로드하지 않고 공개 HTTP(S) 주소만 Discord에 전달한다."""
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    try:
+        url = urljoin(base_url, value.strip())
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        if (parsed.scheme not in ("http", "https") or not host or parsed.username or parsed.password
+                or parsed.port not in (None, 80, 443) or len(url) > 2048
+                or host.endswith((".local", ".internal", ".localhost"))):
+            return ""
+        try:
+            if not ipaddress.ip_address(host).is_global:
+                return ""
+        except ValueError:
+            if "." not in host:
+                return ""
+        return url
+    except ValueError:
+        return ""
+
+
+def rss_image(entry: dict, article_url: str) -> str:
+    """RSS media/enclosure/요약 HTML의 대표 이미지 후보를 순서대로 확인한다."""
+    candidates = []
+    for key in ("media_thumbnail", "media_content", "enclosures", "links"):
+        for media in entry.get(key, []):
+            mime = media.get("type", "")
+            if key in ("enclosures", "links") and not mime.startswith("image/"):
+                continue
+            if mime and not mime.startswith("image/"):
+                continue
+            candidates.append(media.get("url") or media.get("href", ""))
+    raw_summary = entry.get("summary", "")
+    if isinstance(raw_summary, str) and "<" in raw_summary:
+        image = BeautifulSoup(raw_summary, "html.parser").find("img")
+        if image:
+            candidates.append(image.get("src", ""))
+    return next((url for value in candidates if (url := _image_url(value, article_url))), "")
+
+
+def fetch_article_image(article_url: str) -> str:
+    """알려진 수집 매체에서만 og:image/twitter:image를 조회한다. 실패는 빈 값."""
+    url = article_url
+    try:
+        for _ in range(3):
+            parsed = urlsplit(url)
+            host = (parsed.hostname or "").lower()
+            if not _image_url(url) or not any(
+                host == domain or host.endswith("." + domain) for domain in ARTICLE_IMAGE_HOSTS
+            ):
+                return ""
+            response = requests.get(
+                url, timeout=(3, 8), allow_redirects=False, stream=True,
+                headers={"User-Agent": "NewsletterImageMetadata/1.0"},
+            )
+            try:
+                if response.status_code in (301, 302, 303, 307, 308):
+                    url = urljoin(url, response.headers.get("Location", ""))
+                    continue
+                response.raise_for_status()
+                if "html" not in response.headers.get("Content-Type", "").lower():
+                    return ""
+                data = bytearray()
+                for chunk in response.iter_content(chunk_size=65536):
+                    data.extend(chunk[:524288 - len(data)])
+                    if len(data) >= 524288:
+                        break
+                soup = BeautifulSoup(bytes(data), "html.parser")
+                for key in ("og:image:secure_url", "og:image", "twitter:image"):
+                    for tag in soup.find_all("meta", attrs={"property": key}) + soup.find_all("meta", attrs={"name": key}):
+                        image = _image_url(tag.get("content", ""), url)
+                        if image:
+                            return image
+                return ""
+            finally:
+                response.close()
+    except (requests.RequestException, ValueError):
+        return ""
+    return ""
 
 
 def plain_text(html: str) -> str:
@@ -303,6 +395,7 @@ def collect(state: NewsletterState, hours: float = 72) -> dict:
                 "published_at": published.isoformat(),
                 "summary": summary,
                 "summary_chars": len(summary),
+                "image_url": rss_image(entry, url),
             })
     for source, fetch_articles in API_SOURCES:
         try:
@@ -553,6 +646,7 @@ def report(state: ReportState) -> dict:
             "published_at": article.get("published_at", ""),
             "source_title": title,
             "source_summary": source_summary,
+            "image_url": article.get("image_url", ""),
             "draft": generated,
             "korean_warning": bool(_low_korean_fields(generated)),
         }],
@@ -714,20 +808,28 @@ def build_embeds(articles: list[dict]) -> list[dict]:
     embeds = []
     for article in articles:
         embed = {
-            "title": _clip(article["headline"], 256),
-            "description": _clip(article["summary"], 4096),
+            "title": _clip(f"{SOURCE_ICONS.get(article.get('source'), '📰')} {article['headline']}", 256),
+            "description": _clip("📝 **핵심 요약**\n" + article["summary"], 4096),
             "color": SOURCE_COLORS.get(article.get("source"), 0x7F8C8D),
-            "fields": [{"name": "노사관계에서의 의미", "value": _clip(article["why"], 1024)}],
+            "fields": [{"name": "💡 왜 중요한가요?", "value": _clip(article["why"], 1024)}],
             "footer": {"text": _clip(
-                " · ".join(value for value in (article.get("source", ""), article.get("published_at", "")) if value),
+                "🏷️ " + " · ".join(value for value in (article.get("source", ""), article.get("published_at", "")) if value),
                 256,
             )},
         }
-        if not embed["footer"]["text"]:
+        if not article.get("source") and not article.get("published_at"):
             del embed["footer"]
         url = article.get("url", "")
         if urlsplit(url).scheme in ("http", "https") and _text_length(url) <= 2048:
             embed["url"] = url
+            if _text_length(url) <= 990:
+                embed["fields"].append({"name": "🔗 원문 보기", "value": f"[기사 읽기]({url})"})
+        image = _image_url(article.get("image_url", ""))
+        if image:
+            embed["image"] = {"url": image}
+        excess = _embed_length(embed) - 6000
+        if excess > 0:
+            embed["description"] = _clip(embed["description"], _text_length(embed["description"]) - excess)
         embeds.append(embed)
     return embeds
 
@@ -737,13 +839,13 @@ def build_messages(articles: list[dict]) -> list[dict]:
     if not articles:
         return []
     date_label = datetime.now(KST).date().isoformat()
-    header = f"**{date_label} 노사관계 뉴스레터 · 오늘의 기사 {len(articles)}건**"
+    header = f"📰 **오늘의 노사관계 브리핑**\n📅 {date_label} · 오늘의 기사 {len(articles)}건\n\n📌 **오늘의 헤드라인**"
     headers = []
     for index, article in enumerate(articles, 1):
         line = f"\n{index}. {_clip(' '.join(article['headline'].split()), 256)}"
         if _text_length(header + line) > 2000:
             headers.append(header)
-            header = "**오늘의 헤드라인 (계속)**"
+            header = "📌 **오늘의 헤드라인 (계속)**"
         header += line
     headers.append(header)
     messages = [{"content": text, "embeds": [], "allowed_mentions": {"parse": []}} for text in headers]
@@ -805,6 +907,9 @@ def publish(state: NewsletterState) -> dict:
             logs.append("publish: 필수 발행 값 누락 — 발송 제외.")
             continue
         articles.append(payload)
+        payload["image_url"] = _image_url(item.get("image_url", "")) or fetch_article_image(payload["url"])
+        if not payload["image_url"]:
+            logs.append(f"publish: {payload['headline']} — 대표 이미지 없음/조회 불가, 텍스트 카드로 발행.")
     for message in build_messages(articles):
         try:
             send(message)
