@@ -170,7 +170,9 @@ results = main()
 `DRY_RUN`이 정확히 문자열 `"0"`일 때만 전송하며, 없거나 다른 값이면
 `send()`를 호출하지 않고 실제 발송 0건을 기록합니다. `send()` 자체에도 같은 안전장치가 있습니다.
 
-현재 발송 채널은 **Discord webhook**입니다. 소스별 카드 색은 `SOURCE_COLORS`에서
+현재 발송 채널은 **Discord webhook**입니다. 발신 이름은 `DISCORD_SENDER_NAME = "로동뉴우스"`이며,
+전송 JSON의 `username`으로 지정해 Discord 웹훅 기본 이름보다 우선 적용합니다.
+소스별 카드 색은 `SOURCE_COLORS`에서
 설정하며, 알 수 없는 소스는 회색입니다. 머리말에는 한국 날짜와 발행할 기사 헤드라인 목록을 넣습니다.
 검수 탈락 기사는 목록에도 노출하지 않습니다.
 Discord 한도에 맞춰 content 2,000자, 제목 256자, 설명 4,096자,

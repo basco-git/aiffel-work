@@ -37,6 +37,7 @@ FEDERAL_REGISTER_URL = "https://www.federalregister.gov/api/v1/documents.json"
 LABOR_API_NAME = "Federal Register (미국 노동부·NLRB)"
 MIN_SUMMARY = 100
 MIN_KOREAN_RATIO = 0.2
+DISCORD_SENDER_NAME = "로동뉴우스"
 SOURCE_COLORS = {
     "매일노동뉴스": 0x2980B9,
     "참여와혁신": 0x27AE60,
@@ -873,7 +874,7 @@ def send(payload: dict) -> None:
         raise ValueError("NEWSLETTER_WEBHOOK_URL에 발송 대상 HTTPS 주소를 설정하세요.")
     response = requests.post(
         endpoint,
-        json=payload,
+        json={**payload, "username": DISCORD_SENDER_NAME},
         timeout=(5, 30),
         allow_redirects=False,
     )

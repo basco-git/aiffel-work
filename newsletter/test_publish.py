@@ -68,7 +68,7 @@ class PublishTests(unittest.TestCase):
         with patch.dict("os.environ", {"DRY_RUN": "0", "NEWSLETTER_WEBHOOK_URL": "https://example.org/publish"}):
             with patch.object(workflow.requests, "post", return_value=Mock(status_code=202)) as post:
                 workflow.send({"headline": "제목"})
-        post.assert_called_once_with("https://example.org/publish", json={"headline": "제목"},
+        post.assert_called_once_with("https://example.org/publish", json={"headline": "제목", "username": "로동뉴우스"},
                                      timeout=(5, 30), allow_redirects=False)
 
     def test_send_itself_requires_opt_in_and_https_destination(self):
