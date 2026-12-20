@@ -5,7 +5,7 @@ export function koreanClock(now) {
 }
 
 async function github(env, path, options = {}, fetcher = fetch) {
-  const response = await fetcher(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/${path}`, {
+  const response = await fetcher(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}${path ? `/${path}` : ""}`, {
     ...options,
     headers: {
       Accept: "application/vnd.github+json",
@@ -14,23 +14,23 @@ async function github(env, path, options = {}, fetcher = fetch) {
       "User-Agent": "labor-newsletter-watchdog",
       "Content-Type": "application/json",
     },
-    redirect: "error",
+    redirect: "manual",
     signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) throw new Error(`GitHub request failed (${response.status})`);
+  if (!response.ok) throw Object.assign(new Error("GitHub request failed"), { safeCode: `github_http_${response.status}` });
   return response.status === 204 ? null : response.json();
 }
 
 export async function inspect(env, day, fetcher = fetch) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(env.GITHUB_REPOSITORY) || !env.GITHUB_TOKEN) {
-    throw new Error("Missing or invalid configuration");
+    throw Object.assign(new Error("Missing or invalid configuration"), { safeCode: "configuration_invalid" });
   }
   const workflow = await github(env, "actions/workflows/newsletter.yml", {}, fetcher);
   if (workflow.state !== "active" || workflow.path !== ".github/workflows/newsletter.yml") {
-    throw new Error("Workflow is not active at expected path");
+    throw Object.assign(new Error("Workflow is not active at expected path"), { safeCode: "workflow_inactive" });
   }
   const repo = await github(env, "", {}, fetcher);
-  if (repo.default_branch !== "main" || repo.archived) throw new Error("Unexpected repository state");
+  if (repo.default_branch !== "main" || repo.archived) throw Object.assign(new Error("Unexpected repository state"), { safeCode: "repository_state" });
   let count = 0;
   let total = 0;
   let foundLive = false;
@@ -40,13 +40,13 @@ export async function inspect(env, day, fetcher = fetch) {
     });
     const data = await github(env, `actions/workflows/newsletter.yml/runs?${query}`, {}, fetcher);
     if (!Array.isArray(data.workflow_runs) || !Number.isInteger(data.total_count) || data.total_count < 0) {
-      throw new Error("Invalid run response");
+      throw Object.assign(new Error("Invalid run response"), { safeCode: "run_response_invalid" });
     }
     total = Math.max(total, data.total_count);
     for (const run of data.workflow_runs) {
       if (run.head_branch !== "main" || run.workflow_id !== workflow.id
           || run.head_repository?.full_name !== env.GITHUB_REPOSITORY
-          || typeof run.display_title !== "string") throw new Error("Unexpected run record");
+          || typeof run.display_title !== "string") throw Object.assign(new Error("Unexpected run record"), { safeCode: "run_record_unexpected" });
       // Only explicitly named manual previews can be ignored; unknown runs block recovery.
       if (!(run.event === "workflow_dispatch" && run.display_title.startsWith("DRY_RUN |"))) {
         foundLive = true;
@@ -54,11 +54,11 @@ export async function inspect(env, day, fetcher = fetch) {
     }
     count += data.workflow_runs.length;
     if (data.workflow_runs.length < 100) {
-      if (count < total) throw new Error("Incomplete run history");
+      if (count < total) throw Object.assign(new Error("Incomplete run history"), { safeCode: "run_history_incomplete" });
       return foundLive ? "existing_live_attempt" : "no_live_attempt";
     }
   }
-  throw new Error("Run history pagination limit reached");
+  throw Object.assign(new Error("Run history pagination limit reached"), { safeCode: "run_history_limit" });
 }
 
 export async function recover(env, storage, clock = () => new Date(), fetcher = fetch) {
@@ -91,14 +91,20 @@ export async function recover(env, storage, clock = () => new Date(), fetcher = 
 export class RecoveryCoordinator {
   constructor(state, env) { this.state = state; this.env = env; }
 
-  async fetch() {
+  async fetch(request = new Request("https://internal/check")) {
     // Do not print exception messages: transport errors may contain credentials.
     try {
-      const result = await recover(this.env, this.state.storage);
+      const result = new URL(request.url).pathname === "/verify"
+        ? `verification_${await inspect(this.env, koreanClock(new Date()).day)}`
+        : await recover(this.env, this.state.storage);
       console.log(JSON.stringify({ day: koreanClock(new Date()).day, result }));
       return new Response(result);
-    } catch {
-      console.error("watchdog: inspection/recovery unconfirmed; no automatic retry. Check GitHub and monitoring.");
+    } catch (error) {
+      const allowed = new Set(["configuration_invalid", "workflow_inactive", "repository_state", "run_response_invalid",
+        "run_record_unexpected", "run_history_incomplete", "run_history_limit"]);
+      const reason = allowed.has(error.safeCode) || /^github_http_[1-5][0-9]{2}$/.test(error.safeCode ?? "")
+        ? error.safeCode : "unexpected_error";
+      console.error(`watchdog: inspection/recovery unconfirmed; reason=${reason}; no automatic retry.`);
       return new Response("watchdog_error", { status: 503 });
     }
   }
@@ -107,8 +113,17 @@ export class RecoveryCoordinator {
 export default {
   fetch() { return new Response("Not found", { status: 404 }); },
   async scheduled(_event, env) {
+    // Temporary integration checks can only read GitHub. Even when recovery is
+    // enabled, this path never reaches recover() or writes a recovery claim.
+    const verification = _event.cron === env.VERIFY_CRON && Boolean(env.VERIFY_CRON);
+    if (verification) {
+      const until = Date.parse(env.VERIFY_UNTIL);
+      if (!Number.isFinite(until) || Date.now() > until) return;
+    } else if (_event.cron && _event.cron !== "40 23 * * *") {
+      return;
+    }
     const id = env.RECOVERY.idFromName(env.GITHUB_REPOSITORY);
-    const response = await env.RECOVERY.get(id).fetch("https://internal/check");
+    const response = await env.RECOVERY.get(id).fetch(`https://internal/${verification ? "verify" : "check"}`);
     if (!response.ok) throw new Error("Watchdog check failed; independent missed-ping email remains active");
     // Separate check for the watchdog itself; never ping the delivery check here.
     if (env.WATCHDOG_HEALTHCHECK_URL) {
@@ -118,8 +133,9 @@ export default {
             || url.search || url.hash || !/^\/[^/]+$/.test(url.pathname)) {
           throw new Error("Invalid watchdog monitoring URL");
         }
-        const ping = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(10000) });
+        const ping = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(10000) });
         if (!ping.ok) throw new Error("Watchdog heartbeat unconfirmed");
+        console.log(verification ? "watchdog: verification heartbeat confirmed" : "watchdog: scheduled heartbeat confirmed");
       } catch {
         throw new Error("Watchdog heartbeat unconfirmed; check monitoring settings");
       }

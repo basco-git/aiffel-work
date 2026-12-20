@@ -29,9 +29,32 @@
 - Worker Secrets `WATCHDOG_HEALTHCHECK_URL`·`GITHUB_TOKEN` 등록 및 새 버전 배포 확인.
   2026-12-20 09:57 KST 최신 버전 `1b2553d9-da10-429f-96e3-392d62152be9`.
   Secret 이름만 조회했으며 값·토큰 실제 권한·Ping URL 유효성은 아직 실행 검증하지 않음.
-- 사용자에게 뉴스레터 관련 변경의 GitHub main 반영 승인을 받음. 이번 변경은 main 반영 대상임.
-  다음: 실제 모니터링·이메일 검증 후 복구 활성화 검토. 실제 뉴스 발송은 별도 승인 후 진행.
-  자동 복구는 계속 꺼져 있으며, 실제 Cron 실행과 성공 ping 수신을 아직 확인하지 못함.
+- 사용자 승인 후 최초 보완 코드를 `52280e1`로 GitHub main에 반영함.
+  후속 실제 발행·Worker 연동·이메일 시험은 아래 결과 참고.
+  자동 복구는 계속 꺼져 있으며, 다음은 사용자에게 복구 활성화 여부 확인.
+
+### 오늘 발행 복구 및 읽기 전용 Worker 시험
+
+- 사용자 승인 후 LIVE 실행 `50562516562` 성공. 2026-12-20 10:01 KST 기사 5건 발송,
+  완료 artifact의 `completed=true`, 전송 5건, 미확인 0건을 직접 확인함.
+- 완료 ping HTTP 성공 확인. 사용자가 Discord 실제 수신과 delivery check 초록색을 확인함.
+- Hugging Face Daily Papers는 해당 실행에서 HTTP 400으로 건너뛰었으나 다른 소스로 52건 수집·5건 발행 성공.
+  이 수집원 오류는 별도 원인 확인 대상으로 남김.
+- 사용자 요청에 따라 뉴스 재발송 없는 실연동 시험 진행: `watchdog/scripts/verify-live.mjs` 추가.
+  임시 cron은 30분 후 만료되는 내부 읽기 전용 경로만 사용하며 성공 후 정상 예약으로 복원함.
+- 실연동 시험 중 저장소 API 끝의 `/`(GitHub 404)와 Cloudflare에서 지원되지 않는
+  `redirect=error`(요청 전 TypeError) 문제를 발견해 수정함. `redirect=manual`로 자동 이동을 막고
+  3xx를 실패로 처리함. 오류 코드만 기록하고 URL·토큰·원문 예외는 출력하지 않음.
+- Node 모의 테스트뿐 아니라 실제 workerd·SQLite Durable Object를 이용한 Miniflare 테스트를 추가함.
+  정상 조회·watchdog ping, 302 자동 이동 차단, 403에서 ping 차단을 검사. Worker 전체 30개 통과.
+  수정 후 실제 Cloudflare 임시 cron에서 오늘 LIVE 실행 조회 및 watchdog ping HTTP 성공을 확인함.
+  `verify:live`가 성공 로그를 확인하고 원래 KST 08:40 예약만 남도록 재배포 완료.
+  임시 시험은 복구 POST를 호출하지 않았고, `RECOVERY_ENABLED=false` 유지.
+- 사용자가 별도 `email-test`(1분+유예 1분)를 생성해 신호 1회 후 누락 알림 시험.
+  `DOWN | email-test` 이메일이 스팸함이 아닌 일반 받은편지함에 도착한 것을 사용자 화면으로 확인함.
+  실제 운영 체크에는 가짜 ping을 보내지 않았음. 시험 체크는 일시정지 권장.
+- 남은 확인: 사용자의 watchdog 초록색 확인, 자동 복구 활성화 승인, 다음 날 정상 08:40 예약 결과.
+  실제 누락 상황의 자동 복구 POST는 실운영 시험하지 않았으며 모의 테스트로만 확인함.
 
 아래는 12월 19일 작업 기록이며, 위 추가 사항이 우선합니다.
 

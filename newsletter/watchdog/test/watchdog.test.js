@@ -28,7 +28,7 @@ function api(runs = [], options = {}) {
   let lookups = 0;
   const fetcher = async (input, init) => {
     calls.push({ input: String(input), init });
-    assert.equal(init.redirect, "error");
+    assert.equal(init.redirect, "manual");
     if (String(input).endsWith("/dispatches")) {
       if (options.timeout) throw new Error("secret transport failure");
       return new Response(null, { status: options.dispatchStatus ?? 204 });
@@ -40,6 +40,8 @@ function api(runs = [], options = {}) {
       return Response.json({ total_count: options.total ?? items.length, workflow_runs: items });
     }
     if (String(input).endsWith("newsletter.yml")) return Response.json({ ...workflow, ...options.workflow });
+    assert.equal(String(input), `https://api.github.com/repos/${env.GITHUB_REPOSITORY}`,
+      "Repository metadata endpoint must not have a trailing slash (GitHub returns 404)");
     return Response.json({ default_branch: options.branch ?? "main", archived: false });
   };
   return { fetcher, calls, posts: () => calls.filter((c) => c.init.method === "POST") };
@@ -72,6 +74,12 @@ test("observation is the default and never consumes a claim", async () => {
   assert.equal(await recover({ ...env, RECOVERY_ENABLED: "false" }, s, morning, a.fetcher), "observe_only_missing_run");
   assert.equal(a.posts().length, 0);
   assert.equal(await s.get("lastAttempt"), undefined);
+});
+
+test("repository metadata uses GitHub's canonical endpoint without trailing slash", async () => {
+  const a = api();
+  assert.equal(await inspect(env, "2026-12-20", a.fetcher), "no_live_attempt");
+  assert.equal(a.calls[1].input, "https://api.github.com/repos/owner/repo");
 });
 
 for (const extra of [
@@ -184,4 +192,46 @@ test("a successful second page is inspected rather than ignored", async () => {
     return base.fetcher(url, init);
   };
   assert.equal(await inspect(env, "2026-12-20", fetcher), "existing_live_attempt");
+});
+
+test("internal verification reads GitHub but cannot dispatch or write claims", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: morning().getTime() });
+  t.mock.method(console, "log", () => {});
+  const a = api([run()]);
+  t.mock.method(globalThis, "fetch", a.fetcher);
+  const s = storage();
+  const coordinator = new RecoveryCoordinator({ storage: s }, env);
+  const response = await coordinator.fetch(new Request("https://internal/verify"));
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "verification_existing_live_attempt");
+  assert.equal(a.posts().length, 0);
+  assert.equal(await s.get("lastAttempt"), undefined);
+});
+
+test("temporary scheduled verification never invokes the recovery path", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: morning().getTime() });
+  const paths = [];
+  const bound = { ...env, VERIFY_CRON: "*/2 * * * *", VERIFY_UNTIL: "2026-12-20T00:10:00Z",
+    RECOVERY: { idFromName: (name) => name, get: () => ({ fetch: async (url) => {
+      paths.push(new URL(url).pathname); return new Response("ok");
+    } }) } };
+  await worker.scheduled({ cron: "*/2 * * * *" }, bound);
+  assert.deepEqual(paths, ["/verify"]);
+  paths.length = 0;
+  await worker.scheduled({ cron: "*/2 * * * *" }, { ...bound, VERIFY_UNTIL: "invalid" });
+  await worker.scheduled({ cron: "*/2 * * * *" }, { ...bound, VERIFY_UNTIL: "2020-01-01" });
+  await worker.scheduled({ cron: "unrecognized" }, bound);
+  assert.deepEqual(paths, []);
+});
+
+test("verification exposes only a safe HTTP status code, not credential details", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: morning().getTime() });
+  const log = t.mock.method(console, "error", () => {});
+  t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 403 }));
+  const coordinator = new RecoveryCoordinator({ storage: storage() }, env);
+  const response = await coordinator.fetch(new Request("https://internal/verify"));
+  assert.equal(response.status, 503);
+  const logged = log.mock.calls[0].arguments.join(" ");
+  assert.match(logged, /reason=github_http_403/);
+  assert.doesNotMatch(logged, /private-test-token/);
 });

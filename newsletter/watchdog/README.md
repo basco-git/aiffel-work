@@ -1,7 +1,8 @@
 # 독립 뉴스레터 감시·복구
 
 **현재 상태: 구현·모의 테스트 및 Cloudflare 관찰 모드 배포 완료.
-Worker Secrets 이름 등록 확인. 실제 연동 및 이메일 수신 검증·자동 복구 활성화는 미완료.**
+실제 Worker의 GitHub 조회·watchdog 신호 HTTP 성공 및 별도 시험 체크의 이메일 수신 확인.
+자동 복구는 아직 꺼져 있으며 다음 날 08:40 정상 정기 예약 검증은 남아 있습니다.**
 
 ## 구성
 
@@ -80,6 +81,20 @@ delivery check의 URL을 넣으면 안 됩니다. Worker에는 OpenAI 키·Disco
 설정이 활성화되면 실제 Discord 발송과 OpenAI 이용 요금이 발생할 수 있습니다.
 자동 POST는 하루 1회이며, 기존 GitHub 예약의 재시도와는 별도입니다.
 
+### 뉴스 재발송 없는 실연동 시험
+
+`npm run verify:live`는 배포된 Worker의 Secrets를 이용해 당일 GitHub 실행 이력을 읽고,
+성공한 경우에만 watchdog check에 실제 신호를 보냅니다. Secret 값은 로컬로 가져오지 않습니다.
+
+- 최대 30분 동안 유효한 임시 `*/2 * * * *` 예약을 추가합니다. Cloudflare 반영에 최대 15분 걸릴 수 있습니다.
+- 임시 예약은 내부 `/verify` 경로만 호출하며, `recover()`·발송·복구 제한 기록 쓰기를 호출하지 않습니다.
+- 로컬 도구가 성공 로그를 확인하면 원래 08:40 예약만 남기도록 재배포합니다. 실패해도 복원을 시도합니다.
+- 현재 시험 도구는 당일 기존 LIVE 실행이 존재하는 경우를 검증하므로, 실제 발행을 먼저 확인한 날에 사용합니다.
+- 로컬 도구를 강제 종료하면 정리 단계가 실행되지 않을 수 있습니다. 그때 `npm run deploy`로 원래 설정을 복원하세요.
+  임시 경로는 30분 후 자체 만료되어 조회·신호 전송을 중단합니다.
+- 시험 중에는 dashboard에서 별도 설정 변경·배포를 하지 마세요. 종료 시 로컬 기본 설정으로 복원됩니다.
+- 이 시험은 실제 이메일 수신·08:40 정기 실행·자동 복구 POST의 실운영 검증을 대신하지 않습니다.
+
 ## 3. GitHub 반영 및 운영 검증
 
 코드와 `.github/workflows/newsletter.yml` 변경이 **main에 반영되어야** 성공 신호 단계가 적용됩니다.
@@ -88,6 +103,7 @@ delivery check의 URL을 넣으면 안 됩니다. Worker에는 OpenAI 키·Disco
 | 시험 | 기대 결과 |
 | --- | --- |
 | 모의 테스트 | `npm test` 및 Python 테스트 통과, 실제 외부 발송 없음 |
+| Cloudflare runtime 시험 | Miniflare/workerd·SQLite DO에서 정상 조회·ping 및 302/403 차단 확인 |
 | GitHub DRY_RUN | 완료 ping 없음, 실제 전송 없음(LLM 요금은 발생할 수 있음) |
 | 사용자 동의 후 LIVE 발행 | Discord 실제 수신, 완료 artifact, delivery check 성공 신호 |
 | 같은 날 후속 실행 | 기사 재발송 없이 완료 기록 확인 |
