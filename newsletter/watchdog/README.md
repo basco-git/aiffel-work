@@ -1,8 +1,8 @@
 # 독립 뉴스레터 감시·복구
 
-**현재 상태: 구현·모의 테스트 및 Cloudflare 관찰 모드 배포 완료.
+**현재 상태: 구현·테스트 및 사용자 승인에 따른 Cloudflare 자동 복구 활성화 완료.
 실제 Worker의 GitHub 조회·watchdog 신호 HTTP 성공 및 별도 시험 체크의 이메일 수신 확인.
-자동 복구는 아직 꺼져 있으며 다음 날 08:40 정상 정기 예약 검증은 남아 있습니다.**
+`RECOVERY_ENABLED=true`. 다음 날 08:40 정상 정기 예약 및 실제 누락 상황의 복구 POST 실운영 검증은 남아 있습니다.**
 
 ## 구성
 
@@ -30,9 +30,11 @@ concurrency·발송 기록 검사가 최종 방어합니다. API 조회 실패·
 
 1. `newsletter-delivery`: Schedule `Cron`, `30 7 * * *`, Timezone `Asia/Seoul`, Grace Time **100분**.
 2. `newsletter-watchdog`: Schedule `Cron`, `40 8 * * *`, Timezone `Asia/Seoul`, Grace Time **10분**.
-3. 각 check의 알림을 활성화하고 UI에 표시되는 다음 마감 시각이 각각 **09:10 / 08:50 KST**인지 확인합니다.
+3. 각 check의 알림을 활성화합니다. 예정 시각에 유예 시간을 더한 마감은 각각 **09:10 / 08:50 KST**입니다.
+   별도의 '알림 예정 시각' 입력 칸은 없습니다.
    새 check가 `New`/정지 상태라면 모니터링 시작·재개 설정도 확인하세요.
-4. Healthchecks의 테스트 알림 기능으로 이메일 수신을 확인합니다.
+4. 별도 `email-test` check를 Simple·Period 1분·Grace 1분으로 만들고 이메일을 연결합니다.
+   **시험 check만** '지금 핑!'을 한 번 누른 뒤 2~3분 기다려 DOWN 이메일 수신을 확인하고 시험 check를 일시정지합니다.
    **발행 check의 성공 URL을 임의로 호출해 테스트하지 마세요. 미발행을 정상으로 숨길 수 있습니다.**
 
 발행 check의 Ping URL은 GitHub 저장소 `Settings → Secrets and variables → Actions`에서
@@ -75,7 +77,8 @@ npx wrangler secret put WATCHDOG_HEALTHCHECK_URL
 delivery check의 URL을 넣으면 안 됩니다. Worker에는 OpenAI 키·Discord 웹훅이 필요 없습니다.
 `workers_dev=false`이고 HTTP 요청은 404만 반환합니다. 공개 복구 API는 없습니다.
 
-첫 배포는 `wrangler.jsonc`의 **`RECOVERY_ENABLED="false"`**로 관찰만 합니다.
+새 환경에 처음 설치할 때는 `wrangler.jsonc`의 **`RECOVERY_ENABLED="false"`**로 관찰만 합니다.
+현재 저장소 설정은 사용자 승인·연동 검증을 거쳐 **`"true"`**로 운영 중이므로 그대로 배포하면 복구가 켜집니다.
 아직 토큰을 넣지 않은 최초 배포는 조회에 실패하며 복구하지 않습니다.
 정상적인 cron·조회·watchdog 이메일을 확인한 다음에만 `"true"`로 바꾸고 `npm run deploy`합니다.
 설정이 활성화되면 실제 Discord 발송과 OpenAI 이용 요금이 발생할 수 있습니다.

@@ -8,7 +8,7 @@
   "triggers": { "crons": ["40 23 * * *"] },
   "vars": {
     "GITHUB_REPOSITORY": "basco-git/aiffel-work",
-    "RECOVERY_ENABLED": "false"
+    "RECOVERY_ENABLED": "true"
   },
   "durable_objects": {
     "bindings": [{ "name": "RECOVERY", "class_name": "RecoveryCoordinator" }]

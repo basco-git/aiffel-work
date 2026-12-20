@@ -10,6 +10,7 @@ const cli = path.join(root, "node_modules/wrangler/bin/wrangler.js");
 const baseFile = path.join(root, "wrangler.jsonc");
 const temporary = path.join(root, ".wrangler/verify-live.json");
 const config = JSON.parse(await readFile(baseFile, "utf8"));
+const recoveryState = config.vars.RECOVERY_ENABLED === "true" ? "enabled" : "disabled";
 const until = new Date(Date.now() + 30 * 60 * 1000).toISOString();
 config.main = path.join(root, config.main);
 config.triggers.crons.push("*/2 * * * *");
@@ -71,7 +72,7 @@ try {
   if (restoreNeeded) {
     try {
       await deploy(baseFile);
-      console.log("RESTORED: only the normal 08:40 KST schedule remains; recovery stays disabled.");
+      console.log(`RESTORED: only the normal 08:40 KST schedule remains; recovery is ${recoveryState} as configured.`);
     } catch {
       console.error("CLEANUP FAILED: restore wrangler.jsonc deployment. Test path automatically expires after 30 minutes and cannot dispatch.");
       process.exitCode = 1;
