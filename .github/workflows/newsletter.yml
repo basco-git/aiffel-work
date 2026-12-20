@@ -157,3 +157,10 @@ jobs:
           include-hidden-files: true
           overwrite: true
           retention-days: 14
+      - name: Report confirmed live completion to independent monitoring
+        # Only after successful publishing AND artifact preservation, never DRY_RUN.
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        env:
+          DRY_RUN: "0"
+          NEWSLETTER_HEALTHCHECK_URL: ${{ secrets.NEWSLETTER_HEALTHCHECK_URL }}
+        run: python notify_completion.py

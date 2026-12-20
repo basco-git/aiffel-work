@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "labor-newsletter-watchdog",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["40 23 * * *"] },
+  "vars": {
+    "GITHUB_REPOSITORY": "basco-git/aiffel-work",
+    "RECOVERY_ENABLED": "false"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "RECOVERY", "class_name": "RecoveryCoordinator" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RecoveryCoordinator"] }]
+}

@@ -1,5 +1,40 @@
 # 뉴스레터 작업 재개 메모
 
+## 2026-12-20 추가: 예약 미시작 확인 및 외부 감시 구현
+
+- 09:00 KST GitHub API 확인: newsletter 예약 실행 0건, 당일 artifact 0건.
+  workflow active, Actions enabled, main의 07:30/07:50/08:10 cron은 전날 반영되어 있었음.
+- 발행 코드가 실행된 뒤 실패한 상황이 아니라 예약 실행이 생성되지 않은 상황.
+  GitHub 내부 미시작 원인은 확인되지 않았으며 키·웹훅 오류로 단정하지 않음.
+- `watchdog/`에 08:40 KST Cloudflare Worker·SQLite Durable Object 기반 일 1회 복구 구현.
+  당일 LIVE 시도 0건만 대상. 실행 실패·취소·대기·불명확·조회 오류는 자동 재발송하지 않음.
+- `notify_completion.py` 및 workflow 마지막 단계에 LIVE 완료 후 Healthchecks ping 추가.
+  delivery check: 07:30 예정+100분 유예(09:10 이메일), watchdog check: 08:40+10분(08:50 이메일).
+- 상세 설정·검증·중지 방법: [watchdog/README.md](watchdog/README.md).
+- 초기 구현 당시에는 계정이 없었으나, 아래 진행 상황처럼 계정·Secret 등록 및 관찰 모드 배포까지 진행함.
+  Worker 기본 `RECOVERY_ENABLED=false`. 실제 복구와 수신 검증 전까지 운영 완료로 표현하지 말 것.
+- 검증: Python 3.12 자동 테스트 98개, Worker 모의 테스트 23개 통과.
+  `wrangler deploy --dry-run`, workflow YAML 파싱·완료 신호 단계 순서 검사 통과.
+  기본 시스템 Python에는 의존성이 없어 최초 테스트가 import 실패했으나,
+  `uv run --python 3.12 --with-requirements newsletter/requirements.txt python -m unittest discover -s newsletter -v`로 검증 완료.
+
+### 계정 연동 진행 상황 (12월 20일 추가)
+
+- Healthchecks delivery/watchdog 체크 생성, 사용자 화면에서 cron·유예 시간 및 이메일 integration 연결 확인.
+  실제 이메일 알림 수신 시험은 아직 미확인.
+- GitHub `NEWSLETTER_HEALTHCHECK_URL` Secret 등록 확인(값은 조회하지 않음).
+- Cloudflare 로그인·이메일 인증·Workers 초기 설정 완료.
+- `labor-newsletter-watchdog` 관찰 모드 배포 성공. cron `40 23 * * *`(KST 08:40),
+  `RECOVERY_ENABLED=false`, 버전 `a5183957-fd4e-4223-b4cb-b8fe83260d8d`.
+- Worker Secrets `WATCHDOG_HEALTHCHECK_URL`·`GITHUB_TOKEN` 등록 및 새 버전 배포 확인.
+  2026-12-20 09:57 KST 최신 버전 `1b2553d9-da10-429f-96e3-392d62152be9`.
+  Secret 이름만 조회했으며 값·토큰 실제 권한·Ping URL 유효성은 아직 실행 검증하지 않음.
+- 사용자에게 뉴스레터 관련 변경의 GitHub main 반영 승인을 받음. 이번 변경은 main 반영 대상임.
+  다음: 실제 모니터링·이메일 검증 후 복구 활성화 검토. 실제 뉴스 발송은 별도 승인 후 진행.
+  자동 복구는 계속 꺼져 있으며, 실제 Cron 실행과 성공 ping 수신을 아직 확인하지 못함.
+
+아래는 12월 19일 작업 기록이며, 위 추가 사항이 우선합니다.
+
 기록 기준: **2026-12-19 한국 시간**, 다음 작업 예정일: **2026-12-20**.
 
 ## 1. 현재 기준 코드
