@@ -1,0 +1,55 @@
+name: Local LLM daily newsletter
+
+on:
+  schedule:
+    # UTC 23:00 = 다음 날 한국 시간 08:00
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "실제 Discord 발송 없이 실행"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-llm-news
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: local-llm-news
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: local-llm-news/requirements.txt
+      - name: 패키지 설치
+        run: python -m pip install -r requirements.txt
+      - name: 뉴스레터 실행
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.LOCAL_LLM_NEWS_WEBHOOK_URL }}
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # 정기 실행은 발송, 수동 실행은 체크박스 선택을 따른다.
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+          PYTHONUNBUFFERED: "1"
+          PYTHONIOENCODING: utf-8
+        run: python newsletter.py
+      - name: 실행 기록 보관(선별 점수·검수 결과)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-llm-news-run
+          path: local-llm-news/runs/
+          retention-days: 14

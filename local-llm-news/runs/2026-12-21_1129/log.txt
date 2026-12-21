@@ -1,0 +1,28 @@
+collect: Hugging Face 15건
+collect: Ollama 5건
+collect: GitHub Releases 2건
+collect: Hacker News 2건
+collect: 아카라이브 로컬 채널 10건
+collect: GeekNews 1건
+collect: Simon Willison 0건
+collect: 성공 소스 7/7, 중복 제거 후 후보 35건
+select: 후보 35건 점수 매김, 예선 통과(≥12점) 22건
+select: 본선 8건 → 최종 선정 4건, 예비 후보(≥9점) 26건
+select: 선정 [18점·도구 업데이트] llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — llama.cpp는 CPU와 Mac 환경에서 바로 실행 가능한 기반 엔진으로, 노트북과 Mac 사용자에게 필수적인 최신 도구 업데이트입니다.
+select: 선정 [17점·새 모델] LoyalAI/loyal-6gb — LoyalAI/loyal-6gb는 6GB 용량으로 Colab과 노트북에서 실행 가능해 실용적이며, 새 모델로 최신 성능을 경험할 수 있습니다.
+select: 선정 [16점·커뮤니티 후기] Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용) — Muse Glimmer 코딩 벤치마크는 여러 모델과 상용 제품을 비교한 실제 성능 후기라, 모델 선택과 활용에 큰 도움을 줍니다.
+select: 선정 [15점·성능·벤치마크] ollama: mistral-5-nano — Mistral-5-nano는 6.7B 파라미터로 Colab에서 실행 가능하며, Ollama에서 제공하는 최신 성능 벤치마크 정보입니다.
+summarize: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — 근거=릴리스 노트, 근거 14,178자
+summarize: LoyalAI/loyal-6gb — 근거=모델 카드+API, 근거 5,554자
+summarize: Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용) — 근거=원문 본문, 근거 5,110자
+summarize: ollama: mistral-5-nano — 근거=Ollama 페이지 +AA, 근거 9,650자
+verify: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 1차 통과
+verify: LoyalAI/loyal-6gb 1차 탈락 — 근거 자료에 없는 인용문 3개: 노트북 CPU 16GB: 필요 메모리 6GB 이하 가능, 10GB 이하 조건부(느림), 그 이상 어려움. / 근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함 → 1회 다시 쓰기
+verify: LoyalAI/loyal-6gb 2차 통과
+verify: Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용) 1차 탈락 — 근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함 → 1회 다시 쓰기
+verify: Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용) 2차 통과
+verify: ollama: mistral-5-nano 1차 탈락 — 근거 자료에 없는 숫자: 100, 952 / LLM 대조: 활성 파라미터 수가 6.7억이 아니라 6.7십억(6.7B)임. 초안에 '6.7억'으로 잘못 표기됨. / LLM 대조: 벤치마크 점수 출처가 '제조사 발표'로 되어 있으나, 근거에서는 Mistral 발표 자료임. '제조사 발표'는 모델 카드 수치에만 사용하고, 독립 평가 수치는 'Artificial Analysis'로 구분해야 함. / LLM 대조: variants의 total_params_b가 95.2로 근거와 일치하나, 활성 파라미터 수를 6.7억으로 잘못 표기한 점이 있 → 1회 다시 쓰기
+verify: ollama: mistral-5-nano 2차 탈락 → 건너뜀 — 근거 자료에 없는 숫자: 100
+verify: 초안 4건 → 통과 누적 3건
+publish: Discord 메시지 1개 발송(소식 3건)
+완료: 128초, 기록 폴더 C:\Users\82109\Documents\aiffel_AIagent\aiffel-work\local-llm-news\runs\2026-12-21_1129

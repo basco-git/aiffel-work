@@ -1,0 +1,7 @@
+﻿제목,시도,결과,사유,근거
+llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,1,탈락,"근거 자료에 없는 숫자: 37.5 / LLM 대조: 요약에 'Quark 모델이 모든 벤치마크에서 1위를 차지했고 속도는 기존보다 37.5배 빠르다'는 내용이 있으나, 근거 자료에 해당 성능 비교나 수치가 전혀 없음. / LLM 대조: variants와 benchmarks가 빈 배열인데, Quark 모델에 대한 변형이나 벤치마크 정보가 전혀 제공되지 않아 불일치 가능성 있음. / LLM 대조: env_fit이 비어 있는데, 모델 관련 소식이므로 환경 적합성 판단이 누락된 점 확인 필요.",릴리스 노트
+llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,2,통과,,릴리스 노트
+LoyalAI/loyal-6gb,1,탈락,근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함,모델 카드+API
+LoyalAI/loyal-6gb,2,통과,,모델 카드+API
+ollama: molmoweb2,1,통과,,Ollama 페이지
+상당히 좋은데용 뮤즈 글리머 1.5,1,통과,,원문 본문

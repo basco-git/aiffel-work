@@ -1,0 +1,26 @@
+﻿id,출처,제목,라벨,관련성,환경적합,새로움,실행가능,총점,단계,결과,점수 이유,선정 이유,탈락 이유,주소
+21,GitHub Releases,llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,도구 업데이트,5,5,4,5,19,본선,선정,llama.cpp 최신 릴리스로 CPU·Mac에서 바로 실행 가능한 핵심 엔진 제공.,"llama.cpp 최신 릴리스는 CPU와 Mac 환경에서 바로 실행 가능한 핵심 엔진으로, 노트북과 Mac 사용자에게 필수적인 도구 업데이트입니다.",,https://github.com/ggml-org/llama.cpp/releases/tag/b13559
+2,Hugging Face,LoyalAI/loyal-6gb,새 모델,4,4,4,5,17,본선,선정,"6GB 용량, 26.9B 파라미터로 Colab 등에서 실행 가능하며 새 모델임.",LoyalAI/loyal-6gb는 6GB 용량과 26.9B 파라미터로 Colab과 노트북에서 실행 가능해 실용적인 새 모델입니다.,,https://huggingface.co/LoyalAI/loyal-6gb
+20,GitHub Releases,Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개,도구 업데이트,4,5,3,5,17,본선,선정,ollama 최신 릴리스 정보로 로컬 실행 도구 업데이트 즉시 적용 가능.,"Ollama 최신 릴리스는 가장 쉬운 로컬 실행 도구로, 빠른 업데이트 적용과 사용 편의성을 제공합니다.",,https://github.com/ollama/ollama/releases/tag/v0.40.25
+11,Hugging Face,HuggingFaceSwarms/SmolSwarm-9B,새 모델,4,3,4,4,15,본선,탈락,"18.8GB, 9.4B 파라미터로 Colab 등에서 실행 가능하며 새 모델임.",,본선 탈락: 용량이 크고 다운로드 수가 적어 Colab 실행에 부담이 될 수 있어 우선순위에서 제외했습니다.,https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B
+16,Ollama,ollama: mistral-5-nano,새 모델,4,4,3,4,15,본선,탈락,6.7B 활성 파라미터로 Colab·노트북에서 실행 가능하며 새 모델 정보 제공.,,"본선 탈락: mistral-5-nano 모델은 파라미터 수가 적지만, molmoweb2가 더 다양한 기능을 제공해 중복으로 제외했습니다.",https://ollama.com/library/mistral-5-nano
+17,Ollama,ollama: molmoweb2,새 모델,4,4,3,4,15,본선,선정,"2B~27B 크기 모델로 로컬 실행 가능, 웹 작업용 에이전트라는 새 기능 포함.",ollama의 molmoweb2는 2B~27B 크기 모델로 웹 작업용 에이전트를 제공해 로컬에서 다양한 웹 자동화 작업에 유용합니다.,,https://ollama.com/library/molmoweb2
+14,Hugging Face,LoyalAI/Pack-of-Pups,새 모델,3,3,4,4,14,본선,탈락,16GB 용량으로 Colab 등에서 실행 가능하며 새 모델임.,,본선 탈락: Pack-of-Pups 모델은 파라미터 정보가 없고 용량이 커서 실행 환경에 부담이 될 수 있어 제외했습니다.,https://huggingface.co/LoyalAI/Pack-of-Pups
+0,Hugging Face,mistralai/NemoChonk-Nano-95B-A7B-Preview,새 모델,3,2,4,3,12,본선,탈락,63GB 용량으로 노트북 실행은 어려우나 새 모델 공개로 가치 있음.,,본선 탈락: 63GB 용량으로 노트북 실행이 어려워 실용성 측면에서 제외했습니다.,https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+4,Hugging Face,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,새 모델,3,2,4,3,12,예선 통과·본선 정원 초과,탈락,63GB 용량으로 노트북 실행 어려우나 새 기능 포함 모델임.,,본선 정원 8건 밖(총점 12),https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+9,Hugging Face,GeneralReasoning/Relic-Y2K-20B-Chat,새 모델,3,2,4,3,12,예선 통과·본선 정원 초과,탈락,40GB 용량으로 노트북 실행은 어렵지만 새 모델임.,,본선 정원 8건 밖(총점 12),https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat
+10,Hugging Face,nvidia/Qwen4-35B-A3B-NVFP4,새 모델,3,2,4,3,12,예선 통과·본선 정원 초과,탈락,53GB 용량으로 노트북 실행은 어려우나 새 모델임.,,본선 정원 8건 밖(총점 12),https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4
+13,Hugging Face,Maincode/Matilda-Quokka-1-40B,새 모델,3,2,4,3,12,예선 통과·본선 정원 초과,탈락,80GB 용량으로 노트북 실행은 어려우나 새 모델임.,,본선 정원 8건 밖(총점 12),https://huggingface.co/Maincode/Matilda-Quokka-1-40B
+15,Ollama,ollama: mistral-5-flash,도구 업데이트,3,2,4,3,12,예선 통과·본선 정원 초과,탈락,"422B 모델은 크지만 24.1B 활성 파라미터는 중간급, 로컬 실행 가능성은 제한적임.",,본선 정원 8건 밖(총점 12),https://ollama.com/library/mistral-5-flash
+3,Hugging Face,unsloth/Muse-Glimmer-1.5-30B-GGUF,새 모델,3,1,4,3,11,예선 탈락,탈락,355GB 용량으로 로컬 실행 어려우나 새 모델 공개로 의미 있음.,,총점 11 < 12,https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF
+8,Hugging Face,AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF,새 모델,3,1,4,3,11,예선 탈락,탈락,591GB 용량으로 로컬 실행 어려우나 새 모델임.,,총점 11 < 12,https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF
+19,Ollama,ollama: inkling-2-small,도구 업데이트,3,2,3,3,11,예선 탈락,탈락,17B 활성 파라미터 MoE 모델로 클라우드 의존성 있어 로컬 실행 제한적.,,총점 11 < 12,https://ollama.com/library/inkling-2-small
+23,Hacker News,Open-weight models as good as frontier LLMs for diagnosing outages,커뮤니티 후기,3,3,3,2,11,예선 탈락,탈락,"오픈 모델 진단 성능 토론, 구체 실행 정보는 적음.",,총점 11 < 12,https://www.theregister.com/ai-and-ml/2026/12/18/open-weight-models-as-good-as-frontier-llms-for-diagnosing-outages/5317820
+1,Hugging Face,mistralai/NemoChonk-Flash-422B-A24B-Preview,새 모델,2,1,4,3,10,예선 탈락,탈락,258GB로 로컬 실행 어려우나 새 모델로 정보 가치 있음.,,총점 10 < 12,https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+6,Hugging Face,OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored,새 모델,2,1,4,3,10,예선 탈락,탈락,1.1TB 용량으로 로컬 실행 어려우나 새 모델임.,,총점 10 < 12,https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored
+12,Hugging Face,perplexity-ai/hydra-1-flash,새 모델,2,1,4,3,10,예선 탈락,탈락,328GB 용량으로 로컬 실행 어려우나 새 모델임.,,총점 10 < 12,https://huggingface.co/perplexity-ai/hydra-1-flash
+22,Hacker News,Paying Podcasters to Improve Open-Weight AI for Conversational Hindi,커뮤니티 후기,2,3,3,2,10,예선 탈락,탈락,"힌디어 오픈 모델 개선 토론, 직접 실행 정보는 부족함.",,총점 10 < 12,https://zencastr.com/blog/paying-podcasters-to-improve-conversational-hindi
+18,Ollama,ollama: clef-2,도구 업데이트,2,2,3,2,9,예선 탈락,탈락,클라우드 기반 모델로 로컬 실행 어려우며 멀티모달 결정 기능 소개.,,총점 9 < 12,https://ollama.com/library/clef-2
+5,Hugging Face,unsloth/DeepSeek-V4.1-Flash-1214-GGUF,새 모델,1,0,4,2,7,예선 탈락,탈락,"4.9TB 용량으로 로컬 실행 불가, 새 모델 정보만 제공됨.",,총점 7 < 12,https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF
+7,Hugging Face,AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF,새 모델,1,0,4,2,7,예선 탈락,탈락,"2.1TB 용량으로 로컬 실행 불가, 새 모델 정보만 있음.",,총점 7 < 12,https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF
+24,GeekNews,"AMD의 Venice SoC, 데이터가 흐르는 운하를 따라가다",무관,1,1,3,1,6,예선 탈락,탈락,AMD 하드웨어 기사로 로컬 LLM 실행과 직접 관련 없음.,,무관 라벨,https://news.hada.io/topic?id=39390&utm_source=geeknews&utm_medium=rss&utm_campaign=news

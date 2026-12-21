@@ -1,0 +1,8 @@
+﻿제목,시도,결과,사유,근거
+llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,1,통과,,릴리스 노트
+LoyalAI/loyal-6gb,1,탈락,"근거 자료에 없는 인용문 3개: 노트북 CPU 16GB: 필요 메모리 6GB 이하 가능, 10GB 이하 조건부(느림), 그 이상 어려움. / 근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함",모델 카드+API
+LoyalAI/loyal-6gb,2,통과,,모델 카드+API
+"Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용)",1,탈락,근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함,원문 본문
+"Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용)",2,통과,,원문 본문
+ollama: mistral-5-nano,1,탈락,"근거 자료에 없는 숫자: 100, 952 / LLM 대조: 활성 파라미터 수가 6.7억이 아니라 6.7십억(6.7B)임. 초안에 '6.7억'으로 잘못 표기됨. / LLM 대조: 벤치마크 점수 출처가 '제조사 발표'로 되어 있으나, 근거에서는 Mistral 발표 자료임. '제조사 발표'는 모델 카드 수치에만 사용하고, 독립 평가 수치는 'Artificial Analysis'로 구분해야 함. / LLM 대조: variants의 total_params_b가 95.2로 근거와 일치하나, 활성 파라미터 수를 6.7억으로 잘못 표기한 점이 있음. / LLM 대조: summary에서 '100만 토큰의 긴 문맥'은 근거에 '1M-token context'로 정확히 표현되어 있으나, '텍스트·이미지 입력 지원'은 근거에 명확히 있으므로 문제 없음. / LLM 대조: env_fit 판단과 summary의 'Ollama를 통해 클라우드에서 최신 성능을 경험해볼 수 있다'는 표현은 문제 없으나, '로컬 실행은 어렵다'는 env_fit과 일치함. / LLM 대조: insight에서 '노트북 CPU 16GB, Colab 무료 T4, Mac Apple Silicon 환경 모두에서 로컬 실행은 어렵다'는 env_fit과 일치함. / LLM 대조: benchmarks 중 'Artificial Analysis Intelligence Index v5.0.2' 점수가 35.6으로 근거와 일치하나, source_type이 '제조사 발표'로 표기된 점이 부적절함. 독립 평가 수치는 'Artificial Analysis'로 표기해야 함.",Ollama 페이지
+ollama: mistral-5-nano,2,탈락(건너뜀),근거 자료에 없는 숫자: 100,Ollama 페이지

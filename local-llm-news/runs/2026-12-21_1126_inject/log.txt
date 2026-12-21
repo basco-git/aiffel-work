@@ -1,0 +1,28 @@
+collect: Hugging Face 15건
+collect: Ollama 5건
+collect: GitHub Releases 2건
+collect: Hacker News 2건
+collect: 아카라이브 로컬 채널 10건
+collect: GeekNews 1건
+collect: Simon Willison 0건
+collect: 성공 소스 7/7, 중복 제거 후 후보 35건
+select: 후보 35건 점수 매김, 예선 통과(≥12점) 18건
+select: 본선 8건 → 최종 선정 4건, 예비 후보(≥9점) 25건
+select: 선정 [18점·도구 업데이트] llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — llama.cpp는 CPU와 Mac 환경에서 로컬 실행 기반 엔진으로 매우 중요하며, 최신 릴리스 정보를 통해 독자가 최신 도구 업데이트를 빠르게 파악할 수 있음.
+select: 선정 [17점·새 모델] LoyalAI/loyal-6gb — LoyalAI/loyal-6gb 모델은 6.2GB로 Colab과 노트북 환경에서 실행 가능해 실용적이며, 새롭고 구체적인 모델 정보를 제공함.
+select: 선정 [15점·새 모델] ollama: molmoweb2 — ollama의 molmoweb2 모델은 2B부터 27B까지 다양한 크기로 제공되어 노트북과 Colab에서 실행 가능하며, 웹 작업 자동화에 특화된 점이 독자에게 유용함.
+select: 선정 [15점·도구 업데이트] 상당히 좋은데용 뮤즈 글리머 1.5 — 뮤즈 글리머 1.5는 로컬 모델 사용 후기와 경험 공유가 있어 실제 활용에 도움이 되는 정보임.
+summarize: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — 근거=릴리스 노트, 근거 14,178자
+summarize: LoyalAI/loyal-6gb — 근거=모델 카드+API, 근거 5,554자
+summarize: ollama: molmoweb2 — 근거=Ollama 페이지, 근거 8,950자
+summarize: 상당히 좋은데용 뮤즈 글리머 1.5 — 근거=원문 본문, 근거 3,594자
+verify: [시험] llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 초안에 틀린 문장을 일부러 넣음
+verify: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 1차 탈락 — 근거 자료에 없는 숫자: 37.5 / LLM 대조: 요약에 'Quark 모델이 모든 벤치마크에서 1위를 차지했고 속도는 기존보다 37.5배 빠르다'는 내용이 있으나, 근거 자료에 해당 성능 비교나 수치가 전혀 없음. / LLM 대조: variants와 benchmarks가 빈 배열인데, Quark 모델에 대한 변형이나 벤치마크 정보가 전혀 제공되지 않아 불일치 가능성 있음. / LLM 대조: env_fit이 비어 있는데, 모델 관련 소식이므로 환경 적합성 판단이 누락된 점 확인 필요. → 1회 다시 쓰기
+verify: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 2차 통과
+verify: LoyalAI/loyal-6gb 1차 탈락 — 근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함 → 1회 다시 쓰기
+verify: LoyalAI/loyal-6gb 2차 통과
+verify: ollama: molmoweb2 1차 통과
+verify: 상당히 좋은데용 뮤즈 글리머 1.5 1차 통과
+verify: 초안 4건 → 통과 누적 4건
+publish: DRY_RUN — 발송하지 않음, 미리보기 C:\Users\82109\Documents\aiffel_AIagent\aiffel-work\local-llm-news\runs\2026-12-21_1126_inject\newsletter.md
+완료: 106초, 기록 폴더 C:\Users\82109\Documents\aiffel_AIagent\aiffel-work\local-llm-news\runs\2026-12-21_1126_inject

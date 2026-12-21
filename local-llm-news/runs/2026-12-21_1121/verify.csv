@@ -1,0 +1,5 @@
+﻿제목,시도,결과,사유,근거
+llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,1,통과,,릴리스 노트
+LoyalAI/loyal-6gb,1,통과,,모델 카드+API
+ollama: molmoweb2,1,통과,,Ollama 페이지
+Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개,1,통과,,릴리스 노트

@@ -1,0 +1,24 @@
+collect: Hugging Face 15건
+collect: Ollama 5건
+collect: GitHub Releases 2건
+collect: Hacker News 2건
+collect: GeekNews 1건
+collect: Simon Willison 0건
+collect: 성공 소스 6/6, 중복 제거 후 후보 25건
+select: 후보 25건 점수 매김, 예선 통과(≥12점) 13건
+select: 본선 8건 → 최종 선정 4건, 예비 후보(≥9점) 18건
+select: 선정 [19점·도구 업데이트] llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — llama.cpp 최신 릴리스는 CPU와 Mac 환경에서 바로 실행 가능한 핵심 엔진으로, 노트북과 Mac 사용자에게 필수적인 도구 업데이트입니다.
+select: 선정 [17점·새 모델] LoyalAI/loyal-6gb — LoyalAI/loyal-6gb는 6GB 용량과 26.9B 파라미터로 Colab과 노트북에서 실행 가능해 실용적인 새 모델입니다.
+select: 선정 [15점·새 모델] ollama: molmoweb2 — ollama의 molmoweb2는 2B~27B 크기 모델로 웹 작업용 에이전트를 제공해 로컬에서 다양한 웹 자동화 작업에 유용합니다.
+select: 선정 [17점·도구 업데이트] Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개 — Ollama 최신 릴리스는 가장 쉬운 로컬 실행 도구로, 빠른 업데이트 적용과 사용 편의성을 제공합니다.
+summarize: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — 근거=릴리스 노트, 근거 14,178자
+summarize: LoyalAI/loyal-6gb — 근거=모델 카드+API, 근거 5,554자
+summarize: ollama: molmoweb2 — 근거=Ollama 페이지, 근거 8,950자
+summarize: Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개 — 근거=릴리스 노트, 근거 900자
+verify: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 1차 통과
+verify: LoyalAI/loyal-6gb 1차 통과
+verify: ollama: molmoweb2 1차 통과
+verify: Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개 1차 통과
+verify: 초안 4건 → 통과 누적 4건
+publish: DRY_RUN — 발송하지 않음, 미리보기 C:\Users\82109\Documents\aiffel_AIagent\aiffel-work\local-llm-news\runs\2026-12-21_1121\newsletter.md
+완료: 76초, 기록 폴더 C:\Users\82109\Documents\aiffel_AIagent\aiffel-work\local-llm-news\runs\2026-12-21_1121
