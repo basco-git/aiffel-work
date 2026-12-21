@@ -314,9 +314,14 @@ def from_rss(name: str, url: str) -> list[dict]:
 def from_arca_local() -> list[dict]:
     """아카라이브 'Ai 언어모델 로컬 채널' 최근 글(공지 제외). 국내 사용자 후기·설정 팁."""
     cut = now_utc() - timedelta(hours=HOURS)
-    soup = BeautifulSoup(http_get("https://arca.live/b/alpaca").text, "html.parser")
+    resp = http_get("https://arca.live/b/alpaca")
+    soup = BeautifulSoup(resp.text, "html.parser")
+    rows = soup.select("a.vrow")
+    if not rows:  # 차단 화면 등 목록이 아닌 페이지를 받으면 '0건'이 아니라 실패로 남긴다
+        title = soup.title.get_text(strip=True)[:40] if soup.title else ""
+        raise RuntimeError(f"게시글 목록 없음(HTTP {resp.status_code}, {len(resp.text):,}자, 제목 '{title}')")
     items = []
-    for a in soup.select("a.vrow"):
+    for a in rows:
         if "notice" in (a.get("class") or []):
             continue
         tm = a.select_one("time")
