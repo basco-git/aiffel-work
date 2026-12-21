@@ -51,6 +51,8 @@
 | Ollama 블로그 | 최근 글이 11-16. 글이 드물어 매일 발행과 맞지 않음 |
 | GitHub Releases: vLLM | 서버 GPU용이라 학우 환경과 맞지 않음 |
 
+아카라이브 운영 정책([arca.live/policy](https://arca.live/policy), 2026-12-21 확인)에서 자동 수집·봇·복제 관련 조항을 찾아봤지만 자동 수집을 금지하는 문장은 찾지 못했습니다. `robots.txt`도 게시판 읽기를 허용합니다. 게시글 저작권은 작성자에게 있으므로 요약과 원문 링크만 내보내고 본문은 옮기지 않습니다.
+
 모든 요청에는 프로젝트용 User-Agent(`local-llm-news-bot/0.1`)를 붙입니다. 가져온 원문은 요약의 근거로만 쓰고, 그대로 옮겨 발행하지 않습니다.
 
 ## 3. 선별 방법
@@ -148,7 +150,9 @@ LangGraph 노드는 `collect → select → summarize → verify → (fallback �
 
 최종 코드로 개인 시험 채널에 실제 발송한 화면입니다(2026-12-21 11:40, 소식 4건).
 
-![Discord 발행 화면](docs/discord_publish.png)
+| 위쪽(머리말, loyal-6gb, llama.cpp) | 아래쪽(Ollama, SmolSwarm-9B) |
+|---|---|
+| ![Discord 발행 화면 1](docs/discord_publish.png) | ![Discord 발행 화면 2](docs/discord_publish_2.png) |
 
 - 실행 기록: [`runs/2026-12-21_1139/log.txt`](runs/2026-12-21_1139/log.txt), 발행한 내용: [`newsletter.md`](runs/2026-12-21_1139/newsletter.md), 선별 기록: [`selection.csv`](runs/2026-12-21_1139/selection.csv)
 - 수집 7/7 소스 성공 → 후보 35건 → 예선 통과 22건 → 본선 8건 → 선정 4건 → 검수 통과 4건(1건은 다시 쓴 뒤 통과) → **Discord 메시지 1개 발송, 종료 코드 0, 104초**
