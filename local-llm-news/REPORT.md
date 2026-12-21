@@ -99,7 +99,7 @@
 
 ```mermaid
 flowchart TD
-    START([매일 08:00 KST<br/>GitHub Actions]) --> C
+    START([GitHub Actions 실행<br/>08:00 Cloudflare Worker 요청 · 05:00 GitHub 예약<br/>먼저 온 쪽만 발송]) --> C
 
     subgraph C[collect 수집]
         C1[HF 모델 API<br/>+파라미터 수]
@@ -139,7 +139,7 @@ flowchart TD
     F -.-> RES
     V -->|그래도 0건| P
 
-    P[publish 발행<br/>Discord 웹훅] --> OUT1[소식 카드 3~5건]
+    P[publish 발행<br/>Discord 웹훅 2개 채널] --> OUT1[소식 카드 3~5건]
     P --> OUT2["'오늘은 새소식이 없어요.'"]
     P --> LOG[(runs/날짜/<br/>selection.csv·verify.csv·log.txt)]
 ```
@@ -216,6 +216,7 @@ verify: llama.cpp … 2차 통과
 통과: 환경 판정(MoE 전체 파라미터, 양자화 파일 크기, 정보 부족)
 통과: 검수 0건 → 기준 낮춰 채우기 → 예비 후보 발행
 통과: 그래도 0건 → '오늘은 새소식이 없어요.' 안내 발행(실행 멈춤 없음)
+통과: 채널 2개 동시 발송(한쪽 실패 시 계속, 모두 실패 시 실행 실패)
 모든 시험 통과
 ```
 
