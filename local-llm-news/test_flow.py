@@ -103,9 +103,40 @@ def test_no_news():
     print(f"통과: 그래도 0건 → '{n.NO_NEWS_MESSAGE}' 안내 발행(실행 멈춤 없음)")
 
 
+def test_multi_channel():
+    """웹훅 2개: 한쪽이 실패해도 다른 쪽은 발송, 둘 다 실패하면 실행 실패."""
+    import os
+
+    class R:
+        def __init__(self, code):
+            self.status_code = code
+
+    saved_post, saved_env = n.requests.post, os.environ.get("DISCORD_WEBHOOK_URL")
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            n.requests.post = lambda url, **kw: R(404 if "bad" in url else 204)
+            os.environ["DISCORD_WEBHOOK_URL"] = "https://example.com/good, https://example.com/bad"
+            out = n.publish({"run_dir": tmp, "verified": [], "dry_run": False})
+            assert out["published"]["channels"] == 1 and "실패" in out["log"][1], out
+            os.environ["DISCORD_WEBHOOK_URL"] = "https://example.com/bad1,https://example.com/bad2"
+            try:
+                n.publish({"run_dir": tmp, "verified": [], "dry_run": False})
+                raise AssertionError("모든 채널 실패인데 예외가 없음")
+            except RuntimeError as exc:
+                assert "모든 Discord 채널 발송 실패" in str(exc)
+    finally:
+        n.requests.post = saved_post
+        if saved_env is None:
+            os.environ.pop("DISCORD_WEBHOOK_URL", None)
+        else:
+            os.environ["DISCORD_WEBHOOK_URL"] = saved_env
+    print("통과: 채널 2개 동시 발송(한쪽 실패 시 계속, 모두 실패 시 실행 실패)")
+
+
 if __name__ == "__main__":
     test_code_check()
     test_env_fit()
     test_fallback_fills()
     test_no_news()
+    test_multi_channel()
     print("모든 시험 통과")

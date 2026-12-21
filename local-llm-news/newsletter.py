@@ -876,9 +876,25 @@ def publish(state: State) -> dict:
     if state.get("dry_run"):
         return {"published": {"sent": 0, "dry_run": True},
                 "log": [f"publish: DRY_RUN — 발송하지 않음, 미리보기 {run_dir / 'newsletter.md'}"]}
-    url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
-    if not url:
+    # 여러 채널에 보낼 때는 웹훅 주소를 쉼표·공백·줄바꿈으로 구분해 넣는다
+    urls = [u for u in re.split(r"[\s,]+", os.environ.get("DISCORD_WEBHOOK_URL", "")) if u]
+    if not urls:
         raise RuntimeError("DISCORD_WEBHOOK_URL 환경 변수가 필요합니다.")
+    logs, ok_channels = [], 0
+    for idx, url in enumerate(urls, 1):
+        try:
+            sent = send_messages(url, messages)
+            ok_channels += 1
+            logs.append(f"publish: 채널 {idx}/{len(urls)} — Discord 메시지 {sent}개 발송(소식 {len(verified)}건"
+                        + (", 소식 없음 안내" if not verified else "") + ")")
+        except Exception as exc:  # 한 채널이 실패해도 다른 채널 발송은 계속한다
+            logs.append(f"publish: 채널 {idx}/{len(urls)} 발송 실패 — {exc}")
+    if ok_channels == 0:
+        raise RuntimeError("모든 Discord 채널 발송 실패: " + " / ".join(logs))
+    return {"published": {"channels": ok_channels, "items": len(verified)}, "log": logs}
+
+
+def send_messages(url: str, messages: list[dict]) -> int:
     sent = 0
     for m in messages:
         for attempt in range(3):
@@ -887,12 +903,12 @@ def publish(state: State) -> dict:
                 time.sleep(float(r.json().get("retry_after", 2)))
                 continue
             if r.status_code >= 400:  # 웹훅 주소가 담길 수 있어 응답 원문 대신 코드만 남긴다
-                raise RuntimeError(f"Discord 발송 실패: HTTP {r.status_code}")
+                raise RuntimeError(f"HTTP {r.status_code}")
             sent += 1
             break
-    return {"published": {"sent": sent, "items": len(verified)},
-            "log": [f"publish: Discord 메시지 {sent}개 발송(소식 {len(verified)}건"
-                    + (", 소식 없음 안내" if not verified else "") + ")"]}
+        else:
+            raise RuntimeError("HTTP 429가 3번 이어짐")
+    return sent
 
 
 # ───────────────────────── 그래프 ─────────────────────────
