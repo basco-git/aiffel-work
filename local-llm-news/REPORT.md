@@ -221,7 +221,7 @@ verify: llama.cpp … 2차 통과
 
 ### 5-6. 자동 실행 (선택 과제)
 
-[`.github/workflows/local-llm-news.yml`](../.github/workflows/local-llm-news.yml): 매일 **UTC 23:00 = 한국 시간 08:00**에 실행합니다. 수동 실행은 기본이 발송 없음(`dry_run`)입니다. 선별·검수 기록(`runs/`)은 Actions artifact로 14일 보관합니다. Secrets는 `OPENAI_API_KEY`, `LOCAL_LLM_NEWS_WEBHOOK_URL`, `AA_API_KEY`입니다. 여러 Discord 채널에 함께 보낼 때는 `LOCAL_LLM_NEWS_WEBHOOK_URL`에 웹훅 주소를 쉼표로 구분해 넣습니다. 채널마다 따로 보내므로 한 채널이 실패해도 다른 채널은 받고, 모든 채널이 실패할 때만 실행이 실패로 끝납니다.
+[`.github/workflows/local-llm-news.yml`](../.github/workflows/local-llm-news.yml): 매일 **UTC 23:00 = 한국 시간 08:00**에 실행합니다. 수동 실행은 기본이 발송 없음(`dry_run`)입니다. 선별·검수 기록(`runs/`)은 Actions artifact로 14일 보관합니다. Secrets는 `OPENAI_API_KEY`, `LOCAL_LLM_NEWS_WEBHOOK_URL`, `AA_API_KEY`입니다. 두 번째 Discord 채널은 `LOCAL_LLM_NEWS_WEBHOOK_URL_2`에 넣습니다(로컬은 `.env`의 `DISCORD_WEBHOOK_URL_2`). 한 칸에 쉼표로 여러 주소를 넣어도 됩니다. 채널마다 따로 보내므로 한 채널이 실패해도 다른 채널은 받고, 모든 채널이 실패할 때만 실행이 실패로 끝납니다.
 
 ## 6. 회고
 
