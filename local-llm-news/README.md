@@ -3,6 +3,7 @@
 로컬 LLM에 관심 있는 AIFFEL 학우들에게 새 오픈 모델, 실행 도구 업데이트, 성능 평가, **"내 환경(노트북 CPU 16GB·Colab T4·Mac)에서 돌아갈까?"**를 매일 아침 Discord로 보내는 LangGraph 에이전트입니다.
 
 - **보고서(제출물): [REPORT.md](REPORT.md)** — 분야와 독자, 소스 채택표, 선별 방법, 구조도, 실행 기록, 회고
+- **피어리뷰 발표 장표: [로컬 LLM 데일리 피어리뷰 발표](https://claude.ai/artifact/VANJMu54abKxBWmGijqGTk)** — 9장(무엇을·기획·구조·공들인 부분·실패 경로·시행착오·프롬프트·숫자와 한계)
 - 코드: [newsletter.py](newsletter.py) · 시험: [test_flow.py](test_flow.py) · 소스 점검: [source_check.py](source_check.py)
 - 자동 실행: [../.github/workflows/local-llm-news.yml](../.github/workflows/local-llm-news.yml) (매일 08:00 KST)
 
