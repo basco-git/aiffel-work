@@ -41,6 +41,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.LOCAL_LLM_NEWS_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_2: ${{ secrets.LOCAL_LLM_NEWS_WEBHOOK_URL_2 }}
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           # 정기 실행은 발송, 수동 실행은 체크박스 선택을 따른다.

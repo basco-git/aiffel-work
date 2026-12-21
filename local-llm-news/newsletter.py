@@ -877,7 +877,8 @@ def publish(state: State) -> dict:
         return {"published": {"sent": 0, "dry_run": True},
                 "log": [f"publish: DRY_RUN — 발송하지 않음, 미리보기 {run_dir / 'newsletter.md'}"]}
     # 여러 채널에 보낼 때는 웹훅 주소를 쉼표·공백·줄바꿈으로 구분해 넣는다
-    urls = [u for u in re.split(r"[\s,]+", os.environ.get("DISCORD_WEBHOOK_URL", "")) if u]
+    raw = os.environ.get("DISCORD_WEBHOOK_URL", "") + "," + os.environ.get("DISCORD_WEBHOOK_URL_2", "")
+    urls = list(dict.fromkeys(u for u in re.split(r"[\s,]+", raw) if u))  # 같은 주소는 한 번만
     if not urls:
         raise RuntimeError("DISCORD_WEBHOOK_URL 환경 변수가 필요합니다.")
     logs, ok_channels = [], 0
