@@ -1,0 +1,7 @@
+﻿제목,시도,결과,사유,근거
+llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,1,통과,,릴리스 노트
+LoyalAI/loyal-6gb,1,탈락,근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함,모델 카드+API
+LoyalAI/loyal-6gb,2,통과,,모델 카드+API
+HuggingFaceSwarms/SmolSwarm-9B,1,탈락,근거 자료에 없는 숫자: 9.409813744 / 근거 자료에 없는 인용문 3개: 노트북 CPU 16GB: 어려움 — 9B(파일 18.8GB) 기준 약 20.3GB 필요 / 근거에 Artificial Analysis 자료가 없는데 벤치마크 출처를 Artificial Analysis로 표시함,모델 카드+API
+HuggingFaceSwarms/SmolSwarm-9B,2,탈락(건너뜀),근거 자료에 없는 숫자: 8.3 / 근거 자료에 없는 인용문 3개: 노트북 CPU 16GB: 어려움 — 9B(파일 18.8GB) 기준 약 20.3GB 필요,모델 카드+API
+Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개,1,통과,,릴리스 노트

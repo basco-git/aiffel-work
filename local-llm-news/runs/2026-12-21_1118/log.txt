@@ -1,0 +1,28 @@
+collect: Hugging Face 15건
+collect: Ollama 5건
+collect: GitHub Releases 2건
+collect: Hacker News 2건
+collect: GeekNews 1건
+collect: Simon Willison 0건
+collect: 성공 소스 6/6, 중복 제거 후 후보 25건
+select: 후보 25건 점수 매김, 예선 통과(≥12점) 17건
+select: 본선 8건 → 최종 선정 4건, 예비 후보(≥9점) 18건
+select: 선정 [18점·도구 업데이트] llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — llama.cpp 최신 릴리스는 CPU와 Mac에서 직접 실행 가능해 노트북 사용자에게 매우 유용한 도구 업데이트입니다.
+select: 선정 [17점·새 모델] LoyalAI/loyal-6gb — LoyalAI/loyal-6gb는 6GB 크기로 Colab 등에서 실행 가능해 학생과 저사양 환경에 적합한 새 모델입니다.
+select: 선정 [17점·새 모델] unsloth/DeepSeek-V4.1-Flash-1214-GGUF — unsloth/DeepSeek-V4.1-Flash-1214-GGUF는 이미지-텍스트 변환 기능을 가진 모델로 Colab에서 활용 가능해 다양한 실험에 유용합니다.
+select: 선정 [16점·도구 업데이트] Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개 — Ollama 최신 릴리스는 가장 쉬운 로컬 실행 도구로, Mac과 노트북 사용자에게 로컬 LLM 활용법을 제공합니다.
+summarize: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — 근거=릴리스 노트, 근거 14,178자
+summarize: LoyalAI/loyal-6gb — 근거=모델 카드+API, 근거 5,478자
+summarize: unsloth/DeepSeek-V4.1-Flash-1214-GGUF — 근거=모델 카드+API, 근거 7,575자
+summarize: Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개 — 근거=릴리스 노트, 근거 900자
+verify: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 1차 탈락 — 근거 자료에 없는 인용문 2개: macOS Apple Silicon (arm64): https://github.com/ggml-org/lla / LLM 대조: 초안에 Quark 모델의 파라미터 수나 크기에 대한 정보가 없으며, 근거 자료에서도 파라미터 수가 명시되어 있지 않아 환경 판단 가이드에 따른 '정보 부족' 상태임에도 '가능'으로 판단한 점이 문제입니다. / LLM 대조: 초안의 env_fit 판단 근거가 'Quark 모델 경량화 기대'라는 추측에 의존하고 있으나, 근거 자료에 경량화나 메모리 사용량에 대한 구체적 수치가 없 → 1회 다시 쓰기
+verify: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 2차 탈락 → 건너뜀 — 근거 자료에 없는 인용문 1개: 파라미터 수 및 메모리 요구량에 대한 구체적 수치는 제공되지 않음
+verify: LoyalAI/loyal-6gb 1차 탈락 — 근거 자료에 없는 인용문 5개: | Solving user problems | [τ²-bench] | 80.6 | 82.0 | 82.4 | / LLM 대조: 모델은 ternary(3비트) 가중치를 사용하며, 4비트 양자화(Q4) 모델 기준 메모리 계산 가이드와 직접 비교하는 것은 부적절합니다. 따라서 환경 판단 가이드의 Q4 기준 메모리 사용량과 실행 가능성 판단 근거가 맞지 않습니다. / LLM 대조: 초안에서 'Q4 기준' 메모리 사용량과 실행 가능성 판단을 27B ternary 모델에 적용한 부분은 근거 자료와 가이드에 부합하 → 1회 다시 쓰기
+verify: LoyalAI/loyal-6gb 2차 탈락 → 건너뜀 — 근거 자료에 없는 인용문 2개: | Solving user problems | [τ²-bench] | 80.6 | 82.0 | **82.4*
+verify: unsloth/DeepSeek-V4.1-Flash-1214-GGUF 1차 탈락 — 근거 자료에 없는 인용문 1개: unsloth/DeepSeek-V4.1-Flash-1214-GGUF는 이미지-텍스트 변환 기능을 가진 모델로 → 1회 다시 쓰기
+verify: unsloth/DeepSeek-V4.1-Flash-1214-GGUF 2차 탈락 → 건너뜀 — 근거 자료에 없는 인용문 1개: unsloth/DeepSeek-V4.1-Flash-1214-GGUF는 이미지-텍스트 변환 기능을 가진 모델로
+verify: Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개 1차 탈락 — LLM 대조: 초안에서 Ollama가 8B 이하, 14B 이하 모델을 지원한다고 했으나 근거 자료에 파라미터 수나 모델 크기에 대한 정보가 없어 '정보 부족'임. / LLM 대조: env_fit 판단 근거가 근거 자료에 없으므로 근거 부족으로 판단할 수 없음. → 1회 다시 쓰기
+verify: Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개 2차 통과
+verify: 초안 4건 → 통과 누적 1건
+publish: DRY_RUN — 발송하지 않음, 미리보기 C:\Users\82109\Documents\aiffel_AIagent\aiffel-work\local-llm-news\runs\2026-12-21_1118\newsletter.md
+완료: 110초, 기록 폴더 C:\Users\82109\Documents\aiffel_AIagent\aiffel-work\local-llm-news\runs\2026-12-21_1118

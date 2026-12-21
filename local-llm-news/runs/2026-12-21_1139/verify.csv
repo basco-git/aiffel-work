@@ -1,0 +1,6 @@
+﻿제목,시도,결과,사유,근거
+LoyalAI/loyal-6gb,1,통과,,모델 카드+API
+llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,1,통과,,릴리스 노트
+Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개,1,통과,,릴리스 노트
+HuggingFaceSwarms/SmolSwarm-9B,1,탈락,"근거 자료에 없는 인용문 1개: 노트북 CPU 16GB: 필요 메모리 6GB 이하 가능, Colab 무료 T4: 10GB 이하 가능, Mac",모델 카드+API
+HuggingFaceSwarms/SmolSwarm-9B,2,통과,,모델 카드+API

@@ -1,0 +1,36 @@
+﻿id,출처,제목,라벨,관련성,환경적합,새로움,실행가능,총점,단계,결과,점수 이유,선정 이유,탈락 이유,주소
+20,GitHub Releases,Ollama — 가장 쉬운 로컬 실행 도구: 최근 릴리스 1개,도구 업데이트,5,5,3,5,18,본선,탈락,Ollama 로컬 실행 도구 최신 릴리스로 바로 사용 가능.,,본선 탈락: Ollama 도구 최신 릴리스는 llama.cpp와 중복되는 로컬 실행 도구 업데이트입니다.,https://github.com/ollama/ollama/releases/tag/v0.40.25
+21,GitHub Releases,llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개,도구 업데이트,5,5,3,5,18,본선,선정,llama.cpp는 CPU·Mac에서 바로 실행 가능한 기반 엔진 최신 릴리스.,"llama.cpp는 CPU와 Mac 환경에서 바로 실행 가능한 기반 엔진으로, 노트북과 Mac 사용자에게 필수적인 최신 도구 업데이트입니다.",,https://github.com/ggml-org/llama.cpp/releases/tag/b13559
+2,Hugging Face,LoyalAI/loyal-6gb,새 모델,4,4,4,5,17,본선,선정,6GB 용량으로 Colab 등에서 실행 가능하며 새 모델임.,"LoyalAI/loyal-6gb는 6GB 용량으로 Colab과 노트북에서 실행 가능해 실용적이며, 새 모델로 최신 성능을 경험할 수 있습니다.",,https://huggingface.co/LoyalAI/loyal-6gb
+11,Hugging Face,HuggingFaceSwarms/SmolSwarm-9B,새 모델,4,4,4,5,17,본선,탈락,9B급 모델로 노트북 및 Colab에서 실행 가능하며 새 모델임.,,"본선 탈락: SmolSwarm-9B 모델은 용량이 크고 다운로드 수가 적어, 더 실용적인 모델에 비해 우선순위가 낮습니다.",https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B
+28,아카라이브 로컬 채널,"Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용)",커뮤니티 후기,4,4,4,4,16,본선,선정,Muse Glimmer 코딩 벤치마크로 새 성능 비교 정보 제공.,"Muse Glimmer 코딩 벤치마크는 여러 모델과 상용 제품을 비교한 실제 성능 후기라, 모델 선택과 활용에 큰 도움을 줍니다.",,https://arca.live/b/alpaca/192848072
+9,Hugging Face,GeneralReasoning/Relic-Y2K-20B-Chat,새 모델,4,3,4,4,15,본선,탈락,20B급 모델로 용량 적당해 Colab 등에서 실행 가능.,,"본선 탈락: Relic-Y2K-20B-Chat 모델은 용량이 크고, 비슷한 용량대 모델에 비해 특화된 용도가 제한적입니다.",https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat
+16,Ollama,ollama: mistral-5-nano,성능·벤치마크,4,3,4,4,15,본선,선정,Mistral-5-nano는 6.7B로 Colab 등에서 실행 가능하며 새 모델임.,"Mistral-5-nano는 6.7B 파라미터로 Colab에서 실행 가능하며, Ollama에서 제공하는 최신 성능 벤치마크 정보입니다.",,https://ollama.com/library/mistral-5-nano
+17,Ollama,ollama: molmoweb2,성능·벤치마크,4,4,3,4,15,본선,탈락,molmoweb2는 2B~27B로 로컬 실행 가능하며 웹 작업용 에이전트임.,,"본선 탈락: molmoweb2는 웹 작업용 에이전트로 특정 용도에 한정되어, 일반 독자에게는 덜 유용합니다.",https://ollama.com/library/molmoweb2
+24,아카라이브 로컬 채널,Qwen 4와 QFN 으로 거북선 만들기,커뮤니티 후기,4,4,3,4,15,예선 통과·본선 정원 초과,탈락,Qwen4 구동 후기로 로컬 실행 경험 공유됨.,,본선 정원 8건 밖(총점 15),https://arca.live/b/alpaca/192858561
+25,아카라이브 로컬 채널,"BlackwellXceed-Dense 뮤즈 글리머 지원 추론엔진(nvfp4+VTQ하이브리드로 16, 12긱 지원)",커뮤니티 후기,4,4,3,4,15,예선 통과·본선 정원 초과,탈락,BlackwellXceed-Dense 추론엔진 자작 후기로 실사용 정보 포함.,,본선 정원 8건 밖(총점 15),https://arca.live/b/alpaca/192835937
+14,Hugging Face,LoyalAI/Pack-of-Pups,새 모델,3,3,4,4,14,예선 통과·본선 정원 초과,탈락,16GB 용량으로 Colab 등에서 실행 가능하며 새 모델임.,,본선 정원 8건 밖(총점 14),https://huggingface.co/LoyalAI/Pack-of-Pups
+26,아카라이브 로컬 채널,[QALT] 3090 두 장으로 미스트랄 나노 95B 최적화 ( 145 tok/s),커뮤니티 후기,4,3,3,4,14,예선 통과·본선 정원 초과,탈락,"95B 미스트랄 나노 최적화 후기, GPU 환경 중심임.",,본선 정원 8건 밖(총점 14),https://arca.live/b/alpaca/192819617
+31,아카라이브 로컬 채널,상당히 좋은데용 뮤즈 글리머 1.5,도구 업데이트,4,4,3,3,14,예선 통과·본선 정원 초과,탈락,뮤즈 글리머 1.5 모델 소개로 로컬 실행 가능성 높음.,,본선 정원 8건 밖(총점 14),https://arca.live/b/alpaca/192858114
+32,아카라이브 로컬 채널,미스트랄 100토큰이라서 좋네 싶었다가,도구 업데이트,4,4,3,3,14,예선 통과·본선 정원 초과,탈락,"미스트랄 모델 100토큰 제한 언급, 로컬 실행 가능성 있음.",,본선 정원 8건 밖(총점 14),https://arca.live/b/alpaca/192846686
+4,Hugging Face,nvidia/Nemotron-Labs-Cascade-3-30B-A3B,새 모델,4,2,4,3,13,예선 통과·본선 정원 초과,탈락,30B급 모델로 노트북 실행은 어려우나 새 기능 포함.,,본선 정원 8건 밖(총점 13),https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+10,Hugging Face,nvidia/Qwen4-35B-A3B-NVFP4,새 모델,4,2,4,3,13,예선 통과·본선 정원 초과,탈락,35B급 모델로 노트북 실행은 어려우나 새 기능 포함.,,본선 정원 8건 밖(총점 13),https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4
+13,Hugging Face,Maincode/Matilda-Quokka-1-40B,새 모델,4,2,4,3,13,예선 통과·본선 정원 초과,탈락,40B급 모델로 노트북 실행은 어려우나 새 기능 포함.,,본선 정원 8건 밖(총점 13),https://huggingface.co/Maincode/Matilda-Quokka-1-40B
+0,Hugging Face,mistralai/NemoChonk-Nano-95B-A7B-Preview,새 모델,3,2,4,3,12,예선 통과·본선 정원 초과,탈락,새 모델이나 용량 커서 일반 노트북 실행은 어려움.,,본선 정원 8건 밖(총점 12),https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+3,Hugging Face,unsloth/Muse-Glimmer-1.5-30B-GGUF,새 모델,4,1,4,3,12,예선 통과·본선 정원 초과,탈락,30B급 모델이나 용량이 매우 커서 로컬 실행 어려움.,,본선 정원 8건 밖(총점 12),https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF
+7,Hugging Face,AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF,새 모델,4,1,4,3,12,예선 통과·본선 정원 초과,탈락,30B급 uncensored 모델이나 용량 커서 제한적 실행 가능.,,본선 정원 8건 밖(총점 12),https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF
+15,Ollama,ollama: mistral-5-flash,성능·벤치마크,3,2,4,3,12,예선 통과·본선 정원 초과,탈락,Mistral-5-flash는 대형 모델이나 로컬 실행 가능성은 낮음.,,본선 정원 8건 밖(총점 12),https://ollama.com/library/mistral-5-flash
+27,아카라이브 로컬 채널,제미니 신규 공개모델(하이드로겐-헬륨)에 속터지다가 젬마 다시 꺼내쓰니 막힌 속이 뚫리네요,커뮤니티 후기,3,3,3,3,12,예선 통과·본선 정원 초과,탈락,제미니 모델 구동 후기로 일부 로컬 실행 정보 포함.,,본선 정원 8건 밖(총점 12),https://arca.live/b/alpaca/192857815
+12,Hugging Face,perplexity-ai/hydra-1-flash,새 모델,3,1,4,3,11,예선 탈락,탈락,321B급 대형 모델로 로컬 실행은 어려움.,,총점 11 < 12,https://huggingface.co/perplexity-ai/hydra-1-flash
+23,Hacker News,Open-weight models as good as frontier LLMs for diagnosing outages,커뮤니티 후기,3,3,3,2,11,예선 탈락,탈락,오픈 가중치 모델 진단 성능 토론은 일부 관련성 있음.,,총점 11 < 12,https://www.theregister.com/ai-and-ml/2026/12/18/open-weight-models-as-good-as-frontier-llms-for-diagnosing-outages/5317820
+29,아카라이브 로컬 채널,Qwen4가 벌써 퇴물이라고요?,커뮤니티 후기,3,3,2,3,11,예선 탈락,탈락,Qwen4 관련 일반 토론으로 새 정보는 적음.,,총점 11 < 12,https://arca.live/b/alpaca/192842776
+19,Ollama,ollama: inkling-2-small,성능·벤치마크,3,2,3,2,10,예선 탈락,탈락,inkling-2-small은 대형 MoE 모델로 로컬 실행 제한적임.,,총점 10 < 12,https://ollama.com/library/inkling-2-small
+30,아카라이브 로컬 채널,Qwen4가 최단기 퇴물이라고?,도구 업데이트,3,3,2,2,10,예선 탈락,탈락,Qwen4 모델 관련 의견이지만 구체 정보 부족해 점수 낮음.,,총점 10 < 12,https://arca.live/b/alpaca/192860356
+1,Hugging Face,mistralai/NemoChonk-Flash-422B-A24B-Preview,새 모델,2,1,4,2,9,예선 탈락,탈락,422B급 초대형 모델로 로컬 실행 어려움.,,총점 9 < 12,https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+8,Hugging Face,AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF,새 모델,3,0,4,2,9,예선 탈락,탈락,0.1B 파라미터지만 용량이 매우 커서 실행 어려움.,,총점 9 < 12,https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF
+18,Ollama,ollama: clef-2,성능·벤치마크,2,2,3,2,9,예선 탈락,탈락,Cloudflare 모델은 클라우드 중심이며 로컬 실행 어려움.,,총점 9 < 12,https://ollama.com/library/clef-2
+5,Hugging Face,unsloth/DeepSeek-V4.1-Flash-1214-GGUF,새 모델,2,0,4,2,8,예선 탈락,탈락,748B급 초대형 모델로 로컬 실행 불가.,,총점 8 < 12,https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF
+6,Hugging Face,OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored,새 모델,2,0,4,2,8,예선 탈락,탈락,763B급 초대형 모델로 로컬 실행 불가.,,총점 8 < 12,https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored
+34,GeekNews,"AMD의 Venice SoC, 데이터가 흐르는 운하를 따라가다",무관,1,1,4,2,8,예선 탈락,탈락,AMD Venice SoC 하드웨어 기사로 로컬 LLM과 직접 관련 적음.,,무관 라벨,https://news.hada.io/topic?id=39390&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+33,아카라이브 로컬 채널,로컬 모델을 돌리진않고 공부만 하고 있었는데 슬슬 욕심이 생김,커뮤니티 후기,2,2,1,1,6,예선 탈락,탈락,"로컬 모델 공부 중이라는 개인 의견, 구체 정보 부족.",,총점 6 < 12,https://arca.live/b/alpaca/192828274
+22,Hacker News,Paying Podcasters to Improve Open-Weight AI for Conversational Hindi,커뮤니티 후기,1,1,2,1,5,예선 탈락,탈락,힌디어 팟캐스터 지원 소식은 로컬 LLM과 직접 관련 적음.,,총점 5 < 12,https://zencastr.com/blog/paying-podcasters-to-improve-conversational-hindi
