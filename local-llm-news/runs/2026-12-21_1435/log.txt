@@ -1,0 +1,26 @@
+collect: Hugging Face 15건
+collect: Ollama 5건
+collect: GitHub Releases 2건
+collect: Hacker News 2건
+collect: 아카라이브 로컬 채널 10건
+collect: GeekNews 1건
+collect: Simon Willison 0건
+collect: 성공 소스 7/7, 중복 제거 후 후보 35건
+select: 후보 35건 점수 매김, 예선 통과(≥12점) 16건
+select: 본선 8건 → 최종 선정 4건, 예비 후보(≥9점) 25건
+select: 선정 [18점·새 모델] LoyalAI/loyal-6gb — LoyalAI/loyal-6gb는 6.2GB 용량으로 Colab과 노트북에서 실행 가능해 새 모델 중 실용적이다.
+select: 선정 [18점·도구 업데이트] llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — llama.cpp 최신 릴리스는 CPU와 Mac에서 바로 실행 가능한 기반 엔진 업데이트로 활용도가 높다.
+select: 선정 [15점·새 모델] ollama: mistral-5-nano — Mistral-5-nano는 6.7B 파라미터로 노트북과 Colab에서 실행 가능하며 최신 모델로 주목할 만하다.
+select: 선정 [16점·커뮤니티 후기] Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용) — Muse Glimmer 코딩 벤치마크는 실제 성능 비교 정보를 제공해 모델 선택에 도움된다.
+summarize: LoyalAI/loyal-6gb — 근거=모델 카드+API, 근거 5,554자
+summarize: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 — 근거=릴리스 노트, 근거 14,178자
+summarize: ollama: mistral-5-nano — 근거=Ollama 페이지 +AA, 근거 9,650자
+summarize: Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용) — 근거=원문 본문, 근거 5,110자
+verify: LoyalAI/loyal-6gb 1차 통과 (출처 표시 4건 코드 보정)
+verify: llama.cpp — CPU·Mac 실행의 기반 엔진: 최근 릴리스 20개 1차 통과
+verify: ollama: mistral-5-nano 1차 통과
+verify: Muse Glimmer 코딩 벤치마크(vs Mistral 5 nano, Qwen, 상용) 1차 통과 (출처 표시 4건 코드 보정)
+verify: 초안 4건 → 통과 누적 4건
+publish: 채널 1/2 — Discord 메시지 1개 발송(소식 4건)
+publish: 채널 2/2 — Discord 메시지 1개 발송(소식 4건)
+완료: 101초, 기록 폴더 /home/runner/work/aiffel-work/aiffel-work/local-llm-news/runs/2026-12-21_1435
