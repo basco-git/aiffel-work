@@ -1,11 +1,18 @@
 name: Local LLM daily newsletter
 
+# 실행 목록에서 발송 여부가 보이게 이름을 붙인다. 중복 방지 단계가 이 이름으로 오늘 발송을 찾는다.
+run-name: >-
+  ${{ github.event_name == 'schedule' && '정기 · GitHub 예약'
+  || (inputs.dry_run && '시험 · 발송 없음'
+  || format('발송 · {0}', inputs.trigger)) }}
+
 on:
+  # GitHub 예약은 이 저장소에서 1~3시간 늦게 시작하는 일이 반복돼 도착 시각이 일정하지 않다.
+  # 그래서 05:00 KST로 일찍 걸어 두고, 08:00 KST에는 Cloudflare Worker(local-llm-news/trigger)가
+  # workflow_dispatch로 요청한다. 둘 중 먼저 발송한 쪽만 보내고, 나중 것은 '오늘 이미 발송'으로 건너뛴다.
   schedule:
-    # UTC 23:00 = 다음 날 한국 시간 08:00
-    - cron: "0 23 * * *"
-    # [임시] 예약 실행 확인용: UTC 03:37 = 한국 시간 12:37 (확인 후 삭제)
-    - cron: "37 3 * * *"
+    # UTC 20:00 = 한국 시간 05:00
+    - cron: "0 20 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -13,9 +20,15 @@ on:
         type: boolean
         required: true
         default: true
+      trigger:
+        description: "실행을 요청한 곳(cloudflare, 수동 등)"
+        type: string
+        required: false
+        default: "수동"
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: local-llm-news
@@ -29,28 +42,52 @@ jobs:
       run:
         working-directory: local-llm-news
     steps:
+      - name: 오늘 이미 발송했는지 확인(GitHub 예약과 Worker 요청의 중복 발송 방지)
+        id: guard
+        if: github.event_name == 'schedule' || inputs.trigger == 'cloudflare'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=Asia/Seoul date +%F)
+          sent=$(gh run list -R "$GITHUB_REPOSITORY" --workflow local-llm-news.yml --limit 40 \
+            --json databaseId,displayTitle,conclusion,createdAt \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }})
+                        | select(.conclusion == \"success\")
+                        | select(.displayTitle | startswith(\"발송\") or startswith(\"정기\"))
+                        | select(((.createdAt | fromdateiso8601) + 32400 | strftime(\"%Y-%m-%d\")) == \"$today\")]
+                   | length")
+          echo "한국 날짜 $today 성공한 발송 실행: ${sent}건"
+          if [ "$sent" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "오늘 이미 발송해 이번 실행은 건너뜁니다."
+          fi
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: local-llm-news/requirements.txt
       - name: 패키지 설치
+        if: steps.guard.outputs.skip != 'true'
         run: python -m pip install -r requirements.txt
       - name: 뉴스레터 실행
+        if: steps.guard.outputs.skip != 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.LOCAL_LLM_NEWS_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL_2: ${{ secrets.LOCAL_LLM_NEWS_WEBHOOK_URL_2 }}
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-          # 정기 실행은 발송, 수동 실행은 체크박스 선택을 따른다.
+          # 정기 실행과 Worker 요청은 발송, 수동 실행은 체크박스 선택을 따른다.
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
           PYTHONUNBUFFERED: "1"
           PYTHONIOENCODING: utf-8
         run: python newsletter.py
       - name: 실행 기록 보관(선별 점수·검수 결과)
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: local-llm-news-run
