@@ -1,0 +1,16 @@
+{
+  // 로컬 LLM 데일리를 정시(08:00 KST)에 실행시키는 Cloudflare Worker.
+  // GitHub Actions 예약(schedule)은 이 저장소에서 2시간 반 넘게 늦게 시작해, 외부에서 실행을 요청한다.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "local-llm-news-trigger",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": false,
+  "preview_urls": false,
+  // UTC 23:00 = 한국 시간 08:00
+  "triggers": { "crons": ["0 23 * * *"] },
+  "vars": {
+    "GITHUB_REPOSITORY": "basco-git/aiffel-work"
+  }
+  // 비밀값: npx wrangler secret put GITHUB_TOKEN  (Actions: Read and write 권한, 이 저장소만)
+}
