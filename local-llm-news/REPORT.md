@@ -223,8 +223,8 @@ verify: llama.cpp … 2차 통과
 
 - **수동 실행(Actions, 발송 없음):** 2026-12-21 12:00 실행 성공(2분 32초). 수집부터 미리보기 저장까지 오류 없이 끝남.
 - **GitHub 예약이 늦는 문제:** 12:37로 넣은 시험 예약이 12:51까지 시작하지 않았습니다. 같은 저장소의 노사관계 뉴스레터 예약도 이틀 연속 약 2시간 45분 늦게 시작했습니다(07:30 예약 → 10:17·10:28 시작). GitHub 예약은 정시 실행을 보장하지 않습니다.
-- **보완:** 같은 날 Cloudflare Worker 예약은 08:40:53에 정시 실행된 기록이 있어, 정시 실행은 Worker가 `workflow_dispatch`로 요청하도록 준비했습니다([trigger/](trigger/README.md)). GitHub 예약은 예비로 남기고, 그날 이미 발송한 실행이 있으면 건너뛰게 했습니다(중복 발송 방지).
-- 매일 **08:00 KST**에 실행합니다. 수동 실행은 기본이 발송 없음(`dry_run`)입니다. 선별·검수 기록(`runs/`)은 Actions artifact로 14일 보관합니다. Secrets는 `OPENAI_API_KEY`, `LOCAL_LLM_NEWS_WEBHOOK_URL`, `LOCAL_LLM_NEWS_WEBHOOK_URL_2`, `AA_API_KEY`입니다. 두 번째 Discord 채널은 `LOCAL_LLM_NEWS_WEBHOOK_URL_2`에 넣습니다(로컬은 `.env`의 `DISCORD_WEBHOOK_URL_2`). 채널마다 따로 보내므로 한 채널이 실패해도 다른 채널은 받고, 모든 채널이 실패할 때만 실행이 실패로 끝납니다.
+- **보완:** 같은 날 Cloudflare Worker 예약은 08:40:53에 정시 실행된 기록이 있어, 정시 실행은 Worker가 `workflow_dispatch`로 요청하도록 준비했습니다([trigger/](trigger/README.md)). GitHub 예약은 05:00 KST로 일찍 걸어 두고, 둘 중 먼저 발송한 쪽만 보내도록 했습니다(나중 것은 '오늘 이미 발송'으로 건너뜀).
+- 늦어도 **08:00 KST**에 발송합니다(GitHub 예약이 05~08시에 도착하면 그때 발송). 수동 실행은 기본이 발송 없음(`dry_run`)입니다. 선별·검수 기록(`runs/`)은 Actions artifact로 14일 보관합니다. Secrets는 `OPENAI_API_KEY`, `LOCAL_LLM_NEWS_WEBHOOK_URL`, `LOCAL_LLM_NEWS_WEBHOOK_URL_2`, `AA_API_KEY`입니다. 두 번째 Discord 채널은 `LOCAL_LLM_NEWS_WEBHOOK_URL_2`에 넣습니다(로컬은 `.env`의 `DISCORD_WEBHOOK_URL_2`). 채널마다 따로 보내므로 한 채널이 실패해도 다른 채널은 받고, 모든 채널이 실패할 때만 실행이 실패로 끝납니다.
 
 ## 6. 회고
 
