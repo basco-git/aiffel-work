@@ -150,14 +150,15 @@ LangGraph 노드는 `collect → select → summarize → verify → (fallback �
 
 ### 5-1. 실제 발행 화면
 
-최종 코드로 개인 시험 채널에 실제 발송한 화면입니다(2026-12-21 11:40, 소식 4건).
+**한 번에 끝까지 실행한 근거:** GitHub Actions에서 수집 → 선별 → 요약 → 검수 → 발행을 한 번에 실행해 **실제 채널(뉴스레터-에이전트-3기)**과 개인 채널에 동시에 발송했습니다(2026-12-21 14:34, 실행 이름 `발송 · manual-both`, 결과 success).
 
-| 위쪽(머리말, loyal-6gb, llama.cpp) | 아래쪽(Ollama, SmolSwarm-9B) |
+| 위쪽(머리말, loyal-6gb, llama.cpp) | 아래쪽(Mistral-5-nano, Muse Glimmer) |
 |---|---|
 | ![Discord 발행 화면 1](docs/discord_publish.png) | ![Discord 발행 화면 2](docs/discord_publish_2.png) |
 
-- 실행 기록: [`runs/2026-12-21_1139/log.txt`](runs/2026-12-21_1139/log.txt), 발행한 내용: [`newsletter.md`](runs/2026-12-21_1139/newsletter.md), 선별 기록: [`selection.csv`](runs/2026-12-21_1139/selection.csv)
-- 수집 7/7 소스 성공 → 후보 35건 → 예선 통과 22건 → 본선 8건 → 선정 4건 → 검수 통과 4건(1건은 다시 쓴 뒤 통과) → **Discord 메시지 1개 발송, 종료 코드 0, 104초**
+- 실행 기록: [`runs/2026-12-21_1435/log.txt`](runs/2026-12-21_1435/log.txt), 발행한 내용: [`newsletter.md`](runs/2026-12-21_1435/newsletter.md), 선별 기록: [`selection.csv`](runs/2026-12-21_1435/selection.csv), 검수 기록: [`verify.csv`](runs/2026-12-21_1435/verify.csv) (Actions 실행 기록 파일을 내려받아 저장소에 넣음)
+- 수집 7/7 소스 성공(아카라이브 10건 포함) → 후보 35건 → 예선 통과 16건 → 본선 8건 → 선정 4건 → **검수 4건 모두 1차 통과** → `채널 1/2`·`채널 2/2`에 각각 **Discord 메시지 1개 발송(소식 4건), 101초**
+- 같은 코드로 내 PC에서 개인 채널에 발송한 실행(11:39, [`log.txt`](runs/2026-12-21_1139/log.txt), 104초, 종료 코드 0)도 있습니다. 이 실행에서는 1건이 검수에 떨어졌다가 다시 쓴 뒤 통과했습니다(5-3).
 
 ### 5-2. 검수 설계
 
