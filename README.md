@@ -18,9 +18,9 @@
 | 12-1 | bear-climb | 곰 머리 오르기: 12번 스플랫 장면에 캐릭터·나선 발판·충돌체를 넣은 점프 게임 (PC·폰) | [플레이](https://basco-git.github.io/bear-climb/) | [저장소](https://github.com/basco-git/bear-climb) |
 | 13 | retention-planner | 누구를, 누가 면담해야 퇴사를 막나: 가상 직원 9천 명으로 위험 예측·업리프트·HR 전문가 규칙을 비교하고 면담 예산 순이익을 계산하는 시뮬레이터 | [실행](https://basco-git.github.io/aiffel-work/retention-planner/?example=1) | [폴더](retention-planner/) |
 | 14 | TalkTalk (해커톤) | 사내 업무용 채팅 서비스: 5명이 4일 동안 만든 실시간 채널·DM·스레드 채팅에 AI 대화 요약·검색·할 일 추출을 더함 | [실행](https://talk-talk-gold.vercel.app) | [저장소](https://github.com/benjy89a/TalkTalk) |
-| 15 | my-work-practice (교안 22) | 회고·HR 분석·할 일 추출·블로그의 업무 규칙을 안내판으로 연결하고 읽기와 규칙 준수를 비교하는 실습 | - | [폴더](my-work-practice/) |
+| 15 | my-work-practice | 회고·HR 분석·할 일 추출·블로그의 업무 규칙을 안내판으로 연결하고 읽기와 규칙 준수를 비교하는 실습 | - | [폴더](my-work-practice/) |
 | 16 | labor-guide-rag (메인퀘스트) | 근로기준법 중심 인사·노무 RAG 챗봇: 법령 118개 청크를 브라우저에서 검색하고 근거를 붙여 답변, 모델·컨텍스트 실험 기록 | [실행](https://basco-git.github.io/aiffel-work/labor-guide-rag/) | [폴더](labor-guide-rag/) |
-| 17 | Offboarding agent (메인퀘스트 5) | 퇴사 처리 에이전트: 연차·퇴직금·DC 정산, 4대보험 상실신고 기한, 상실코드 검토를 도구로 계산하고 담당자 승인 뒤에만 반영, 실행 로그·평가·MCP 서버 | [실행](https://offboarding-agent-5096.onrender.com) | [폴더](my-domain-workflow/) |
+| 17 | Offboarding agent (메인퀘스트) | 퇴사 처리 에이전트: 연차·퇴직금·DC 정산, 4대보험 상실신고 기한, 상실코드 검토를 도구로 계산하고 담당자 승인 뒤에만 반영, 실행 로그·평가·MCP 서버 | [실행](https://offboarding-agent-5096.onrender.com) | [폴더](my-domain-workflow/) |
 | 18 | newsletter | 노사관계 뉴스 선정·검수 후 Discord 발행, 매일 07:30 예약·독립 감시·누락 시 하루 1회 안전 복구·이메일 알림 | - | [폴더](newsletter/) |
 | 19 | local-llm-news | 로컬 LLM 데일리: 새 오픈 모델·도구·성능 평가를 모아 점수 선별 → 원문 근거 요약 → 코드·LLM 검수 후 Discord 발행, 노트북·Colab·Mac에서 돌아가는지 코드로 판정 (LangGraph, 매일 08:00) | - | [보고서](local-llm-news/REPORT.md) |
 
