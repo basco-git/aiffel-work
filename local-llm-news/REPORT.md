@@ -53,6 +53,8 @@
 
 아카라이브 운영 정책([arca.live/policy](https://arca.live/policy), 2026-12-21 확인)에서 자동 수집·봇·복제 관련 조항을 찾아봤지만 자동 수집을 금지하는 문장은 찾지 못했습니다. `robots.txt`도 게시판 읽기를 허용합니다. 게시글 저작권은 작성자에게 있으므로 요약과 원문 링크만 내보내고 본문은 옮기지 않습니다.
 
+**한계:** GitHub Actions 서버에서 접속하면 아카라이브가 Cloudflare 확인 화면(HTTP 403, "Just a moment...")을 돌려줍니다(2026-12-21 12:03 실행에서 확인). 사이트가 자동 접속을 막는 것이므로 우회하지 않습니다. Actions 정기 실행에서는 이 소스를 원인과 함께 "실패"로 기록하고 나머지 6곳으로 진행합니다. 로컬 PC에서 실행하면 정상으로 수집됩니다.
+
 모든 요청에는 프로젝트용 User-Agent(`local-llm-news-bot/0.1`)를 붙입니다. 가져온 원문은 요약의 근거로만 쓰고, 그대로 옮겨 발행하지 않습니다.
 
 ## 3. 선별 방법
@@ -219,7 +221,7 @@ verify: llama.cpp … 2차 통과
 
 ### 5-6. 자동 실행 (선택 과제)
 
-[`.github/workflows/local-llm-news.yml`](../.github/workflows/local-llm-news.yml): 매일 **UTC 23:00 = 한국 시간 08:00**에 실행합니다. 수동 실행은 기본이 발송 없음(`dry_run`)입니다. 선별·검수 기록(`runs/`)은 Actions artifact로 14일 보관합니다. Secrets는 `OPENAI_API_KEY`, `LOCAL_LLM_NEWS_WEBHOOK_URL`, `AA_API_KEY`입니다.
+[`.github/workflows/local-llm-news.yml`](../.github/workflows/local-llm-news.yml): 매일 **UTC 23:00 = 한국 시간 08:00**에 실행합니다. 수동 실행은 기본이 발송 없음(`dry_run`)입니다. 선별·검수 기록(`runs/`)은 Actions artifact로 14일 보관합니다. Secrets는 `OPENAI_API_KEY`, `LOCAL_LLM_NEWS_WEBHOOK_URL`, `AA_API_KEY`입니다. 여러 Discord 채널에 함께 보낼 때는 `LOCAL_LLM_NEWS_WEBHOOK_URL`에 웹훅 주소를 쉼표로 구분해 넣습니다. 채널마다 따로 보내므로 한 채널이 실패해도 다른 채널은 받고, 모든 채널이 실패할 때만 실행이 실패로 끝납니다.
 
 ## 6. 회고
 
@@ -240,6 +242,7 @@ verify: llama.cpp … 2차 통과
 - **숫자 검사의 단위 변환 오탐:** "1M-token"을 "100만 토큰"으로 옮기면 근거에 없는 숫자로 탈락합니다(mistral-5-nano 사례). 만·억·M·B 단위를 맞춰 비교해야 합니다.
 - **크기별 모델의 크기 정보 누락:** molmoweb2(2B~27B)에서 LLM이 일부 크기만 뽑아 "9B까지 가능"을 "4B까지"로 낮게 안내한 적이 있습니다. Ollama 페이지의 크기·용량 표는 코드로 직접 읽는 편이 정확합니다.
 - **OrcaRouter 통합 랭킹:** LMArena 투표와 독립 벤치마크를 합친 최신 랭킹이라 성능 평가를 보강하기 좋습니다. 표 구조를 해석해 붙이고 싶습니다.
+- **아카라이브를 정기 실행에 넣는 방법:** Actions에서는 막히므로, 이 소스를 쓰려면 PC 작업 스케줄러나 자체 러너처럼 가정용 회선에서 돌리는 방법을 검토해야 합니다.
 - **선별 라벨 흔들림:** 같은 커뮤니티 후기가 실행마다 "도구 업데이트"나 "커뮤니티 후기"로 다르게 붙습니다. 출처별 기본 라벨을 코드로 정해 두는 편이 안정적입니다.
 - **중복 발송 방지:** 수동 재실행 때 같은 소식이 다시 나갈 수 있습니다. 보낸 주소를 기록해 다음 실행에서 거르면 됩니다.
 
