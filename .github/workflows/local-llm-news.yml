@@ -4,6 +4,8 @@ on:
   schedule:
     # UTC 23:00 = 다음 날 한국 시간 08:00
     - cron: "0 23 * * *"
+    # [임시] 예약 실행 확인용: UTC 03:37 = 한국 시간 12:37 (확인 후 삭제)
+    - cron: "37 3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
