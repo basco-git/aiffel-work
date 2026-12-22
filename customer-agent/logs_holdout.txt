@@ -1,0 +1,30 @@
+[규칙 / holdout 133건] 133건  정확도 0.624  macro F1 0.616  (0.0초)
+[LLM v1 / holdout 133건] 133건  정확도 0.902  macro F1 0.903  (32.7초)
+[Decisions v1 / holdout 133건] 133건  정확도 0.842  macro F1 0.842  (5.0초)
+[LLM v2+예시 / holdout 133건] 133건  정확도 0.880  macro F1 0.878  (32.1초)
+[terra v2+예시 / holdout 133건] 133건  정확도 0.917  macro F1 0.914  (31.9초)
+        ORDER  PROD  SHIP  RETURN  OTHER
+ORDER      23     3     1       0      0
+PROD        1    23     0       0      1
+SHIP        1     0    22       0      1
+RETURN      0     0     3      21      0
+OTHER       0     0     0       0     33
+틀린 문의 11건
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.93 이 반지는 남성용 사이즈만 구매하는 것도 되는지 확인 부탁해요.
+  정답 RETURN_REFUND 예측 SHIPPING      0.98 수거 예정일을 다른 날짜로 변경하는 것이 가능한가요?
+  정답 SHIPPING      예측 OTHER         0.93 무료배송 쿠폰을 적용하면 배송비를 내지 않아도 되는 것이 맞나요?
+  정답 RETURN_REFUND 예측 SHIPPING      0.95 검품 중으로 표시되는데 앞으로 얼마나 더 기다려야 하나요?
+  정답 SHIPPING      예측 ORDER_PLACE   0.91 배송비를 결제했는데 한 번 더 청구된 것으로 보입니다.
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.98 상하의 세트 상품인데 상의만 구매 가능한 경우도 있나요?
+  정답 RETURN_REFUND 예측 SHIPPING      0.99 수거 신청을 했는데 예정일에 기사님이 오지 않으셨습니다.
+  정답 ORDER_PLACE   예측 SHIPPING      0.99 두 개 사면 배송비 빠지나요? [경계모호]
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.96 사이즈만 확인되면 바로 결제할게요. [경계모호]
+  정답 PRODUCT_INFO  예측 OTHER         0.98 추가 구매하면 할인이 있나요? [경계모호]
+  정답 PRODUCT_INFO  예측 ORDER_PLACE   0.93 이 색상은 지금도 살 수 있나요? [경계모호]
+
+          설정  holdout 전체  정답문의  어려운문의
+          규칙       0.616 0.614  0.576
+      LLM v1       0.903 0.937  0.780
+Decisions v1       0.842 0.878  0.718
+   LLM v2+예시       0.878 0.896  0.777
+ terra v2+예시       0.914 0.929  0.859
