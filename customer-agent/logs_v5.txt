@@ -1,0 +1,61 @@
+[v5 1회차] 오답 10  macro F1 0.960  정답문의 오답 3  어려운문의 오답 7  (55초)
+[v5 2회차] 오답 9  macro F1 0.964  정답문의 오답 3  어려운문의 오답 6  (56초)
+[v5 3회차] 오답 10  macro F1 0.960  정답문의 오답 3  어려운문의 오답 7  (56초)
+  → v5 평균 오답 9.7
+     3/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+     0/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  검품 중으로 표시되는데 앞으로 얼마나 더 기다려야 하나요?
+     3/3 오답  (v2 O)  정답 SHIPPING      답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.
+     0/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  수거 신청을 했는데 예정일에 기사님이 오지 않으셨습니다.
+     0/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  수거 예정일을 다른 날짜로 변경하는 것이 가능한가요?
+     3/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  이 모자를 오늘 구매하면 언제쯤 받아볼 수 있나요?
+     1/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['ORDER_PLACE', 'PRODUCT_INFO', 'PRODUCT_INFO']  낱개로도 구매 가능한가요?
+     3/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['ORDER_PLACE', 'ORDER_PLACE', 'ORDER_PLACE']  이 색상은 지금도 살 수 있나요?
+     3/3 오답  (v2 X)  정답 ORDER_PLACE   답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  두 개 사면 배송비 빠지나요?
+     3/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['ORDER_PLACE', 'ORDER_PLACE', 'OTHER']  추가 구매하면 할인이 있나요?
+     3/3 오답  (v2 X)  정답 ORDER_PLACE   답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  사이즈만 확인되면 바로 결제할게요.
+     0/3 오답  (v2 X)  정답 SHIPPING      답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  오늘 주문하면 언제 오고 무료배송은 얼마부터인가요?
+     3/3 오답  (v2 X)  정답 SHIPPING      답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  수거는 언제 오고 환불은 언제 되나요?
+     1/3 오답  (v2 O)  정답 PRODUCT_INFO  답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'ORDER_PLACE']  사이즈표 보내주시고 95로 결제 부탁드려요.
+     3/3 오답  (v2 X)  정답 SHIPPING      답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  색상 재고랑 오늘 출고 여부 같이 알려주세요.
+
+[v2+추론 high 1회차] 오답 11  macro F1 0.956  정답문의 오답 5  어려운문의 오답 6  (57초)
+[v2+추론 high 2회차] 오답 11  macro F1 0.956  정답문의 오답 5  어려운문의 오답 6  (58초)
+[v2+추론 high 3회차] 오답 10  macro F1 0.960  정답문의 오답 4  어려운문의 오답 6  (58초)
+  → v2+추론 high 평균 오답 10.7
+     3/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+     3/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  검품 중으로 표시되는데 앞으로 얼마나 더 기다려야 하나요?
+     1/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['ORDER_PLACE', 'OTHER', 'ORDER_PLACE']  지금 보고 있는 걸로 두 개 해주세요.
+     1/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['PRODUCT_INFO', 'ORDER_PLACE', 'ORDER_PLACE']  세트에 포함된 스카프만 따로 살 수 있는지 알고 싶어요.
+     3/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  수거 신청을 했는데 예정일에 기사님이 오지 않으셨습니다.
+     3/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  수거 예정일을 다른 날짜로 변경하는 것이 가능한가요?
+     0/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  낱개로도 구매 가능한가요?
+     2/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['ORDER_PLACE', 'PRODUCT_INFO', 'ORDER_PLACE']  이 색상은 지금도 살 수 있나요?
+     3/3 오답  (v2 X)  정답 ORDER_PLACE   답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  두 개 사면 배송비 빠지나요?
+     3/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['ORDER_PLACE', 'ORDER_PLACE', 'ORDER_PLACE']  추가 구매하면 할인이 있나요?
+     3/3 오답  (v2 X)  정답 ORDER_PLACE   답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  사이즈만 확인되면 바로 결제할게요.
+     1/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['ORDER_PLACE', 'OTHER', 'ORDER_PLACE']  같은 걸로 하나 더 되나요?
+     3/3 오답  (v2 X)  정답 SHIPPING      답 ['ORDER_PLACE', 'ORDER_PLACE', 'ORDER_PLACE']  오늘 주문하면 언제 오고 무료배송은 얼마부터인가요?
+     0/3 오답  (v2 X)  정답 SHIPPING      답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  수거는 언제 오고 환불은 언제 되나요?
+     3/3 오답  (v2 X)  정답 SHIPPING      답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  색상 재고랑 오늘 출고 여부 같이 알려주세요.
+
+[v5+추론 high 1회차] 오답 9  macro F1 0.964  정답문의 오답 3  어려운문의 오답 6  (59초)
+[v5+추론 high 2회차] 오답 11  macro F1 0.957  정답문의 오답 3  어려운문의 오답 8  (58초)
+[v5+추론 high 3회차] 오답 9  macro F1 0.964  정답문의 오답 3  어려운문의 오답 6  (57초)
+  → v5+추론 high 평균 오답 9.7
+     3/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+     0/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  검품 중으로 표시되는데 앞으로 얼마나 더 기다려야 하나요?
+     3/3 오답  (v2 O)  정답 SHIPPING      답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.
+     0/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  수거 신청을 했는데 예정일에 기사님이 오지 않으셨습니다.
+     0/3 오답  (v2 X)  정답 RETURN_REFUND 답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  수거 예정일을 다른 날짜로 변경하는 것이 가능한가요?
+     3/3 오답  (v2 O)  정답 ORDER_PLACE   답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  이 모자를 오늘 구매하면 언제쯤 받아볼 수 있나요?
+     1/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['ORDER_PLACE', 'PRODUCT_INFO', 'PRODUCT_INFO']  낱개로도 구매 가능한가요?
+     3/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['ORDER_PLACE', 'ORDER_PLACE', 'ORDER_PLACE']  이 색상은 지금도 살 수 있나요?
+     3/3 오답  (v2 X)  정답 ORDER_PLACE   답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  두 개 사면 배송비 빠지나요?
+     2/3 오답  (v2 X)  정답 PRODUCT_INFO  답 ['PRODUCT_INFO', 'OTHER', 'ORDER_PLACE']  추가 구매하면 할인이 있나요?
+     3/3 오답  (v2 X)  정답 ORDER_PLACE   답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  사이즈만 확인되면 바로 결제할게요.
+     1/3 오답  (v2 O)  정답 OTHER         답 ['OTHER', 'RETURN_REFUND', 'OTHER']  환불
+     0/3 오답  (v2 X)  정답 SHIPPING      답 ['SHIPPING', 'SHIPPING', 'SHIPPING']  오늘 주문하면 언제 오고 무료배송은 얼마부터인가요?
+     3/3 오답  (v2 X)  정답 SHIPPING      답 ['RETURN_REFUND', 'RETURN_REFUND', 'RETURN_REFUND']  수거는 언제 오고 환불은 언제 되나요?
+     3/3 오답  (v2 X)  정답 SHIPPING      답 ['PRODUCT_INFO', 'PRODUCT_INFO', 'PRODUCT_INFO']  색상 재고랑 오늘 출고 여부 같이 알려주세요.
+     1/3 오답  (v2 O)  정답 PRODUCT_INFO  답 ['PRODUCT_INFO', 'OTHER', 'PRODUCT_INFO']  사이즈가 어떻게 되나 요
+

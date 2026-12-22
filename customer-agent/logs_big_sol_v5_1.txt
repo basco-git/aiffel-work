@@ -1,0 +1,13 @@
+[gpt-6.2-sol v5 1회차] 오답 12  macro F1 0.953  누적 $0.33  (79초)
+    정답 ORDER_PLACE   답 PRODUCT_INFO  세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+    정답 SHIPPING      답 RETURN_REFUND 반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.
+    정답 ORDER_PLACE   답 SHIPPING      이 모자를 오늘 구매하면 언제쯤 받아볼 수 있나요?
+    정답 SHIPPING      답 ORDER_PLACE   배송비를 결제했는데 한 번 더 청구된 것으로 보입니다.
+    정답 RETURN_REFUND 답 OTHER         같은 내용으로 벌써 세 번째 문의드리는데 처리가 안 됩니다.
+    정답 PRODUCT_INFO  답 ORDER_PLACE   낱개로도 구매 가능한가요?
+    정답 PRODUCT_INFO  답 ORDER_PLACE   이 색상은 지금도 살 수 있나요?
+    정답 ORDER_PLACE   답 SHIPPING      두 개 사면 배송비 빠지나요?
+    정답 PRODUCT_INFO  답 OTHER         추가 구매하면 할인이 있나요?
+    정답 ORDER_PLACE   답 PRODUCT_INFO  사이즈만 확인되면 바로 결제할게요.
+    정답 SHIPPING      답 RETURN_REFUND 수거는 언제 오고 환불은 언제 되나요?
+    정답 SHIPPING      답 PRODUCT_INFO  색상 재고랑 오늘 출고 여부 같이 알려주세요.

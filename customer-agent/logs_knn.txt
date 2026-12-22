@@ -1,0 +1,6 @@
+[비슷한 예시 30건] macro F1 0.960  오답 10  정답문의 0.985  어려운문의 0.855  (56초)
+
+[현재 설정과 결과가 갈린 문의]
+  악화   정답 ORDER_PLACE   현재 ORDER_PLACE   비슷한예시 PRODUCT_INFO  세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+  개선   정답 RETURN_REFUND 현재 SHIPPING      비슷한예시 RETURN_REFUND 검품 중으로 표시되는데 앞으로 얼마나 더 기다려야 하나요?
+  개선   정답 ORDER_PLACE   현재 PRODUCT_INFO  비슷한예시 ORDER_PLACE   사이즈만 확인되면 바로 결제할게요.
