@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 import router as R
-from prompts import GUIDE_V2
+from prompts import GUIDE_V1, GUIDE_V2
 
 d = R.load_data()
 all_examples = [(q, r) for q, r in pd.concat([d["gold"], d["hard"]])[["question", "route"]].values]
@@ -17,6 +17,8 @@ all_examples = [(q, r) for q, r in pd.concat([d["gold"], d["hard"]])[["question"
 CONFIGS = {
     "terra_v2_all": lambda: R.make_llm_classifier(GUIDE_V2, all_examples, model="gpt-5.6-terra", tag="sub"),
     "gpt6_v2_all": lambda: R.make_llm_classifier(GUIDE_V2, all_examples, model="gpt-6-luna", tag="sub"),
+    "gpt6_v1_noex": lambda: R.make_llm_classifier(GUIDE_V1, model="gpt-6-luna", tag="sub"),
+    "gpt6_v2_noex": lambda: R.make_llm_classifier(GUIDE_V2, model="gpt-6-luna", tag="sub"),
 }
 
 name = sys.argv[1]

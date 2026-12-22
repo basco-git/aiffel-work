@@ -1,0 +1,42 @@
+[gemini-4-hydrogen v2 1회차] 15:47:47 시작
+한도(429): [{   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-4-hydrogen, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 11.864313536s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help",         "links": [           {             "description": "Learn more about Gemini API quotas",             "url": "https://aistudio.google.com/docs/rate-limits"           }         ]  
+15:48:49 조각 1/5, 18/53건
+15:49:04 조각 1/5, 36/53건
+15:50:13 조각 1/5, 53/53건
+15:50:27 조각 2/5, 18/53건
+15:50:39 조각 2/5, 36/53건
+일시 오류(InternalServerError), 다시 시도
+한도(429): [{   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 1h9m6.326601665s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help",         "links": [           {             "description": "Learn more about Gemini API quotas",             "url": "https://aistudio.google.com/docs/rate-limits"           }         ] 
+한도(429): [{   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 1h8m20.937722407s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help",         "links": [           {             "description": "Learn more about Gemini API quotas",             "url": "https://aistudio.google.com/docs/rate-limits"           }         ]
+한도(429): [{   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 1h7m35.460585794s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help",         "links": [           {             "description": "Learn more about Gemini API quotas",             "url": "https://aistudio.google.com/docs/rate-limits"           }         ]
+한도가 풀리지 않아 멈춤. 나중에 같은 명령으로 이어서 실행
+[gemini-4-hydrogen v2 1회차] 17:03:19 시작
+17:03:33 조각 2/5, 53/53건
+17:03:43 조각 3/5, 18/53건
+17:04:10 조각 3/5, 36/53건
+17:04:28 조각 3/5, 53/53건
+일시 오류(APITimeoutError), 다시 시도
+일시 오류(InternalServerError), 다시 시도
+17:07:18 조각 4/5, 18/53건
+일시 오류(InternalServerError), 다시 시도
+17:08:35 조각 4/5, 36/53건
+17:08:43 조각 4/5, 53/53건
+17:09:05 조각 5/5, 18/53건
+일시 오류(InternalServerError), 다시 시도
+17:09:53 조각 5/5, 36/53건
+일시 오류(InternalServerError), 다시 시도
+17:10:18 조각 5/5, 53/53건
+[완료] gemini-4-hydrogen v2 1회차  오답 13  macro F1 0.949  정답문의 오답 7  어려운문의 오답 6
+    정답 ORDER_PLACE   답 OTHER         그럼 라지로 해주세요.
+    정답 ORDER_PLACE   답 PRODUCT_INFO  세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+    정답 SHIPPING      답 OTHER         무료배송 쿠폰을 적용하면 배송비를 내지 않아도 되는 것이 맞나요?
+    정답 SHIPPING      답 ORDER_PLACE   금요일에 주문하면 월요일에는 받아볼 수 있을까요?
+    정답 RETURN_REFUND 답 SHIPPING      수거 신청을 했는데 예정일에 기사님이 오지 않으셨습니다.
+    정답 RETURN_REFUND 답 SHIPPING      수거 예정일을 다른 날짜로 변경하는 것이 가능한가요?
+    정답 SHIPPING      답 RETURN_REFUND 배송비를 결제했는데 한 번 더 청구된 것으로 보입니다.
+    정답 PRODUCT_INFO  답 ORDER_PLACE   낱개로도 구매 가능한가요?
+    정답 PRODUCT_INFO  답 ORDER_PLACE   이 색상은 지금도 살 수 있나요?
+    정답 ORDER_PLACE   답 SHIPPING      두 개 사면 배송비 빠지나요?
+    정답 PRODUCT_INFO  답 OTHER         추가 구매하면 할인이 있나요?
+    정답 SHIPPING      답 ORDER_PLACE   오늘 주문하면 언제 오고 무료배송은 얼마부터인가요?
+    정답 SHIPPING      답 PRODUCT_INFO  색상 재고랑 오늘 출고 여부 같이 알려주세요.
