@@ -1,0 +1,80 @@
+[규칙 / 정답문의 dev] 96건  정확도 0.635  macro F1 0.640  (0.0초)
+[규칙 / 어려운문의 dev] 36건  정확도 0.611  macro F1 0.519  (0.0초)
+
+[LLM v1 / 정답문의 dev] 96건  정확도 0.906  macro F1 0.899  (27.1초)
+        ORDER  PROD  SHIP  RETURN  OTHER
+ORDER      18     1     1       0      0
+PROD        0    20     0       0      0
+SHIP        0     0    19       1      0
+RETURN      0     0     0      19      1
+OTHER       2     2     1       0     11
+틀린 문의 9건
+  정답 SHIPPING      예측 RETURN_REFUND 0.99 반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.
+  정답 OTHER         예측 ORDER_PLACE   0.97 예약 구매는 언제부터 가능한가요?
+  정답 RETURN_REFUND 예측 OTHER         0.35 같은 내용으로 벌써 세 번째 문의드리는데 처리가 안 됩니다.
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.97 세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+  정답 OTHER         예측 PRODUCT_INFO  0.97 포장에 가격표가 붙어서 오나요?
+  정답 OTHER         예측 ORDER_PLACE   0.98 출시 전에 미리 주문해 둘 수 있는지 궁금합니다.
+  정답 OTHER         예측 SHIPPING      0.78 포장이 찌그러진 채로 왔는데 어디에 말해야 하나요?
+  정답 ORDER_PLACE   예측 SHIPPING      0.99 이 모자를 오늘 구매하면 언제쯤 받아볼 수 있나요?
+  정답 OTHER         예측 PRODUCT_INFO  0.96 재입고되면 알림을 받을 수 있나요?
+[LLM v1 / 어려운문의 dev] 36건  정확도 0.778  macro F1 0.715  (9.1초)
+        ORDER  PROD  SHIP  RETURN  OTHER
+ORDER       2     0     0       0      1
+PROD        1     8     0       0      0
+SHIP        0     1     2       1      0
+RETURN      0     0     0       3      0
+OTHER       1     1     1       1     13
+틀린 문의 8건
+  정답 PRODUCT_INFO  예측 ORDER_PLACE   0.94 팔찌에 달린 참만 따로 파시나요? [경계모호]
+  정답 OTHER         예측 ORDER_PLACE   0.96 둘 중에 두 번째 걸로요. [문맥의존]
+  정답 OTHER         예측 PRODUCT_INFO  0.56 얼마요? [극단단답]
+  정답 SHIPPING      예측 PRODUCT_INFO  0.87 색상 재고랑 오늘 출고 여부 같이 알려주세요. [다중의도]
+  정답 SHIPPING      예측 RETURN_REFUND 0.99 수거는 언제 오고 환불은 언제 되나요? [다중의도]
+  정답 OTHER         예측 RETURN_REFUND 0.72 그 사이즈는 안 맞아서요. [문맥의존]
+  정답 ORDER_PLACE   예측 OTHER         0.76 결제 햇는데 다시 결제 하라고 나와요 [텍스트손상]
+  정답 OTHER         예측 SHIPPING      0.72 배송 [극단단답]
+
+[Decisions v1 / 정답문의 dev] 96건  정확도 0.812  macro F1 0.806  (3.5초)
+        ORDER  PROD  SHIP  RETURN  OTHER
+ORDER      12     5     1       0      2
+PROD        0    19     0       0      1
+SHIP        0     0    19       1      0
+RETURN      0     0     3      16      1
+OTHER       2     2     0       0     12
+틀린 문의 18건
+  정답 RETURN_REFUND 예측 SHIPPING      0.54 하자로 확인되면 배송비를 부담하지 않아도 되는 것이 맞죠?
+  정답 SHIPPING      예측 RETURN_REFUND 0.96 반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.
+  정답 OTHER         예측 ORDER_PLACE   0.31 예약 구매는 언제부터 가능한가요?
+  정답 RETURN_REFUND 예측 OTHER         0.86 같은 내용으로 벌써 세 번째 문의드리는데 처리가 안 됩니다.
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.91 세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+  정답 RETURN_REFUND 예측 SHIPPING      0.54 세 개 중 하나만 반품하면 배송비가 얼마로 청구되나요?
+  정답 OTHER         예측 PRODUCT_INFO  0.69 포장에 가격표가 붙어서 오나요?
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.50 부츠 240 사이즈가 주문 가능한 상태인지 확인 부탁드립니다.
+  정답 OTHER         예측 ORDER_PLACE   0.69 출시 전에 미리 주문해 둘 수 있는지 궁금합니다.
+  정답 ORDER_PLACE   예측 OTHER         0.51 지금 보고 있는 걸로 두 개 해주세요.
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.25 한 박스 통째로 가져가려면 어떻게 하면 되나요?
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.79 세트에 포함된 스카프만 따로 살 수 있는지 알고 싶어요.
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.69 이 원피스 M으로 주문하려는데 지금 재고가 남아 있나요?
+  정답 ORDER_PLACE   예측 SHIPPING      0.95 이 모자를 오늘 구매하면 언제쯤 받아볼 수 있나요?
+  정답 PRODUCT_INFO  예측 OTHER         0.62 이 향수가 정품인지 어떻게 확인할 수 있나요?
+  정답 ORDER_PLACE   예측 OTHER         0.57 요거 하나 계산해주시겠어요?
+  정답 RETURN_REFUND 예측 SHIPPING      0.30 전체를 반품하면 왕복 배송비가 모두 청구되는 구조인가요?
+  정답 OTHER         예측 PRODUCT_INFO  0.86 재입고되면 알림을 받을 수 있나요?
+[Decisions v1 / 어려운문의 dev] 36건  정확도 0.778  macro F1 0.672  (1.5초)
+        ORDER  PROD  SHIP  RETURN  OTHER
+ORDER       1     1     0       0      1
+PROD        0     9     0       0      0
+SHIP        0     1     2       1      0
+RETURN      0     1     0       2      0
+OTHER       2     1     0       0     14
+틀린 문의 8건
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.39 재고 있는 색으로 아무거나 주세요. [경계모호]
+  정답 SHIPPING      예측 PRODUCT_INFO  0.64 색상 재고랑 오늘 출고 여부 같이 알려주세요. [다중의도]
+  정답 SHIPPING      예측 RETURN_REFUND 0.61 수거는 언제 오고 환불은 언제 되나요? [다중의도]
+  정답 OTHER         예측 PRODUCT_INFO  0.43 그 사이즈는 안 맞아서요. [문맥의존]
+  정답 ORDER_PLACE   예측 OTHER         0.27 결제 햇는데 다시 결제 하라고 나와요 [텍스트손상]
+  정답 OTHER         예측 ORDER_PLACE   0.16 확인 좀 [극단단답]
+  정답 RETURN_REFUND 예측 PRODUCT_INFO  0.50 불량 같은데 교환되나요 아니면 소재가 원래 이런가요? [다중의도]
+  정답 OTHER         예측 ORDER_PLACE   0.40 기업 대량 납품도 하시나요? [분류체계밖]
+

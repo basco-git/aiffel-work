@@ -1,0 +1,37 @@
+[LLM v1 / dev 132건] 132건  정확도 0.871  macro F1 0.872  (0.0초)
+[LLM v2 / dev 132건] 132건  정확도 0.932  macro F1 0.928  (31.6초)
+[LLM v2+예시 / dev 132건] 132건  정확도 0.947  macro F1 0.943  (32.9초)
+        ORDER  PROD  SHIP  RETURN  OTHER
+ORDER      20     1     1       0      1
+PROD        1    28     0       0      0
+SHIP        0     1    21       2      0
+RETURN      0     0     0      23      0
+OTHER       0     0     0       0     33
+틀린 문의 7건
+  정답 SHIPPING      예측 RETURN_REFUND 0.99 반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.
+  정답 ORDER_PLACE   예측 PRODUCT_INFO  0.98 세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?
+  정답 ORDER_PLACE   예측 OTHER         0.93 한 박스 통째로 가져가려면 어떻게 하면 되나요?
+  정답 ORDER_PLACE   예측 SHIPPING      0.99 이 모자를 오늘 구매하면 언제쯤 받아볼 수 있나요?
+  정답 SHIPPING      예측 PRODUCT_INFO  0.87 색상 재고랑 오늘 출고 여부 같이 알려주세요. [다중의도]
+  정답 PRODUCT_INFO  예측 ORDER_PLACE   0.97 낱개로도 구매 가능한가요? [경계모호]
+  정답 SHIPPING      예측 RETURN_REFUND 0.99 수거는 언제 오고 환불은 언제 되나요? [다중의도]
+[terra v2 / dev 132건] 132건  정확도 0.939  macro F1 0.937  (31.6초)
+[terra v2+예시 / dev 132건] 132건  정확도 0.970  macro F1 0.968  (35.3초)
+        ORDER  PROD  SHIP  RETURN  OTHER
+ORDER      23     0     0       0      0
+PROD        0    29     0       0      0
+SHIP        0     1    21       2      0
+RETURN      0     0     0      23      0
+OTHER       0     0     0       1     32
+틀린 문의 4건
+  정답 SHIPPING      예측 RETURN_REFUND 0.98 반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.
+  정답 OTHER         예측 RETURN_REFUND 0.94 포장이 찌그러진 채로 왔는데 어디에 말해야 하나요?
+  정답 SHIPPING      예측 PRODUCT_INFO  0.82 색상 재고랑 오늘 출고 여부 같이 알려주세요. [다중의도]
+  정답 SHIPPING      예측 RETURN_REFUND 0.99 수거는 언제 오고 환불은 언제 되나요? [다중의도]
+
+         설정  dev 전체  정답문의  어려운문의   정확도
+     LLM v1   0.872 0.899  0.715 0.871
+     LLM v2   0.928 0.947  0.790 0.932
+  LLM v2+예시   0.943 0.958  0.854 0.947
+   terra v2   0.937 0.947  0.835 0.939
+terra v2+예시   0.968 0.979  0.894 0.970

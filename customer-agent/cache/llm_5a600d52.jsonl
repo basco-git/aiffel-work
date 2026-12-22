@@ -1,0 +1,132 @@
+{"key": "티셔츠를 세탁기에 돌리면 많이 줄어드는 소재인가요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "티셔츠 소재의 세탁 후 수축 정도를 물어보는 상품 정보 문의입니다."}
+{"key": "로그인이 계속 풀리는데 어떻게 해야 하나요?", "route": "OTHER", "confidence": 0.99, "reason": "로그인 유지 문제는 웹사이트·앱 이용 관련 문의이므로 응대 범위 밖 유형입니다."}
+{"key": "이 잠옷은 도톰한 편인가요 아니면 얇은 편인가요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "잠옷의 두께라는 상품 특성을 확인하려는 문의입니다."}
+{"key": "양말은 세 켤레로 해서 넣어주시면 감사하겠습니다.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "양말 수량을 세 켤레로 지정하여 주문을 요청하고 있다."}
+{"key": "교환하려는 사이즈가 품절이면 어떻게 처리되는 건가요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "교환 진행 중 원하는 사이즈가 품절일 때의 처리 방법을 묻고 있습니다."}
+{"key": "어제 넣은 주문의 수량을 세 개로 바꿔서 다시 결제하고 싶습니다.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "이미 넣은 주문의 수량을 변경하고 다시 결제하려는 요청입니다."}
+{"key": "이거 색상별로 하나씩 전부 주문하고 싶은데 가능할까요?", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "색상별로 모든 상품을 주문하려는 구매 의사를 밝히며 주문 가능 여부를 묻고 있습니다."}
+{"key": "다음 세일은 언제쯤 시작하나요?", "route": "OTHER", "confidence": 0.99, "reason": "다음 세일 일정에 대한 문의로 행사·이벤트 관련입니다."}
+{"key": "이 코트 라지 사이즈로 구매 하고 싶은데 어디서 하면 되나요?", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "라지 사이즈로 해당 코트를 구매하려는 의사와 주문 방법을 묻고 있습니다."}
+{"key": "이 원피스는 네이비로 하나만 부탁드려요.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "원피스의 색상과 수량을 정해 주문해 달라고 요청한다."}
+{"key": "세트 구성에 파우치도 함께 들어있는 건가요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "세트에 파우치가 포함되는지 구성품 정보를 확인하려는 문의입니다."}
+{"key": "배송 준비중 상태로 며칠째 멈춰 있는데 어떻게 된 일인가요?", "route": "SHIPPING", "confidence": 0.99, "reason": "배송 준비중 상태가 며칠째 변하지 않는 배송 지연·조회 문의입니다."}
+{"key": "환불 신청을 넣었는데 실제 입금까지 며칠이나 걸리나요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "환불 신청 후 실제 입금까지의 처리 기간을 묻고 있습니다."}
+{"key": "지금 진행 중인 이벤트가 있는지 궁금합니다.", "route": "OTHER", "confidence": 0.99, "reason": "현재 진행 중인 이벤트 여부를 묻는 문의로 행사·이벤트 관련 응대 범위입니다."}
+{"key": "오늘 매장 몇 시까지 문 여나요?", "route": "OTHER", "confidence": 1.0, "reason": "오프라인 매장의 영업시간을 묻는 문의입니다."}
+{"key": "배송 중으로 표시되는데 현재 위치가 확인되지 않습니다.", "route": "SHIPPING", "confidence": 0.99, "reason": "배송 조회에서 현재 위치가 확인되지 않는 문제를 해결하려는 문의입니다."}
+{"key": "당일배송이 가능한 지역인지 배송지 기준으로 확인해 주세요.", "route": "SHIPPING", "confidence": 0.99, "reason": "배송지 기준으로 당일배송 가능 여부를 확인하려는 배송 문의입니다."}
+{"key": "받은 상품 택에 적힌 소재랑 페이지 설명이 다릅니다.", "route": "PRODUCT_INFO", "confidence": 0.98, "reason": "받은 상품의 택 표기와 상세페이지 설명 간의 상품 정보 차이를 확인하려는 문의입니다."}
+{"key": "단순 변심으로 반품하면 비용이 얼마나 발생하는지 알려주세요.", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "단순 변심 반품 시 발생하는 비용을 문의하고 있다."}
+{"key": "하자로 확인되면 배송비를 부담하지 않아도 되는 것이 맞죠?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "상품 하자 시 반품·교환 배송비 부담 조건을 확인하려는 문의입니다."}
+{"key": "반품 가능 기간이 지나면 아예 접수가 안 되는 건가요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "반품 가능 기간과 접수 조건을 문의하고 있으므로 교환·반품·환불 유형입니다."}
+{"key": "수령한 지 열흘 정도 지났는데 아직 반품이 되는 기간인가요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "수령 후 열흘이 지난 상품의 반품 가능 기간을 문의하고 있습니다."}
+{"key": "화이트 색상인데 속옷이 비치지는 않을까요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "구매 전 화이트 색상의 비침 정도라는 상품 특성을 확인하려는 문의입니다."}
+{"key": "목걸이 구매하면 품질보증서도 같이 동봉되나요?", "route": "PRODUCT_INFO", "confidence": 0.98, "reason": "목걸이 구매 시 품질보증서 동봉 여부라는 상품 구성 정보를 확인하려는 문의입니다."}
+{"key": "지금 품절인데 재고가 다시 들어오기는 하나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "현재 품절 상품의 재입고 여부를 확인하려는 상품 정보 문의입니다."}
+{"key": "반품 신청은 어느 메뉴에서 넣는 것인지 알려주시겠어요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "반품 신청 방법과 접수 메뉴를 묻고 있으므로 교환·반품·환불 문의입니다."}
+{"key": "반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.", "route": "RETURN_REFUND", "confidence": 0.98, "reason": "반품 접수 후 회수 기사 방문 예정 시각을 묻고 있습니다."}
+{"key": "리뷰를 쓰려는데 사진이 업로드되지 않습니다.", "route": "OTHER", "confidence": 0.99, "reason": "리뷰 작성 중 사진 업로드가 되지 않는 웹사이트·앱 이용 문제 해결을 원한다."}
+{"key": "기본 티셔츠는 화이트로 한 장만 구매할게요.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "화이트 기본 티셔츠 1장을 구매하겠다고 옵션과 수량을 정해 주문 의사를 표현했다."}
+{"key": "이 귀걸이는 알러지 없는 재질로 만들어졌나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "귀걸이의 알레르기 유발 여부와 소재 특성을 확인하려는 상품 정보 문의입니다."}
+{"key": "혼용률 표기가 어디에도 없는데 알려주실 수 있나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "상품의 혼용률 정보를 확인하려는 문의입니다."}
+{"key": "주문한 색상과 전혀 다른 제품이 왔는데 어떻게 처리하나요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "주문과 다른 색상의 상품을 받은 오배송에 대한 처리 방법을 요청한다."}
+{"key": "예약 구매는 언제부터 가능한가요?", "route": "OTHER", "confidence": 0.99, "reason": "예약 구매 가능 시점을 묻는 사전 주문 관련 문의다."}
+{"key": "전화로 문의할 수 있는 지점 번호가 있을까요?", "route": "OTHER", "confidence": 0.99, "reason": "전화 문의 가능한 지점 번호는 오프라인 매장·지점 관련 문의이므로 응대 범위 밖입니다."}
+{"key": "교환품 발송이 언제쯤 이루어지는지 일정을 알고 싶습니다.", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "교환품의 발송 일정은 교환 처리 진행 상황에 관한 문의입니다."}
+{"key": "단체로 열 장을 한꺼번에 구매하려는데 따로 문의해야 하나요?", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "단체로 10장을 구매하는 방법을 문의하며 대량 구매 의사가 드러납니다."}
+{"key": "같은 내용으로 벌써 세 번째 문의드리는데 처리가 안 됩니다.", "route": "RETURN_REFUND", "confidence": 0.78, "reason": "같은 문제를 반복 문의했지만 처리가 되지 않는다는 항의로, 반품·환불 등 처리 지연 관련 문의에 해당합니다."}
+{"key": "매장에서 교환도 받아주시는지 알고 싶어요.", "route": "OTHER", "confidence": 0.99, "reason": "오프라인 매장에서의 교환 가능 여부를 묻는 문의입니다."}
+{"key": "세트로만 파는 건가요 아니면 팬티만 낱개로도 구매되나요?", "route": "ORDER_PLACE", "confidence": 0.93, "reason": "팬티 단품 구매 가능 여부를 물으며 구매를 전제로 판매 형태를 확인하고 있다."}
+{"key": "가디건이 봄가을에 입기 적당한 두께인지 궁금해요.", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "가디건의 두께와 계절 적합성에 대한 상품 정보를 확인하려는 문의입니다."}
+{"key": "반품 보낼 때 지정된 택배사를 꼭 이용해야 하는 건가요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "반품 발송 시 이용 택배사 조건을 묻는 문의입니다."}
+{"key": "교환 신청한 상품이 언제쯤 도착하는지 확인 부탁드립니다.", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "교환 신청 후 교환품의 도착 시점을 묻고 있으므로 교환·반품 처리 문의입니다."}
+{"key": "매장 재고를 미리 확인하고 방문할 수 있나요?", "route": "OTHER", "confidence": 0.99, "reason": "오프라인 매장 방문 전 매장 재고 확인 가능 여부를 묻는 문의입니다."}
+{"key": "양말 발목 길이가 어느 정도로 올라오는 제품인가요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "양말의 발목 길이(기장)라는 상품 특성을 확인하려는 문의입니다."}
+{"key": "세 개 중 하나만 반품하면 배송비가 얼마로 청구되나요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "구매한 상품 일부를 반품할 때 발생하는 반품 배송비를 문의하고 있습니다."}
+{"key": "부츠 240 사이즈가 주문 가능한 상태인지 확인 부탁드립니다.", "route": "ORDER_PLACE", "confidence": 0.97, "reason": "부츠 240 사이즈를 현재 주문할 수 있는지 구매 가능 여부를 확인하려는 문의입니다."}
+{"key": "포장에 가격표가 붙어서 오나요?", "route": "OTHER", "confidence": 0.99, "reason": "가격표가 포함되는 포장 상태에 대한 문의이므로 포장 관련 응대 범위 밖이다."}
+{"key": "출시 전에 미리 주문해 둘 수 있는지 궁금합니다.", "route": "OTHER", "confidence": 0.99, "reason": "출시 전 사전 주문 가능 여부는 예약 구매 관련 문의입니다."}
+{"key": "고민하다가 이 목걸이로 결정했습니다.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "목걸이를 구매하겠다는 결정 의사가 드러납니다."}
+{"key": "제주도로 받는데 추가 배송비가 따로 붙는지 궁금합니다.", "route": "SHIPPING", "confidence": 0.99, "reason": "제주도 배송 시 추가 배송비 여부를 묻고 있으므로 배송 문의입니다."}
+{"key": "도착 예정일을 미리 알 수 있는 방법이 있을까요?", "route": "SHIPPING", "confidence": 0.99, "reason": "상품의 도착 예정일을 확인하려는 배송 관련 문의입니다."}
+{"key": "어제와 오늘 따로 주문했는데 묶어서 한 번에 보내주실 수 있나요?", "route": "SHIPPING", "confidence": 0.99, "reason": "서로 다른 주문을 묶음배송으로 받을 수 있는지 문의하고 있습니다."}
+{"key": "포장이 찌그러진 채로 왔는데 어디에 말해야 하나요?", "route": "RETURN_REFUND", "confidence": 0.94, "reason": "배송받은 상품의 포장 훼손에 대한 처리·문의 접수 방법을 묻고 있어 반품/교환 관련 문의입니다."}
+{"key": "지금 보고 있는 걸로 두 개 해주세요.", "route": "ORDER_PLACE", "confidence": 0.98, "reason": "현재 보고 있는 상품을 수량 2개로 구매해 달라는 요청입니다."}
+{"key": "후드 기장이 엉덩이를 덮는 정도로 긴 편인가요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "구매 전 후드의 기장과 핏 정보를 확인하려는 문의입니다."}
+{"key": "커플잠옷에서 여자 것만 두 벌 부탁드립니다.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "커플잠옷 세트 중 여성용을 두 벌 구매해 달라는 주문 요청입니다."}
+{"key": "앱에서 이미지가 안 보이는 건 왜 그런가요?", "route": "OTHER", "confidence": 0.99, "reason": "앱에서 이미지가 보이지 않는 웹·앱 이용 문제 해결을 원합니다."}
+{"key": "가까운 매장이 어디에 있는지 알려주시겠어요?", "route": "OTHER", "confidence": 0.99, "reason": "가까운 오프라인 매장 위치를 문의하고 있으므로 온라인몰 응대 범위 밖입니다."}
+{"key": "이 벨트는 블랙으로 해주시면 됩니다.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "벨트의 색상을 블랙으로 지정해 주문하려는 요청입니다."}
+{"key": "부재 시 경비실에 맡겨달라고 요청하는 것이 가능한가요?", "route": "SHIPPING", "confidence": 0.99, "reason": "부재 시 배송 물품 보관 장소를 지정해 달라는 배송 요청입니다."}
+{"key": "한 박스 통째로 가져가려면 어떻게 하면 되나요?", "route": "ORDER_PLACE", "confidence": 0.97, "reason": "한 박스를 통째로 구매하려는 방법을 묻는 문의입니다."}
+{"key": "배송비가 얼마인가요?", "route": "SHIPPING", "confidence": 0.99, "reason": "배송비 금액을 확인하려는 문의입니다."}
+{"key": "벨트 길이를 조절할 수 있는 구조로 되어 있나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "벨트의 길이 조절 가능 여부라는 상품 특성을 확인하려는 문의입니다."}
+{"key": "포장 비닐을 뜯었는데 반품 심사에서 문제가 될까요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "포장을 개봉한 상품의 반품 가능 여부와 심사 조건을 문의하고 있습니다."}
+{"key": "택배 기사님이 대략 몇 시쯤 방문하시는지 알 수 있나요?", "route": "SHIPPING", "confidence": 0.99, "reason": "택배 기사님의 방문 시각을 묻는 배송 관련 문의입니다."}
+{"key": "세트에 포함된 스카프만 따로 살 수 있는지 알고 싶어요.", "route": "ORDER_PLACE", "confidence": 0.98, "reason": "세트 구성품인 스카프를 단품으로 구매할 수 있는지 확인하려는 구매 의사입니다."}
+{"key": "반품 접수한 건이 현재 어느 단계까지 진행됐는지 궁금합니다.", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "반품 접수 후 처리 진행 상황을 확인하려는 문의입니다."}
+{"key": "상품을 받자마자 바로 반품 신청을 넣어도 되는 건가요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "상품 수령 후 즉시 반품 신청이 가능한지 조건을 묻고 있습니다."}
+{"key": "받은 제품이 불량으로 보여서 교환을 요청드리고 싶습니다.", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "받은 제품의 불량을 사유로 교환을 신청하려는 문의입니다."}
+{"key": "사이즈가 정사이즈로 나오는지 크게 나오는지 알고 싶어요.", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "구매 전 상품의 핏과 사이즈 특성을 확인하려는 문의입니다."}
+{"key": "주문한 지 나흘이 지났는데 아직까지 아무 연락도 없습니다.", "route": "SHIPPING", "confidence": 0.99, "reason": "주문 후 나흘이 지나도록 연락이나 배송 진행이 없는 상태를 확인하려는 문의입니다."}
+{"key": "금요일에 주문하면 월요일에는 받아볼 수 있을까요?", "route": "SHIPPING", "confidence": 0.99, "reason": "금요일 주문을 전제로 월요일 도착 가능 여부를 묻는 배송 일정 문의입니다."}
+{"key": "바지가 신축성 있는 소재인지 아닌지 알고 싶습니다.", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "바지 소재의 신축성 여부라는 상품 특성을 확인하려는 문의입니다."}
+{"key": "세트라고 되어 있는데 정확히 무엇무엇이 들어있나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "세트에 포함된 구성품 정보를 확인하려는 문의입니다."}
+{"key": "이 모자를 오늘 구매하면 언제쯤 받아볼 수 있나요?", "route": "ORDER_PLACE", "confidence": 0.93, "reason": "오늘 구매를 전제로 상품을 언제 받을 수 있는지 문의하고 있다."}
+{"key": "캔버스화 배송비까지 포함하면 최종 금액이 얼마인지 알려주세요.", "route": "SHIPPING", "confidence": 0.94, "reason": "캔버스화 구매 시 배송비를 포함한 최종 결제 금액을 확인하려는 문의입니다."}
+{"key": "이 원피스 M으로 주문하려는데 지금 재고가 남아 있나요?", "route": "ORDER_PLACE", "confidence": 0.97, "reason": "M 사이즈 재고를 확인한 뒤 구매하려는 의사가 있으므로 주문 가능한지 확인하는 문의입니다."}
+{"key": "발송 완료 문자를 받은 지 사흘이 지났는데 물건이 오지 않습니다.", "route": "SHIPPING", "confidence": 0.99, "reason": "발송 완료 후 사흘이 지나도 상품을 받지 못한 배송 지연·미도착 문의입니다."}
+{"key": "배송지 주소를 변경하고 싶은데 아직 가능한 단계인지 확인 부탁드립니다.", "route": "SHIPPING", "confidence": 0.99, "reason": "이미 주문한 건의 배송지 주소 변경 가능 여부를 문의하고 있으므로 배송 관련 요청입니다."}
+{"key": "퀵서비스로 받아보고 싶은데 비용이 얼마나 드는지 알려주시겠어요?", "route": "SHIPPING", "confidence": 0.99, "reason": "퀵서비스 배송 가능 시 발생하는 비용을 문의하고 있다."}
+{"key": "금액을 조금 더 채우면 배송비가 빠지는지 알고 싶습니다.", "route": "SHIPPING", "confidence": 0.99, "reason": "무료배송 기준을 확인하려는 배송비 문의입니다."}
+{"key": "블루하고 네이비는 실제로 색 차이가 많이 나나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "블루와 네이비의 실제 색감 차이에 대한 상품 정보를 묻고 있습니다."}
+{"key": "장바구니에 따로 담아둔 것들을 한 번에 결제해도 되나요?", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "장바구니 상품들을 한 번에 결제하려는 구매 진행 방법 문의입니다."}
+{"key": "이 향수가 정품인지 어떻게 확인할 수 있나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "향수의 정품 여부 확인 방법을 묻는 상품 정보 문의입니다."}
+{"key": "요거 하나 계산해주시겠어요?", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "상품을 하나 구매하고 결제해 달라는 주문 요청입니다."}
+{"key": "검정색으로 두 개 담아주시면 됩니다.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "검정색 옵션으로 수량 두 개를 구매 주문해 달라는 요청입니다."}
+{"key": "섬 지역으로도 배송이 되는지 궁금합니다.", "route": "SHIPPING", "confidence": 0.99, "reason": "섬 지역(도서산간) 배송 가능 여부를 묻는 배송 관련 문의입니다."}
+{"key": "반품 접수번호는 어디에서 확인할 수 있는지 궁금합니다.", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "반품 접수번호 확인은 이미 진행 중인 반품 절차 관련 문의입니다."}
+{"key": "가방이 천연 가죽이 맞는지 확인할 수 있을까요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "구매 여부 판단을 위해 가방의 소재가 천연 가죽인지 상품 정보를 확인하려는 문의입니다."}
+{"key": "전체를 반품하면 왕복 배송비가 모두 청구되는 구조인가요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "전체 반품 시 왕복 배송비 부담 여부를 묻는 반품 조건 문의입니다."}
+{"key": "묶음배송 신청을 놓쳤는데 지금이라도 요청할 수 있을까요?", "route": "SHIPPING", "confidence": 0.99, "reason": "이미 주문한 건들의 묶음배송을 요청하려는 문의이므로 배송 관련입니다."}
+{"key": "적립금은 얼마부터 사용할 수 있나요?", "route": "OTHER", "confidence": 0.99, "reason": "적립금 사용 조건을 묻는 회원·적립금 관련 문의입니다."}
+{"key": "보통 결제부터 수령까지 며칠 정도 걸리는지 알려주세요.", "route": "SHIPPING", "confidence": 0.99, "reason": "결제 후 수령까지의 소요 기간을 묻는 배송 일정 문의입니다."}
+{"key": "주문 제작으로 들어간 상품인데 취소가 되는지 궁금합니다.", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "주문 제작 상품의 취소 가능 여부를 묻는 문의이므로 교환·반품·환불 유형입니다."}
+{"key": "재입고되면 알림을 받을 수 있나요?", "route": "OTHER", "confidence": 0.99, "reason": "재입고 알림 신청 가능 여부를 묻는 문의로, 상품 정보나 주문·배송·반품 범위가 아닌 알림 서비스 문의입니다."}
+{"key": "가죽 자켓은 소재가 어떻게 되나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "가죽 자켓의 소재 정보를 확인하려는 상품 정보 문의입니다."}
+{"key": "아직도요?", "route": "OTHER", "confidence": 0.99, "reason": "대상이 없어 무엇의 진행 상황을 묻는지 알 수 없는 짧은 문의입니다."}
+{"key": "언제쯤받을수있을까요 ㅜㅜ", "route": "SHIPPING", "confidence": 0.98, "reason": "상품 수령 예정 시점을 묻는 배송 관련 문의입니다."}
+{"key": "이 제품 단종된 건가요 아직 파나요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "상품의 단종 여부와 현재 판매 여부를 확인하려는 문의입니다."}
+{"key": "팔찌에 달린 참만 따로 파시나요?", "route": "PRODUCT_INFO", "confidence": 0.98, "reason": "팔찌의 참을 단품으로 판매하는지 판매 형태를 확인하려는 상품 정보 문의입니다."}
+{"key": "단품으로도 나오나요?", "route": "PRODUCT_INFO", "confidence": 0.98, "reason": "상품을 단품으로 판매하는지 판매 형태 정보를 묻고 있습니다."}
+{"key": "이건 세트로만 판매하는 상품인가요?", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "구매 의사 표현 없이 상품의 판매 형태가 세트 전용인지 정보를 묻고 있다."}
+{"key": "택배사어디로나가나요 확인좀", "route": "SHIPPING", "confidence": 0.99, "reason": "상품이 어느 택배사를 통해 발송되는지 확인하려는 배송 문의입니다."}
+{"key": "환불 언제 되지요 벌써 몇일째", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "환불 처리 후 입금 시점을 문의하고 있다."}
+{"key": "얼마요?", "route": "OTHER", "confidence": 0.99, "reason": "대상 상품이나 용건이 없어 가격 문의의 대상이 특정되지 않습니다."}
+{"key": "둘 중에 두 번째 걸로요.", "route": "OTHER", "confidence": 0.99, "reason": "앞 대화에서 언급된 두 항목을 가리키는 표현만 있어 대상과 요청 내용이 독립적으로 확인되지 않습니다."}
+{"key": "색상 재고랑 오늘 출고 여부 같이 알려주세요.", "route": "PRODUCT_INFO", "confidence": 0.82, "reason": "색상 재고 확인(상품 정보)과 오늘 출고 여부(배송) 중 먼저 언급한 색상 재고 확인이 우선입니다."}
+{"key": "재고 있는 색으로 아무거나 주세요.", "route": "ORDER_PLACE", "confidence": 0.98, "reason": "재고가 있는 색상 중 임의 색상으로 상품을 보내 달라는 구매·주문 요청입니다."}
+{"key": "낱개로도 구매 가능한가요?", "route": "PRODUCT_INFO", "confidence": 0.93, "reason": "세트 여부와 별개로 낱개 판매 형태를 확인하려는 상품 정보 문의입니다."}
+{"key": "거기로 보내주시면 됩니다.", "route": "OTHER", "confidence": 0.99, "reason": "'거기로'가 앞 대화에서 정해진 배송지를 가리켜 현재 문장만으로는 처리 대상을 알 수 없습니다."}
+{"key": "그 사이즈는 안 맞아서요.", "route": "OTHER", "confidence": 0.99, "reason": "앞 대화에서 언급된 사이즈를 가리키는 말만 있어 단독으로는 요청 내용을 판단할 수 없습니다."}
+{"key": "수거는 언제 오고 환불은 언제 되나요?", "route": "RETURN_REFUND", "confidence": 0.99, "reason": "반품 수거 일정과 환불 처리 시점을 문의하고 있습니다."}
+{"key": "언제요?", "route": "OTHER", "confidence": 0.99, "reason": "대상이 없어 무엇의 시점인지 알 수 없는 지나치게 짧은 문의입니다."}
+{"key": "광고 모델이 누구인가요?", "route": "OTHER", "confidence": 0.99, "reason": "상품 구매·정보·배송·반품이 아니라 광고 모델 관련 문의입니다."}
+{"key": "제조사 수리는 어디로 맡기나요?", "route": "OTHER", "confidence": 0.99, "reason": "제조사 수리 문의는 쇼핑몰의 주문·상품·배송·반품 응대 범위 밖의 A/S 문의입니다."}
+{"key": "결제 햇는데 다시 결제 하라고 나와요", "route": "ORDER_PLACE", "confidence": 0.98, "reason": "이미 결제했는데 재결제를 요구하는 결제 진행 오류 해결을 원합니다."}
+{"key": "저기요", "route": "OTHER", "confidence": 0.99, "reason": "대상이 없는 지나치게 짧은 호출성 표현으로 문의 목적을 알 수 없습니다."}
+{"key": "세금계산서 발행 부서 연락처 알려주세요.", "route": "OTHER", "confidence": 0.99, "reason": "세금계산서 발행 부서 연락처는 일반 상담 범위 밖의 법인 업무 문의입니다."}
+{"key": "그 금액이 맞나요?", "route": "OTHER", "confidence": 0.99, "reason": "무엇을 가리키는 금액인지 앞 대화 없이는 알 수 없어 문의 대상이 불명확합니다."}
+{"key": "오프라인 매장 위치가 어디인가요?", "route": "OTHER", "confidence": 1.0, "reason": "오프라인 매장 위치를 묻는 문의로, 온라인몰 응대 범위 밖입니다."}
+{"key": "네 그렇게 진행해주세요.", "route": "OTHER", "confidence": 0.99, "reason": "앞 대화에서 안내된 내용을 가리키기만 하며 구체적인 대상이나 요청을 알 수 없습니다."}
+{"key": "확인 좀", "route": "OTHER", "confidence": 0.99, "reason": "대상이 없는 지나치게 짧은 문의로 구체적인 요청을 판단할 수 없습니다."}
+{"key": "구셩품이 뭔지알려주세요", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "구성품 내용을 확인해 구매 판단을 하려는 상품 정보 문의입니다."}
+{"key": "재고 확인하고 제주도 배송비도 알려주세요.", "route": "PRODUCT_INFO", "confidence": 0.78, "reason": "재고 확인과 제주도 추가 배송비를 함께 문의했으며, 먼저 언급한 재고 확인은 상품 정보 문의에 해당합니다."}
+{"key": "불량 같은데 교환되나요 아니면 소재가 원래 이런가요?", "route": "RETURN_REFUND", "confidence": 0.93, "reason": "불량으로 인한 교환 가능 여부를 먼저 문의하고 있습니다."}
+{"key": "소재 알려주시고 맞으면 두 개 주문할게요.", "route": "PRODUCT_INFO", "confidence": 0.95, "reason": "소재 정보를 먼저 확인하려는 상품 정보 문의가 우선이며, 구매는 조건부로 언급되었습니다."}
+{"key": "주차 가능한가요?", "route": "OTHER", "confidence": 0.99, "reason": "오프라인 매장의 주차 가능 여부를 묻는 문의입니다."}
+{"key": "색상 두 개 중에 남은 걸로 주세요.", "route": "ORDER_PLACE", "confidence": 0.98, "reason": "두 색상 중 재고가 남아 있는 옵션으로 주문해 달라는 구매 요청입니다."}
+{"key": "이거 소재 가 뭔가요", "route": "PRODUCT_INFO", "confidence": 0.99, "reason": "상품의 소재 정보를 확인하려는 문의입니다."}
+{"key": "배송", "route": "OTHER", "confidence": 0.99, "reason": "구체적인 배송 관련 대상이나 요청이 없는 한 단어 문의입니다."}
+{"key": "기업 대량 납품도 하시나요?", "route": "OTHER", "confidence": 0.99, "reason": "기업 납품 가능 여부는 일반 상품 주문이 아닌 기업 업무 관련 문의입니다."}
+{"key": "이건 반품하고 다른 색으로 새로 주문할게요.", "route": "RETURN_REFUND", "confidence": 0.98, "reason": "기존 상품을 반품하고 다른 색상으로 다시 구매하려는 교환·반품 관련 요청입니다."}

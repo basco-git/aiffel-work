@@ -1,0 +1,53 @@
+{"key": "발송이 시작되면 따로 알림을 받아볼 수 있나요?", "route": "SHIPPING", "confidence": 0.91, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.01, "SHIPPING": 0.93, "RETURN_REFUND": 0.01, "OTHER": 0.04}}
+{"key": "시착만 해보고 온라인에서 주문해도 되나요?", "route": "ORDER_PLACE", "confidence": 0.37, "reason": "", "probs": {"ORDER_PLACE": 0.5, "PRODUCT_INFO": 0.27, "SHIPPING": 0.03, "RETURN_REFUND": 0.02, "OTHER": 0.18}}
+{"key": "사이즈가 맞지 않아서 교환하고 싶은데 절차가 어떻게 되나요?", "route": "RETURN_REFUND", "confidence": 0.87, "reason": "", "probs": {"ORDER_PLACE": 0.04, "PRODUCT_INFO": 0.01, "SHIPPING": 0.02, "RETURN_REFUND": 0.9, "OTHER": 0.03}}
+{"key": "화이트 색상인데 속옷이 비치지는 않을까요?", "route": "PRODUCT_INFO", "confidence": 0.98, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.98, "SHIPPING": 0.01, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "선물할 거라 같은 구성으로 두 세트 구매하려고 합니다.", "route": "ORDER_PLACE", "confidence": 0.96, "reason": "", "probs": {"ORDER_PLACE": 0.97, "PRODUCT_INFO": 0.01, "SHIPPING": 0.01, "RETURN_REFUND": 0.0, "OTHER": 0.01}}
+{"key": "100 사이즈 어깨 실측 치수가 몇 센티인지 알려주세요.", "route": "PRODUCT_INFO", "confidence": 0.98, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.98, "SHIPPING": 0.01, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "이 슬리퍼 275로 주세요.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "", "probs": {"ORDER_PLACE": 0.99, "PRODUCT_INFO": 0.0, "SHIPPING": 0.0, "RETURN_REFUND": 0.0, "OTHER": 0.01}}
+{"key": "이 잠옷은 도톰한 편인가요 아니면 얇은 편인가요?", "route": "PRODUCT_INFO", "confidence": 0.95, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.96, "SHIPPING": 0.02, "RETURN_REFUND": 0.01, "OTHER": 0.0}}
+{"key": "반품 가능 기간이 지나면 아예 접수가 안 되는 건가요?", "route": "RETURN_REFUND", "confidence": 0.98, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.0, "SHIPPING": 0.01, "RETURN_REFUND": 0.98, "OTHER": 0.01}}
+{"key": "세 개 중 하나만 반품하면 배송비가 얼마로 청구되나요?", "route": "RETURN_REFUND", "confidence": 0.7, "reason": "", "probs": {"ORDER_PLACE": 0.04, "PRODUCT_INFO": 0.04, "SHIPPING": 0.14, "RETURN_REFUND": 0.76, "OTHER": 0.02}}
+{"key": "색상이 총 몇 가지로 나오는지 알려주시겠어요?", "route": "PRODUCT_INFO", "confidence": 0.54, "reason": "", "probs": {"ORDER_PLACE": 0.02, "PRODUCT_INFO": 0.63, "SHIPPING": 0.03, "RETURN_REFUND": 0.01, "OTHER": 0.31}}
+{"key": "스타일링 상담을 예약할 수 있나요?", "route": "OTHER", "confidence": 0.94, "reason": "", "probs": {"ORDER_PLACE": 0.03, "PRODUCT_INFO": 0.01, "SHIPPING": 0.0, "RETURN_REFUND": 0.01, "OTHER": 0.95}}
+{"key": "브라 와이어가 들어간 제품인지 아닌지 알고 싶어요.", "route": "PRODUCT_INFO", "confidence": 0.98, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.98, "SHIPPING": 0.01, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "픽업 서비스 되는 매장이 있는지 궁금해요.", "route": "OTHER", "confidence": 0.82, "reason": "", "probs": {"ORDER_PLACE": 0.07, "PRODUCT_INFO": 0.01, "SHIPPING": 0.05, "RETURN_REFUND": 0.01, "OTHER": 0.86}}
+{"key": "부츠 240 사이즈가 주문 가능한 상태인지 확인 부탁드립니다.", "route": "ORDER_PLACE", "confidence": 0.95, "reason": "", "probs": {"ORDER_PLACE": 0.96, "PRODUCT_INFO": 0.02, "SHIPPING": 0.01, "RETURN_REFUND": 0.0, "OTHER": 0.01}}
+{"key": "전화로 문의할 수 있는 지점 번호가 있을까요?", "route": "OTHER", "confidence": 0.99, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.0, "SHIPPING": 0.0, "RETURN_REFUND": 0.0, "OTHER": 0.99}}
+{"key": "백화점에도 입점되어 있는 브랜드인가요?", "route": "OTHER", "confidence": 0.77, "reason": "", "probs": {"ORDER_PLACE": 0.06, "PRODUCT_INFO": 0.1, "SHIPPING": 0.01, "RETURN_REFUND": 0.01, "OTHER": 0.82}}
+{"key": "반품 접수를 했는데 회수하러 언제 오시는지 궁금합니다.", "route": "SHIPPING", "confidence": 0.98, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.0, "SHIPPING": 0.98, "RETURN_REFUND": 0.02, "OTHER": 0.0}}
+{"key": "제주도로 받는데 추가 배송비가 따로 붙는지 궁금합니다.", "route": "SHIPPING", "confidence": 1.0, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.0, "SHIPPING": 1.0, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "티는 두 장이고 바지는 하나만 해주세요.", "route": "ORDER_PLACE", "confidence": 0.9, "reason": "", "probs": {"ORDER_PLACE": 0.92, "PRODUCT_INFO": 0.02, "SHIPPING": 0.02, "RETURN_REFUND": 0.01, "OTHER": 0.03}}
+{"key": "재입고되면 알림을 받을 수 있나요?", "route": "OTHER", "confidence": 0.86, "reason": "", "probs": {"ORDER_PLACE": 0.04, "PRODUCT_INFO": 0.05, "SHIPPING": 0.01, "RETURN_REFUND": 0.01, "OTHER": 0.89}}
+{"key": "송장번호를 받았는데 택배사 사이트에서 조회가 되지 않습니다.", "route": "SHIPPING", "confidence": 1.0, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.0, "SHIPPING": 1.0, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "메시지 카드를 같이 넣어주실 수 있나요?", "route": "OTHER", "confidence": 0.86, "reason": "", "probs": {"ORDER_PLACE": 0.06, "PRODUCT_INFO": 0.03, "SHIPPING": 0.01, "RETURN_REFUND": 0.01, "OTHER": 0.89}}
+{"key": "반품 신청은 어느 메뉴에서 넣는 것인지 알려주시겠어요?", "route": "RETURN_REFUND", "confidence": 0.93, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.01, "SHIPPING": 0.02, "RETURN_REFUND": 0.94, "OTHER": 0.02}}
+{"key": "무통장으로 결제 하고 싶은데 계좌를 어디서 확인하나요?", "route": "ORDER_PLACE", "confidence": 0.91, "reason": "", "probs": {"ORDER_PLACE": 0.93, "PRODUCT_INFO": 0.01, "SHIPPING": 0.05, "RETURN_REFUND": 0.0, "OTHER": 0.01}}
+{"key": "어제와 오늘 따로 주문했는데 묶어서 한 번에 보내주실 수 있나요?", "route": "SHIPPING", "confidence": 0.95, "reason": "", "probs": {"ORDER_PLACE": 0.02, "PRODUCT_INFO": 0.01, "SHIPPING": 0.96, "RETURN_REFUND": 0.01, "OTHER": 0.0}}
+{"key": "환불은 결제했던 수단으로만 받을 수 있는 것이 맞나요?", "route": "RETURN_REFUND", "confidence": 0.87, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.06, "SHIPPING": 0.01, "RETURN_REFUND": 0.9, "OTHER": 0.02}}
+{"key": "단순 변심으로 반품하면 비용이 얼마나 발생하는지 알려주세요.", "route": "RETURN_REFUND", "confidence": 0.93, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.01, "SHIPPING": 0.03, "RETURN_REFUND": 0.94, "OTHER": 0.01}}
+{"key": "회원 탈퇴는 어디에서 하는 건가요?", "route": "OTHER", "confidence": 0.94, "reason": "", "probs": {"ORDER_PLACE": 0.02, "PRODUCT_INFO": 0.01, "SHIPPING": 0.01, "RETURN_REFUND": 0.01, "OTHER": 0.95}}
+{"key": "3종 세트 구성에 크림도 포함되어 있는 건지 궁금해요.", "route": "PRODUCT_INFO", "confidence": 0.95, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.96, "SHIPPING": 0.02, "RETURN_REFUND": 0.0, "OTHER": 0.01}}
+{"key": "전체를 반품하면 왕복 배송비가 모두 청구되는 구조인가요?", "route": "RETURN_REFUND", "confidence": 0.79, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.01, "SHIPPING": 0.15, "RETURN_REFUND": 0.83, "OTHER": 0.01}}
+{"key": "이 코트 라지 사이즈로 구매 하고 싶은데 어디서 하면 되나요?", "route": "ORDER_PLACE", "confidence": 0.91, "reason": "", "probs": {"ORDER_PLACE": 0.93, "PRODUCT_INFO": 0.05, "SHIPPING": 0.0, "RETURN_REFUND": 0.0, "OTHER": 0.02}}
+{"key": "앱에서 이미지가 안 보이는 건 왜 그런가요?", "route": "OTHER", "confidence": 0.99, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.0, "SHIPPING": 0.0, "RETURN_REFUND": 0.0, "OTHER": 0.99}}
+{"key": "이 후드는 그레이 엑스라지로 부탁드립니다.", "route": "ORDER_PLACE", "confidence": 0.99, "reason": "", "probs": {"ORDER_PLACE": 0.99, "PRODUCT_INFO": 0.01, "SHIPPING": 0.0, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "배송 중으로 표시되는데 현재 위치가 확인되지 않습니다.", "route": "SHIPPING", "confidence": 1.0, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.0, "SHIPPING": 1.0, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "주문한 색상과 전혀 다른 제품이 왔는데 어떻게 처리하나요?", "route": "RETURN_REFUND", "confidence": 0.95, "reason": "", "probs": {"ORDER_PLACE": 0.01, "PRODUCT_INFO": 0.01, "SHIPPING": 0.01, "RETURN_REFUND": 0.96, "OTHER": 0.01}}
+{"key": "배송지 주소를 변경하고 싶은데 아직 가능한 단계인지 확인 부탁드립니다.", "route": "SHIPPING", "confidence": 0.98, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.01, "SHIPPING": 0.98, "RETURN_REFUND": 0.01, "OTHER": 0.0}}
+{"key": "추가 구매하면 할인이 있나요?", "route": "ORDER_PLACE", "confidence": 0.55, "reason": "", "probs": {"ORDER_PLACE": 0.64, "PRODUCT_INFO": 0.19, "SHIPPING": 0.06, "RETURN_REFUND": 0.02, "OTHER": 0.09}}
+{"key": "같은 걸로 하나 더 되나요?", "route": "OTHER", "confidence": 0.36, "reason": "", "probs": {"ORDER_PLACE": 0.26, "PRODUCT_INFO": 0.16, "SHIPPING": 0.04, "RETURN_REFUND": 0.05, "OTHER": 0.49}}
+{"key": "이 제품 단종된 건가요 아직 파나요?", "route": "PRODUCT_INFO", "confidence": 0.82, "reason": "", "probs": {"ORDER_PLACE": 0.05, "PRODUCT_INFO": 0.86, "SHIPPING": 0.04, "RETURN_REFUND": 0.02, "OTHER": 0.03}}
+{"key": "사이즈만 확인되면 바로 결제할게요.", "route": "ORDER_PLACE", "confidence": 0.82, "reason": "", "probs": {"ORDER_PLACE": 0.86, "PRODUCT_INFO": 0.13, "SHIPPING": 0.01, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "이 귀걸이는 알러지 없는 재질로 만들어졌나요?", "route": "PRODUCT_INFO", "confidence": 1.0, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 1.0, "SHIPPING": 0.0, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "이건 세트로만 판매하는 상품인가요?", "route": "PRODUCT_INFO", "confidence": 0.9, "reason": "", "probs": {"ORDER_PLACE": 0.02, "PRODUCT_INFO": 0.92, "SHIPPING": 0.03, "RETURN_REFUND": 0.01, "OTHER": 0.02}}
+{"key": "색상 두 개 중에 남은 걸로 주세요.", "route": "ORDER_PLACE", "confidence": 0.44, "reason": "", "probs": {"ORDER_PLACE": 0.55, "PRODUCT_INFO": 0.06, "SHIPPING": 0.03, "RETURN_REFUND": 0.02, "OTHER": 0.34}}
+{"key": "상품에 하자가 있는 것 같은데 무료 반품 대상에 해당하나요?", "route": "RETURN_REFUND", "confidence": 0.86, "reason": "", "probs": {"ORDER_PLACE": 0.03, "PRODUCT_INFO": 0.02, "SHIPPING": 0.03, "RETURN_REFUND": 0.89, "OTHER": 0.03}}
+{"key": "아까 말씀하신 대로 해주세요.", "route": "ORDER_PLACE", "confidence": 0.2, "reason": "", "probs": {"ORDER_PLACE": 0.36, "PRODUCT_INFO": 0.08, "SHIPPING": 0.15, "RETURN_REFUND": 0.1, "OTHER": 0.31}}
+{"key": "수거는 언제 오고 환불은 언제 되나요?", "route": "RETURN_REFUND", "confidence": 0.39, "reason": "", "probs": {"ORDER_PLACE": 0.04, "PRODUCT_INFO": 0.01, "SHIPPING": 0.4, "RETURN_REFUND": 0.51, "OTHER": 0.04}}
+{"key": "둘 중에 두 번째 걸로요.", "route": "OTHER", "confidence": 0.85, "reason": "", "probs": {"ORDER_PLACE": 0.04, "PRODUCT_INFO": 0.03, "SHIPPING": 0.02, "RETURN_REFUND": 0.03, "OTHER": 0.88}}
+{"key": "쿠팡에서 산 것도 여기서 반품되나요?", "route": "OTHER", "confidence": 0.68, "reason": "", "probs": {"ORDER_PLACE": 0.02, "PRODUCT_INFO": 0.02, "SHIPPING": 0.02, "RETURN_REFUND": 0.2, "OTHER": 0.74}}
+{"key": "이거요", "route": "OTHER", "confidence": 0.61, "reason": "", "probs": {"ORDER_PLACE": 0.1, "PRODUCT_INFO": 0.1, "SHIPPING": 0.06, "RETURN_REFUND": 0.05, "OTHER": 0.69}}
+{"key": "배송비얼마에오??", "route": "SHIPPING", "confidence": 1.0, "reason": "", "probs": {"ORDER_PLACE": 0.0, "PRODUCT_INFO": 0.0, "SHIPPING": 1.0, "RETURN_REFUND": 0.0, "OTHER": 0.0}}
+{"key": "교한 신청 했눈데 연락이 없네요", "route": "RETURN_REFUND", "confidence": 0.16, "reason": "", "probs": {"ORDER_PLACE": 0.26, "PRODUCT_INFO": 0.07, "SHIPPING": 0.18, "RETURN_REFUND": 0.33, "OTHER": 0.16}}
+{"key": "영업시간이 몇 시까지인가요?", "route": "OTHER", "confidence": 0.9, "reason": "", "probs": {"ORDER_PLACE": 0.03, "PRODUCT_INFO": 0.02, "SHIPPING": 0.02, "RETURN_REFUND": 0.01, "OTHER": 0.92}}
