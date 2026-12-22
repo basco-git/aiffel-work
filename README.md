@@ -21,8 +21,8 @@
 | 15 | my-work-practice | 회고·HR 분석·할 일 추출·블로그의 업무 규칙을 안내판으로 연결하고 읽기와 규칙 준수를 비교하는 실습 | - | [폴더](my-work-practice/) |
 | 16 | labor-guide-rag (메인퀘스트) | 근로기준법 중심 인사·노무 RAG 챗봇: 법령 118개 청크를 브라우저에서 검색하고 근거를 붙여 답변, 모델·컨텍스트 실험 기록 | [실행](https://basco-git.github.io/aiffel-work/labor-guide-rag/) | [폴더](labor-guide-rag/) |
 | 17 | Offboarding agent (메인퀘스트) | 퇴사 처리 에이전트: 연차·퇴직금·DC 정산, 4대보험 상실신고 기한, 상실코드 검토를 도구로 계산하고 담당자 승인 뒤에만 반영, 실행 로그·평가·MCP 서버 | [실행](https://offboarding-agent-5096.onrender.com) | [폴더](my-domain-workflow/) |
-| 18 | customer-agent (교안 라우팅과 평가) | 모두몰 고객 문의 라우터·응대 에이전트: 규칙·LLM·Decisions API 비교, 교차검증으로 고른 라우터로 라우팅 대회 public macro F1 98.07 | - | [폴더](customer-agent/) |
 | 18 | newsletter | 노사관계 뉴스 선정·검수 후 Discord 발행, 매일 07:30 예약·독립 감시·누락 시 하루 1회 안전 복구·이메일 알림 | - | [폴더](newsletter/) |
 | 19 | local-llm-news | 로컬 LLM 데일리: 새 오픈 모델·도구·성능 평가를 모아 점수 선별 → 원문 근거 요약 → 코드·LLM 검수 후 Discord 발행, 노트북·Colab·Mac에서 돌아가는지 코드로 판정 (LangGraph, 매일 08:00) | - | [보고서](local-llm-news/REPORT.md) |
+| 20 | customer-agent (교안 라우팅과 평가) | 모두몰 고객 문의 라우터·응대 에이전트: 규칙·LLM·Decisions API 비교, 교차검증으로 고른 라우터로 라우팅 대회 public macro F1 98.07 | - | [폴더](customer-agent/) |
 
 과제 진행 내용, 확인 장면, 회고는 각 프로젝트 폴더의 README에 있습니다.
