@@ -81,6 +81,23 @@ function paragraphs(text) {
   return box;
 }
 
+// 답변(굵게)과 부연 설명(작게)을 이름표로 구분한다
+function answerParts(turn) {
+  const nodes = [];
+  turn.parts.forEach((part, i) => {
+    const name = turn.need_info ? "확인이 필요해요" : "답변" + (turn.parts.length > 1 ? " " + (i + 1) : "");
+    const lead = el("div", undefined, "conclusion");
+    lead.append(el("div", name, "label"), paragraphs(part.lead));
+    nodes.push(lead);
+    if (part.detail) {
+      const detail = el("div", undefined, "detail");
+      detail.append(el("div", "부연 설명", "label"), paragraphs(part.detail));
+      nodes.push(detail);
+    }
+  });
+  return nodes;
+}
+
 function clauseBox(clause, cls) {
   const box = el("details", undefined, "clause" + (cls ? " " + cls : ""));
   const head = el("summary", clause.title);
@@ -153,7 +170,7 @@ function turnNode(turn, conversation) {
   if (!open) return box;
 
   const answer = el("div", undefined, "answer");
-  answer.append(el("div", "HR 안내 · " + clock(turn.time), "from"), paragraphs(turn.answer));
+  answer.append(el("div", "HR 안내 · " + clock(turn.time), "from"), ...answerParts(turn));
   const info = el("div", undefined, "info");
   info.append(el("span", categoryName(turn.category)), el("span", "확신도 " + Math.round(turn.confidence * 100) + "%"),
     el("span", "담당자 전달: " + (turn.handed ? "예" : "아니요")));
