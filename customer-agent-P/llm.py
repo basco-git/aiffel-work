@@ -4,6 +4,7 @@
 """
 import hashlib
 import json
+import os
 import threading
 import time
 
@@ -12,7 +13,7 @@ import router as R
 AGENT_DIR = R.CACHE_DIR / "agent"
 AGENT_DIR.mkdir(parents=True, exist_ok=True)
 CLS_SPACE = "agent_cls"
-MAX_USD = 7.0  # 2026-12-23 사용자 승인(3 → 5 → 7)
+MAX_USD = float(os.getenv("LLM_MAX_USD", "7"))  # 실험 상한 7달러(2026-12-23 사용자 승인). 배포에서는 더 낮게 둔다
 # 100만 토큰당 달러: 캐시 입력, 캐시되지 않은 입력(캐시 쓰기 단가), 출력
 PRICES = {"gpt-6-luna": (0.01, 0.125, 0.50), "gpt-6.1-terra": (0.05, 1.25, 5.00)}
 
