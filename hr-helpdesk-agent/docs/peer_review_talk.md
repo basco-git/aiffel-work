@@ -1,15 +1,15 @@
 # 피어리뷰 발표 대본: 직원 HR 문의 접수 에이전트 (약 6분 30초)
 
 - 장표: https://claude.ai/artifact/2dAA7BC5JwG96bBfergjVp (10장, 장마다 발표자 메모에 같은 대본이 있음)
-- 프로젝트: https://github.com/basco-git/aiffel-work/tree/main/customer-agent-P
+- 프로젝트: https://github.com/basco-git/aiffel-work/tree/main/hr-helpdesk-agent
 - 데모: https://hr-helpdesk-agent.onrender.com (발표 직전에 한 번 열어 두기)
-- 리뷰 남길 곳: https://github.com/basco-git/aiffel-work/issues (제목 앞에 `[피어리뷰] customer-agent-P`)
+- 리뷰 남길 곳: https://github.com/basco-git/aiffel-work/issues (제목 앞에 `[피어리뷰] hr-helpdesk-agent`)
 
 ---
 
 ## 표지 (15초)
 
-"직원이 HR에 묻는 질문을 받아 주는 에이전트를 만들었어요. 저장소는 aiffel-work 안의 customer-agent-P 폴더이고, 자세한 내용은 REPORT.md에 정리해 뒀어요."
+"직원이 HR에 묻는 질문을 받아 주는 에이전트를 만들었어요. 저장소는 aiffel-work 안의 hr-helpdesk-agent 폴더이고, 자세한 내용은 REPORT.md에 정리해 뒀어요."
 
 ## 01 무엇을 만들었나 (35초)
 

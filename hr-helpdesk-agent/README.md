@@ -99,6 +99,7 @@
 | 69 | 2026-12-23 | 피어리뷰 발표 자료: [장표 10장](https://claude.ai/artifact/2dAA7BC5JwG96bBfergjVp), 대본 `docs/peer_review_talk.md`(약 6분) | 점수와 예시는 `REPORT.md`에서 옮김 |
 | 70 | 2026-12-23 | PR #102 병합, Render 배포: https://hr-helpdesk-agent.onrender.com | 처음에는 OpenAI 키의 지출 한도 초과(`api_key_spend_limit_exceeded`)로 답을 만들지 못함. 한도를 올린 뒤 공개 주소에서 즉시 답변, 이어지는 대화, 부서 안내, 담당자 전달과 답변, 방문자별 처리함 분리 확인(한 건 6~15초) |
 | 71 | 2026-12-23 | 동시 처리 4건 → 10건(`MAX_CONCURRENT`) | 확인 중 한 건이 동시 제한에 걸림. 로컬에서 동시 10건 모두 6~12초에 답함 |
+| 72 | 2026-12-23 | GitHub 폴더 이름을 `customer-agent-P`에서 `hr-helpdesk-agent`로 변경 | Render의 `rootDir`과 문서 주소도 함께 변경 |
 
 ### 2판 holdout 실패 원인 (답변 탈락 24건, 문의를 읽고 분류)
 

@@ -1,4 +1,4 @@
-# customer-agent-P 작업 규칙
+# hr-helpdesk-agent 작업 규칙
 
 ## 모델 역할 분담 (2026-12-23 사용자 지시)
 
