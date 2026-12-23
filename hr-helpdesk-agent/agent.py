@@ -173,7 +173,7 @@ HANDLING = {
 - 덜 지급된 돈은 "확인 결과 덜 지급된 것이 맞으면"처럼 조건을 붙인다. 본인이 받을 금액을 계산해 확정하지 않는다.""",
     },
     "근태·휴가·휴직": {
-        "gate": """- 담당자 이관: 신청한 휴가·휴직을 거절당했거나 근무 조건이 일방적으로 바뀌어 해결이 필요한 문의.
+        "gate": """- 담당자 이관: 신청한 휴가·휴직을 거절당했거나 근무 조건이 일방적으로 바뀌어 해결이 필요한 문의. 회사·부서장·팀이 실제 근무시간과 다르게 기록하라고 시키거나 기록하지 말라고 한다는 문의(기록이나 정정 방법을 함께 물어도 해당하며, 조항은 ATT-R40을 고른다).
 - 즉시 답변: 일수를 물으면 계산 방법이나 확인하는 곳을 안내한다. 임신, 유산, 간병, 질병, 부상 같은 사정이 있어도 휴가·휴직·산재 제도를 묻는 것이면 즉시 답변이고 연결 안내를 예로 한다. 육아나 간병 때문에 근무를 조정하고 싶다고 넓게 물으면 되묻지 말고 쓸 수 있는 제도의 조항을 모두 고른다.""",
         "answer": """- 일수, 유급인지 무급인지, 신청 기한과 방법을 빠뜨리지 않는다.
 - 휴가·휴직의 승인이나 산재 인정 여부를 확정하지 않는다.""",
@@ -281,6 +281,11 @@ def protect(clauses):
     return list(dict.fromkeys(clauses[:1] + must + clauses[1:]))[:5]
 
 
+def false_record(clauses):
+    """회사가 다르게 기록하라고 시킨 문의에는 직원이 기록을 빠뜨렸을 때의 조항(부서장 승인, 누락 횟수)을 섞지 않는다."""
+    return [c for c in clauses if c not in ("ATT-R04", "ATT-R05", "ATT-R30")] if "ATT-R40" in clauses else clauses
+
+
 def for_prompt(text):
     """근거 법령과 작성 메모는 모델에 주지 않는다. 답에 섞여 나오는 것을 막는다."""
     return re.sub(r"(?m)^(근거|> ).*\n?", "", text)
@@ -350,10 +355,26 @@ def gate(state):
     if route == "되묻기":
         if asked_count(state) >= MAX_ASK:
             route, why = "담당자 이관", f"되묻기 {MAX_ASK}번 뒤에도 문의를 특정하지 못함"
-    chosen = protect(d["clauses"]) if category == "고충·징계" and route == "담당자 이관" else d["clauses"][:4]
+    chosen = protect(d["clauses"]) if category == "고충·징계" and route == "담당자 이관" else false_record(d["clauses"])[:4]
     return {**base, "route": route, "clauses": chosen, "connect": connect and route == "즉시 답변",
             "reason": d["reason"], "handoff_reason": why, "ask": d["ask"] or d["missing"],
             "unanswered": d["unanswered"] if route == "즉시 답변" else MARK_SENT}
+
+
+def leave_days(query, clauses):
+    """근속 연수가 문의에 있으면 연차 일수를 ATT-R06대로 계산한 문장. 없으면 빈 문자열."""
+    if "ATT-R06" not in clauses:
+        return ""
+    m = re.search(r"근속\s*(?:기간이?\s*)?(?:만\s*)?(\d{1,2})\s*년(?!\s*(?:미만|이상|차|마다|\d))|(?<!\d)(\d{1,2})\s*년\s*차(?!감|례|이[가를는])", query)
+    if not m:
+        return ""
+    years = int(m[1]) if m[1] else int(m[2]) - 1  # N년차는 아직 N-1년을 채운 상태다
+    if years < 1:
+        return ""
+    extra = min((years - 1) // 2, 10)  # 최초 1년을 넘는 근속 2년마다 1일, 총 25일 한도
+    return (f"근속 {years}년을 채웠고 1년간 80% 이상 출근했다면 기준상 연차는 {15 + extra}일이다. "
+            f"기본 15일에, 3년 이상 근속하면 최초 1년을 넘는 근속 2년마다 1일씩 가산해 {extra}일을 더한 값이다. "
+            "실제 일수는 입사일과 출근율에 따라 다를 수 있어 HR 시스템의 휴가 메뉴에서 확인한다.")
 
 
 def answer(state):
@@ -362,13 +383,16 @@ def answer(state):
     if not used or len(used) != len(state["clauses"]):
         return {"answer": "", "used": used}
     body = "\n\n".join(for_prompt(clauses[c]).strip() for c in used)
+    calc = leave_days(state["query"], used)
+    if calc:
+        body += f"\n\n[계산한 연차 일수] 일수를 물었으면 이 값을 쓴다.\n{calc}"
     d = _call(state, "answer", f"{ANSWER_SYSTEM}\n[이 범주의 처리]\n{HANDLING[state['category']]['answer']}\n\n[조항]\n{body}", f"직원 문의: {state['query']}"
               + (f"\n[담당자 확인 부분] {state['unanswered']}" if state.get("unanswered") else ""), Answer)
     return {"answer": d["answer"] if d else "", "used": used, "secs": state["secs"]}
 
 
 def numbers(text):
-    text = re.sub(r"[A-Z]{2,3}-R\d+", " ", text)
+    text = re.sub(r"[A-Z]{2,3}-R\d+|제\s?3자", " ", text)  # "제3자"의 3은 수량이 아니다
     return {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", text)}
 
 
@@ -380,7 +404,7 @@ def check_answer(state):
         return f"조항 없음: {', '.join(missing) or '선택 조항 없음'}"
     if not state.get("answer", "").strip():
         return "답이 비어 있음"
-    source = " ".join([clauses[c].split("\n\n근거:")[0] for c in state["used"]] + [state["question"], state["query"]]
+    source = " ".join([clauses[c].split("\n\n근거:")[0] for c in state["used"]] + [state["question"], state["query"], leave_days(state["query"], state["used"])]
                       + [m["content"] for m in state.get("history") or [] if m["role"] == "user"])
     extra = numbers(re.sub(r"(?<!\d)1(?=년|인당|회당)", "", state["answer"])) - numbers(source)  # "연"을 "1년"으로 쓴 것은 허용
     if extra:
