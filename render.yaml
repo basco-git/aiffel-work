@@ -67,6 +67,8 @@ services:
         value: "150"
       - key: SESSION_LIMIT
         value: "30"
+      - key: MAX_CONCURRENT
+        value: "10"
       - key: LLM_MAX_USD
         value: "1"
       - key: OPENAI_API_KEY

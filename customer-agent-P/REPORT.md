@@ -491,6 +491,8 @@ flowchart TD
 
 ## 6. 데모 화면
 
+공개 주소: https://hr-helpdesk-agent.onrender.com (무료 플랜이라 한동안 접속이 없으면 처음 열 때 시간이 걸립니다)
+
 - FastAPI(`app.py`)와 HTML·CSS·JavaScript(`static/`)로 만들었습니다. 화면은 `agent.py`의 `ask`만 부릅니다.
 - 답마다 범주, 확신도, 담당자 전달 여부를 보여 주고, '근거 보기'에 이유와 조항을 담았습니다.
 - 즉시 답변에는 '해결됐어요'와 '담당자에게 문의' 단추가 있습니다.
