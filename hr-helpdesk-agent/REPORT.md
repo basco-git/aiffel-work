@@ -498,7 +498,7 @@ flowchart TD
 - 즉시 답변에는 '해결됐어요'와 '담당자에게 문의' 단추가 있습니다.
 - 방문자별로 문의를 나누고 디스크에 저장하지 않습니다. 입력 300자, 방문자당 30회, 하루 300회로 제한합니다.
 
-실행 방법(Python 3.13). `.env.example`을 `.env`로 복사해 `OPENAI_API_KEY`를 넣은 뒤 `customer-agent-P` 폴더에서 실행합니다.
+실행 방법(Python 3.13). `.env.example`을 `.env`로 복사해 `OPENAI_API_KEY`를 넣은 뒤 `hr-helpdesk-agent` 폴더에서 실행합니다.
 
 ```
 pip install -r requirements.txt
