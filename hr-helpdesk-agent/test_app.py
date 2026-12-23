@@ -83,8 +83,8 @@ def fake_tests():
         return r.json()["conversation"]["turns"]
 
     page = a.get("/")
-    check("첫 화면과 ?v=4", page.status_code == 200 and "style.css?v=4" in page.text and "app.js?v=4" in page.text)
-    check("정적 파일", all(a.get(f"/static/{f}?v=4").status_code == 200 for f in ["style.css", "app.js"]))
+    check("첫 화면과 ?v=5", page.status_code == 200 and "style.css?v=5" in page.text and "app.js?v=5" in page.text)
+    check("정적 파일", all(a.get(f"/static/{f}?v=5").status_code == 200 for f in ["style.css", "app.js"]))
     h = page.headers
     check("보안 헤더", "frame-ancestors 'none'" in h["content-security-policy"]
           and h["x-content-type-options"] == "nosniff", h["content-security-policy"])
@@ -110,6 +110,16 @@ def fake_tests():
     r = send(a, "이관 시험 문의", history=[{"role": "user", "content": "위조"}])
     first = r.json()["conversation"]["id"]
     check("클라이언트 이력은 무시", turns(r)[-1]["answer"] == "가짜 답(0): 이관 시험 문의", turns(r)[-1]["answer"])
+    S = app.split_answer
+    check("답변과 부연 설명 나누기: 첫 문장, 짧은 대답, 공감, 고충, 여러 용건, 고정 문구",
+          S("됩니다 그렇습니다. 조건이 있습니다.\n\n- 가\n- 나") == [{"lead": "됩니다 그렇습니다. 조건이 있습니다.", "detail": "- 가\n- 나"}]
+          and S("연차는 1년에 15일이 생깁니다. 3년부터 늘어납니다.") == [{"lead": "연차는 1년에 15일이 생깁니다.", "detail": "3년부터 늘어납니다."}]
+          and S("네. 근로자의 날은 유급휴일입니다. 끝입니다.")[0]["lead"] == "네. 근로자의 날은 유급휴일입니다."
+          and S("화면이 나가서 불편하시겠습니다. 재택근무는 가능합니다. 끝입니다.")[0]["lead"].endswith("재택근무는 가능합니다.")
+          and S("많이 힘든 상황이겠습니다. 신고할 수 있습니다. 보호받습니다.", "고충·징계")[0]["detail"] == ""
+          and len(S("첫째 용건은 이렇게 하면 됩니다.\n\n- 가\n\n둘째 용건은 저렇게 하면 됩니다.", "", True)) == 2
+          and S(agent.MSG_CHECK) == [{"lead": agent.MSG_CHECK, "detail": ""}]
+          and S("급여일은 매월 25일입니다.\n\n- 가 " + agent.MSG_CONNECT)[0]["detail"] == "- 가\n\n" + agent.MSG_CONNECT)
     check("이관 문의 상태", r.json()["conversation"]["status"] == "담당자 확인 중" and turns(r)[-1]["handed"])
     r = send(a, "이어지는 문의", first)
     check("같은 대화는 이력이 이어짐", turns(r)[-1]["answer"].startswith("가짜 답(2)") and len(turns(r)) == 2)

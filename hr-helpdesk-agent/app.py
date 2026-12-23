@@ -276,9 +276,41 @@ def employee_reason(turn, clauses):
     return reason
 
 
+def split_answer(text, category="", several=False):
+    """답 글을 화면에 보일 [{"lead": 답변, "detail": 부연 설명}]으로 나눈다. 글 자체는 바꾸지 않는다.
+
+    첫 문장이 답변이다. "네."처럼 짧으면 다음 문장까지, 공감·오타 안내로 시작하면 그다음 문장까지 답변에 넣는다.
+    고충·징계는 첫 문단 전체가 답변이다. several(용건이 둘 이상)이면 목록이 아닌 문단마다 새 답변으로 본다.
+    """
+    body, connect = text.strip(), ""
+    for msg in (agent.MSG_TRANSFER, agent.MSG_CHECK):  # 전달 안내는 화면의 '담당자 확인 중' 상자가 대신한다
+        if body.endswith(msg) and body != msg:
+            body = body[:-len(msg)].strip()
+    if body.endswith(agent.MSG_CONNECT) and body != agent.MSG_CONNECT:
+        body, connect = body[:-len(agent.MSG_CONNECT)].strip(), agent.MSG_CONNECT
+    parts = []
+    for para in filter(None, (p.strip() for p in re.split(r"\n\s*\n", body))):
+        if parts and (not several or para.startswith("-")):
+            parts[-1]["detail"].append(para)
+            continue
+        first, _, rest = para.partition("\n")
+        sentences = re.split(r"(?<=[다요네까죠][.?!])\s+", first)
+        n = 1
+        if category == "고충·징계" or para in (agent.MSG_TRANSFER, agent.MSG_CHECK):
+            n = len(sentences)
+        while n < len(sentences) and (len(sentences[n - 1]) < 12
+                                      or re.search(r"(시겠습니다|상황이겠습니다|안내드립니다)\.$", sentences[n - 1])):
+            n += 1
+        parts.append({"lead": " ".join(sentences[:n]), "detail": [t for t in (" ".join(sentences[n:]), rest) if t]})
+    if connect:
+        parts[-1]["detail"].append(connect)
+    return [{"lead": p["lead"], "detail": "\n\n".join(p["detail"])} for p in parts]
+
+
 def turn_view(session, turn, clauses):
     item = next((i for i in session.inbox if i["id"] == turn["item"]), None)
     return {"id": turn["id"], "question": turn["question"], "time": turn["time"], "answer": turn["answer"],
+            "parts": split_answer(turn["answer"], turn["category"], turn["several"]),
             "category": turn["category"], "confidence": turn["confidence"], "handed": item is not None,
             "need_info": turn["route"] == "되묻기", "reason": employee_reason(turn, clauses),
             "clauses": [clauses[c] for c in turn["clauses"] if c in clauses],
@@ -391,7 +423,7 @@ def record(session, cid, conv, question, out):
         reason = (out.get("넘긴 이유") if handed else "") or out.get("이유") or ""
     turn = {"id": next(session.ids), "question": question, "rewritten": out["바꾼 문의"], "time": now_text(),
             "answer": out["답"], "category": out["범주"], "confidence": round(float(out["확신도"]), 2),
-            "route": route, "reason": reason, "check_failed": check_failed,
+            "route": route, "reason": reason, "check_failed": check_failed, "several": len(out.get("나눈 용건") or []) > 1,
             "clauses": list(out.get("조항 번호", [])), "item": None, "resolved": False}
     if handed:
         to_inbox(session, cid, conv, turn, reason, list(conv["history"]))
