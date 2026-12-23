@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 from prompts import GUIDE_DETAIL
 
 ROOT = Path(__file__).parent
-EVALSET = ROOT / "data" / "evalset_v2.csv"
+EVALSET = ROOT / "data" / "devset_v4.csv"
 CACHE_DIR = ROOT / "cache"
 CACHE_DIR.mkdir(exist_ok=True)
 

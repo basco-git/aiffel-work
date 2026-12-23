@@ -55,6 +55,7 @@ def one(row, clf, do_grade=True):
            "정답 연결 안내": row["연결 안내"], "정답 조항": row["근거 조항"], **out}
     res["조항 번호"] = ";".join(out["조항 번호"])
     res["답에 넣은 조항"] = ";".join(out["답에 넣은 조항"])
+    res["나눈 용건"] = " | ".join(out["나눈 용건"])
     res["연결 안내"] = "예" if out["연결 안내"] else "아니요"
     if do_grade:
         ok, fails = G.grade(row["문의"], out["답"], row["담을 내용"], row["담으면 안 되는 내용"])
@@ -65,7 +66,7 @@ def one(row, clf, do_grade=True):
 def run_rows(df, clf, tag):
     rows = df.to_dict("records")
     results = [None] * len(rows)
-    with ThreadPoolExecutor(16) as pool:
+    with ThreadPoolExecutor(32) as pool:
         futures = {pool.submit(one, r, clf): i for i, r in enumerate(rows)}
         for n, f in enumerate(as_completed(futures), 1):
             x = results[futures[f]] = f.result()
@@ -142,8 +143,14 @@ def main(mode):
         check(df)
     elif mode == "run":
         res = run_rows(df, cv_classifier(), "평가")
-        res.to_csv(RESULTS / "agent_dev_v7.csv", index=False, encoding="utf-8-sig")
+        res.to_csv(RESULTS / "agent_dev_v8.csv", index=False, encoding="utf-8-sig")
         latency(df)
+    elif mode == "recheck":  # 고충 전체, 범주가 틀렸던 문의, 나머지 중 무작위 40건
+        old = pd.read_csv(RESULTS / "agent_dev_v8.csv").fillna("")
+        main_part = old[(old["정답 범주"] == "고충·징계") | (old["정답 범주"] != old["범주"])]
+        seeds = {*main_part["시드"], *old.drop(main_part.index).sample(40, random_state=3)["시드"]}
+        res = run_rows(df[df["시드"].isin(seeds)], cv_classifier(), "재확인")
+        res.to_csv(RESULTS / "agent_dev_v8_recheck.csv", index=False, encoding="utf-8-sig")
     elif mode == "fix":  # 부분 실행에서 갈래가 틀린 문의와 이관 문의만 다시 확인
         old = pd.read_csv(RESULTS / "agent_dev_part.csv").fillna("")
         seeds = set(old[(old["정답 갈래"] != old["갈래"]) | (old["정답 갈래"] == "담당자 이관")]["시드"])
