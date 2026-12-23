@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예시컴퍼니 HR 헬프데스크 (시연)</title>
+  <link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h6a2 2 0 0 1 1 2v14a3 3 0 0 0-2-1H5zM19 4h-6a2 2 0 0 0-1 2v14a3 3 0 0 1 2-1h5z"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1.5 3h5L16 13h5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2M6 6l9-3 1 3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <nav class="side" aria-label="메뉴">
+    <div class="brand"><strong>예시컴퍼니</strong><span>HR 헬프데스크</span></div>
+    <p class="group">직원</p>
+    <a class="menu" data-view="ask" href="#ask"><svg class="icon"><use href="#i-chat"/></svg><span>문의하기</span></a>
+    <a class="menu" data-view="mine" href="#mine"><svg class="icon"><use href="#i-list"/></svg><span>내 문의</span></a>
+    <a class="menu" data-view="rules" href="#rules"><svg class="icon"><use href="#i-book"/></svg><span>회사 규정</span></a>
+    <p class="group divided">HR 담당자</p>
+    <a class="menu" data-view="inbox" href="#inbox"><svg class="icon"><use href="#i-inbox"/></svg><span>처리함</span><b id="badge" class="badge" hidden></b></a>
+    <p class="about"><strong>시연용</strong><br>가상 회사의 규정으로 답하는 시연 화면입니다. 한 브라우저에서 직원과 담당자 화면을 함께 써 볼 수 있고, 내용은 2시간 뒤 지워집니다.</p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="view-ask" class="view">
+      <div id="home" class="scroll">
+        <div class="page">
+          <p class="eyebrow">예시컴퍼니 HR 헬프데스크 · 시연용</p>
+          <h1>무엇을 도와드릴까요?</h1>
+          <p class="lead">회사 규정을 찾아 바로 안내하고, 개인 사정이 필요한 일은 HR 담당자에게 전해 드립니다.</p>
+          <div id="home-composer"></div>
+          <h2>자주 묻는 주제</h2>
+          <div id="topics" class="topics"></div>
+        </div>
+      </div>
+
+      <div id="talk" class="talk" hidden>
+        <header class="bar">
+          <h1 id="talk-title">문의</h1>
+          <button type="button" id="new-question" class="button">새 문의</button>
+        </header>
+        <div id="talk-scroll" class="scroll"><div id="turns" class="page" aria-live="polite"></div></div>
+        <div id="talk-composer" class="dock"></div>
+      </div>
+    </section>
+
+    <section id="view-mine" class="view scroll" hidden>
+      <div class="page">
+        <h1>내 문의</h1>
+        <p class="lead">지금까지 나눈 대화입니다. 누르면 이어서 물어볼 수 있습니다.</p>
+        <div id="mine-list" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="view-rules" class="view scroll" hidden>
+      <div class="page">
+        <h1>회사 규정</h1>
+        <p class="lead">가상 회사 '예시컴퍼니'의 가상 규정입니다. 실제 회사의 규정이 아닙니다.</p>
+        <label class="search" for="rule-search">규정 검색</label>
+        <input id="rule-search" type="search" placeholder="예: 연차, 통신비, 수습" autocomplete="off">
+        <p id="rule-count" class="muted" role="status"></p>
+        <div id="rule-list"></div>
+      </div>
+    </section>
+
+    <section id="view-inbox" class="view scroll" hidden>
+      <div class="page wide">
+        <h1>처리함</h1>
+        <p class="lead">이 브라우저에서 담당자에게 넘어온 문의입니다.</p>
+        <div class="filters" role="group" aria-label="상태로 거르기">
+          <button type="button" data-filter="대기">대기</button>
+          <button type="button" data-filter="처리 완료">완료</button>
+          <button type="button" data-filter="">전체</button>
+        </div>
+        <div class="desk">
+          <ul id="inbox-list" class="cards"></ul>
+          <article id="detail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <form id="composer" class="composer">
+    <label for="question" class="sr">문의 내용</label>
+    <textarea id="question" rows="2" placeholder="궁금한 것을 적어 주세요"></textarea>
+    <div class="composer-row">
+      <span class="privacy">시연용입니다. 실명·연락처 등 개인정보는 적지 마세요.</span>
+      <span id="counter"></span>
+      <button type="submit" id="send" class="button primary">보내기<svg class="icon"><use href="#i-send"/></svg></button>
+    </div>
+  </form>
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>

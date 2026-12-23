@@ -1,3 +1,5 @@
 .venv/
 cache/
 __pycache__/
+logs/inbox.jsonl
+logs/server_test.log

@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import re
+import os
 import threading
 import time
 from pathlib import Path
@@ -20,11 +21,14 @@ from pydantic import BaseModel, Field
 from prompts import GUIDE_DETAIL
 
 ROOT = Path(__file__).parent
-EVALSET = ROOT / "data" / "evalset.csv"
+EVALSET = ROOT / "data" / "evalset_v2.csv"
 CACHE_DIR = ROOT / "cache"
 CACHE_DIR.mkdir(exist_ok=True)
 
+load_dotenv(ROOT / ".env")  # 이 폴더의 .env를 먼저 읽는다
 load_dotenv(ROOT.parent / "customer-agent" / ".env")
+if not os.environ.get("OPENAI_API_KEY"):
+    raise SystemExit("OPENAI_API_KEY가 없습니다. .env.example을 .env로 복사해 키를 넣어 주세요.")
 client = OpenAI(timeout=60, max_retries=3)
 
 MODEL = "gpt-6-luna"
