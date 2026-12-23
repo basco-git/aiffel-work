@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>예시컴퍼니 HR 헬프데스크 (시연)</title>
-  <link rel="stylesheet" href="/static/style.css?v=6">
+  <link rel="stylesheet" href="/static/style.css?v=7">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -17,6 +17,7 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
     <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   </svg>
 
@@ -29,6 +30,8 @@
     <a class="menu" data-view="rules" href="#rules"><svg class="icon"><use href="#i-book"/></svg><span>회사 규정</span></a>
     <p class="group divided">HR 담당자</p>
     <a class="menu" data-view="inbox" href="#inbox"><svg class="icon"><use href="#i-inbox"/></svg><span>처리함</span><b id="badge" class="badge" hidden></b></a>
+    <p class="group divided">설정</p>
+    <a class="menu" data-view="connect" href="#connect"><svg class="icon"><use href="#i-plug"/></svg><span>AI 연결</span></a>
     <p class="about"><strong>시연용</strong><br>가상 회사의 규정으로 답하는 시연 화면입니다. 한 브라우저에서 직원과 담당자 화면을 함께 써 볼 수 있고, 내용은 2시간 뒤 지워집니다.</p>
   </nav>
 
@@ -91,6 +94,32 @@
         </div>
       </div>
     </section>
+
+    <section id="view-connect" class="view scroll" hidden>
+      <div class="page">
+        <h1>AI 연결</h1>
+        <p class="lead">답을 만드는 AI를 바꿉니다. 이 브라우저에만 적용되고 다른 방문자에게는 영향이 없습니다.</p>
+        <p class="now" role="status">지금 연결: <strong id="connect-now"></strong></p>
+        <form id="connect-form" autocomplete="off">
+          <fieldset class="modes">
+            <legend class="sr">연결 방식</legend>
+            <label><input type="radio" name="mode" value="default"><span><strong>기본 연결</strong>시연용으로 준비된 키를 씁니다.</span></label>
+            <label><input type="radio" name="mode" value="openai"><span><strong>내 OpenAI 키</strong>내 키로 답합니다. 사용 요금은 내 계정에 나옵니다.</span></label>
+            <label><input type="radio" name="mode" value="local"><span><strong>로컬 LLM (코랩)</strong>코랩에서 돌리는 모델의 주소를 넣습니다.</span></label>
+          </fieldset>
+          <div id="field-url"><label for="connect-url">로컬 LLM 주소</label>
+            <input id="connect-url" type="url" placeholder="https://….trycloudflare.com" spellcheck="false">
+            <p class="muted"><a href="https://colab.research.google.com/github/basco-git/aiffel-work/blob/main/hr-helpdesk-agent/colab/local_llm.ipynb" target="_blank" rel="noopener noreferrer">코랩 노트북 열기</a>에서 주소를 만들 수 있습니다. 코랩을 다시 켜면 주소가 바뀌므로 새 주소로 다시 넣어야 합니다.</p></div>
+          <div id="field-key"><label for="connect-key" id="connect-key-label">API 키</label>
+            <input id="connect-key" type="password" autocomplete="off" spellcheck="false"></div>
+          <div id="field-model"><label for="connect-model">모델 이름</label>
+            <input id="connect-model" type="text" spellcheck="false" autocapitalize="off"></div>
+          <button type="submit" id="connect-save" class="button primary">확인하고 바꾸기</button>
+          <p id="connect-result" role="status"></p>
+        </form>
+        <p class="muted">키와 주소는 서버 메모리에만 두고 2시간 뒤나 서버가 다시 켜질 때 지웁니다. 문의 내용은 연결한 AI로 전송됩니다.</p>
+      </div>
+    </section>
   </main>
 
   <form id="composer" class="composer">
@@ -102,6 +131,6 @@
       <button type="submit" id="send" class="button primary">보내기<svg class="icon"><use href="#i-send"/></svg></button>
     </div>
   </form>
-  <script src="/static/app.js?v=6"></script>
+  <script src="/static/app.js?v=7"></script>
 </body>
 </html>

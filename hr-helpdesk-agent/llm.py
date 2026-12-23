@@ -8,6 +8,7 @@ import os
 import threading
 import time
 
+import connection
 import router as R
 
 AGENT_DIR = R.CACHE_DIR / "agent"
@@ -33,6 +34,8 @@ def spent():
 
 
 def parse(space, model, system, user, schema):
+    if conn := connection.current.get():  # 방문자가 바꾼 연결: 캐시·비용 기록을 거치지 않는다
+        return connection.parse(conn, system, user, schema)
     request = {"model": model, "system": system, "user": user, "schema": schema.model_json_schema()}
     key = hashlib.sha1(json.dumps(request, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     if key in _cache:

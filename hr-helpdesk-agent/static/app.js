@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const app = {
   maxInput: 300, busy: false, conversation: null, lastConversation: null, openTurns: new Set(), openEvidence: new Set(),
-  filter: "대기", inboxId: null, rules: [], shown: "",
+  filter: "대기", inboxId: null, connection: null, rules: [], shown: "",
 };
 
 function el(tag, text, cls) {
@@ -29,6 +29,8 @@ function icon(name) {
   svg.append(use);
   return svg;
 }
+
+const modeName = { default: "기본 연결", openai: "내 OpenAI 키", local: "로컬 LLM" };
 
 let errorTimer;
 function showError(message) {
@@ -111,6 +113,7 @@ function clauseBox(clause, cls) {
 async function loadState() {
   const state = await api("/api/state");
   app.maxInput = state.max_input;
+  app.connection = state.connection;
   setRemaining(state.remaining);
   $("badge").textContent = state.waiting;
   $("badge").hidden = !state.waiting;
@@ -127,7 +130,9 @@ function setRemaining(value) {
 
 function count() {
   const length = $("question").value.trim().length;
-  const left = app.remaining === undefined ? "" : " · 남은 문의 " + app.remaining + "회";
+  const own = app.connection && app.connection.mode !== "default";
+  const left = own ? " · " + modeName[app.connection.mode] + " 사용 중"
+    : app.remaining === undefined ? "" : " · 남은 문의 " + app.remaining + "회";
   $("counter").textContent = length + "/" + app.maxInput + "자" + left;
   $("counter").className = length > app.maxInput ? "over" : "";
 }
@@ -453,7 +458,55 @@ async function renderDetail() {
   if (app.inboxId === id) $("detail").replaceChildren(...nodes);
 }
 
-// ---------------------------------------------------------------- 화면 전환 (#ask/1, #mine, #rules, #inbox/2)
+// ---------------------------------------------------------------- AI 연결
+const chosenMode = () => document.querySelector('input[name="mode"]:checked').value;
+
+function connectFields() {
+  const mode = chosenMode();
+  $("field-url").hidden = mode !== "local";
+  $("field-key").hidden = $("field-model").hidden = mode === "default";
+  $("connect-key-label").textContent = mode === "local" ? "API 키 (서버가 요구할 때만)" : "OpenAI API 키";
+  $("connect-key").placeholder = mode === "openai" ? "sk-…" : "";
+  $("connect-model").placeholder = mode === "local" ? "예: gemma3:12b" : "비워 두면 기본 모델";
+  $("connect-save").textContent = mode === "default" ? "기본 연결로 바꾸기" : "확인하고 바꾸기";
+}
+
+function renderConnection() {
+  const c = app.connection;
+  $("connect-now").textContent = [modeName[c.mode], c.model || "키 없음", c.key_tail && "키 끝자리 " + c.key_tail,
+    c.mode === "local" && c.url].filter(Boolean).join(" · ");
+}
+
+function openConnect() {
+  document.querySelector(`input[name="mode"][value="${app.connection.mode}"]`).checked = true;
+  $("connect-url").value = app.connection.mode === "local" ? app.connection.url : "";
+  $("connect-model").value = app.connection.mode === "default" ? "" : app.connection.model;
+  $("connect-key").value = $("connect-result").textContent = "";
+  connectFields();
+  renderConnection();
+}
+
+async function saveConnection() {
+  const mode = chosenMode();
+  $("connect-save").disabled = true;
+  $("connect-result").textContent = mode === "default" ? "" : "연결을 확인하고 있습니다. 로컬 LLM은 1분쯤 걸릴 수 있습니다.";
+  try {
+    app.connection = await api("/api/connection",
+      mode === "default" ? { mode } : { mode, key: $("connect-key").value, model: $("connect-model").value,
+        url: mode === "local" ? $("connect-url").value : "" });
+    $("connect-key").value = "";
+    $("connect-result").textContent = "연결을 바꿨습니다. 이제 이 연결로 답합니다.";
+    renderConnection();
+    count();
+  } catch (err) {
+    $("connect-result").textContent = "바꾸지 못했습니다. " + err.message;
+  } finally {
+    $("connect-save").disabled = false;
+    $("connect-result").scrollIntoView({ block: "nearest" });
+  }
+}
+
+// ---------------------------------------------------------------- 화면 전환 (#ask/1, #mine, #rules, #inbox/2, #connect)
 function markMenu(view) {
   for (const link of document.querySelectorAll(".menu")) {
     if (link.dataset.view === view) link.setAttribute("aria-current", "page");
@@ -461,14 +514,17 @@ function markMenu(view) {
   }
 }
 
+const VIEWS = ["ask", "mine", "rules", "inbox", "connect"];
+
 async function route() {
   const [name, id] = location.hash.slice(1).split("/");
-  const view = ["ask", "mine", "rules", "inbox"].includes(name) ? name : "ask";
-  for (const v of ["ask", "mine", "rules", "inbox"]) $("view-" + v).hidden = v !== view;
+  const view = VIEWS.includes(name) ? name : "ask";
+  for (const v of VIEWS) $("view-" + v).hidden = v !== view;
   markMenu(view);
   await guard(async () => {
     const state = await loadState();
     if (view === "ask") await openAsk(Number(id) || null);
+    if (view === "connect") openConnect();
     if (view === "mine") renderMine(state.conversations);
     if (view === "rules") {
       app.rules = (await api("/api/rules")).documents;
@@ -502,6 +558,11 @@ for (const b of document.querySelectorAll(".filters button")) {
     await renderDetail();
   }));
 }
+for (const r of document.querySelectorAll('input[name="mode"]')) r.addEventListener("change", connectFields);
+$("connect-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  saveConnection();
+});
 $("rule-search").addEventListener("input", renderRules);
 $("question").addEventListener("input", count);
 $("question").addEventListener("keydown", (e) => {

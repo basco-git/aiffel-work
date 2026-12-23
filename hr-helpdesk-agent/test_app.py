@@ -83,8 +83,8 @@ def fake_tests():
         return r.json()["conversation"]["turns"]
 
     page = a.get("/")
-    check("첫 화면과 ?v=6", page.status_code == 200 and "style.css?v=6" in page.text and "app.js?v=6" in page.text)
-    check("정적 파일", all(a.get(f"/static/{f}?v=6").status_code == 200 for f in ["style.css", "app.js"]))
+    check("첫 화면과 ?v=7", page.status_code == 200 and "style.css?v=7" in page.text and "app.js?v=7" in page.text)
+    check("정적 파일", all(a.get(f"/static/{f}?v=7").status_code == 200 for f in ["style.css", "app.js"]))
     h = page.headers
     check("보안 헤더", "frame-ancestors 'none'" in h["content-security-policy"]
           and h["x-content-type-options"] == "nosniff", h["content-security-policy"])
