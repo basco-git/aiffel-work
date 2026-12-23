@@ -48,3 +48,26 @@ services:
         value: "30"
       - key: GEMINI_API_KEY
         sync: false
+
+  # 직원 HR 문의 접수 에이전트 (customer-agent-P). OPENAI_API_KEY는 대시보드에서 직접 입력한다.
+  # 문의와 처리함은 서버 메모리에만 두므로 재시작하면 지워진다. 메모리를 나눌 수 없어 프로세스 1개로 실행한다.
+  - type: web
+    name: hr-helpdesk-agent
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: customer-agent-P
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: DAILY_LIMIT
+        value: "150"
+      - key: SESSION_LIMIT
+        value: "30"
+      - key: LLM_MAX_USD
+        value: "1"
+      - key: OPENAI_API_KEY
+        sync: false
