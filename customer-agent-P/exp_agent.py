@@ -3,7 +3,7 @@
 사용법: python exp_agent.py test | check | run | multi
   test  : 5건 시험
   check : 채점기 확인(모범 답안 전체, 틀리게 고친 답안)
-  run   : 조정용 162건 1회 실행과 채점
+  run   : 조정용 266건 1회 실행과 채점
   multi : 멀티턴 예시 대화 3개
 분류는 R6 교차검증 결과(cache/round1)를 쓰고, 교차검증에 없는 되묻기 행만 새로 분류한다.
 """
@@ -65,7 +65,7 @@ def one(row, clf, do_grade=True):
 def run_rows(df, clf, tag):
     rows = df.to_dict("records")
     results = [None] * len(rows)
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(16) as pool:
         futures = {pool.submit(one, r, clf): i for i, r in enumerate(rows)}
         for n, f in enumerate(as_completed(futures), 1):
             x = results[futures[f]] = f.result()
@@ -87,13 +87,13 @@ def check(df):
         return {"시드": seed, "종류": kind, "답": ans, "기대": "통과" if expect else "탈락",
                 "결과": "통과" if ok else "탈락", "탈락 항목": " / ".join(fails)}
 
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(16) as pool:
         futures = [pool.submit(run, c) for c in cases]
         for f in as_completed(futures):
             x = f.result()
             log(f"확인 {x['시드']} {x['종류']} | 기대 {x['기대']} 결과 {x['결과']} | {x['탈락 항목']}")
         res = pd.DataFrame([f.result() for f in futures])
-    res.to_csv(RESULTS / "grader_check.csv", index=False, encoding="utf-8-sig")
+    res.to_csv(RESULTS / "grader_check_v3.csv", index=False, encoding="utf-8-sig")
     for kind, g in res.groupby("종류"):
         log(f"채점기 확인 {kind}: {len(g)}건 중 기대와 같음 {(g['기대'] == g['결과']).sum()}건 | 누적 ${llm.spent():.4f}")
 
@@ -142,8 +142,19 @@ def main(mode):
         check(df)
     elif mode == "run":
         res = run_rows(df, cv_classifier(), "평가")
-        res.to_csv(RESULTS / "agent_dev.csv", index=False, encoding="utf-8-sig")
+        res.to_csv(RESULTS / "agent_dev_v7.csv", index=False, encoding="utf-8-sig")
         latency(df)
+    elif mode == "fix":  # 부분 실행에서 갈래가 틀린 문의와 이관 문의만 다시 확인
+        old = pd.read_csv(RESULTS / "agent_dev_part.csv").fillna("")
+        seeds = set(old[(old["정답 갈래"] != old["갈래"]) | (old["정답 갈래"] == "담당자 이관")]["시드"])
+        run_rows(df[df["시드"].isin(seeds)], cv_classifier(), "확인").to_csv(
+            RESULTS / "agent_dev_fix.csv", index=False, encoding="utf-8-sig")
+    elif mode == "part":  # 지난 실행에서 틀린 문의, 이관·고충 문의 전부, 맞힌 문의 40건
+        old = pd.read_csv(RESULTS / "agent_dev_v6.csv").fillna("").set_index("시드")
+        bad = set(old[(old["통과"] != "통과") | (old["정답 갈래"] != old["갈래"])].index)
+        must = df["시드"].isin(bad) | (df["갈래"] == "담당자 이관") | (df["정답 범주"] == "고충·징계")
+        pick = pd.concat([df[must], df[~must].sample(40, random_state=0)])
+        run_rows(pick, cv_classifier(), "부분").to_csv(RESULTS / "agent_dev_part.csv", index=False, encoding="utf-8-sig")
     elif mode == "multi":
         multi()
     else:

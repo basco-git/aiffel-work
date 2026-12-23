@@ -12,7 +12,7 @@ import router as R
 AGENT_DIR = R.CACHE_DIR / "agent"
 AGENT_DIR.mkdir(parents=True, exist_ok=True)
 CLS_SPACE = "agent_cls"
-MAX_USD = 3.0
+MAX_USD = 5.0  # 2026-12-23 사용자 승인(3 → 5)
 # 100만 토큰당 달러: 캐시 입력, 캐시되지 않은 입력(캐시 쓰기 단가), 출력
 PRICES = {"gpt-6-luna": (0.01, 0.125, 0.50), "gpt-6.1-terra": (0.05, 1.25, 5.00)}
 
