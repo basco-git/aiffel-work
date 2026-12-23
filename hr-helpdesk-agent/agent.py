@@ -9,6 +9,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from functools import lru_cache
 from typing import Literal, TypedDict
 
@@ -510,4 +511,6 @@ def ask(question, history=None, classifier=None):
     if not qs:
         return run_one(question, state["query"], history, classifier, state["secs"])
     with ThreadPoolExecutor(len(qs)) as pool:
-        return merge(state["query"], list(pool.map(lambda q: run_one(q, q, history, classifier, state["secs"]), qs)), qs)
+        # 방문자가 바꾼 AI 연결(contextvar)이 나눠 돌리는 용건에도 적용되게 한다
+        jobs = [pool.submit(copy_context().run, run_one, q, q, history, classifier, state["secs"]) for q in qs]
+        return merge(state["query"], [j.result() for j in jobs], qs)

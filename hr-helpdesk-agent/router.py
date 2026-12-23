@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel, Field
 
+import connection
 from prompts import GUIDE_DETAIL
 
 ROOT = Path(__file__).parent
@@ -27,9 +28,10 @@ CACHE_DIR.mkdir(exist_ok=True)
 
 load_dotenv(ROOT / ".env")  # 이 폴더의 .env를 먼저 읽는다
 load_dotenv(ROOT.parent / "customer-agent" / ".env")
-if not os.environ.get("OPENAI_API_KEY"):
-    raise SystemExit("OPENAI_API_KEY가 없습니다. .env.example을 .env로 복사해 키를 넣어 주세요.")
-client = OpenAI(timeout=60, max_retries=3)
+HAS_KEY = bool(os.environ.get("OPENAI_API_KEY"))
+if not HAS_KEY:  # 화면의 'AI 연결'에서 넣은 키나 로컬 LLM으로는 쓸 수 있다
+    print("OPENAI_API_KEY가 없습니다. .env에 넣거나 화면의 'AI 연결'에서 연결해 주세요.")
+client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY") or "missing", timeout=60, max_retries=3)
 
 MODEL = "gpt-6-luna"
 EMB_MODEL = "text-embedding-3-small"
@@ -102,6 +104,8 @@ def _usage(u):
 
 
 def parse(space, system, user, schema):
+    if conn := connection.current.get():
+        return connection.parse(conn, system, user, schema)
     request = {"model": MODEL, "system": system, "user": user, "schema": schema.model_json_schema()}
 
     def call():

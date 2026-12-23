@@ -4,7 +4,7 @@
 세션·대화·처리함은 서버 메모리에만 둔다(프로세스 1개로 실행해야 한다).
 
 실행: uvicorn app:app --host 127.0.0.1 --port 8000
-환경변수: OPENAI_API_KEY, MAX_INPUT_CHARS(300), SESSION_LIMIT(30), DAILY_LIMIT(300), MAX_CONCURRENT(4)
+환경변수: OPENAI_API_KEY, LLM_ALLOW_LOCAL(PC에서 localhost LLM을 쓸 때만 1), MAX_INPUT_CHARS(300), SESSION_LIMIT(30), DAILY_LIMIT(300), MAX_CONCURRENT(4)
 """
 import itertools
 import logging
@@ -27,6 +27,7 @@ from pydantic import BaseModel
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 import agent
+import connection
 import llm
 import router as R
 
@@ -37,6 +38,9 @@ SESSION_LIMIT = int(os.getenv("SESSION_LIMIT", "30"))
 DAILY_LIMIT = int(os.getenv("DAILY_LIMIT", "300"))
 MAX_CONCURRENT = int(os.getenv("MAX_CONCURRENT", "4"))
 MAX_REPLY = 1000
+MAX_CUSTOM = 3           # 바꾼 연결로 동시에 처리하는 수. 느린 로컬 LLM이 기본 문의를 막지 않게 따로 센다
+CHECK_LIMIT = 10         # 세션마다 연결을 확인할 수 있는 횟수
+DAILY_CHECKS = 200       # 하루에 모든 방문자가 연결을 확인할 수 있는 횟수
 SESSION_TTL = 2 * 60 * 60
 MAX_SESSIONS = 500
 MAX_BODY = 16 * 1024
@@ -114,6 +118,8 @@ class Session:
         self.inbox = []
         self.ids = itertools.count(1)
         self.busy = threading.Lock()
+        self.connection = None  # 방문자가 바꾼 AI 연결. 메모리에만 두고 세션과 함께 지운다
+        self.checks = 0
 
 
 _sessions = OrderedDict()
@@ -138,15 +144,35 @@ def get_session(request: Request, response: Response) -> Session:
 
 # ---------------------------------------------------------------- 사용 제한
 _quota_lock = threading.Lock()
-_quota = {"day": "", "count": 0}
+_quota = {"day": "", "count": 0, "checks": 0}
 _slots = threading.BoundedSemaphore(MAX_CONCURRENT)
+_custom_slots = threading.BoundedSemaphore(MAX_CUSTOM)
+
+
+def new_day():
+    today = datetime.now(KST).date().isoformat()
+    if _quota["day"] != today:
+        _quota.update(day=today, count=0, checks=0)
+
+
+@contextmanager
+def slot(custom):
+    slots = _custom_slots if custom else _slots
+    if not slots.acquire(blocking=False):
+        raise HTTPException(429, "지금 문의가 몰려 있습니다. 잠시 후 다시 보내 주세요.")
+    try:
+        yield
+    finally:
+        slots.release()
 
 
 def take_quota(session):
+    if session.connection:  # 자기 키나 로컬 LLM이면 시연용 횟수·비용을 쓰지 않는다
+        return
+    if not R.HAS_KEY:
+        raise HTTPException(503, "서버에 API 키가 없습니다. 'AI 연결'에서 키나 로컬 LLM 주소를 넣어 주세요.")
     with _quota_lock:
-        today = datetime.now(KST).date().isoformat()
-        if _quota["day"] != today:
-            _quota.update(day=today, count=0)
+        new_day()
         if session.count >= SESSION_LIMIT:
             raise HTTPException(429, f"이 화면에서 보낼 수 있는 문의 {SESSION_LIMIT}회를 모두 사용했습니다.")
         if _quota["count"] >= DAILY_LIMIT:
@@ -202,6 +228,13 @@ class Ask(BaseModel):
 
 class Reply(BaseModel):
     answer: str
+
+
+class Connect(BaseModel):
+    mode: str
+    key: str = ""
+    url: str = ""
+    model: str = ""
 
 
 def now_text():
@@ -361,8 +394,37 @@ def state(session: Session = Depends(get_session)):
                       "status": conversation_status(session, cid)}
                      for cid, c in list(session.conversations.items())]
     return {"topics": TOPICS, "max_input": MAX_INPUT, "remaining": remaining(session),
-            "conversations": sorted(conversations, key=lambda c: (c["time"], c["id"]), reverse=True),
+            "connection": connection_view(session), "conversations": sorted(conversations, key=lambda c: (c["time"], c["id"]), reverse=True),
             "waiting": sum(1 for i in session.inbox if i["status"] == "대기")}
+
+
+def connection_view(session):
+    """키는 끝 4자리만 보낸다."""
+    base = {"mode": "default", "model": agent.MODEL if R.HAS_KEY else "", "key_tail": "", "url": ""}
+    return session.connection.view() if session.connection else base
+
+
+@app.post("/api/connection")
+def connect(body: Connect, session: Session = Depends(get_session)):
+    """이 브라우저 세션의 AI 연결을 바꾼다. 한 번 불러 보고 성공했을 때만 바꾼다."""
+    with locked(session):
+        if body.mode == "default":
+            session.connection = None
+            return connection_view(session)
+        try:
+            conn = connection.make(body.mode, body.key, body.url, body.model, agent.MODEL)
+            with slot(True):
+                with _quota_lock:
+                    new_day()
+                    if session.checks >= CHECK_LIMIT or _quota["checks"] >= DAILY_CHECKS:
+                        raise HTTPException(429, "연결을 확인할 수 있는 횟수를 모두 사용했습니다.")
+                    session.checks += 1
+                    _quota["checks"] += 1
+                connection.check(conn)
+        except connection.Problem as e:
+            raise HTTPException(400, str(e)) from None
+        session.connection = conn
+        return connection_view(session)
 
 
 @app.get("/api/rules")
@@ -385,17 +447,18 @@ def ask(body: Ask, session: Session = Depends(get_session)):
             raise HTTPException(404, "대화를 찾지 못했습니다. 새 문의로 시작해 주세요.")
         if conv is None and len(session.conversations) >= MAX_CONVERSATIONS:
             raise HTTPException(429, f"대화는 {MAX_CONVERSATIONS}개까지 만들 수 있습니다. 내 문의에서 이어서 물어봐 주세요.")
-        if not _slots.acquire(blocking=False):
-            raise HTTPException(429, "지금 문의가 몰려 있습니다. 잠시 후 다시 보내 주세요.")
-        try:
+        with slot(session.connection):
             take_quota(session)
+            token = connection.current.set(session.connection)
             try:
                 out = agent.ask(question, list(conv["history"]) if conv else [])
+            except connection.Problem as e:
+                raise HTTPException(502, str(e)) from None
             except (Exception, SystemExit) as e:  # 비용 상한은 SystemExit으로 올라온다
                 log.error("에이전트 오류: %s", type(e).__name__)
                 raise HTTPException(503, "답을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.") from None
-        finally:
-            _slots.release()
+            finally:
+                connection.current.reset(token)
         if conv is None:
             cid = next(session.ids)
             conv = {"turns": [], "history": [], "last": "turn", "replied_turn": None, "updated": ""}
