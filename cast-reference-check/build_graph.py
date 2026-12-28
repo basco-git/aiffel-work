@@ -2,7 +2,7 @@
 
 - before : 받은 삼중항 그대로 (Person-ACTED_IN/DIRECTED->Film)
 - schema : 같은 자료에 이름 확정 + SUPERVISED·PEER_OF 계산 (스키마 변경 효과만)
-- after  : schema + 드라마 (자료 추가 효과까지)
+- after  : schema + 드라마 + 원문에서 다시 뽑은 VOUCHED (자료 추가 효과까지)
 """
 import collections
 import itertools
@@ -131,7 +131,7 @@ def closeness(y, cast_size, cameo):
     return size * recent * (0.3 if cameo else 1)
 
 
-def after_graph(triples, rules, links, dramas=None, drama_works=None):
+def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None):
     log = []
     people, work = People(links), resolve_works(triples, rules, log)
     works, credits, other = {}, {}, []
@@ -218,6 +218,12 @@ def after_graph(triples, rules, links, dramas=None, drama_works=None):
         for (a, b), ws in pairs.items():
             edges.append(dict(h=a, h_type="Person", r=rel, t=b, t_type="Person", sources=[],
                               props=dict(count=len(ws), works=[w for w, _ in ws], closeness=round(sum(s for _, s in ws), 4))))
+    vouch = collections.defaultdict(list)
+    for x in ties or []:
+        vouch[(x["giver"], x["receiver"])].append(x)
+    for (a, b), xs in vouch.items():
+        edges.append(dict(h=a, h_type="Person", r="VOUCHED", t=b, t_type="Person", sources=sorted({x["source"] for x in xs}),
+                          props=dict(kinds=sorted({x["kind"] for x in xs}), quotes=[x["quote"] for x in xs])))
     uniq = {}                                     # before와 같은 기준(주어·관계·목적어)으로 중복을 합친다
     for e in other:
         k = (e["h"], e["r"], e["t"])
@@ -241,7 +247,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     t, rules, links = load("raw/triples.json"), load("name_rules.json"), load("person_links.json")
     graphs = dict(before=dict(edges=before_graph(t), works={}, log=[]), schema=after_graph(t, rules, links),
-                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json")))
+                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json"), load("ties.json")))
     (DATA / "graph").mkdir(exist_ok=True)
     for n, g in graphs.items():
         (DATA / f"graph/{n}.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")

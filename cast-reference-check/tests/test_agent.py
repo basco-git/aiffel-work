@@ -1,0 +1,62 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+import agent
+import llm
+
+
+@pytest.fixture(autouse=True)
+def no_api(monkeypatch):
+    """시험에서는 API를 부르지 않는다."""
+    calls = []
+    monkeypatch.setattr(llm, "parse", lambda *a, **k: calls.append(a) or (_ for _ in ()).throw(RuntimeError("막음")))
+    return calls
+
+
+@pytest.mark.parametrize("q, inside, outside", [
+    ("봉준호 감독과 고아성은 몇 편을 함께했나요?", "2편", "3편"),
+    ("고아성과 권해효가 함께 나온 드라마는?", "자체발광 오피스", "근거가 없"),
+    ("김지운 감독에게 권해효의 평판을 물어도 되나요?", "근거가 없", "선물"),
+    ("배우 이병헌은 극한직업을 연출했나요?", "아니요", "네."),
+    ("박찬욱 감독만 아는데 황정민에게 닿는 길은?", "박찬욱 → 류승완 → 황정민", "근거가 없"),
+    ("김지운 감독과 가장 많이 함께한 배우는?", "송강호(5편", "근거가 없"),
+    ("유아인을 발탁한 감독은?", "정윤철", "권해효"),
+    ("변희봉 선생님께 고아성 평판을 여쭤봐도 될까요?", "2023년 사망", "근거가 없"),
+    ("권해효가 나온 드라마 뭐 있어?", "답하지 않습니다", "홍상수"),
+    ("최민식과 홍길동이 함께한 작품은?", "근거가 없", "입니다"),
+])
+def test_답(q, inside, outside):
+    a = agent.ask(q)["answer"]
+    assert inside in a and outside not in a
+
+
+def test_근거가_없으면_모델을_부르지_않는다(no_api):
+    r = agent.ask("홍길동의 평판은 누구에게 묻나요?", write=True)
+    assert not r["rows"] and not no_api
+
+
+def test_모델이_실패해도_기본_질문을_준다(no_api):
+    r = agent.ask("황정민의 평판은 누구에게 묻나요?", write=True)
+    assert len(no_api) == 1 and r["sheet"] == agent.DEFAULT_SHEET
+
+
+def test_조회하지_않은_작품을_쓴_질문지는_버린다(monkeypatch):
+    monkeypatch.setattr(llm, "parse", lambda *a: dict(boss_questions=["《기생충》 현장은 어땠나요?"], peer_questions=["어땠나요?"]))
+    assert agent.ask("황정민의 평판은 누구에게 묻나요?", write=True)["sheet"] == agent.DEFAULT_SHEET
+
+
+def test_사망한_사람에게_물으라고_하지_않는다():
+    g = agent.graph("after")
+    for p in ["고아성", "권해효", "김혜수", "송강호", "이병헌", "전도연", "최민식", "황정민"]:
+        assert not [r for r in agent.ask(f"{p}의 평판은 누구에게 묻나요?")["rows"] if "사망" in g.status.get(r["이름"], "")]
+
+
+def test_화면이_오류_없이_뜬다():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(agent.ROOT / "app.py"), default_timeout=30).run()
+    assert not at.exception and "배두나" in at.success[0].value
+    at.text_input[0].set_value("홍길동의 평판은 누구에게 묻나요?").run()
+    assert not at.exception and "근거가 없습니다" in at.warning[0].value

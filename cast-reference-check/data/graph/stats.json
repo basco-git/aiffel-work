@@ -9,13 +9,13 @@
   "DIRECTED": 277,
   "_노드": 1654,
   "_관계": 2351,
-  "노드:Award": 260,
   "노드:Film": 529,
   "노드:Person": 643,
-  "노드:Location": 67,
   "노드:Genre": 48,
-  "노드:Theme": 77,
-  "노드:Organization": 30
+  "노드:Award": 260,
+  "노드:Location": 67,
+  "노드:Organization": 30,
+  "노드:Theme": 77
  },
  "schema": {
   "ACTED_IN": 881,
@@ -29,32 +29,33 @@
   "WON_AWARD": 783,
   "_노드": 1641,
   "_관계": 12593,
-  "노드:Award": 260,
   "노드:Person": 644,
-  "노드:Work": 515,
-  "노드:Location": 67,
   "노드:Genre": 48,
-  "노드:Theme": 77,
-  "노드:Organization": 30
+  "노드:Work": 515,
+  "노드:Award": 260,
+  "노드:Location": 67,
+  "노드:Organization": 30,
+  "노드:Theme": 77
  },
  "after": {
   "ACTED_IN": 1737,
   "DIRECTED": 586,
   "SUPERVISED": 1960,
   "PEER_OF": 12450,
+  "VOUCHED": 17,
   "HAS_GENRE": 128,
   "HAS_THEME": 92,
   "SET_IN": 86,
   "PRODUCED_OR_DISTRIBUTED_BY": 92,
   "WON_AWARD": 783,
   "_노드": 2121,
-  "_관계": 17914,
-  "노드:Award": 260,
+  "_관계": 17931,
   "노드:Person": 859,
-  "노드:Work": 780,
-  "노드:Location": 67,
   "노드:Genre": 48,
-  "노드:Theme": 77,
-  "노드:Organization": 30
+  "노드:Work": 780,
+  "노드:Award": 260,
+  "노드:Location": 67,
+  "노드:Organization": 30,
+  "노드:Theme": 77
  }
 }
