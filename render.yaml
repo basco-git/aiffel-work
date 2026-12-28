@@ -73,3 +73,28 @@ services:
         value: "1"
       - key: OPENAI_API_KEY
         sync: false
+
+  # 충무로 캐스팅 보드 (cast-reference-check). OPENAI_API_KEY는 대시보드에서 직접 입력한다. 없으면 AI 없이 무료 조회로만 답한다.
+  # PUBLIC_DEMO=1이면 보드를 서버에 저장하지 않고 AI 사용 횟수를 제한한다. 횟수와 금액 기록은 서버가 재시작하면 처음으로 돌아간다.
+  - type: web
+    name: casting-board-agent
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: cast-reference-check
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: SESSION_LIMIT
+        value: "10"
+      - key: DAILY_LIMIT
+        value: "100"
+      - key: LLM_MAX_USD
+        value: "0.3"
+      - key: OPENAI_API_KEY
+        sync: false

@@ -15,7 +15,7 @@ import llm
 
 MAX_STEPS = 6
 REL = {"출연": "ACTED_IN", "연출": "DIRECTED", "수상": "WON_AWARD", "장르": "HAS_GENRE", "주제": "HAS_THEME", "배경장소": "SET_IN",
-       "제작배급": "PRODUCED_OR_DISTRIBUTED_BY", "맡은역할": "PLAYED_ROLE", "추천발탁": "VOUCHED", "감독과배우": "SUPERVISED", "동료": "PEER_OF"}
+       "제작배급": "PRODUCED_OR_DISTRIBUTED_BY", "맡은역할": "PLAYED_ROLE", "추천발탁": "VOUCHED", "흥행": "DREW", "감독과배우": "SUPERVISED", "동료": "PEER_OF"}
 SYSTEM = f"""너는 캐스팅 담당자를 돕는 에이전트다. 한국 영화·드라마 그래프를 도구로 조회해, 후보 배우를 찾고 그 배우의 평판을 누구에게 물어볼지 알려 준다.
 - 사실은 반드시 도구로 조회한다. 네가 알고 있는 영화 지식으로 채우지 않는다. 도구 결과에 없으면 "이 자료에서 찾지 못했습니다"라고 쓴다.
 - 성별·나이·수상·흥행·장르 조건이 하나라도 있으면 find_candidates 하나로 모든 조건을 한 번에 조회한다. 여러 번 나눠 조회해 맞추지 않는다. 한 배우의 정보는 actor_profile을 쓴다.
@@ -25,6 +25,9 @@ SYSTEM = f"""너는 캐스팅 담당자를 돕는 에이전트다. 한국 영화
 - 나이는 올해에서 출생 연도를 뺀 값이다. 성별·나이 미확인으로 빠진 사람이 있으면 알린다. 관객 수는 작품 성적이며 배우 한 사람의 성과로 말하지 않는다.
 - "A에게 B의 평판을 물어도 되나"처럼 두 사람이 나오면 common_works로 관계와 사망 기록을 확인한다. 사망 기록이 있으면 먼저 알린다.
 - find_referees 결과는 친밀도 순이다. 작품 수 순이라고 쓰지 않는다.
+- 작품의 관객 수·매출액은 그 작품을 explore의 '흥행'으로, 어떤 작품에서 맡은 배역 이름은 그 작품을 explore의 '출연'으로 찾는다. 감독의 연출작이나 배우의 출연작을 explore로 보면 작품마다 관객 수가 함께 나오니 따로 조회하지 않는다.
+- 질문의 전제(감독, 출연 여부 등)가 조회 결과와 다르면 먼저 바로잡고 답한다.
+- 찾지 못한 것을 네가 아는 이름으로 적지 않는다. "○○ 역을 확인하지 못했다"처럼 쓰지 말고 "배역을 찾지 못했다"고 쓴다.
 - 특정 배우의 평판을 물을 사람은 find_referees, 두 사람의 공동 작품은 common_works, 소개 경로는 intro_path, 그 밖의 수상·장르·출연작 등은 explore를 쓴다.
 - '그 배우', '그럼' 같은 말은 앞선 대화에서 찾아 이어 간다.
 - 연기력, 존재감, 이미지 같은 평가는 자료에 없으니 쓰지 않는다. 기록만 정리한다.
@@ -94,7 +97,9 @@ def run_tool(name, a):
         role = a.get("role") or ""
         role = role if role in A.ROLE_WORDS else next((k for k, w in A.ROLE_WORDS.items() if role and re.search(w, role)), role)
         hits, unknown = C.search(role=role, **{k: a[k] for k in keys if a.get(k)})
-        return dict(적용한_조건={k: v for k, v in a.items() if v}, 안내="아래 배우는 조건을 모두 만족한다. 다시 거르지 않는다", 전체_배우_수=len(hits), 배우=[C.row(x) for x in hits[:12]], 성별나이_미확인으로_제외=len(unknown)), A.slim([e for x in hits[:12] for e in C.evidence(x["이름"], role)])
+        used = {k: a[k] for k in keys if a.get(k) and k != "sort"}
+        loose = {} if hits else {k: len(C.search(role=role, **{x: v for x, v in used.items() if x != k})[0]) for k in used}
+        return dict(적용한_조건={k: v for k, v in a.items() if v}, **({"조건_하나를_풀면": loose, "알릴_것": "조건을 만족하는 배우가 없다. 조건을 하나 풀었을 때의 인원도 함께 알린다"} if loose else {}), 안내="아래 배우는 조건을 모두 만족한다. 다시 거르지 않는다", 전체_배우_수=len(hits), 배우=[C.row(x) for x in hits[:12]], 성별나이_미확인으로_제외=len(unknown)), A.slim([e for x in hits[:12] for e in C.evidence(x["이름"], role)])
     if name == "actor_profile":
         p = C.profile(a["person"])
         return dict(이름=p["이름"], 성별=p["성별"], 출생=p["출생"], 올해_나이=p["나이"], 생존=p["생존"], 역할={k: v[:4] for k, v in p["역할"].items()}, 흥행작=p["흥행작"][:5],
@@ -128,8 +133,10 @@ def run_tool(name, a):
                     part.append(e)
             es = part
         es = es[:40]
-        keep = ("character", "year", "category", "work", "count", "characters")
-        return dict(노드=n, 비슷한_이름=[x for x in found if x != n][:5], 관계별_개수=count,
+        keep = ("character", "year", "category", "work", "count", "characters", "audience", "sales", "birth_year")
+        audience = {e["t"]: x["props"]["audience"] for e in es if e["r"] in ("ACTED_IN", "DIRECTED") for x in g.by[e["t"]] if x["r"] == "DREW"} if n in g.people else {}
+        about = {k: [x["h"] if k == "감독" else x["t"] for x in g.by[n] if x["r"] == r] for k, r in (("감독", "DIRECTED"), ("제작배급", "PRODUCED_OR_DISTRIBUTED_BY"))} if n in g.titles else {}
+        return dict(노드=n, **({"작품별_관객수": dict(sorted(audience.items(), key=lambda z: -z[1]))} if audience else {}), **({"작품_정보": about} if about else {}), 비슷한_이름=[x for x in found if x != n][:5], 관계별_개수=count,
                     관계=[[e["h"], e["r"], e["t"], {k: e["props"][k] for k in keep if e["props"].get(k)}] for e in es]), A.slim(es)
     if name == "write_questions":
         s = {**base, "intent": "referees", "people": [a["person"]], "question": "", "write": True}
@@ -176,7 +183,8 @@ def unsupported(s):
     g = A.graph("after")
     ground = A.norm_name(s.get("evidence", "") + s["question"] + "".join(h["content"] for h in s.get("history", [])))
     names = {A.bare(n) for n in A.find_names(g, s["answer"])} | {A.bare(w) for w in re.findall(r"《(.+?)》", s["answer"])}
-    return sorted(n for n in names if A.norm_name(n) not in ground)
+    leak = ["도구 호출 문구"] if re.search(r'\{\s*"\w+"\s*:', s["answer"]) else []      # 답에 섞인 조회 명령
+    return leak + sorted(n for n in names if A.norm_name(n) not in ground)
 
 
 def wrong_count(s):

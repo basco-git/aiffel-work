@@ -12,8 +12,8 @@
   "노드:Person": 643,
   "노드:Film": 529,
   "노드:Award": 260,
-  "노드:Organization": 30,
   "노드:Theme": 77,
+  "노드:Organization": 30,
   "노드:Location": 67,
   "노드:Genre": 48
  },
@@ -31,9 +31,9 @@
   "_관계": 11343,
   "노드:Person": 610,
   "노드:Award": 260,
-  "노드:Organization": 30,
-  "노드:Work": 514,
   "노드:Theme": 77,
+  "노드:Work": 514,
+  "노드:Organization": 30,
   "노드:Genre": 48,
   "노드:Location": 67
  },
@@ -56,14 +56,14 @@
   "_관계": 18101,
   "노드:Person": 820,
   "노드:Award": 260,
+  "노드:Theme": 77,
   "노드:Work": 779,
   "노드:Organization": 30,
-  "노드:RoleType": 19,
-  "노드:Theme": 77,
   "노드:Genre": 48,
-  "노드:HitTier": 4,
-  "노드:Gender": 2,
   "노드:Location": 67,
-  "노드:AgeGroup": 10
+  "노드:RoleType": 19,
+  "노드:AgeGroup": 10,
+  "노드:Gender": 2,
+  "노드:HitTier": 4
  }
 }

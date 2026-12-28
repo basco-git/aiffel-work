@@ -5,6 +5,7 @@
 조회 코드는 전후 그래프에 똑같이 쓴다. SUPERVISED·PEER_OF가 없는 그래프에서는 출연·연출을 두 단계 타서 같은 답을 구해 본다.
 """
 import collections
+import contextvars
 import functools
 import json
 import re
@@ -14,6 +15,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 
+import build_graph as B
 import llm
 
 ROOT = Path(__file__).parent
@@ -27,6 +29,9 @@ ROLE_WORDS = {
     "귀신·괴물·초능력자": "귀신|유령|초능력"}
 ROLE_ASK = re.compile(r"역할|배역|연기|[가-힣] ?역(을|으로|은|이|의|\s|\?|$)|맡")
 SHOW = 15                 # 역할 질문에서 보여 줄 배우 수
+# 평판을 누구에게 먼저 물을지 정하는 기준. 화면에서 바꾸며, 접속한 사람마다 따로 적용된다
+DEFAULT_CRITERIA = dict(half_life=B.HALF_LIFE, cameo_weight=0.3, max_years=None)
+CRITERIA = contextvars.ContextVar("criteria", default=DEFAULT_CRITERIA)
 NOTICE = "평판조회는 후보자에게 먼저 알리고 동의를 받은 뒤 진행하세요."
 
 
@@ -77,6 +82,22 @@ class Graph:
     def credits(self, person, r=None):
         return [e for e in self.by[person] if e["h"] == person and e["r"] in ((r,) if r else ("ACTED_IN", "DIRECTED"))]
 
+    def cameo(self, person, work):
+        p = next((e["props"] for e in self.by[person] if e["h"] == person and e["t"] == work and e["r"] == "ACTED_IN"), {})
+        return bool(B.CAMEO.search(str(p.get("note", "")) + str(p.get("character", ""))))
+
+    def rescore(self, x, person, who, role):
+        """사용자가 정한 기준으로 친밀도를 다시 계산한다. 정한 햇수보다 오래된 작품만 있으면 too_old로 표시한다."""
+        c, score, recent = CRITERIA.get(), 0, 0
+        for w in x["works"]:
+            y = self.works[w]["year"] or B.NOW - 20           # 연도를 모르면 20년 전으로 본다
+            if c["max_years"] and B.NOW - y > c["max_years"]:
+                continue
+            recent += 1
+            actors = (person, who) if role == "동료" else (person,) if role == "감독" else (who,)
+            score += B.closeness(y, self.works[w]["cast_size"] if role == "동료" else 2, any(self.cameo(a, w) for a in actors), c["half_life"], c["cameo_weight"])
+        x.update(score=round(score, 4), too_old=not recent)
+
     def relations(self, person):
         """person과 함께 일한 사람: {(상대, 구분): {작품, 점수, 삼중항}}. 구분은 person에게 상대가 무엇인지다."""
         out = {}
@@ -88,7 +109,9 @@ class Graph:
                     who, role = (e["h"], "감독") if e["t"] == person else (e["t"], "연출한 배우")
                 else:
                     continue
-                out[(who, role)] = dict(works=e["props"]["works"], score=e["props"]["closeness"], triples=[e])
+                x = out[(who, role)] = dict(works=e["props"]["works"], score=e["props"]["closeness"], triples=[e])
+                if CRITERIA.get() != DEFAULT_CRITERIA:
+                    self.rescore(x, person, who, role)
         else:
             for c in self.credits(person):
                 acted = c["r"] == "ACTED_IN"
@@ -254,7 +277,7 @@ def who_played(g, role):
 
 
 def first_referee(g, person, role):
-    c = [(x["score"], who, x) for (who, r), x in g.relations(person).items() if r == role and "사망" not in g.status.get(who, "")]
+    c = [(x["score"], who, x) for (who, r), x in g.relations(person).items() if r == role and "사망" not in g.status.get(who, "") and not x.get("too_old")]
     return max(c, key=lambda z: (z[0], z[1]), default=None)
 
 
@@ -286,7 +309,7 @@ def look_up(s):
             rel = {k: x for k, x in rel.items() if x.get("quote")}
         by = (lambda x: len(x["works"])) if re.search(r"많이|최다", q) else (lambda x: x["score"])
         ranked = sorted(((k, x) for k, x in rel.items() if (not want or k[1] in want)), key=lambda z: (-by(z[1]), -z[1]["score"], z[0][0]))
-        ranked = [z for z in ranked if "사망" not in g.status.get(z[0][0], "")]
+        ranked = [z for z in ranked if "사망" not in g.status.get(z[0][0], "") and not z[1].get("too_old")]
         if len(want) == 1:
             top = ranked[:5]
         else:                                   # 감독과 동료를 같은 비중으로 보여 준다

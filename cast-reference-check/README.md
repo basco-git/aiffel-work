@@ -14,6 +14,8 @@ python collect_dramas.py                        # 위키백과에서 드라마 �
 .venv/Scripts/python.exe -m streamlit run app.py   # 데모 화면
 ```
 
+그래프 탐색 페이지는 [인터넷에서 바로](https://basco-git.github.io/aiffel-work/cast-reference-check/explorer/) 볼 수 있습니다.
+
 **에이전트와 대화**와 **질문지 만들기**만 OpenAI API를 씁니다. 캐스팅 보드, 그래프 탐색, 무료 조회는 비용이 없습니다. `.env.example`을 `.env`로 복사해 `OPENAI_API_KEY`를 넣으세요. 키가 없으면 대화는 무료 조회의 답으로, 질문지는 기본 질문으로 나옵니다.
 
 ![데모](output/demo_1.png)
