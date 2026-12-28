@@ -18,6 +18,15 @@ import llm
 
 ROOT = Path(__file__).parent
 TIE_BONUS = {"추천": 0.5, "발탁": 0.5, "사제·선후배": 0.5, "친분": 0.5, "제작진으로 함께함": 0.2, "기타": 0.1}
+ROLE_WORDS = {
+    "북한 사람": "북한|북측|인민군|탈북|간첩", "경찰·형사": "경찰|형사|순경", "검사·변호사·판사": "검사|변호사|판사|법조인", "의사·간호사": "의사|간호사|의료인",
+    "군인": "군인|병사|장교", "왕·왕족·대신": "왕족|임금|왕비|왕자|공주|왕(?![가-힣])", "조직폭력배·범죄자": "조폭|조직폭력|깡패|건달|범죄자|악당|빌런|살인범",
+    "기자·방송인": "기자|앵커|아나운서|방송인", "교사·교수": "교사|선생님|교수", "학생": "학생", "종교인·무당": "신부님|신부(?= ?역)|스님|목사|수녀|무당|종교인",
+    "회사원·임원": "회사원|직장인|사장|회장|임원", "정치인·공무원": "정치인|국회의원|대통령|공무원", "정보요원·스파이": "스파이|첩보|정보요원|국정원|안기부",
+    "예술인·연예인": "예술가|가수|화가|작가|연예인", "요리사·자영업자": "요리사|셰프|자영업", "운전기사·노동자": "운전기사|택시|노동자", "독립운동가": "독립운동|의병",
+    "귀신·괴물·초능력자": "귀신|유령|초능력"}
+ROLE_ASK = re.compile(r"역할|배역|연기|[가-힣] ?역(을|으로|은|이|의|\s|\?|$)|맡")
+SHOW = 15                 # 역할 질문에서 보여 줄 배우 수
 NOTICE = "평판조회는 후보자에게 먼저 알리고 동의를 받은 뒤 진행하세요."
 
 
@@ -25,9 +34,11 @@ class State(TypedDict, total=False):
     question: str
     graph: str            # before | schema | after
     write: bool           # 질문지까지 만들지
-    intent: str           # referees | together | path | credit | none
+    intent: str           # cast | role | referees | together | path | credit | none
     people: list
     work: str
+    cond: dict            # 캐스팅 조건(성별·나이·수상·흥행)
+    role: str             # 역할 유형 또는 찾을 배역 말
     rows: list            # 화면에 보일 결과 줄
     triples: list         # 조회한 삼중항
     route: list           # 소개 경로
@@ -58,6 +69,8 @@ class Graph:
         self.cast, self.boss = collections.defaultdict(set), collections.defaultdict(set)
         for e in credit:
             (self.cast if e["r"] == "ACTED_IN" else self.boss)[e["t"]].add(e["h"])
+        f = ROOT / "data/role_texts.json"
+        self.role_texts = {(x["actor"], x["work"]): x["text"] for x in json.loads(f.read_text(encoding="utf-8"))} if name == "after" and f.exists() else {}
         f = ROOT / "data/status.json"
         self.status = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
@@ -117,6 +130,10 @@ def bare(n):
     return re.sub(r"\s*\([^)]*\)$", "", n)
 
 
+def norm_name(n):
+    return re.sub(r"\s", "", n).lower()
+
+
 def find_names(g, q):
     """질문에서 그래프의 사람 이름을 나온 순서대로 찾는다. 긴 이름을 먼저 맞춘다."""
     hits, taken = [], [False] * len(q)
@@ -150,7 +167,20 @@ def read_question(s):
     work = find_work(g, re.sub("|".join(map(re.escape, map(bare, people))) or "$^", " ", q))
     bridge = re.search(r"만 (아는|알)|거쳐|통해|닿|소개|이어지|연결|다리", q)
     pairq = bridge or re.search(r"함께|같이|몇 ?편|[와과랑] .*(사이|관계)", q)
-    if len(people) == 1 and re.search(r"(나온|출연한|찍은|연출한|만든) (드라마|영화|작품)|출연작|필모", q):
+    role = ""
+    if ROLE_ASK.search(q):
+        rest = re.sub("|".join(map(re.escape, map(bare, people))) or "$^", " ", q)
+        role = next((k for k, w in ROLE_WORDS.items() if re.search(w, rest)), "")
+        if not role:                           # 유형에 없으면 배역 이름·설명에서 그 말을 찾는다(예: 이순신 역)
+            m = re.search(r"([가-힣A-Za-z0-9]{2,})\s*(?:역할|배역|역)", rest)
+            role = "말:" + m[1] if m and m[1] not in ("어떤", "무슨", "주요") else ""
+    import casting
+    cond = casting.conditions(q) if not people and not re.search(r"누가 (감독|연출)", q) else {}
+    if cond:
+        intent = "cast"
+    elif role:
+        intent = "role"
+    elif len(people) == 1 and re.search(r"(나온|출연한|찍은|연출한|만든) (드라마|영화|작품)|출연작|필모", q):
         intent = "unsupported"                 # 출연작 목록은 이 에이전트의 일이 아니다. 엉뚱한 평판 답을 주지 않는다
     elif len(people) == 1 and re.search(r"가장|제일|많이|누구", q):
         intent = "referees"
@@ -162,7 +192,7 @@ def read_question(s):
         intent = "none"                        # 두 번째 사람을 그래프에서 못 찾음. 한 사람 질문으로 바꿔 답하지 않는다
     else:
         intent = "referees" if people else "none"
-    return dict(people=people[:2], work=work, intent=intent, trace=[f"질문 읽기: {intent}, 사람 {people[:2]}, 작품 {work or '없음'}"])
+    return dict(people=people[:2], work=work, role=role, cond=cond, intent=intent, trace=[f"질문 읽기: {intent}, 사람 {people[:2]}, 작품 {work or '없음'}" + (f", 역할 {role}" if role else "")])
 
 
 def row(g, who, role, x):
@@ -199,6 +229,52 @@ def best_path(g, a, b):
     return None
 
 
+def who_played(g, role):
+    """그 역할을 맡은 배우: {배우: {작품, 배역, 근거, 삼중항}}. 역할 유형이 없는 그래프는 배역 속성의 글자를 찾는다."""
+    out = {}
+    typed = [e for e in g.edges if e["r"] == "PLAYED_ROLE" and e["t"] == role]
+    if typed:
+        for e in typed:
+            p = e["props"]
+            out[e["h"]] = dict(works=p["works"], characters=p["characters"], cues=p["cues"], triples=[e])
+        return out
+    word = re.escape(role[2:]) if role.startswith("말:") else ROLE_WORDS[role]
+    texts = g.role_texts if role.startswith("말:") else {}
+    for e in g.edges:
+        if e["r"] == "ACTED_IN":
+            text = texts.get((e["h"], e["t"])) or e["props"].get("character", "")
+            m = re.search(word, text)
+            if m:
+                x = out.setdefault(e["h"], dict(works=[], characters=[], cues=[], triples=[]))
+                x["works"].append(e["t"])
+                x["characters"].append(e["props"].get("character", "") or text[:20])
+                x["cues"].append(m[0])
+                x["triples"].append(e)
+    return out
+
+
+def first_referee(g, person, role):
+    c = [(x["score"], who, x) for (who, r), x in g.relations(person).items() if r == role and "사망" not in g.status.get(who, "")]
+    return max(c, key=lambda z: (z[0], z[1]), default=None)
+
+
+def look_up_role(g, s):
+    found, ps = who_played(g, s["role"]), s["people"]
+    if ps and re.search(r"중에|가운데|배우 중|아는|물어|함께|같이", s["question"]):
+        near = {who for who, _ in g.relations(ps[0])}      # 이 사람과 함께 일한 배우로 좁힌다
+        found = {a: x for a, x in found.items() if a in near}
+    elif ps:
+        found = {a: x for a, x in found.items() if a == ps[0]}
+    order = sorted(found.items(), key=lambda z: ("사망" in g.status.get(z[0], ""), -len(z[1]["works"]), -len(g.by[z[0]]), z[0]))
+    rows, es = [], []
+    for a, x in order[:SHOW]:
+        boss, peer = first_referee(g, a, "감독"), first_referee(g, a, "동료")
+        rows.append({"이름": a, "배역": x["characters"], "작품": x["works"], "역할 근거": x["cues"], "생존": g.status.get(a, "미확인"),
+                     "물어볼 감독": boss[1] if boss else "없음", "물어볼 동료": peer[1] if peer else "없음"})
+        es += x["triples"] + [e for z in (boss, peer) if z for e in z[2]["triples"]]
+    return rows, es, len(found)
+
+
 def look_up(s):
     g, ps, it = graph(s["graph"]), s["people"], s["intent"]
     rows, es, route = [], [], []
@@ -232,6 +308,19 @@ def look_up(s):
         want = "DIRECTED" if re.search(r"연출|감독했|만들", s["question"]) else "ACTED_IN"
         es = [e for e in g.credits(ps[0], want) if e["t"] == s["work"]]
         rows = [dict(이름=ps[0], 관계=want, 작품=[s["work"]])] if es else []
+    elif it == "cast":
+        import casting
+        hits, unknown = casting.search(role=s["role"].removeprefix("말:"), graph=s["graph"], **s["cond"])
+        rows = [casting.row(x) for x in hits[:SHOW]]
+        es = [e for x in hits[:SHOW] for e in casting.evidence(x["이름"], s["role"].removeprefix("말:"), s["graph"])]
+        if rows:
+            rows[0].update(전체=len(hits), 미확인=len(unknown))
+        s = {**s, "trace": s["trace"] + [f"조건 {s['cond']} 조회: {len(hits)}명, 성별·나이를 몰라 제외 {len(unknown)}명"]}
+    elif it == "role":
+        rows, es, total = look_up_role(g, s)
+        s = {**s, "trace": s["trace"] + [f"역할 조회: 모두 {total}명"]}
+        if total > len(rows):
+            rows[0]["전체"] = total
     es = slim(es)
     return dict(rows=rows, triples=es, route=route, trace=s["trace"] + [f"그래프 조회({s['graph']}): 결과 {len(rows)}줄, 삼중항 {len(es)}개"])
 
@@ -244,6 +333,11 @@ def no_evidence(s):
     ps, g = s.get("people", []), graph(s["graph"])
     if s["intent"] == "unsupported":
         text = f"이 에이전트는 평판조회 대상과 인연을 찾습니다. {bare(ps[0])}의 출연작 목록은 답하지 않습니다. “{bare(ps[0])}의 평판은 누구에게 묻나요?”처럼 물어봐 주세요."
+    elif s["intent"] == "cast":
+        text = "근거가 없습니다. 이 그래프에서 조건에 모두 맞는 배우를 찾지 못했습니다."
+    elif s["intent"] == "role":
+        what = s["role"].removeprefix("말:")
+        text = f"근거가 없습니다. 이 자료의 배역 설명에서 " + (f"{josa(ps[0], '와과')} 관련해 " if ps else "") + f"'{what}' 역할 기록을 찾지 못했습니다."
     elif s["intent"] == "credit":
         others = sorted(g.boss[s["work"]] if re.search(r"연출|감독했|만들", s["question"]) else [])
         text = f"아니요. 이 자료에는 {ps[0]}의 해당 기록이 없습니다." + (f" 《{bare(s['work'])}》의 감독은 {', '.join(others)}입니다." if others else "")
@@ -261,7 +355,15 @@ def no_evidence(s):
 def make_answer(s):
     ps, rows = s["people"], s["rows"]
     works = lambda r: ", ".join(r["작품"][:4]) + (" 등" if len(r["작품"]) > 4 else "")
-    if s["intent"] == "referees":
+    if s["intent"] == "cast":
+        text = f"이 자료에서 조건에 맞는 배우는 {rows[0]['전체']}명입니다: {', '.join(r['이름'] for r in rows[:8])}" + (" 등." if rows[0]["전체"] > 8 else ".")
+        if rows[0]["미확인"]:
+            text += f" 성별이나 나이를 확인하지 못한 {rows[0]['미확인']}명은 뺐습니다."
+    elif s["intent"] == "role":
+        what, total = s["role"].removeprefix("말:"), rows[0].get("전체", len(rows))
+        names = ", ".join(f"{r['이름']}({r['배역'][0]}, {bare(r['작품'][0])})" for r in rows[:5])
+        text = f"'{what}' 역할을 맡은 배우는 {total}명입니다: {names}" + (" 등." if total > 5 else ".") + " 배우마다 평판을 물어볼 감독과 동료를 함께 찾았습니다."
+    elif s["intent"] == "referees":
         parts = []
         for role in ("감독", "동료"):
             r = next((r for r in rows if r["관계"] == role), None)

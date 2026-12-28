@@ -2,7 +2,7 @@
 
 - before : 받은 삼중항 그대로 (Person-ACTED_IN/DIRECTED->Film)
 - schema : 같은 자료에 이름 확정 + SUPERVISED·PEER_OF 계산 (스키마 변경 효과만)
-- after  : schema + 드라마 + 원문에서 다시 뽑은 VOUCHED (자료 추가 효과까지)
+- after  : schema + 드라마 + 원문에서 다시 뽑은 VOUCHED·PLAYED_ROLE (자료 추가 효과까지)
 """
 import collections
 import itertools
@@ -110,6 +110,9 @@ def resolve_works(triples, rules, log):
             log.append(dict(처리="합침" if by else "확인 필요", 이름=[head, n], 근거종류=by or "없음", 근거=why))
             if by:
                 merged[n] = head
+    for r in rules["작품_합치기_문서"]:
+        merged.update({n: r["이름"][0] for n in r["이름"][1:]})
+        log.append(dict(처리="합침", 이름=r["이름"], 근거종류="위키 문서", 근거=r["근거"]))
     for r in rules["작품_나누기"]:
         log.append(dict(처리="나눔", 이름=list(r["출처별"].values()), 근거종류="연도", 근거=r["근거"]))
     for r in rules["작품_빼기"]:
@@ -131,8 +134,12 @@ def closeness(y, cast_size, cameo):
     return size * recent * (0.3 if cameo else 1)
 
 
-def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None):
+def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None, roles=None, casting=None):
     log = []
+    dubs = load("dub_casts.json")
+    voice = [x for x in triples if x["r"] == "ACTED_IN" and x["h"] in dubs.get(x["source"], [])]
+    triples = [x for x in triples if x not in voice]
+    log.append(dict(처리="뺌", 이름=sorted({x["h"] for x in voice}), 근거종류="원문", 근거=f"더빙 성우·화면해설 목록에만 나오는 출연 {len(voice)}건. 함께 촬영한 사람이 아니다"))
     people, work = People(links), resolve_works(triples, rules, log)
     works, credits, other = {}, {}, []
     own = {}
@@ -197,6 +204,14 @@ def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None)
                 credits[(n2, "DIRECTED", name)] = dict(props={}, sources=[src])
         log.append(dict(처리="드라마 출연 제외", 이름=[], 근거종류="위키 링크", 근거=f"영화 그래프의 같은 이름과 같은 사람인지 확인되지 않아 뺀 출연 {skipped}건"))
 
+    if casting:
+        unreal = {n for n, x in casting["people"].items() if x.get("사람아님")}
+        for k in [k for k in credits if k[0] in unreal]:
+            del credits[k]
+        log.append(dict(처리="뺌", 이름=sorted(unreal), 근거종류="위키데이터", 근거="배우가 아니라 작품 속 인물이나 단체의 문서다"))
+        for w, x in casting["films"].items():
+            if w in works and x.get("개봉"):
+                works[w]["year"] = works[w]["year"] or x["개봉"]
     cast, boss = collections.defaultdict(dict), collections.defaultdict(set)
     for (h, r, t), c in credits.items():
         if r == "ACTED_IN":
@@ -224,6 +239,28 @@ def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None)
     for (a, b), xs in vouch.items():
         edges.append(dict(h=a, h_type="Person", r="VOUCHED", t=b, t_type="Person", sources=sorted({x["source"] for x in xs}),
                           props=dict(kinds=sorted({x["kind"] for x in xs}), quotes=[x["quote"] for x in xs])))
+    played = collections.defaultdict(list)
+    for x in roles or []:
+        played[(x["actor"], x["type"])].append(x)
+    for (a, k), xs in played.items():
+        edges.append(dict(h=a, h_type="Person", r="PLAYED_ROLE", t=k, t_type="RoleType", sources=[],
+                          props=dict(count=len(xs), works=[x["work"] for x in xs], characters=[x["character"] for x in xs], cues=[x["cue"] for x in xs])))
+    if casting:
+        there = {k[0] for k in credits}
+        for n, x in casting["people"].items():
+            if n not in there or x.get("사람아님"):
+                continue
+            add = lambda r, t, kind, src, **p: edges.append(dict(h=n, h_type="Person", r=r, t=t, t_type=kind, props=p, sources=[f"{src}: {x['문서']}"]))
+            if x["성별"]:
+                add("HAS_GENDER", x["성별"], "Gender", x["성별_출처"])
+            if x["출생"]:
+                age = NOW - x["출생"]
+                add("IN_AGE_GROUP", f"{age // 10 * 10}대" if age < 100 else "100세 이상", "AgeGroup", x["출생_출처"], birth_year=x["출생"], age=age)
+        for w, x in casting["films"].items():
+            if w in works and x.get("관객"):
+                n = x["관객"]
+                tier = "천만 영화" if n >= 1e7 else "관객 500만 이상" if n >= 5e6 else "관객 100만 이상" if n >= 1e6 else "관객 100만 미만"
+                edges.append(dict(h=w, h_type="Work", r="DREW", t=tier, t_type="HitTier", props=dict(audience=n), sources=[x["관객_출처"]]))
     uniq = {}                                     # before와 같은 기준(주어·관계·목적어)으로 중복을 합친다
     for e in other:
         k = (e["h"], e["r"], e["t"])
@@ -247,7 +284,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     t, rules, links = load("raw/triples.json"), load("name_rules.json"), load("person_links.json")
     graphs = dict(before=dict(edges=before_graph(t), works={}, log=[]), schema=after_graph(t, rules, links),
-                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json"), load("ties.json")))
+                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json"), load("ties.json"), load("roles.json"), load("casting.json")))
     (DATA / "graph").mkdir(exist_ok=True)
     for n, g in graphs.items():
         (DATA / f"graph/{n}.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")

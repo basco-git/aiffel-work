@@ -6,7 +6,7 @@ import agent
 import llm
 
 sys.stdout.reconfigure(encoding="utf-8")
-rows = [r for f in ("checks", "checks_new") for r in csv.DictReader(open(agent.ROOT / f"data/{f}.csv", encoding="utf-8-sig"))]
+rows = [r for f in ("checks", "checks_new", "checks_role", "checks_casting") for r in csv.DictReader(open(agent.ROOT / f"data/{f}.csv", encoding="utf-8-sig"))]
 for r in rows:
     print(f"\n[{r['번호']}] {r['질문']}\n   기대: {r['기대 결과']}")
     for g in ("before", "schema", "after"):
@@ -19,7 +19,13 @@ JUDGE = {"1": (X, O, O, "그래프: 괴물이 두 작품으로 갈라져 3편으
          "6": (O, O, O, ""), "7": (O, O, O, ""), "8": (O, O, O, ""), "N1": (O, O, O, ""), "N2": (O, O, O, "전에는 기주봉을 거치는 같은 길이의 길을 답함"), "N3": (O, O, O, ""),
          "N4": (X, X, O, "그래프: 추천 기록과 드라마가 없어 송강호로 답함"), "N5": (X, X, O, "그래프: 발탁 관계가 없음"),
          "N6": (X, X, H, "그래프: 전에는 드라마가 없음. 바꾼 뒤에도 《괴물》이 빠짐(원문에 변희봉의 수상만 있고 출연 삼중항이 없음)"),
-         "N7": (O, O, O, ""), "N8": (O, O, O, ""), "N9": (O, O, O, ""), "N10": (H, O, O, "그래프: 배우 이병헌의 《광해》가 섞임"), "N11": (O, O, O, ""), "N12": (O, O, O, "")}
+         "N7": (O, O, O, ""), "N8": (O, O, O, ""), "N9": (O, O, O, ""), "N10": (H, O, O, "그래프: 배우 이병헌의 《광해》가 섞임"), "N11": (O, O, O, ""), "N12": (O, O, O, ""),
+         "R1": (X, X, O, "그래프: 배역 속성에 역할 유형이 없어 '북한 전문 기자'를 고르고 송강호·신하균·현빈을 놓침"),
+         "R2": (X, X, O, "그래프: 배역 이름 '오경필'만 있고 북한군이라는 설명이 없음"), "R3": (H, O, O, "그래프: 일본판 더빙 성우와 화면해설 성우가 출연자로 섞임"),
+         "R4": (X, X, H, "그래프: 전에는 드라마와 역할이 없음. 바꾼 뒤에는 유형이 '의사·간호사'라 간호사 역이 섞임"),
+         "R5": (O, O, O, ""), "R6": (O, O, O, ""),
+         "C1": (X, X, O, "그래프: 성별·나이와 역할 유형이 없음"), "C2": (X, X, O, "그래프: 관객 수와 역할 유형이 없음"),
+         "C3": (X, X, O, "그래프: 배역 설명과 역할 유형이 없어 경찰 역을 찾지 못함"), "C4": (O, O, O, "전에는 자료가 없어서, 후에는 조회한 결과로 없다고 답함")}
 for r in rows:
     r["판정_전"], r["판정_스키마만"], r["판정_후"], r["틀린 원인"] = JUDGE[r["번호"]]
 for k in ("판정_전", "판정_스키마만", "판정_후"):

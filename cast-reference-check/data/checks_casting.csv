@@ -1,0 +1,5 @@
+﻿번호,질문,기대 결과,따라갈 관계
+C1,경찰 역할 해본 40~50대 여배우는?,성별·나이·역할을 모두 만족하는 사람만,HAS_GENDER + IN_AGE_GROUP + PLAYED_ROLE
+C2,천만 영화에 나온 배우 중 북한 사람 역할을 한 사람은?,천만 영화 출연과 북한 사람 역할을 모두 만족,ACTED_IN -> DREW + PLAYED_ROLE
+C3,청룡영화상 받은 배우 중 경찰 역할 해본 사람은?,연기상 수상과 경찰 역할을 모두 만족,WON_AWARD + PLAYED_ROLE
+C4,20대 남자 배우 중 의사 역할 해본 사람은?,없으면 근거 없음,HAS_GENDER + IN_AGE_GROUP + PLAYED_ROLE
