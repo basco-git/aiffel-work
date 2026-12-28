@@ -5,9 +5,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import agent
+import build_graph as B
 import casting as C
 import chat_agent
 import collect_casting as K
+import collect_kobis as KB
 
 
 def test_조건을_모두_지킨다():
@@ -40,7 +42,7 @@ def test_조건을_더하면_후보가_늘지_않는다():
 
 def test_나이와_성별에는_출처가_있다():
     es = [e for e in agent.graph("after").edges if e["r"] in ("HAS_GENDER", "IN_AGE_GROUP", "DREW")]
-    assert es and all(e["sources"] and e["sources"][0].startswith(("위키백과", "위키데이터")) for e in es)
+    assert es and all(e["sources"] and e["sources"][0].startswith(("위키백과", "위키데이터", "KOBIS")) for e in es)
 
 
 @pytest.mark.parametrize("q, want", [
@@ -89,3 +91,40 @@ def test_표기만_다른_같은_상은_한_번만_센다():
     a = [dict(상="청룡영화상", 부문="신인여우상", 연도="", 작품=""), dict(상="청룡영화제", 부문="신인여우상", 연도="", 작품=""), dict(상="대종상", 부문="남우주연상", 연도="2004", 작품=""),
          dict(상="대종상 영화제", 부문="남우주연상", 연도="2015", 작품="")]
     assert len(C.unique_awards(a)) == 3
+
+
+KOBIS_HTML = """<table><tr><th>순위</th><th>영화명</th><th>개봉일</th><th>매출액 <a>오름차순</a></th><th>관객수 <a>오름차순</a></th></tr>
+<tr><td>1</td><td><a onclick="mstView('movie','20129999');return false;">시험 &amp; 영화</a></td><td>2013-01-30</td><td>1,234,000</td><td>5,678</td></tr></table>"""
+
+
+def test_KOBIS_목록을_읽는다():
+    assert KB.parse(KOBIS_HTML) == [dict(제목="시험 & 영화", 개봉일="2013-01-30", 관객=5678, 매출액=1234000, 코드="20129999")]
+
+
+def test_KOBIS_표에_관객수_열이_없으면_멈춘다():
+    with pytest.raises(ValueError):
+        KB.parse(KOBIS_HTML.replace("관객수", "점유율"))
+
+
+def test_제목이_같아도_연도가_다르면_다른_영화로_본다():
+    x = lambda d, n: dict(제목="하루", 개봉일=d, 관객=n, 매출액=n, 코드=d)
+    box = dict(역대=[], 연도별=[x("2017-06-15", 100), x("2017-06-15", 50)])
+    assert KB.candidates({"하루": 2001}, box) == {}
+    assert KB.candidates({"하루 (영화)": 2017}, box)["하루 (영화)"][0]["관객"] == 150      # 해를 넘겨 상영하면 더한다
+
+
+def test_KOBIS_값은_큰_쪽만_쓰고_옛_영화와_엇갈린_출생은_넣지_않는다():
+    k = lambda d, n, b: dict(제목="가", 개봉일=d, 관객=n, 매출액=n, 목록="역대", 출생=b)
+    cast = dict(films={w: dict(관객=100, 관객_출처="위키백과") for w in "가나"}, people={"갑": dict(문서="갑", 출생=1970, 성별="남성"), "정": dict(문서="정", 출생=1940, 성별="여성")})
+    kob = {"가": k("2012-01-01", 50, {"갑": 1971, "을": 1990, "병": 1960, "정": 1980}), "나": k("2015-01-01", 300, {"병": 1961}), "다": k("2003-01-01", 10, {})}
+    credits = {(p, "ACTED_IN", w): 0 for p, w in (("갑", "가"), ("정", "가"), ("을", "가"), ("병", "가"), ("병", "나"))}
+    out = B.with_kobis(cast, kob, credits, [])
+    assert out["films"]["가"]["관객"] == 100 and out["films"]["나"]["관객"] == 300 and "관객" not in out["films"]["다"]
+    assert {n: x["출생"] for n, x in out["people"].items()} == {"갑": 1970, "정": 1980, "을": 1990, "병": None}
+    assert out["people"]["정"]["성별"] == "" and out["people"]["갑"]["성별"] == "남성"
+
+
+def test_KOBIS로_확정한_영화는_감독이나_배우가_일치한다():
+    m = B.load("kobis_match.json")
+    assert m and all(x["확인"] for x in m.values())
+    assert all(1900 < y < 2026 for x in m.values() for y in x["출생"].values())      # 생일이 아니라 연도만 남긴다

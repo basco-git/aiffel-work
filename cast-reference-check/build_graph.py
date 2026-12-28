@@ -134,7 +134,39 @@ def closeness(y, cast_size, cameo):
     return size * recent * (0.3 if cameo else 1)
 
 
-def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None, roles=None, casting=None):
+def with_kobis(casting, kobis, credits, log):
+    """영화진흥위원회 자료로 빈 관객 수·개봉 연도·출생 연도를 채운다.
+
+    관객 수는 두 출처 모두 실제보다 적을 수는 있어도(집계 누락, 상영 도중 기록) 많을 까닭은 드물어서 큰 값을 쓴다.
+    출생 연도는 비어 있거나 5년 넘게 달라 다른 사람의 문서로 보일 때만 넣고, 영화마다 연도가 다르면 넣지 않는다.
+    """
+    films, people = {w: dict(x) for w, x in casting["films"].items()}, {n: dict(x) for n, x in casting["people"].items()}
+    births, page = collections.defaultdict(set), {}
+    for w, k in kobis.items():
+        x, y = films.setdefault(w, {}), int(k["개봉일"][:4])
+        x["개봉"] = x.get("개봉") or y
+        if k["관객"] > x.get("관객", 0) and y >= 2004:      # 2003년 이전 개봉작은 일부 관객만 잡혀 있다
+            src = "KOBIS 역대 박스오피스" if k["목록"] == "역대" else "KOBIS 연도별 박스오피스(50위에 든 해의 관객만 더한 값)"
+            if x.get("관객"):
+                log.append(dict(처리="관객 수 바꿈", 이름=[w], 근거종류=src, 근거=f"{x['관객']:,} → {k['관객']:,}"))
+            x.update(관객=k["관객"], 관객_출처=src + (" · 2009년 이전은 집계가 덜 된 값" if y < 2010 else ""))
+        x["매출액"] = k["매출액"] if y >= 2010 else None      # 관객 집계가 덜 된 해의 매출액은 쓰지 않는다
+        for h, r, t in credits:
+            b = k["출생"].get(re.sub(r"\s*\(.*", "", h)) if t == w and r == "ACTED_IN" else None
+            if b:
+                births[h].add(b)
+                page[h] = k["제목"]
+    for h, ys in births.items():
+        x = people.setdefault(h, dict(문서="", 출생=None, 성별="", 출생_출처="", 성별_출처=""))
+        if x.get("출생") and min(abs(x["출생"] - y) for y in ys) > 5:      # 이름만 같은 다른 사람의 문서다. 성별도 믿을 수 없다
+            log.append(dict(처리="다른 사람 문서를 뺌", 이름=[h], 근거종류="KOBIS 출연진", 근거=f"{x['문서']} {x['출생']}년생 ≠ {page[h]} 출연 {sorted(ys)}년생"))
+            x.update(출생=None, 성별="")
+        if not x.get("사람아님") and not x.get("출생") and len(ys) == 1:
+            x.update(출생=next(iter(ys)), 출생_출처="KOBIS 출연진", 출생_문서=page[h])
+    return dict(films=films, people=people)
+
+
+def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None, roles=None, casting=None, kobis=None):
     log = []
     dubs = load("dub_casts.json")
     voice = [x for x in triples if x["r"] == "ACTED_IN" and x["h"] in dubs.get(x["source"], [])]
@@ -209,6 +241,7 @@ def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None,
         for k in [k for k in credits if k[0] in unreal]:
             del credits[k]
         log.append(dict(처리="뺌", 이름=sorted(unreal), 근거종류="위키데이터", 근거="배우가 아니라 작품 속 인물이나 단체의 문서다"))
+        casting = with_kobis(casting, kobis or {}, credits, log)
         for w, x in casting["films"].items():
             if w in works and x.get("개봉"):
                 works[w]["year"] = works[w]["year"] or x["개봉"]
@@ -250,17 +283,17 @@ def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None,
         for n, x in casting["people"].items():
             if n not in there or x.get("사람아님"):
                 continue
-            add = lambda r, t, kind, src, **p: edges.append(dict(h=n, h_type="Person", r=r, t=t, t_type=kind, props=p, sources=[f"{src}: {x['문서']}"]))
+            add = lambda r, t, kind, src, page, **p: edges.append(dict(h=n, h_type="Person", r=r, t=t, t_type=kind, props=p, sources=[f"{src}: {page}"]))
             if x["성별"]:
-                add("HAS_GENDER", x["성별"], "Gender", x["성별_출처"])
+                add("HAS_GENDER", x["성별"], "Gender", x["성별_출처"], x["문서"])
             if x["출생"]:
                 age = NOW - x["출생"]
-                add("IN_AGE_GROUP", f"{age // 10 * 10}대" if age < 100 else "100세 이상", "AgeGroup", x["출생_출처"], birth_year=x["출생"], age=age)
+                add("IN_AGE_GROUP", f"{age // 10 * 10}대" if age < 100 else "100세 이상", "AgeGroup", x["출생_출처"], x.get("출생_문서") or x["문서"], birth_year=x["출생"], age=age)
         for w, x in casting["films"].items():
             if w in works and x.get("관객"):
                 n = x["관객"]
                 tier = "천만 영화" if n >= 1e7 else "관객 500만 이상" if n >= 5e6 else "관객 100만 이상" if n >= 1e6 else "관객 100만 미만"
-                edges.append(dict(h=w, h_type="Work", r="DREW", t=tier, t_type="HitTier", props=dict(audience=n), sources=[x["관객_출처"]]))
+                edges.append(dict(h=w, h_type="Work", r="DREW", t=tier, t_type="HitTier", props=dict(audience=n, **({"sales": x["매출액"]} if x.get("매출액") else {})), sources=[x["관객_출처"]]))
     uniq = {}                                     # before와 같은 기준(주어·관계·목적어)으로 중복을 합친다
     for e in other:
         k = (e["h"], e["r"], e["t"])
@@ -284,7 +317,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     t, rules, links = load("raw/triples.json"), load("name_rules.json"), load("person_links.json")
     graphs = dict(before=dict(edges=before_graph(t), works={}, log=[]), schema=after_graph(t, rules, links),
-                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json"), load("ties.json"), load("roles.json"), load("casting.json")))
+                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json"), load("ties.json"), load("roles.json"), load("casting.json"), load("kobis_match.json")))
     (DATA / "graph").mkdir(exist_ok=True)
     for n, g in graphs.items():
         (DATA / f"graph/{n}.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")

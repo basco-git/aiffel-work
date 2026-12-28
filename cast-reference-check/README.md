@@ -18,6 +18,6 @@ python collect_dramas.py                        # 위키백과에서 드라마 �
 
 ![데모](output/demo_1.png)
 
-자료를 처음부터 다시 만들 때는 `collect_dramas.py` → `collect_dubs.py` → `extract_ties.py` → `build_graph.py` → `collect_status.py` → `extract_roles.py` → `collect_casting.py` → `build_graph.py` → `build_explorer.py` 순서로 실행합니다. `extract_ties.py`와 `extract_roles.py`가 API를 씁니다.
+자료를 처음부터 다시 만들 때는 `collect_dramas.py` → `collect_dubs.py` → `extract_ties.py` → `build_graph.py` → `collect_status.py` → `extract_roles.py` → `collect_casting.py` → `build_graph.py` → `collect_kobis.py` → `collect_kobis.py match` → `build_graph.py` → `build_explorer.py` 순서로 실행합니다. `extract_ties.py`와 `extract_roles.py`가 API를 씁니다.
 
-자료: 과제 제공 삼중항([88chacha/cinephile-agent-data](https://github.com/88chacha/cinephile-agent-data)), 한국어 위키백과(CC BY-SA 4.0), 위키데이터(CC0). 문서 판 번호는 `data/dramas.json`, `data/drama_works.json`의 `revid`에 있습니다.
+자료: 과제 제공 삼중항([88chacha/cinephile-agent-data](https://github.com/88chacha/cinephile-agent-data)), 한국어 위키백과(CC BY-SA 4.0), 위키데이터(CC0), 영화진흥위원회 [KOBIS](https://www.kobis.or.kr) 박스오피스(2026-12-28 조회). 문서 판 번호는 `data/dramas.json`, `data/drama_works.json`의 `revid`에 있습니다.

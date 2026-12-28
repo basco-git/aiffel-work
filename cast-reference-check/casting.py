@@ -58,7 +58,7 @@ def profile(name, graph="after"):
                 if x["r"] == "HAS_GENRE" and x["h"] == w:
                     p["장르"].setdefault(x["t"], []).append(w)
                 elif x["r"] == "DREW":
-                    p["흥행작"].append(dict(작품=w, 관객=x["props"]["audience"], 특별출연=cameo))
+                    p["흥행작"].append(dict(작품=w, 관객=x["props"]["audience"], 매출액=x["props"].get("sales"), 출처=x["sources"][0], 특별출연=cameo))
                     p["삼중항"].append(x)
         else:
             continue
