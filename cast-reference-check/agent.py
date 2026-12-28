@@ -78,6 +78,8 @@ class Graph:
         self.role_texts = {(x["actor"], x["work"]): x["text"] for x in json.loads(f.read_text(encoding="utf-8"))} if name == "after" and f.exists() else {}
         f = ROOT / "data/status.json"
         self.status = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        f = ROOT / "data/kobis_people.json"
+        self.status.update({n: x["생존"] for n, x in json.loads(f.read_text(encoding="utf-8")).items()} if name == "after" and f.exists() else {})
 
     def credits(self, person, r=None):
         return [e for e in self.by[person] if e["h"] == person and e["r"] in ((r,) if r else ("ACTED_IN", "DIRECTED"))]
@@ -157,6 +159,10 @@ def norm_name(n):
     return re.sub(r"\s", "", n).lower()
 
 
+# '백두산'에서 배우 '백'을, '이설을 뒤집은'에서 다른 말을 이름으로 읽지 않도록, 두 글자 이하 이름은 뒤에 조사나 호칭이 와야 한다
+SHORT = r"(?=(?:은|는|이|가|을|를|의|과|와|랑|이랑|도|만|에게|한테|께|님|씨|배우|감독|이나|나)?(?:[^가-힣]|$))"
+
+
 def find_names(g, q):
     """질문에서 그래프의 사람 이름을 나온 순서대로 찾는다. 긴 이름을 먼저 맞춘다."""
     hits, taken = [], [False] * len(q)
@@ -164,7 +170,7 @@ def find_names(g, q):
     for p in g.people:
         forms[bare(p)].append(p)
     for form in sorted((f for f in forms if f in q), key=len, reverse=True):
-        for m in re.finditer(r"(?<![가-힣A-Za-z])" + re.escape(form), q):
+        for m in re.finditer(r"(?<![가-힣A-Za-z])" + re.escape(form) + (SHORT if len(form) <= 2 else ""), q):
             if any(taken[m.start():m.end()]):
                 continue
             opts = forms[form]
@@ -211,7 +217,7 @@ def read_question(s):
         intent = "path" if bridge else "together"
     elif len(people) == 1 and work and re.search(r"연출|감독했|만들|출연|나왔|나오", q):
         intent = "credit"
-    elif len(people) == 1 and pairq and re.search(r"[와과랑]\s", q):
+    elif len(people) == 1 and pairq and re.search(r"[와과랑]\s", q) and not re.search(r"(함께|같이) ?(일한|한|작업한|나온|출연한|찍은)? ?(감독|배우|동료|사람)", q):
         intent = "none"                        # 두 번째 사람을 그래프에서 못 찾음. 한 사람 질문으로 바꿔 답하지 않는다
     else:
         intent = "referees" if people else "none"
@@ -263,16 +269,22 @@ def who_played(g, role):
         return out
     word = re.escape(role[2:]) if role.startswith("말:") else ROLE_WORDS[role]
     texts = g.role_texts if role.startswith("말:") else {}
+    hits = []
     for e in g.edges:
         if e["r"] == "ACTED_IN":
             text = texts.get((e["h"], e["t"])) or e["props"].get("character", "")
-            m = re.search(word, text)
-            if m:
-                x = out.setdefault(e["h"], dict(works=[], characters=[], cues=[], triples=[]))
-                x["works"].append(e["t"])
-                x["characters"].append(e["props"].get("character", "") or text[:20])
-                x["cues"].append(m[0])
-                x["triples"].append(e)
+            if m := re.search(word, text):
+                own = re.search(word + r"(?!의|에게|을|를|과|와|\s*(?:모|부|처|아들|딸|아내|부인)\b)", e["props"].get("character", "") or "") or re.search(word + r"\s*(\([^)]*\))?\s*역", text)
+                hits.append((e, text, m, bool(own)))
+    # 배역 이름이 맞는 사람이 있으면 설명에만 그 말이 나오는 사람은 뺀다('이순신에게 투항한 준사'는 이순신 역이 아니다)
+    named = any(own for *_, own in hits) if role.startswith("말:") else False
+    for e, text, m, own in hits:
+        if own or not named:
+            x = out.setdefault(e["h"], dict(works=[], characters=[], cues=[], triples=[]))
+            x["works"].append(e["t"])
+            x["characters"].append(e["props"].get("character", "") or text[:20])
+            x["cues"].append(m[0])
+            x["triples"].append(e)
     return out
 
 

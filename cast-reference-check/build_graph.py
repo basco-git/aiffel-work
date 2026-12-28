@@ -166,7 +166,91 @@ def with_kobis(casting, kobis, credits, log):
     return dict(films=films, people=people)
 
 
-def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None, roles=None, casting=None, kobis=None):
+KOBIS_GENRE = {"멜로/로맨스": "로맨스", "SF": "Sf", "어드벤처": "모험", "사극": "역사"}
+
+
+def add_kobis_cast(kobis_cast, credits, works, size, other, people, extra, log, same_people=None, other_people=None):
+    """KOBIS의 감독·출연진·장르로 영화 문서가 없던 작품을 채운다.
+
+    같은 사람인지는 이름이 아니라 KOBIS 고유 코드로 가린다. 이미 이어진 영화에서 이름이 맞는 사람의 코드를 알아낸 뒤,
+    같은 코드가 나오는 다른 영화를 잇는다. 코드를 모르면 출생 연도가 1년 안에서 맞을 때만 잇고, 아니면 넣지 않는다.
+    새 인물은 감독, 주연, 그리고 단역이 아닌 역으로 3편 이상 나온 배우만 더한다.
+    이름은 같지만 KOBIS 코드가 다르거나 출생 연도가 5년 넘게 다르면 "이름 (○○○○년생)"으로 따로 넣는다.
+    만화영화의 목소리 출연은 함께 촬영한 것이 아니라서, 다큐멘터리 출연자는 배우가 아니라서 넣지 않는다.
+    """
+    plain = lambda n: re.sub(r"\s*\(.*", "", n)
+    birth = lambda n: people.get(n, {}).get("출생")
+    rows = [(w, r, p) for w, x in kobis_cast.items() if w in works for r, ps in (("DIRECTED", x["감독"]), ("ACTED_IN", x["출연"])) for p in ps
+            if r == "DIRECTED" or not {"애니메이션", "다큐멘터리"} & set(x["장르"])]
+    films_of = collections.defaultdict(set)
+    for w, r, p in rows:
+        if r == "ACTED_IN":
+            films_of[p["코드"]].add(w)
+    nodes, code = collections.defaultdict(set), collections.defaultdict(set)
+    for n, _, _ in credits:
+        nodes[plain(n)].add(n)
+    for w, r, p in rows:
+        for n in nodes.get(p["이름"], ()):
+            if (n, r, w) in credits and not (birth(n) and p["출생"] and abs(birth(n) - p["출생"]) > 5):
+                code[n].add(p["코드"])
+    mixed = {n for n, cs in code.items() if len(cs) > 1}
+    node = {next(iter(cs)): n for n, cs in code.items() if n not in mixed}
+    for n, x in (same_people or {}).items():             # 기존 출연·연출작을 직접 확인해 같은 사람으로 정한 것
+        node.setdefault(x["코드"], n)
+        code[n].add(x["코드"])
+    new, skipped = {}, {}
+    for w, r, p in sorted(rows, key=lambda z: (z[1] == "ACTED_IN" and z[2]["구분"] != "주연", z[0])):      # 주연·감독을 먼저 정한다
+        if p["코드"] in node:
+            continue
+        same = nodes.get(p["이름"], set())
+        near = [n for n in same if birth(n) and p["출생"] and abs(birth(n) - p["출생"]) <= 1 and n not in code]
+        if len(near) == 1:
+            node[p["코드"]] = near[0]
+            code[near[0]].add(p["코드"])
+        elif (r == "DIRECTED" or p["구분"] == "주연" or len(films_of[p["코드"]]) >= 3) and (
+                not same or p["출생"] and all(code[n] and n not in mixed or birth(n) and abs(birth(n) - p["출생"]) > 5 for n in same)
+                or p["코드"] in (other_people or ())):
+            name = p["이름"] if not same else f"{p['이름']} ({p['출생']}년생)" if p["출생"] else f"{p['이름']} ({'영화 감독' if r == 'DIRECTED' else '영화배우'})"
+            node[p["코드"]] = name
+            nodes[p["이름"]].add(name)
+            code[name].add(p["코드"])
+            new[name] = p["출생"]
+            x = extra.get(name, {})
+            people[name] = dict(문서=x.get("문서", ""), 출생=p["출생"], 성별=x.get("성별", ""), 출생_출처="KOBIS 출연진", 성별_출처="위키백과 분류", 출생_문서=w)
+        elif same:
+            skipped.setdefault(p["코드"], (p["이름"], w, r, p.get("구분"), p["출생"], [(n, birth(n)) for n in sorted(same)]))
+    added = 0
+    for w, r, p in rows:
+        n = node.get(p["코드"])
+        if not n:
+            continue
+        x = people.setdefault(n, dict(문서="", 출생=None, 성별="", 출생_출처="", 성별_출처=""))
+        if p["출생"] and not x.get("출생") and not x.get("사람아님"):
+            x.update(출생=p["출생"], 출생_출처="KOBIS 출연진", 출생_문서=w)
+        note = p.get("구분") if p.get("구분") in ("특별출연", "우정출연") else ""
+        old = credits.get((n, r, w))
+        if old:
+            if r == "ACTED_IN" and p["배역"] and not old["props"].get("character"):
+                old["props"]["character"] = p["배역"]
+            if note and not old["props"].get("note"):
+                old["props"]["note"] = note
+            continue
+        credits[(n, r, w)] = dict(props={k: v for k, v in (("character", p.get("배역")), ("note", note)) if v}, sources=["KOBIS 출연진"])
+        added += 1
+    for n, x in extra.items():                            # 이미 있던 배우의 빈 성별
+        if n in people and x.get("성별") and not people[n].get("성별") and not people[n].get("사람아님"):
+            people[n].update(성별=x["성별"], 성별_출처="위키백과 분류", 문서=people[n].get("문서") or x["문서"])
+    for w, x in kobis_cast.items():
+        if w in works:
+            if x["출연"]:
+                size[w] = len(x["출연"])                # 단역을 뺀 실제 출연진 수
+            other += [dict(h=w, h_type="Work", r="HAS_GENRE", t=KOBIS_GENRE.get(k, k), t_type="Genre", props={}, sources=["KOBIS 영화 정보"]) for k in x["장르"]]
+    log.append(dict(처리="KOBIS 출연진 추가", 이름=sorted(new), 근거종류="KOBIS 고유 코드", 근거=f"출연·연출 {added}건, 새 인물 {len(new)}명. 이름은 같지만 같은 사람인지 확인하지 못해 뺀 사람 {len(skipped)}명",
+                    확인필요=[dict(이름=v[0], 코드=c, 작품=v[1], 후보=[n for n, _ in v[5]]) for c, v in skipped.items() if v[3] in ("주연", None)]))
+    return skipped
+
+
+def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None, roles=None, casting=None, kobis=None, kobis_cast=None, kobis_people=None):
     log = []
     dubs = load("dub_casts.json")
     voice = [x for x in triples if x["r"] == "ACTED_IN" and x["h"] in dubs.get(x["source"], [])]
@@ -241,10 +325,15 @@ def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None,
         for k in [k for k in credits if k[0] in unreal]:
             del credits[k]
         log.append(dict(처리="뺌", 이름=sorted(unreal), 근거종류="위키데이터", 근거="배우가 아니라 작품 속 인물이나 단체의 문서다"))
+        for w, k in (kobis or {}).items():                # 과제 자료에 없던 흥행작
+            if k.get("추가"):
+                works.setdefault(w, dict(kind="영화", year=int(k["개봉일"][:4])))
         casting = with_kobis(casting, kobis or {}, credits, log)
         for w, x in casting["films"].items():
             if w in works and x.get("개봉"):
                 works[w]["year"] = works[w]["year"] or x["개봉"]
+        if kobis_cast:
+            add_kobis_cast(kobis_cast, credits, works, size, other, casting["people"], kobis_people or {}, log, rules.get("KOBIS_같은_사람"), rules.get("KOBIS_다른_사람"))
     cast, boss = collections.defaultdict(dict), collections.defaultdict(set)
     for (h, r, t), c in credits.items():
         if r == "ACTED_IN":
@@ -317,8 +406,12 @@ def stats(edges):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     t, rules, links = load("raw/triples.json"), load("name_rules.json"), load("person_links.json")
+    casting = load("casting.json")
+    if (DATA / "added_films.json").exists():             # 과제 자료에 없던 흥행작의 위키백과 문서와 2009년 이전 관객 수
+        more = load("added_films.json")
+        casting["films"] = {w: {**more.get(w, {}), **casting["films"].get(w, {})} for w in {**more, **casting["films"]}}
     graphs = dict(before=dict(edges=before_graph(t), works={}, log=[]), schema=after_graph(t, rules, links),
-                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json"), load("ties.json"), load("roles.json"), load("casting.json"), load("kobis_match.json")))
+                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json"), load("ties.json"), load("roles.json"), casting, load("kobis_match.json"), load("kobis_cast.json"), load("kobis_people.json") if (DATA / "kobis_people.json").exists() else {}))
     (DATA / "graph").mkdir(exist_ok=True)
     for n, g in graphs.items():
         (DATA / f"graph/{n}.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")

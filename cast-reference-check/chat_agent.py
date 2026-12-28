@@ -33,7 +33,7 @@ SYSTEM = f"""너는 캐스팅 담당자를 돕는 에이전트다. 한국 영화
 - 연기력, 존재감, 이미지 같은 평가는 자료에 없으니 쓰지 않는다. 기록만 정리한다.
 - 실제 평판, 성격, 소문, 친분의 깊이는 자료에 없다. 지어내지 말고 누구에게 왜 물을지만 답한다.
 - 사망 기록이 있는 사람에게는 물으라고 하지 않는다.
-- 자료는 영화 문서 80건과 주요 배우 10명의 드라마 목록이다. '모두'라고 단정하지 말고 '이 자료에서는'이라고 쓴다.
+- 자료는 과제에서 받은 영화, 2004년 이후 관객 100만 명을 넘은 한국 영화, 주요 배우 10명의 드라마다. '모두'라고 단정하지 말고 '이 자료에서는'이라고 쓴다.
 - 답은 한국어 존댓말로 짧게 쓴다. 결론을 먼저 쓰고 근거 작품은 《》로 적는다. 사람이 여럿이면 목록으로 최대 10명까지 쓴다.
 - 캐스팅이나 이 자료와 관계없는 질문에는 할 수 있는 일을 한 문장으로 안내한다."""
 
@@ -167,6 +167,9 @@ def act(s):
     for c in s["calls"]:
         try:
             args = json.loads(c["arguments"])
+            # 역할 말고도 성별·나이·수상·흥행 조건이 있으면 역할만으로 찾지 않는다. 결과가 많으면 모델이 일부만 보고 답하기 때문이다
+            if c["name"] == "find_role_actors" and (cond := C.conditions(s["question"])):
+                c, args = {**c, "name": "find_candidates"}, {**args, **cond}
             out, es = run_tool(c["name"], args)
         except Exception as e:
             args, out, es = c["arguments"], dict(결과="오류", 이유=type(e).__name__), []
@@ -199,13 +202,13 @@ def check(s):
     if not bad and count and s.get("retried"):
         return dict(answer=f"{s['answer']}\n\n(조회 결과는 모두 {count}명입니다. 위에는 일부만 적혀 있을 수 있습니다.)", note="인원수를 코드로 바로잡음", calls=[])
     if not bad and count:
-        msg = f"조회한 전체 배우는 {count}명이다. 이 수를 밝히고, 일부만 적었으면 그렇다고 알려서 다시 답해라."
+        msg = f"조회한 전체 배우는 {count}명이다. 이 수를 밝히고, 일부만 적었으면 그렇다고 알려라. 앞선 초안은 언급하지 말고 완성된 답만 다시 써라."
         return dict(items=s["items"] + [dict(role="assistant", content=s["answer"]), dict(role="user", content=msg)], retried=True, note="다시 답하게 함")
     if not bad:
         return dict(note="이름과 인원수가 조회 결과와 맞음", calls=[])
     if s.get("retried"):
         return dict(answer="조회 결과로 확인되지 않는 이름이 답에 섞여 답을 내지 않았습니다. 질문을 조금 바꿔 주세요.", note=f"검사에서 막음: {', '.join(bad)}", calls=[])
-    msg = f"조회 결과에 없는 이름이 답에 있다: {', '.join(bad)}. 도구로 확인하거나 빼고 다시 답해라."
+    msg = f"조회 결과에 없는 이름이 답에 있다: {', '.join(bad)}. 도구로 확인하거나 빼고, 앞선 초안은 언급하지 말고 완성된 답만 다시 써라."
     return dict(items=s["items"] + [dict(role="assistant", content=s["answer"]), dict(role="user", content=msg)], retried=True, note="다시 답하게 함")
 
 

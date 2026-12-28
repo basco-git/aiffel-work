@@ -36,6 +36,7 @@ def pack(name, status):
 
 def main():
     status = json.loads((ROOT / "data/status.json").read_text(encoding="utf-8"))
+    status.update({n: x["생존"] for n, x in json.loads((ROOT / "data/kobis_people.json").read_text(encoding="utf-8")).items()})
     data = {n: pack(n, status) for n in ("after", "schema", "before")}
     vis = (Path(pyvis.__file__).parent / "lib/vis-9.1.2/vis-network.min.js").read_text(encoding="utf-8")
     safe = lambda s: s.replace("</", "<\\/")

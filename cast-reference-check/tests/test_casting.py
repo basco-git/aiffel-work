@@ -170,3 +170,54 @@ def test_공개_서버는_AI_횟수를_넘으면_무료_조회로_답하고_보�
     at.segmented_control[0].set_value("에이전트와 대화").run()
     at.chat_input[0].set_value("고아성의 평판은 누구에게 물어야 하나요?").run()
     assert not at.exception and "무료 조회" in at.session_state["turns"][0]["note"]
+
+
+def test_KOBIS_출연진은_고유_코드로_같은_사람인지_가린다():
+    p = lambda n, c, b, g="주연": dict(이름=n, 코드=c, 출생=b, 배역="역", 구분=g)
+    kc = {"가": dict(감독=[], 출연=[p("갑", "1", 1970)], 장르=["공포"]),
+          "나": dict(감독=[], 출연=[p("갑", "1", 1970, "조연"), p("갑", "9", 1990), p("을", "2", 1980), p("병", "3", 1980, "조연")], 장르=[])}
+    credits = {("갑", "ACTED_IN", "가"): dict(props={}, sources=[])}
+    works, size, other, people = {"가": {}, "나": {}}, {}, [], {"갑": dict(출생=1970)}
+    B.add_kobis_cast(kc, credits, works, size, other, people, {}, [])
+    assert set(credits) == {("갑", "ACTED_IN", "가"), ("갑", "ACTED_IN", "나"), ("을", "ACTED_IN", "나"), ("갑 (1990년생)", "ACTED_IN", "나")}      # 동명이인은 따로 넣고 새 조연 병은 넣지 않는다
+    assert credits[("갑", "ACTED_IN", "가")]["props"]["character"] == "역" and size == {"가": 1, "나": 4} and other[0]["t"] == "공포"
+
+
+def test_위키_문서는_출생_연도가_맞을_때만_쓴다():
+    import collect_new_people as N
+    c = ["분류:1981년 출생", "분류:살아있는 사람", "분류:대한민국의 남자 영화 배우"]
+    assert N.pick(c, 1981) == dict(성별="남성", 생존="생존") and N.pick(c, 1990) is None and N.pick(c, None) is None
+
+
+def test_천만_영화에는_감독과_출연진이_있다():
+    g = agent.graph("after")
+    big = [e["h"] for e in g.edges if e["r"] == "DREW" and e["props"]["audience"] >= 10**7]
+    assert "파묘" in big and {"김고은", "유해진", "이도현", "최민식"} <= g.cast["파묘"] and g.boss["파묘"] == {"장재현"}
+    assert not [w for w in big if not g.boss[w] or len(g.cast[w]) < 2]
+
+
+def test_관객_100만을_넘은_한국_영화는_빠짐없이_있다():
+    import collect_kobis as K
+    codes = {x["코드"] for x in B.load("kobis_match.json").values()}
+    names = {x["코드"]: w for w, x in B.load("kobis_match.json").items()}
+    g = agent.graph("after")
+    box = B.DATA / "kobis_boxoffice.json"
+    if not box.exists():                       # 원본 목록은 저장소에 올리지 않는다
+        import pytest
+        pytest.skip("KOBIS 원본 목록 없음")
+    hits = K.korean_hits(B.load("kobis_boxoffice.json"))
+    assert len(hits) > 400 and not [x["제목"] for x in hits if x["코드"] not in codes]
+    assert not [x["제목"] for x in hits if names[x["코드"]] not in g.works]
+
+
+def test_대표_흥행작이_감독과_배우까지_이어진다():
+    g = agent.graph("after")
+    for w, boss, actor in (("범죄도시2", "이상용", "마동석"), ("신과함께-죄와 벌", "김용화", "하정우"), ("왕의 남자", "이준익", "감우성"), ("친구", "곽경택", "장동건")):
+        assert boss in g.boss[w] and actor in g.cast[w], w
+
+
+def test_사망_기록_뒤에_오래_활동한_사람은_없다():
+    import collect_new_people as N
+    g = B.load("graph/after.json")
+    status = {n: dict(생존=v) for n, v in agent.graph("after").status.items()}
+    assert N.impossible(status, g) == []
