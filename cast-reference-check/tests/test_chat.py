@@ -27,9 +27,9 @@ say = lambda t: dict(text=t, calls=[])
 
 
 def test_도구를_쓰고_삼중항을_남긴다(monkeypatch):
-    script(monkeypatch, call("find_role_actors", role="북한 사람"), say("모두 14명이며 송강호가 《공동경비구역 JSA》에 나왔습니다."))
+    script(monkeypatch, call("find_role_actors", role="북한 사람"), say(f"모두 {len(C.C.search(role='북한 사람')[0])}명이며 최민식이 《태극기 휘날리며》에 나왔습니다."))
     r = C.chat("북한 사람 역할을 한 배우는?")
-    assert r["triples"] and r["steps"][0]["도구"] == "find_role_actors" and "송강호" in r["answer"]
+    assert r["triples"] and r["steps"][0]["도구"] == "find_role_actors" and "최민식" in r["answer"]
 
 
 def test_조회하지_않은_이름은_한_번_고치게_하고_또_틀리면_막는다(monkeypatch):
@@ -102,3 +102,15 @@ def test_답에_섞인_조회_명령을_막는다():
 def test_결과가_없으면_조건을_풀었을_때의_인원을_알린다():
     out, _ = C.run_tool("find_candidates", dict(role="북한 사람", gender="여성", award="모두"))
     assert out["전체_배우_수"] == 0 and out["조건_하나를_풀면"]["award"] == 0 and out["조건_하나를_풀면"]["gender"] > 0
+
+
+def test_짧은_이름을_다른_말에서_찾지_않는다():
+    g = C.A.graph("after")
+    assert C.A.find_names(g, "백두산에 나온 배우") == [] and C.A.find_names(g, "공유는 누구와 일했나") == ["공유"]
+
+
+def test_다른_조건이_있으면_역할만으로_찾지_않는다(monkeypatch):
+    total = len(C.C.search(role="북한 사람", min_audience=10**7)[0])
+    script(monkeypatch, call("find_role_actors", role="북한 사람"), say(f"모두 {total}명입니다."))
+    r = C.chat("천만 영화에 나온 배우 중에 북한 사람 역할을 한 사람은?")
+    assert r["steps"][0]["도구"] == "find_candidates" and r["answer"] == f"모두 {total}명입니다." and total < 15

@@ -1,6 +1,6 @@
 """배역 설명에서 역할 유형(북한 사람, 경찰·형사 등)을 뽑는다.
 
-배역 이름과 위키백과 등장인물 설명을 함께 읽는다. 모델이 근거로 든 단어가 그 설명에 그대로 있을 때만 받아들인다.
+배역 이름과 위키백과 등장인물 설명을 함께 읽는다. 이미 분류한 배역은 다시 보내지 않는다(처음부터 하려면 --all). 모델이 근거로 든 단어가 그 설명에 그대로 있을 때만 받아들인다.
 """
 import json
 import re
@@ -64,7 +64,9 @@ def contexts():
     """출연 하나마다 배역 이름과 설명을 모은다."""
     g = B.load("graph/after.json")
     acted = [e for e in g["edges"] if e["r"] == "ACTED_IN"]
-    pages = D.fetch(sorted({s for e in acted for s in e["sources"]}))
+    more = B.load("added_films.json") if (B.DATA / "added_films.json").exists() else {}
+    doc = {w: x.get("문서") for w, x in {**more, **B.load("casting.json")["films"]}.items()}
+    pages = D.fetch(sorted({s for e in acted for s in e["sources"] if "KOBIS" not in s} | {doc[e["t"]] for e in acted if doc.get(e["t"])}))
     lines = {k: cast_lines(p["text"]) for k, p in pages.items()}
     dramas = {w["page"]: w for w in B.load("drama_works.json") if w["page"]}
     dpages = D.fetch(sorted({d["link"] for d in B.load("dramas.json") if d["link"]}))
@@ -79,7 +81,7 @@ def contexts():
         if g["works"].get(work, {}).get("kind") == "드라마":
             found = [c[name] for c in by_norm.get(B.norm(work), []) if name in c]
         else:
-            found = [c[name] for s, c in lines.items() if B.norm(s) == B.norm(work) and name in c]
+            found = [c[name] for s, c in lines.items() if (B.norm(s) == B.norm(work) or s == doc.get(work)) and name in c]
         text = " / ".join(dict.fromkeys(x for x in [ch, *found] if x))
         if text:
             out.append(dict(code=f"R{len(out):04d}", actor=e["h"], work=work, character=ch or re.split(r" 역|[.:]", text)[0][:30], text=text))
@@ -91,6 +93,9 @@ def main():
     cs = contexts()
     # 이름만 있는 배역(공백 없는 2~4자)은 유형을 알 수 없으므로 보내지 않는다
     send = [c for c in cs if not re.fullmatch(r"[가-힣]{2,4}( 역)?( / [가-힣]{2,4}( 역)?)*", c["text"])]
+    old = [] if "--all" in sys.argv else B.load("roles.json")
+    seen = {} if "--all" in sys.argv else {(x["actor"], x["work"]): x["text"] for x in B.load("role_texts.json")}
+    send = [c for c in send if seen.get((c["actor"], c["work"])) != c["text"]]
     size = 90
     batches = [send[i:i + size] for i in range(0, len(send), size)]
     print("배역", len(cs), "보낼 줄", len(send), "글자", sum(len(c["text"]) for c in send), "묶음", len(batches), flush=True)
@@ -105,10 +110,12 @@ def main():
         found = [h for r in ex.map(ask, batches) for h in r]
     by = {c["code"]: c for c in cs}
     squash = lambda s: re.sub(r"\s", "", s)
-    out, bad = {}, []
+    now = {(c["actor"], c["work"]) for c in cs}
+    out, bad = {("전", i): x for i, x in enumerate(old) if (x["actor"], x["work"]) in now}, []
+    had = {(x["actor"], x["work"], x["type"]) for x in out.values()}
     for h in found:
         c = by.get(h["code"])
-        if c and (c["actor"], h["type"], h["cue"]) in REJECT:
+        if c and ((c["actor"], h["type"], h["cue"]) in REJECT or (c["actor"], c["work"], h["type"]) in had):
             continue
         if c and h["cue"].strip() and squash(h["cue"]) in squash(c["text"]):
             out.setdefault((h["code"], h["type"]), dict(actor=c["actor"], work=c["work"], character=c["character"], type=h["type"], cue=h["cue"], text=c["text"]))

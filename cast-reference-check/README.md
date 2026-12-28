@@ -28,11 +28,11 @@
 
 | 확인 문항 30개 | 바꾸기 전 | 스키마만 변경 | 자료까지 추가 |
 | --- | ---: | ---: | ---: |
-| 맞음 | 14 | 19 | 28 |
-| 일부 맞음 | 2 | 0 | 2 |
+| 맞음 | 14 | 19 | 29 |
+| 일부 맞음 | 2 | 0 | 1 |
 | 틀림 | 14 | 11 | 0 |
 
-28개는 약점을 고친 뒤의 점수입니다. 처음 보는 질문 10개를 대화형 에이전트에 따로 넣은 첫 결과는 맞음 7, 일부 맞음 3, 틀림 0이었습니다.
+29개는 약점을 고친 뒤의 점수입니다. 처음 보는 질문 10개를 대화형 에이전트에 따로 넣은 첫 결과는 맞음 7, 일부 맞음 3, 틀림 0이었습니다.
 
 ## 실행 방법
 
@@ -57,7 +57,7 @@ AI 대화와 질문지 만들기를 쓰려면 `.env.example`을 `.env`로 복사
 .venv/Scripts/python.exe build_explorer.py      # 그래프 탐색 페이지
 ```
 
-자료를 처음부터 모을 때는 `collect_dramas.py` → `collect_dubs.py` → `extract_ties.py` → `build_graph.py` → `collect_status.py` → `extract_roles.py` → `collect_casting.py` → `build_graph.py` → `collect_kobis.py` → `collect_kobis.py match` → `build_graph.py` → `build_explorer.py` 순서로 실행합니다. `extract_ties.py`와 `extract_roles.py`가 AI를 씁니다.
+자료를 처음부터 모을 때는 `collect_dramas.py` → `collect_dubs.py` → `extract_ties.py` → `build_graph.py` → `collect_status.py` → `extract_roles.py` → `collect_casting.py` → `build_graph.py` → `collect_kobis.py` → `collect_kobis.py match` → `collect_kobis.py casts` → `collect_kobis.py hits` → `collect_kobis.py classics` → `collect_kobis.py merge` → `build_graph.py` → `confirm_people.py` → `build_graph.py` → `collect_new_people.py` → `build_graph.py` → `extract_roles.py` → `build_graph.py` → `build_explorer.py` 순서로 실행합니다. `extract_ties.py`와 `extract_roles.py`가 AI를 씁니다.
 
 </details>
 
@@ -78,6 +78,7 @@ AI 대화와 질문지 만들기를 쓰려면 `.env.example`을 `.env`로 복사
 | 5 | 더빙 성우가 동료로 이어진 오류를 고침 | 잘못된 동료 관계 1,177개 제거 |
 | 6 | KOBIS로 관객 수와 나이를 보완 | 관객 수 61편 → 210편 |
 | 7 | 처음 보는 질문으로 채점하고 공개 배포 | 약점 2건 수정, 데모와 탐색 페이지 공개 |
+| 8 | 《파묘》의 자료가 빈약한 것을 보고 빠진 흥행작을 채움 | 작품 410편을 더하거나 이음. 2004년 이후 관객 100만 명을 넘은 한국 영화는 모두 포함 |
 
 ## 회고
 
@@ -100,7 +101,7 @@ AI보다 데이터였습니다. 배우 이병헌과 《극한직업》의 이병
 평판조회에서 제일 큰 사고는 엉뚱한 사람에게 연락하는 것입니다. 그래서 이름만 같다고 합치지 않고, 감독이나 출연진까지 맞는지 확인했습니다. 실제 평판은 지어내지 않고, 누구에게 왜 물을지까지만 답합니다.
 
 ### 더 해 보고 싶은 것
-아직 빠진 출연작이 있습니다. 송강호와 이병헌이 같이 나온 《밀정》이 이 자료에서는 이어져 있지 않습니다. 이런 기록을 채우고, 친밀도 기준도 실제 채용 감각에 맞추고 싶습니다.
+빠진 출연작을 더 채우고 싶습니다. 《파묘》나 《밀정》 같은 흥행 영화는 채웠지만, 드라마는 아직 주요 배우 10명의 출연작뿐입니다. 친밀도 기준도 실제 채용 감각에 맞추고 싶습니다.
 
 ### HR 버전으로 바꾼다면
 배우는 직원, 작품은 프로젝트, 감독은 팀장으로 바꾸면 됩니다. "이런 프로젝트를 해 본 사람은 누구고, 누가 같이 일해 봤지?"를 찾는 것입니다. 사내 인재 추천이나 TF 구성에 쓸 수 있을 것 같습니다. 다만 실제 직원 정보라서 본인 동의와 열람 권한부터 갖춰야 합니다.

@@ -94,7 +94,10 @@ def collect_films(g):
     for e in g["edges"]:
         if e["r"] in ("ACTED_IN", "DIRECTED"):
             who[e["t"]].add((e["r"], B.re.sub(r"\s*\(.*", "", e["h"])))
-    cand = {w: list(dict.fromkeys([w, re.sub(r"\s*\(.*", "", w) + " (영화)", re.sub(r"\s*\(.*", "", w)])) for w in films}
+    cand = {w: list(dict.fromkeys([w, re.sub(r"\s*\(.*", "", w) + " (영화)", *([f"{re.sub(r'\s*\(.*', '', w)} ({g['works'][w]['year']}년 영화)"] if g["works"][w].get("year") else []), re.sub(r"\s*\(.*", "", w)])) for w in films}
+    for w in films:                                       # KOBIS 제목의 띄어쓰기와 대소문자로도 찾는다
+        if (t := g["works"][w].get("제목")) and t != re.sub(r"\s*\(.*", "", w):
+            cand[w] += [t, f"{t} (영화)", f"{t} ({g['works'][w]['year']}년 영화)"]
     plain = lambda x: B.norm(re.sub(r"\s*\(.*", "", x))
     same = lambda w, title: plain(title).startswith(plain(w))     # 다른 작품으로 넘겨주는 문서는 쓰지 않는다
     pages = D.fetch(sorted({t for ts in cand.values() for t in ts}))
@@ -105,7 +108,8 @@ def collect_films(g):
             r = {W.clean(k): W.clean(v) for k, v in r.items()}
             title = next((v for k, v in r.items() if re.search("제목|영화", k)), "")
             count = next((v for k, v in r.items() if "관객" in k), "")
-            y = re.search(r"(19|20)\d\d", next((v for k, v in r.items() if re.search("개봉|연도|년", k)), ""))
+            # '1990년대' 칸이 앞에 있는 표에서는 날짜가 온전히 적힌 칸의 연도를 쓴다
+            y = next((d for v in r.values() if (d := re.match(r"(?:19|20)\d\d(?=[-.년]\s?\d)", v))), None) or re.search(r"(19|20)\d\d", next((v for k, v in r.items() if re.search("개봉|연도|년", k)), ""))
             if title and count and (n := number(count)) and n > 100000:
                 table.setdefault(B.norm(title), (n, int(y[0]) if y else None))
     extra = {w: f"{re.sub(r'\s*\(.*', '', w)} ({table[k][1]}년 영화)" for w in films if (k := B.norm(re.sub(r"\s*\(.*", "", w))) in table and not any(t in pages for t in cand[w] if "영화 정보" in pages.get(t, {}).get("text", ""))}

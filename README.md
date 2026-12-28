@@ -25,6 +25,6 @@
 | 19 | local-llm-news | 로컬 LLM 데일리: 새 오픈 모델·도구·성능 평가를 모아 점수 선별 → 원문 근거 요약 → 코드·LLM 검수 후 Discord 발행, 노트북·Colab·Mac에서 돌아가는지 코드로 판정 (LangGraph, 매일 08:00) | - | [보고서](local-llm-news/REPORT.md) |
 | 20 | customer-agent | 모두몰 고객 문의 라우터·응대 에이전트: 규칙·LLM·Decisions API 비교, 교차검증으로 고른 라우터로 라우팅 대회 public macro F1 98.07 | - | [폴더](customer-agent/) |
 | 21 | hr-helpdesk-agent | 직원 HR 문의 접수 에이전트: 5개 범주+범위 밖으로 나눠 회사 규정으로 바로 답하고, 사람이 조치할 일만 HR 담당자에게 전달. 새 문의 100건에서 범주 97.9%, 답변 87건 통과 (LangGraph, FastAPI) | [실행](https://hr-helpdesk-agent.onrender.com) | [폴더](hr-helpdesk-agent/) |
-| 22 | cast-reference-check | 충무로 캐스팅 보드 에이전트: 역할·나이·성별·흥행작·수상으로 배우를 찾고 평판을 물을 사람까지 영화·드라마 그래프에서 찾음. 스키마를 바꿔 30문항 중 맞음 14 → 28 (LangGraph, Streamlit) | [실행](https://casting-board-agent.onrender.com) · [그래프](https://basco-git.github.io/aiffel-work/cast-reference-check/explorer/) | [보고서](cast-reference-check/REPORT.md) |
+| 22 | cast-reference-check | 충무로 캐스팅 보드 에이전트: 역할·나이·성별·흥행작·수상으로 배우를 찾고 평판을 물을 사람까지 영화·드라마 그래프에서 찾음. 스키마를 바꿔 30문항 중 맞음 14 → 29 (LangGraph, Streamlit) | [실행](https://casting-board-agent.onrender.com) · [그래프](https://basco-git.github.io/aiffel-work/cast-reference-check/explorer/) | [보고서](cast-reference-check/REPORT.md) |
 
 과제 진행 내용, 확인 장면, 회고는 각 프로젝트 폴더의 README에 있습니다.
