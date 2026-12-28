@@ -60,3 +60,9 @@ def test_표의_rowspan을_푼다():
     t = '{| class="wikitable"\n|-\n! 연도\n! 방송사\n! 제목\n|-\n| rowspan=2| 1990 || KBS || [[가 (드라마)|가]]\n|-\n| MBC\n| 나\n|}'
     r = W.parse_table(t)
     assert [(W.clean(x["연도"]), W.clean(x["방송사"]), W.clean(x["제목"])) for x in r] == [("1990", "KBS", "가"), ("1990", "MBC", "나")]
+
+
+def test_더빙_성우와_화면해설은_동료가_아니다(g):
+    who = {e["h"] for k in ("schema", "after") for e in g[k]["edges"] if e["r"] == "ACTED_IN"}
+    assert not who & {"이소베 츠토무", "하야카와 히로시", "탁원제", "유강진"}
+    assert "최민식" in who

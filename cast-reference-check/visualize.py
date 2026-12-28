@@ -7,8 +7,8 @@ from pyvis.network import Network
 
 ROOT = Path(__file__).parent
 CAP, SEED = 120, 7
-STYLE = {"ACTED_IN": ("#9aa5b1", "출연"), "DIRECTED": ("#6b7785", "연출"), "SUPERVISED": ("#d9480f", "상사(감독)"), "PEER_OF": ("#1971c2", "동료"), "VOUCHED": ("#ae3ec9", "추천·발탁 등 인연")}
-NODE = {"Person": "#f2b705", "Film": "#74b816", "Work": "#74b816"}
+STYLE = {"ACTED_IN": ("#9aa5b1", "출연"), "DIRECTED": ("#6b7785", "연출"), "SUPERVISED": ("#d9480f", "상사(감독)"), "PEER_OF": ("#1971c2", "동료"), "VOUCHED": ("#ae3ec9", "추천·발탁 등 인연"), "PLAYED_ROLE": ("#0c8599", "맡은 역할"), "HAS_GENDER": ("#868e96", "성별"), "IN_AGE_GROUP": ("#e64980", "나이대"), "DREW": ("#e8590c", "흥행"), "WON_AWARD": ("#f08c00", "수상")}
+NODE = {"Person": "#f2b705", "Film": "#74b816", "Work": "#74b816", "RoleType": "#3bc9db", "Gender": "#adb5bd", "AgeGroup": "#faa2c1", "HitTier": "#ff922b", "Award": "#ffd43b"}
 
 
 def neighborhood(edges, center):
@@ -30,12 +30,12 @@ def to_html(edges, center, height="640px"):
         p = e["props"]
         title = f"{e['h']} -{e['r']}({name})→ {e['t']}"
         if "count" in p:
-            title += f"\n{p['count']}편: {', '.join(p['works'])}\n친밀도 {p['closeness']}"
+            title += f"\n{p['count']}편: {', '.join(p['works'])}" + (f"\n친밀도 {p['closeness']}" if "closeness" in p else f"\n근거: {', '.join(p['cues'])}")
         elif "quotes" in p:
             title += f"\n{', '.join(p['kinds'])}: {p['quotes'][0]}"
         elif p.get("character"):
             title += f"\n배역: {p['character']}"
-        net.add_edge(e["h"], e["t"], color=color, width=5 if "quotes" in p else 1 + 2 * p.get("count", 0), title=title, arrows="" if e["r"] == "PEER_OF" else "to")
+        net.add_edge(e["h"], e["t"], color=color, width=5 if "quotes" in p else min(1 + 2 * p.get("count", 0), 9), title=title, arrows="" if e["r"] == "PEER_OF" else "to")
     return net.generate_html()
 
 

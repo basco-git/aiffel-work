@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>충무로 그래프 탐색</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Pretendard","Malgun Gothic",system-ui,sans-serif;color:#1f2933;background:#f4f5f7;height:100vh;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid #d9dee4;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0 8px 0 0}h2{font-size:15px;margin:0 0 6px}
+.search{position:relative;flex:1 1 260px;max-width:420px}input,select,button{font:inherit;color:inherit}
+input[type=search]{width:100%;padding:8px 10px;border:1px solid #9aa5b1;border-radius:6px;background:#fff}
+select{padding:7px 8px;border:1px solid #9aa5b1;border-radius:6px;background:#fff}
+#hits{position:absolute;z-index:9;left:0;right:0;top:100%;background:#fff;border:1px solid #9aa5b1;border-radius:6px;max-height:320px;overflow:auto;display:none}
+#hits button,.list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 10px;cursor:pointer}
+#hits button:hover,#hits button.on,.list button:hover{background:#e7f0fa}
+main{flex:1;display:grid;grid-template-columns:270px 1fr 340px;min-height:0}
+aside{background:#fff;overflow:auto;padding:12px 14px}aside.l{border-right:1px solid #d9dee4}aside.r{border-left:1px solid #d9dee4}
+#net{min-height:0;background:#fff;height:100%}.mid{position:relative;min-height:0;min-width:0}
+#msg{position:absolute;left:12px;top:10px;right:12px;font-size:13px;color:#52606d;pointer-events:none}
+section{margin-bottom:18px}.chip{display:flex;align-items:center;gap:7px;padding:3px 0;cursor:pointer}.chip small,.list small,.muted{color:#52606d;font-size:13px}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}.chip small{margin-left:auto}
+.presets{display:flex;flex-wrap:wrap;gap:6px}.presets button,.act{border:1px solid #9aa5b1;background:#fff;border-radius:6px;padding:5px 9px;cursor:pointer}.presets button.on{background:#1c4f82;color:#fff;border-color:#1c4f82}
+.rel{border-top:1px solid #e4e7eb;padding:7px 0;font-size:14px;overflow-wrap:anywhere}.rel b{font-weight:600}.rel button{border:0;background:none;padding:0;color:#1c4f82;text-decoration:underline;cursor:pointer;text-align:left}
+.tag{display:inline-block;color:#fff;border-radius:4px;padding:0 6px;font-size:12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #74a9dc;outline-offset:1px}
+@media(max-width:900px){body{height:auto}main{display:flex;flex-direction:column}.mid{height:62vh;order:-1}aside{border:0!important;border-top:1px solid #d9dee4!important}}
+</style></head><body>
+<header><h1>충무로 그래프 탐색</h1>
+<div class="search"><input id="q" type="search" placeholder="사람, 작품, 상, 장르, 역할 검색" aria-label="검색" autocomplete="off"><div id="hits"></div></div>
+<label>그래프 <select id="ver"><option value="after">바꾼 뒤</option><option value="schema">스키마만 변경</option><option value="before">바꾸기 전</option></select></label>
+<label>거리 <select id="depth"><option value="1">1단계</option><option value="2">2단계</option></select></label>
+<label>최대 <select id="cap"><option>40</option><option selected>80</option><option>150</option><option>300</option></select>개</label>
+</header>
+<main>
+<aside class="l"><section><h2>주제별로 보기</h2><div class="presets" id="presets"></div></section>
+<section><h2>보여 줄 관계</h2><div id="rels"></div></section>
+<section><h2>종류별 목록</h2><select id="type" aria-label="종류"></select><div class="list" id="list"></div></section></aside>
+<div class="mid"><div id="net"></div><div id="msg" role="status"></div></div>
+<aside class="r" id="side"></aside>
+</main>
+<script>/*VIS*/</script>
+<script>const DATA=/*DATA*/;
+const T={Person:["인물","#f2b705"],Work:["작품","#74b816"],Film:["작품","#74b816"],Award:["시상식·상","#e8590c"],Genre:["장르","#845ef7"],Theme:["주제","#f06595"],Location:["배경 장소","#20c997"],Organization:["제작·배급사","#868e96"],RoleType:["역할 유형","#3bc9db"],Gender:["성별","#adb5bd"],AgeGroup:["나이대","#faa2c1"],HitTier:["흥행 규모","#ff922b"]};
+const R={ACTED_IN:["출연","#829ab1"],DIRECTED:["연출","#334e68"],SUPERVISED:["감독과 배우","#d9480f"],PEER_OF:["동료","#1971c2"],VOUCHED:["추천·발탁 인연","#ae3ec9"],PLAYED_ROLE:["맡은 역할","#0c8599"],HAS_GENDER:["성별","#868e96"],IN_AGE_GROUP:["나이대","#e64980"],DREW:["흥행(관객 수)","#fd7e14"],WON_AWARD:["수상","#e8590c"],HAS_GENRE:["장르","#845ef7"],HAS_THEME:["주제","#d6336c"],SET_IN:["배경 장소","#099268"],PRODUCED_OR_DISTRIBUTED_BY:["제작·배급","#495057"]};
+const P=[["전체 관계",Object.keys(R),"송강호"],["함께 일한 사람",["SUPERVISED","PEER_OF","VOUCHED"],"고아성"],["출연·연출",["ACTED_IN","DIRECTED"],"봉준호"],["맡은 역할",["PLAYED_ROLE"],"북한 사람"],["나이·성별",["IN_AGE_GROUP","HAS_GENDER"],"30대"],["흥행",["DREW","ACTED_IN"],"천만 영화"],["수상",["WON_AWARD"],"청룡영화상"],["장르·주제",["HAS_GENRE","HAS_THEME"],"스릴러"],["배경 장소",["SET_IN"],"서울특별시"],["제작·배급",["PRODUCED_OR_DISTRIBUTED_BY"],"기생충"],["추천·발탁",["VOUCHED"],"송강호"]];
+const $=i=>document.getElementById(i);let g,adj,on=new Set(Object.keys(R)),cur=null,net=null,hist=[];
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+function load(v){g=DATA[v];adj=g.n.map(()=>[]);g.e.forEach((e,i)=>{adj[e[0]].push(i);if(e[2]!==e[0])adj[e[2]].push(i)});
+ const has=new Set(g.e.map(e=>e[1]));$("rels").replaceChildren(...Object.keys(R).map(r=>{const n=g.e.reduce((a,e)=>a+(e[1]===r),0);const c=el("input",{type:"checkbox",checked:on.has(r)&&n>0,disabled:!n});c.onchange=()=>{c.checked?on.add(r):on.delete(r);mark();draw()};const d=el("span",{className:"dot"});d.style.background=R[r][1];return el("label",{className:"chip"},c,d,R[r][0],el("small",{textContent:n.toLocaleString()+"개"}))}));
+ const ct={};g.n.forEach(n=>ct[n[1]]=(ct[n[1]]||0)+1);const old=$("type").value;$("type").replaceChildren(...Object.entries(ct).map(([t,c])=>el("option",{value:t,textContent:`${T[t][0]} (${c.toLocaleString()})`})));if(ct[old])$("type").value=old;list()}
+function list(){const t=$("type").value;const a=g.n.map((n,i)=>[i,adj[i].length]).filter(x=>g.n[x[0]][1]===t).sort((a,b)=>b[1]-a[1]).slice(0,60);$("list").replaceChildren(...a.map(([i,d])=>el("button",{onclick:()=>go(i)},g.n[i][0],el("small",{textContent:d}))))}
+function mark(){[...$("presets").children].forEach((b,i)=>{const s=P[i][1];b.classList.toggle("on",s.length===on.size&&s.every(r=>on.has(r)))})}
+const norm=s=>s.replace(/\s/g,"").toLowerCase();
+function find(name){const k=norm(name);let b=-1,sc=-1;g.n.forEach((n,i)=>{const m=norm(n[0]);const s=m===k?1e6:m.replace(/\(.*\)/,"")===k?5e5:-1;if(s>=0&&s+adj[i].length>sc){sc=s+adj[i].length;b=i}});return b}
+function weight(e){const p=e[3];return (p.closeness||0)+(e[1]==="VOUCHED"?2:0)+(p.count||0)*.05}
+function draw(){if(cur===null)return;const cap=+$("cap").value,dep=+$("depth").value;const pick=new Map([[cur,0]]);let front=[cur],cut=0;
+ for(let d=1;d<=dep;d++){const by={};front.forEach(u=>adj[u].forEach(i=>{const e=g.e[i];if(!on.has(e[1]))return;const w=e[0]===u?e[2]:e[0];if(!pick.has(w)){(by[e[1]]??={})[w]=Math.max(by[e[1]][w]??-1,weight(e))}}));
+  /* 관계 종류마다 번갈아 골라 한 종류가 화면을 다 차지하지 않게 한다 */
+  const q=Object.values(by).map(o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>+x[0]));const next=[];let more=true;while(more){more=false;for(const a of q){const w=a.shift();if(w===undefined)continue;more=true;if(pick.has(w))continue;if(pick.size>=cap){cut++;pick.has(w);continue}pick.set(w,d);next.push(w)}}front=next}
+ const es=[],seen=new Set();pick.forEach((d,u)=>adj[u].forEach(i=>{const e=g.e[i];if(seen.has(i)||!on.has(e[1])||!pick.has(e[0])||!pick.has(e[2]))return;if(dep===1&&e[0]!==cur&&e[2]!==cur)return;if(dep===2&&Math.min(pick.get(e[0]),pick.get(e[2]))>1)return;seen.add(i);es.push(e)}));
+ const nodes=[...pick].map(([i,d])=>({id:i,label:g.n[i][0].length>18?g.n[i][0].slice(0,17)+"…":g.n[i][0],title:`${T[g.n[i][1]][0]}: ${g.n[i][0]}`,color:{background:T[g.n[i][1]][1],border:i===cur?"#c92a2a":"#fff",highlight:{background:T[g.n[i][1]][1],border:"#c92a2a"}},borderWidth:i===cur?5:1,size:i===cur?26:d===1?14:9,shape:g.n[i][1]==="Person"?"dot":g.n[i][1]==="Work"||g.n[i][1]==="Film"?"square":"diamond"}));
+ const edges=es.map((e,k)=>({id:k,from:e[0],to:e[2],color:R[e[1]][1],width:e[1]==="VOUCHED"?4:Math.min(1+(e[3].count||0)*.8,7),arrows:e[1]==="PEER_OF"?"":"to",title:R[e[1]][0]+(props(e)?"\n"+props(e):"")}));
+ if(net)net.destroy();net=new vis.Network($("net"),{nodes,edges},{layout:{randomSeed:7,improvedLayout:nodes.length<120},physics:{barnesHut:{springLength:130,avoidOverlap:.15},stabilization:{iterations:nodes.length>150?120:220}},interaction:{hover:true,tooltipDelay:120},nodes:{font:{size:14,color:"#1f2933",strokeWidth:3,strokeColor:"#fff"}}});
+ net.once("stabilizationIterationsDone",()=>net.setOptions({physics:false}));net.on("click",p=>{if(p.nodes.length)side(p.nodes[0])});net.on("doubleClick",p=>{if(p.nodes.length)go(p.nodes[0])});
+ $("msg").textContent=es.length?`노드 ${nodes.length}개, 관계 ${es.length}개${cut?` (이웃 ${cut}개는 최대 개수를 넘어 숨김)`:""}. 한 번 누르면 설명, 두 번 누르면 그 자리로 옮겨 갑니다.`:"고른 관계로 이어진 것이 없습니다. 왼쪽에서 다른 관계를 켜 보세요."}
+function props(e){const p=e[3],o=[];const w=(p.w||[]).map(i=>g.w[i]);if(p.count)o.push(`${p.count}편`);if(p.characters)o.push(w.map((x,i)=>`${p.characters[i]||"배역 미상"} (${x}) 근거: ${p.cues[i]}`).join("\n"));else if(w.length)o.push(w.join(", "));if(p.closeness)o.push(`친밀도 ${p.closeness.toFixed(2)}`);if(p.quotes)o.push(`${p.kinds.join(", ")}: “${p.quotes[0]}”`);if(p.audience)o.push(`관객 ${p.audience.toLocaleString()}명`);if(p.birth_year)o.push(`${p.birth_year}년생, 올해 ${p.age}세`);const k={character:"배역",year:"연도",category:"부문",work:"수상작",note:"비고",channel:"방송"};for(const x in k)if(p[x])o.push(`${k[x]}: ${p[x]}`);return o.join("\n")}
+function side(i){const n=g.n[i],by={};adj[i].forEach(k=>{const e=g.e[k];(by[e[1]]??=[]).push(e)});const h=el("div",{},el("span",{className:"tag",textContent:T[n[1]][0]}),el("h2",{textContent:n[0]}));h.firstChild.style.background="#334e68";
+ const b=[h,el("p",{className:"muted",textContent:(n[2]?n[2]+" · ":"")+`관계 ${adj[i].length}개`})];if(i!==cur)b.push(el("button",{className:"act",textContent:"이 노드를 가운데로",onclick:()=>go(i)}));if(hist.length)b.push(el("button",{className:"act",textContent:"이전으로",onclick:()=>{const p=hist.pop();cur=null;go(p)}}));
+ Object.keys(R).filter(r=>by[r]).forEach(r=>{const a=by[r].sort((x,y)=>weight(y)-weight(x)),d=el("details",{open:on.has(r)&&a.length<200},el("summary",{textContent:`${R[r][0]} ${a.length}개`}));const add=(from)=>{a.slice(from,from+30).forEach(e=>{const out=e[0]===i,o=out?e[2]:e[0];const pr=props(e);const x=el("div",{className:"rel"},el("button",{textContent:g.n[o][0],onclick:()=>go(o)}));if(pr){const q=el("div",{className:"muted",textContent:pr});q.style.whiteSpace="pre-line";x.append(q)}if(e[4])x.append(el("div",{className:"muted",textContent:"출처 문서: "+e[4]}));d.append(x)});if(from+30<a.length){const m=el("button",{className:"act",textContent:`더 보기 (${a.length-from-30}개 남음)`});m.onclick=()=>{m.remove();add(from+30)};d.append(m)}};add(0);b.push(d)});$("side").replaceChildren(...b)}
+function go(i){if(i<0||i===undefined)return;if(cur!==null&&cur!==i)hist.push(cur);cur=i;$("hits").style.display="none";$("q").value="";draw();side(i);try{history.replaceState(null,"","#"+encodeURIComponent(g.n[i][0]))}catch(e){}}
+$("presets").replaceChildren(...P.map(([t,r,s])=>el("button",{textContent:t,onclick:()=>{on=new Set(r);load($("ver").value);mark();const i=find(s);if(i<0){$("msg").textContent="이 그래프에는 없는 관계입니다. ‘바꾼 뒤’ 그래프를 골라 보세요.";if(net){net.destroy();net=null}cur=null;$("side").replaceChildren();return}go(i)}})));
+$("q").oninput=()=>{const k=norm($("q").value);const a=k?g.n.map((n,i)=>[i,norm(n[0])]).filter(x=>x[1].includes(k)).sort((x,y)=>(y[1].startsWith(k)-x[1].startsWith(k))||adj[y[0]].length-adj[x[0]].length).slice(0,20):[];$("hits").replaceChildren(...(a.length?a.map(([i])=>el("button",{onclick:()=>go(i)},g.n[i][0],el("small",{className:"muted",textContent:T[g.n[i][1]][0]}))):[el("div",{className:"muted",textContent:"찾는 이름이 없습니다."})]));$("hits").style.display=k?"block":"none"};
+$("q").onkeydown=e=>{if(e.key==="Enter"){const b=$("hits").querySelector("button");if(b)b.click()}if(e.key==="Escape")$("hits").style.display="none"};
+$("type").onchange=list;$("depth").onchange=$("cap").onchange=draw;$("ver").onchange=()=>{const n=cur===null?"송강호":g.n[cur][0];load($("ver").value);mark();hist=[];cur=null;let i=find(n);go(i<0?find("송강호"):i)};
+load("after");mark();let st="송강호";try{st=decodeURIComponent(location.hash.slice(1))||st}catch(e){}let s0=find(st);go(s0<0?find("송강호"):s0);
+</script></body></html>

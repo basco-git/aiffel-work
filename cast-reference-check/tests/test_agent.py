@@ -57,6 +57,27 @@ def test_사망한_사람에게_물으라고_하지_않는다():
 def test_화면이_오류_없이_뜬다():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(agent.ROOT / "app.py"), default_timeout=30).run()
+    for name in ("에이전트와 대화", "전체 그래프 탐색", "그래프 전후 비교", "무료 조회"):
+        next(x for x in at.segmented_control if x.label == "화면").set_value(name).run()
+        assert not at.exception, name
     assert not at.exception and "배두나" in at.success[0].value
     at.text_input[0].set_value("홍길동의 평판은 누구에게 묻나요?").run()
     assert not at.exception and "근거가 없습니다" in at.warning[0].value
+
+
+@pytest.mark.parametrize("q, inside, outside", [
+    ("북한인 역할 한 배우 누구?", "송강호(오경필", "권새일"),
+    ("송강호가 북한 사람 역할을 한 적 있나?", "공동경비구역", "근거가 없"),
+    ("이순신 역은 누가 했어?", "최민식", "근거가 없"),
+    ("우주비행사 역할 한 배우는?", "근거가 없", "입니다:"),
+])
+def test_역할_질문(q, inside, outside):
+    a = agent.ask(q)["answer"]
+    assert inside in a and outside not in a
+
+
+def test_역할로_찾은_배우마다_물어볼_사람이_있고_사망자는_없다():
+    g = agent.graph("after")
+    rows = agent.ask("북한 사람 역할을 한 배우는?")["rows"]
+    assert rows and all(r["물어볼 감독"] != "없음" or r["물어볼 동료"] != "없음" for r in rows)
+    assert not [r for r in rows for k in ("물어볼 감독", "물어볼 동료") if "사망" in g.status.get(r[k], "")]
