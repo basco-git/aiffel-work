@@ -1,0 +1,257 @@
+"""영화 삼중항에 스키마 변경을 적용해 그래프 세 벌을 만든다.
+
+- before : 받은 삼중항 그대로 (Person-ACTED_IN/DIRECTED->Film)
+- schema : 같은 자료에 이름 확정 + SUPERVISED·PEER_OF 계산 (스키마 변경 효과만)
+- after  : schema + 드라마 (자료 추가 효과까지)
+"""
+import collections
+import itertools
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data"
+NOW = 2026
+DEFAULT_CAST = 30   # 전체 출연진을 모르는 작품의 가정 인원. 모르는 것을 '소규모'로 보지 않기 위해서다
+HALF_LIFE = 15      # 15년 지나면 점수가 절반
+CAMEO = re.compile(r"특별 ?출연|카메오|우정 ?출연|단역")
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def norm(s):
+    return re.sub(r"[\s\W_]", "", re.sub(r"\([^)]*\)", "", s)).lower()
+
+
+def year(s):
+    m = re.search(r"(19|20)\d\d", str(s or ""))
+    return int(m[0]) if m else None
+
+
+def before_graph(triples):
+    seen = {}
+    for x in triples:
+        k = (x["h"], x["r"], x["t"])
+        e = seen.setdefault(k, dict(h=x["h"], h_type=x["h_type"], r=x["r"], t=x["t"], t_type=x["t_type"], props={}, sources=[]))
+        for a, b in (x["props"] or {}).items():
+            if b not in (None, ""):
+                e["props"].setdefault(a, b)
+        if x["source"] not in e["sources"]:
+            e["sources"].append(x["source"])
+    return list(seen.values())
+
+
+class People:
+    """위키백과 링크가 가리키는 문서로 동명이인을 가른다."""
+
+    def __init__(self, links):
+        self.by, self.canon = links["by_source"], links["canon"]
+        seen = collections.defaultdict(collections.Counter)
+        for m in self.by.values():
+            for n, l in m.items():
+                p = self.page(l)
+                if p:
+                    seen[n][p] += 1
+        self.seen = seen
+
+    def page(self, link):
+        p = self.canon.get(link, link)
+        return "" if p.startswith("?") or p.endswith("(영화)") else p
+
+    def main(self, name):
+        """이름만 있을 때의 기본 문서. 이름과 같은 문서가 있으면 그것, 아니면 가장 많이 가리킨 것."""
+        s = self.seen.get(name, {})
+        return name if name in s else (max(s, key=s.get) if s else "")
+
+    def film(self, name, source):
+        p = self.page(self.by.get(source, {}).get(name, ""))
+        m = self.main(name)
+        return p if p and m and p != m else name
+
+    def drama(self, name, link):
+        """드라마 출연자가 영화 그래프의 같은 이름과 같은 문서일 때만 그 이름을 돌려준다."""
+        p = self.page(link)
+        return name if p and p in self.seen.get(name, {}) and p == self.main(name) else None
+
+
+def resolve_works(triples, rules, log):
+    """(원래 이름, 출처) → 확정된 작품 이름. 감독 → 제작사 → 연도 순으로 근거를 찾는다."""
+    split = {r["이름"]: r for r in rules["작품_나누기"]}
+    drop = {n for r in rules["작품_빼기"] for n in r["이름"]}
+    info = collections.defaultdict(lambda: dict(감독=set(), 제작사=set()))
+    for x in triples:
+        if x["r"] == "DIRECTED" and x["t"] not in split:
+            info[x["t"]]["감독"].add(x["h"])
+        elif x["r"] == "ACTED_IN" and x["t"] not in split:
+            info[x["t"]]
+        elif x["r"] == "PRODUCED_OR_DISTRIBUTED_BY":
+            info[x["h"]]["제작사"].add(norm(x["t"]))
+    group = collections.defaultdict(list)
+    for n in info:
+        group[norm(n)].append(n)
+    merged = {}
+    for ns in group.values():
+        if len(ns) < 2:
+            continue
+        ns.sort(key=lambda n: ("(" not in n, n))      # 연도가 붙은 이름을 대표로
+        head = ns[0]
+        for n in ns[1:]:
+            by = next((k for k in ("감독", "제작사") if info[head][k] & info[n][k]), None)
+            why = ", ".join(sorted(info[head][by] & info[n][by])) if by else ""
+            if not by:
+                r = next((r for r in rules["작품_합치기_연도"] if head in r["이름"] and n in r["이름"]), None)
+                if r:
+                    by, why = "연도", r["근거"]
+            log.append(dict(처리="합침" if by else "확인 필요", 이름=[head, n], 근거종류=by or "없음", 근거=why))
+            if by:
+                merged[n] = head
+    for r in rules["작품_나누기"]:
+        log.append(dict(처리="나눔", 이름=list(r["출처별"].values()), 근거종류="연도", 근거=r["근거"]))
+    for r in rules["작품_빼기"]:
+        log.append(dict(처리="뺌", 이름=r["이름"], 근거종류="원문", 근거=r["근거"]))
+
+    def f(name, source):
+        if name in drop:
+            return None
+        if name in split:
+            return split[name]["출처별"].get(source)
+        return merged.get(name, name)
+    return f
+
+
+def closeness(y, cast_size, cameo):
+    """작품 하나를 함께한 친밀도: 출연진이 적을수록, 최근일수록 높고 특별출연·단역이면 0.3배."""
+    size = 1 / math.log2(max(cast_size, 2) + 1)
+    recent = 0.5 ** (max(NOW - (y or NOW - 20), 0) / HALF_LIFE)
+    return size * recent * (0.3 if cameo else 1)
+
+
+def after_graph(triples, rules, links, dramas=None, drama_works=None):
+    log = []
+    people, work = People(links), resolve_works(triples, rules, log)
+    works, credits, other = {}, {}, []
+    own = {}
+    for x in triples:
+        person_first = x["r"] in ("ACTED_IN", "DIRECTED")
+        film = x["t"] if person_first else x["h"] if x["h_type"] == "Film" else None
+        w = work(film, x["source"]) if film else None
+        if film and not w:
+            continue
+        if film:
+            d = works.setdefault(w, dict(kind="영화", year=None))
+            m = re.search(r"\((\d{4})", film) or re.search(r"\((\d{4})", w)
+            y = (int(m[1]) if m else None) or (year(x["props"].get("year")) if person_first else None)
+            d["year"] = d["year"] or y
+            if x["r"] == "ACTED_IN" and norm(x["source"]) == norm(film):
+                own.setdefault(w, set()).add(x["h"])
+        h = people.film(x["h"], x["source"]) if x["h_type"] == "Person" else w
+        if h != x["h"] and x["h_type"] == "Person" and (e := dict(처리="사람 나눔", 이름=[x["h"], h], 근거종류="위키 링크", 근거=f"{x['source']} 문서의 링크")) not in log:
+            log.append(e)
+        t = w if person_first else x["t"]
+        if person_first:
+            c = credits.setdefault((h, x["r"], t), dict(props={}, sources=[]))
+            for a, b in (x["props"] or {}).items():
+                if b not in (None, ""):
+                    c["props"].setdefault(a, b)
+            if x["source"] not in c["sources"]:
+                c["sources"].append(x["source"])
+        else:
+            other.append(dict(h=h, h_type="Work" if film else "Person", r=x["r"], t=t, t_type=x["t_type"], props=x["props"] or {}, sources=[x["source"]]))
+    size = {w: len(v) for w, v in own.items()}
+
+    if dramas:
+        known = {h for h, _, _ in credits}
+        directors = {h for h, r, _ in credits if r == "DIRECTED"}
+        byname = collections.defaultdict(list)
+        for d in dramas:
+            # 같은 문서를 가리키면 시작 연도 표기가 달라도 한 작품이다
+            byname[(norm(d["title"]), d["link"] or d["year"])].append(d)
+        info = {(norm(w["title"]), y): w for w in drama_works for y in w["years"]}
+        skipped = 0
+        for (k, _), ds in byname.items():
+            y = min(d["year"] for d in ds)
+            w = info.get((k, y))
+            name = f"{ds[0]['title']} ({y} 드라마)"
+            works[name] = dict(kind="드라마", year=int(y))
+            src = w and w["page"]
+            for d in ds:
+                credits[(d["actor"], "ACTED_IN", name)] = dict(props=dict(character=d["role"], note=d["note"], channel=d["channel"]), sources=[d["source"]])
+            # 단막극 묶음처럼 여러 작품이 한 문서를 쓰면 출연진을 섞지 않는다
+            if not w or norm(re.sub(r"\(.*?\)", "", w["page"] or "")) != k:
+                continue
+            size[name] = max(len(w["cast"]), 2) if w["cast"] else None
+            for n, c in w["cast"].items():
+                if n not in known or (n, "ACTED_IN", name) in credits:
+                    continue
+                if not people.drama(n, c["link"]):
+                    skipped += 1
+                    continue
+                credits[(n, "ACTED_IN", name)] = dict(props=dict(character=c["role"]), sources=[src])
+            for n in w["directors"]:
+                n2 = n if n not in known or n in directors else f"{n} (드라마 연출)"
+                credits[(n2, "DIRECTED", name)] = dict(props={}, sources=[src])
+        log.append(dict(처리="드라마 출연 제외", 이름=[], 근거종류="위키 링크", 근거=f"영화 그래프의 같은 이름과 같은 사람인지 확인되지 않아 뺀 출연 {skipped}건"))
+
+    cast, boss = collections.defaultdict(dict), collections.defaultdict(set)
+    for (h, r, t), c in credits.items():
+        if r == "ACTED_IN":
+            cast[t][h] = c["props"]
+        else:
+            boss[t].add(h)
+    edges = [dict(h=h, h_type="Person", r=r, t=t, t_type="Work", props=c["props"], sources=c["sources"]) for (h, r, t), c in credits.items()]
+    peer, sup = collections.defaultdict(list), collections.defaultdict(list)
+    for t, members in cast.items():
+        y, n = works[t]["year"], max(size.get(t) or DEFAULT_CAST, len(members))
+        cam = {a: bool(CAMEO.search(str(p.get("note", "")) + str(p.get("character", "")))) for a, p in members.items()}
+        for a, b in itertools.combinations(sorted(members), 2):
+            peer[(a, b)].append((t, closeness(y, n, cam[a] or cam[b])))
+        for d in boss[t]:
+            for a in members:
+                if a != d:
+                    sup[(d, a)].append((t, closeness(y, 2, cam[a])))
+    for rel, pairs in (("SUPERVISED", sup), ("PEER_OF", peer)):
+        for (a, b), ws in pairs.items():
+            edges.append(dict(h=a, h_type="Person", r=rel, t=b, t_type="Person", sources=[],
+                              props=dict(count=len(ws), works=[w for w, _ in ws], closeness=round(sum(s for _, s in ws), 4))))
+    uniq = {}                                     # before와 같은 기준(주어·관계·목적어)으로 중복을 합친다
+    for e in other:
+        k = (e["h"], e["r"], e["t"])
+        if k in uniq:
+            uniq[k]["sources"] = sorted(set(uniq[k]["sources"] + e["sources"]))
+            uniq[k]["props"] = {**e["props"], **uniq[k]["props"]}
+        else:
+            uniq[k] = e
+    return dict(edges=edges + list(uniq.values()), works=works, log=log)
+
+
+def stats(edges):
+    nodes = {(e["h_type"], e["h"]) for e in edges} | {(e["t_type"], e["t"]) for e in edges}
+    c = collections.Counter(e["r"] for e in edges)
+    c["_노드"], c["_관계"] = len(nodes), len(edges)
+    c.update({f"노드:{t}": n for t, n in collections.Counter(t for t, _ in nodes).items()})
+    return dict(c)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    t, rules, links = load("raw/triples.json"), load("name_rules.json"), load("person_links.json")
+    graphs = dict(before=dict(edges=before_graph(t), works={}, log=[]), schema=after_graph(t, rules, links),
+                  after=after_graph(t, rules, links, load("dramas.json"), load("drama_works.json")))
+    (DATA / "graph").mkdir(exist_ok=True)
+    for n, g in graphs.items():
+        (DATA / f"graph/{n}.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")
+    st = {n: stats(g["edges"]) for n, g in graphs.items()}
+    (DATA / "graph/stats.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    for k in sorted(set().union(*st.values())):
+        print(f"{k:32}", *(f"{s.get(k, 0):>7}" for s in st.values()))
+    for e in graphs["after"]["log"]:
+        print(e["처리"], e["이름"][:2], e["근거종류"], e["근거"][:70])
+
+
+if __name__ == "__main__":
+    main()
