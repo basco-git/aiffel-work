@@ -101,7 +101,7 @@ def board_view():
                 for x in p["연기상"][:5]:
                     st.write(f"수상: {x['연도']} {x['상']} {x['부문']}")
                 for x in p["흥행작"][:4]:
-                    st.write(f"관객 {x['관객']:,}명: {casting.short(x['작품'])}" + (" (특별출연)" if x["특별출연"] else ""))
+                    st.write(f"관객 {x['관객']:,}명" + (f" · 매출 {x['매출액'] / 10**8:,.0f}억 원" if x["매출액"] else "") + f": {casting.short(x['작품'])}" + (" (특별출연)" if x["특별출연"] else ""))
             with b:
                 draw(casting.evidence(who), who, 380)
             with st.expander("조회한 삼중항"):
@@ -164,7 +164,7 @@ elif view == "에이전트와 대화":
         st.rerun()
     if turns:
         st.button("새 대화", on_click=turns.clear)
-    st.caption(f"질문마다 AI를 부릅니다. 지금까지 ${llm.spent():.4f}, 상한 ${llm.MAX_USD}. 이 자료에 있는 내용만 답하며 실제 평판은 만들어 내지 않습니다. 자료: 한국어 위키백과(CC BY-SA 4.0).")
+    st.caption(f"질문마다 AI를 부릅니다. 지금까지 ${llm.spent():.4f}, 상한 ${llm.MAX_USD}. 이 자료에 있는 내용만 답하며 실제 평판은 만들어 내지 않습니다. 자료: 한국어 위키백과(CC BY-SA 4.0), 영화진흥위원회 KOBIS.")
 
 elif view == "무료 조회":
     st.session_state.setdefault("q", EXAMPLES[1])
@@ -204,7 +204,7 @@ elif view == "무료 조회":
                     st.info(f"{agent.NOTICE} ({w['note']})")
         with st.expander("에이전트가 지나온 길"):
             st.write("\n".join(f"{i}. {t}" for i, t in enumerate(r["trace"], 1)))
-    st.caption("받은 영화 문서 80건과 주요 배우 10명의 드라마 목록 안에서만 답합니다. 실제 평판은 만들어 내지 않습니다. 자료: 한국어 위키백과(CC BY-SA 4.0).")
+    st.caption("받은 영화 문서 80건과 주요 배우 10명의 드라마 목록 안에서만 답합니다. 실제 평판은 만들어 내지 않습니다. 자료: 한국어 위키백과(CC BY-SA 4.0), 영화진흥위원회 KOBIS.")
 
 elif view == "그래프 전후 비교":
     who = st.selectbox("시작할 사람", ["고아성", "권해효", "김혜수", "마동석", "송강호", "유아인", "이병헌", "전도연", "최민식", "황정민"])
