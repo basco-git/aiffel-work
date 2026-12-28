@@ -128,3 +128,45 @@ def test_KOBIS로_확정한_영화는_감독이나_배우가_일치한다():
     m = B.load("kobis_match.json")
     assert m and all(x["확인"] for x in m.values())
     assert all(1900 < y < 2026 for x in m.values() for y in x["출생"].values())      # 생일이 아니라 연도만 남긴다
+
+
+@pytest.fixture
+def criteria():
+    yield lambda **c: agent.CRITERIA.set({**agent.DEFAULT_CRITERIA, **c})
+    agent.CRITERIA.set(agent.DEFAULT_CRITERIA)
+
+
+def test_기본_기준으로_다시_계산해도_저장된_점수와_같다(criteria):
+    g = agent.graph("after")
+    want = {k: x["score"] for k, x in g.relations("고아성").items()}
+    criteria(half_life=15.0000001)
+    assert {k: x["score"] for k, x in g.relations("고아성").items()} == pytest.approx(want, abs=1e-3)
+
+
+def test_정한_기간_안에_함께한_사람만_추천한다(criteria):
+    g = agent.graph("after")
+    criteria(max_years=5)
+    rows = agent.ask("송강호의 평판은 누구에게 물어야 하나요?", "after")["rows"]
+    assert rows and all(any((g.works[w]["year"] or 0) >= B.NOW - 5 for w in x["작품"]) for x in rows)
+
+
+def test_대화_도구가_정확한_관객_수와_배역을_준다():
+    out, _ = chat_agent.run_tool("explore", dict(name="곡성", relation="흥행"))
+    assert out["관계"][0][3]["audience"] == 6879989
+    out, _ = chat_agent.run_tool("explore", dict(name="올드보이", relation="출연"))
+    assert ["최민식", "ACTED_IN", "올드보이"] in [x[:3] for x in out["관계"]] and "오대수" in str(out)
+
+
+def test_공개_서버는_AI_횟수를_넘으면_무료_조회로_답하고_보드를_파일에_쓰지_않는다(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv("PUBLIC_DEMO", "1")
+    monkeypatch.setenv("SESSION_LIMIT", "0")
+    monkeypatch.setattr(C, "BOARD", tmp_path / "b.json")
+    monkeypatch.setattr(chat_agent, "chat", lambda *a: pytest.fail("AI를 불렀다"))
+    at = AppTest.from_file(str(agent.ROOT / "app.py"), default_timeout=40).run()
+    at.multiselect[0].select(at.multiselect[0].options[0]).run()
+    next(b for b in at.button if b.label == "보드에 담기").click().run()
+    assert not at.exception and at.session_state["board"]["강력반 형사"] and not (tmp_path / "b.json").exists()
+    at.segmented_control[0].set_value("에이전트와 대화").run()
+    at.chat_input[0].set_value("고아성의 평판은 누구에게 물어야 하나요?").run()
+    assert not at.exception and "무료 조회" in at.session_state["turns"][0]["note"]

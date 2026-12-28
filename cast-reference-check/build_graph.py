@@ -127,11 +127,11 @@ def resolve_works(triples, rules, log):
     return f
 
 
-def closeness(y, cast_size, cameo):
+def closeness(y, cast_size, cameo, half_life=HALF_LIFE, cameo_weight=0.3):
     """작품 하나를 함께한 친밀도: 출연진이 적을수록, 최근일수록 높고 특별출연·단역이면 0.3배."""
     size = 1 / math.log2(max(cast_size, 2) + 1)
-    recent = 0.5 ** (max(NOW - (y or NOW - 20), 0) / HALF_LIFE)
-    return size * recent * (0.3 if cameo else 1)
+    recent = 0.5 ** (max(NOW - (y or NOW - 20), 0) / half_life)
+    return size * recent * (cameo_weight if cameo else 1)
 
 
 def with_kobis(casting, kobis, credits, log):
@@ -255,6 +255,7 @@ def after_graph(triples, rules, links, dramas=None, drama_works=None, ties=None,
     peer, sup = collections.defaultdict(list), collections.defaultdict(list)
     for t, members in cast.items():
         y, n = works[t]["year"], max(size.get(t) or DEFAULT_CAST, len(members))
+        works[t]["cast_size"] = n                 # 화면에서 기준을 바꿔 친밀도를 다시 계산할 때 쓴다
         cam = {a: bool(CAMEO.search(str(p.get("note", "")) + str(p.get("character", "")))) for a, p in members.items()}
         for a, b in itertools.combinations(sorted(members), 2):
             peer[(a, b)].append((t, closeness(y, n, cam[a] or cam[b])))

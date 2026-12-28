@@ -14,6 +14,7 @@ on:
       - 'yolo-ocr/outputs/**'
       - 'retention-planner/site/**'
       - 'labor-guide-rag/app/**'
+      - 'cast-reference-check/explorer/index.html'
       - '.github/workflows/deploy-cargame.yml'
   workflow_dispatch:
 
@@ -77,6 +78,8 @@ jobs:
           cp -r retention-planner/site/. _site/retention-planner/
           rm -rf _site/retention-planner/mock
           cp -r labor-guide-rag/app/dist _site/labor-guide-rag
+          mkdir -p _site/cast-reference-check/explorer
+          cp cast-reference-check/explorer/index.html _site/cast-reference-check/explorer/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

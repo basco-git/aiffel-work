@@ -86,3 +86,19 @@ def test_탐색_페이지에_모든_관계가_들어간다(name):
     html = (ROOT / "explorer/index.html").read_text(encoding="utf-8")
     data = json.loads(html.split("<script>const DATA=")[1].split(";\nconst T=")[0].replace("<\\/", "</"))
     assert len(data[name]["e"]) == len(B.load(f"graph/{name}.json")["edges"])
+
+
+def test_한_번의_조회로_작품별_관객_수와_감독을_준다():
+    out, _ = C.run_tool("explore", dict(name="나홍진", relation="연출"))
+    assert next(iter(out["작품별_관객수"].items())) == ("곡성", 6879989)
+    out, _ = C.run_tool("explore", dict(name="올드보이", relation="출연"))
+    assert out["작품_정보"]["감독"] == ["박찬욱"]
+
+
+def test_답에_섞인_조회_명령을_막는다():
+    assert C.unsupported(dict(question="", evidence="", answer='확인하겠습니다.{"name":"곡성"}답입니다')) == ["도구 호출 문구"]
+
+
+def test_결과가_없으면_조건을_풀었을_때의_인원을_알린다():
+    out, _ = C.run_tool("find_candidates", dict(role="북한 사람", gender="여성", award="모두"))
+    assert out["전체_배우_수"] == 0 and out["조건_하나를_풀면"]["award"] == 0 and out["조건_하나를_풀면"]["gender"] > 0

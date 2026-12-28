@@ -1,6 +1,8 @@
 """충무로 캐스팅 보드 데모 화면 (streamlit run app.py)"""
 import collections
+import datetime
 import json
+import os
 
 import streamlit as st
 
@@ -15,6 +17,8 @@ NAMES = {"after": "바꾼 뒤 (드라마·인연 포함)", "schema": "스키마�
 EXAMPLES = ["북한 사람 역할을 한 배우는 누구?", "고아성의 평판은 누구에게 물어야 하나요?", "박찬욱 감독만 아는데 황정민에게 닿는 길은?"  , "김지운 감독에게 권해효의 평판을 물어도 되나요?"]
 
 
+PUBLIC = os.getenv("PUBLIC_DEMO") == "1"       # 공개 서버: 보드를 파일에 남기지 않고 AI 사용 횟수를 제한한다
+SESSION_LIMIT, DAILY_LIMIT = int(os.getenv("SESSION_LIMIT", "10")), int(os.getenv("DAILY_LIMIT", "100"))
 CHAT_EXAMPLES = ["경찰 역할을 해 본 40~50대 여배우 찾아줘", "천만 영화에 나온 배우 중에 북한 사람 역할을 한 사람은?", "그럼 송강호의 평판은 누구한테 물어보면 돼?", "나는 박찬욱 감독만 아는데 송강호를 소개받을 수 있을까?"]
 TOOL_NAMES = {"find_role_actors": "역할로 배우 찾기", "find_candidates": "조건으로 후보 찾기", "actor_profile": "배우 정보 보기", "find_referees": "평판을 물을 사람 찾기", "common_works": "함께한 작품 찾기", "intro_path": "소개 경로 찾기", "explore": "그래프 둘러보기", "write_questions": "질문지 만들기"}
 
@@ -38,8 +42,46 @@ def show_turn(t, latest):
 
 
 @st.cache_data(show_spinner=False)
-def run(question, graph, write=False):
+def run_with(question, graph, write, criteria):
+    agent.CRITERIA.set(dict(criteria))
     return agent.ask(question, graph, write)
+
+
+def run(question, graph, write=False):
+    return run_with(question, graph, write, tuple(agent.CRITERIA.get().items()))
+
+
+@st.cache_resource
+def usage():
+    return collections.Counter()
+
+
+def may_use_ai():
+    """공개 서버에서 한 사람과 하루의 AI 사용 횟수를 센다. 넘으면 무료 조회로 답한다."""
+    if not PUBLIC:
+        return True
+    day, mine = str(datetime.date.today()), st.session_state.get("ai_used", 0)
+    if mine >= SESSION_LIMIT or usage()[day] >= DAILY_LIMIT:
+        return False
+    usage()[day] += 1
+    st.session_state["ai_used"] = mine + 1
+    return True
+
+
+def save_board(board):
+    if not PUBLIC:
+        casting.save_board(board)
+
+
+def criteria_box():
+    with st.expander("평판조회 기준 바꾸기"):
+        a, b, c = st.columns(3)
+        years = {"제한 없음": None, "최근 5년": 5, "최근 10년": 10, "최근 15년": 15, "최근 20년": 20}
+        limit = a.selectbox("언제 함께 일한 사람까지 물을까", list(years), help="이 기간 안에 함께한 작품이 없는 사람은 추천하지 않습니다.")
+        half = b.slider("몇 년 지나면 점수를 절반으로 볼까", 3, 30, agent.DEFAULT_CRITERIA["half_life"], help="작을수록 최근에 함께 일한 사람을 먼저 추천합니다.")
+        cameo = c.slider("특별출연·단역으로 만난 사이의 비중", 0.0, 1.0, agent.DEFAULT_CRITERIA["cameo_weight"], 0.1)
+        st.caption("추천 순서에만 쓰입니다. 원문에 추천·발탁 기록이 있는 사람은 점수를 더 받습니다.")
+    agent.CRITERIA.set(dict(half_life=half, cameo_weight=cameo, max_years=years[limit]))
 
 
 def draw(edges, center, height=460):
@@ -51,6 +93,9 @@ st.write("배역 조건에 맞는 배우를 찾고, 그 배우의 평판을 **�
 # 탭은 숨은 화면까지 미리 그려 그래프가 크기 0에서 배치된다. 고른 화면만 그린다
 view = st.segmented_control("화면", ["캐스팅 보드", "에이전트와 대화", "전체 그래프 탐색", "그래프 전후 비교", "무료 조회"], default="캐스팅 보드", required=True, label_visibility="collapsed")
 
+criteria_box()
+
+
 def referee_text(name):
     r = run(f"{name}의 평판은 누구에게 물어야 하나요?", "after")
     pick = lambda k: next((x["이름"] for x in r["rows"] if x["관계"] == k), "없음")
@@ -58,7 +103,7 @@ def referee_text(name):
 
 
 def board_view():
-    board = st.session_state.setdefault("board", casting.load_board())
+    board = st.session_state.setdefault("board", {} if PUBLIC else casting.load_board())
     left, right = st.columns([1, 3])
     with left:
         st.subheader("배역 조건")
@@ -88,7 +133,7 @@ def board_view():
             names = [x["이름"] for x in hits]
             chosen = st.multiselect("보드에 담을 후보", names, placeholder="이름을 고르세요")
             if st.button("보드에 담기", type="primary", disabled=not chosen or not part.strip()):
-                casting.save_board(casting.add_cards(board, part.strip(), chosen))
+                save_board(casting.add_cards(board, part.strip(), chosen))
                 st.rerun()
             who = st.selectbox("근거를 볼 후보", names)
             a, b = st.columns([2, 3])
@@ -130,13 +175,13 @@ def board_view():
                             cards.remove(c)
                         else:
                             c.update(단계=to, 메모=memo)
-                        casting.save_board(board)
+                        save_board(board)
                         st.rerun()
     if len(cards) > 1:
         st.markdown("**후보끼리의 호흡**")
         st.dataframe(casting.chemistry([c["이름"] for c in cards]), hide_index=True)
     st.download_button("보드 내려받기(JSON)", json.dumps(board, ensure_ascii=False, indent=1), "casting_board.json")
-    st.caption(agent.NOTICE + " 보드는 이 컴퓨터의 data/board.json에만 저장됩니다.")
+    st.caption(agent.NOTICE + (" 보드는 저장되지 않습니다. 창을 닫기 전에 내려받으세요." if PUBLIC else " 보드는 이 컴퓨터의 data/board.json에만 저장됩니다."))
 
 
 if view == "캐스팅 보드":
@@ -159,7 +204,7 @@ elif view == "에이전트와 대화":
         history = [m for t in turns for m in (dict(role="user", content=t["question"]), dict(role="assistant", content=t["answer"]))]
         cost = llm.spent()
         with st.spinner("그래프를 조회하는 중"):
-            r = chat_agent.chat(asked, history)
+            r = chat_agent.chat(asked, history) if may_use_ai() else {**run(asked, "after"), "note": "AI 사용 횟수를 다 써서 무료 조회로 답함"}
         turns.append(dict(question=asked, answer=r["answer"], steps=r.get("steps", []), triples=r.get("triples", []), note=r.get("note", ""), usd=llm.spent() - cost))
         st.rerun()
     if turns:
@@ -197,7 +242,10 @@ elif view == "무료 조회":
             if r["intent"] == "referees":
                 if st.button("질문지 만들기", type="primary", help="이 버튼을 누를 때만 AI를 한 번 부릅니다. 같은 질문은 저장된 답을 씁니다."):
                     with st.spinner("질문지를 쓰는 중"):
-                        w = run(q.strip(), g, True)
+                        w = run(q.strip(), g, may_use_ai())
+                    if not w.get("sheet"):
+                        st.warning("AI 사용 횟수를 다 썼습니다. 내일 다시 이용해 주세요.")
+                        st.stop()
                     c, d = st.columns(2)
                     c.markdown("**감독에게**\n" + "\n".join(f"1. {x}" for x in w["sheet"]["boss_questions"]))
                     d.markdown("**동료에게**\n" + "\n".join(f"1. {x}" for x in w["sheet"]["peer_questions"]))
