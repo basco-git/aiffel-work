@@ -8,13 +8,21 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+import os
 
 import streamlit as st
 
 from baseline import run_baseline
 from compare import OUTPUT_DIR, score_jd_completeness
-from graph import LEAD_MODEL, MAX_ROUNDS, MAX_SECTIONS, PROJECT_DIR, SEARCH_BUDGET, WORKER_MODEL, run_team
+from graph import (
+    LEAD_MODEL,
+    MAX_ROUNDS,
+    MAX_SECTIONS,
+    PROJECT_DIR,
+    SEARCH_BUDGET,
+    WORKER_MODEL,
+    stream_team,
+)
 
 INPUTS_PATH = PROJECT_DIR / "data" / "inputs.json"
 COMPARISON_PATH = OUTPUT_DIR / "comparison_results.json"
@@ -23,6 +31,56 @@ st.set_page_config(
     page_title="글로벌 HR 직무 딥리서치 에이전트 팀",
     page_icon="🧭",
     layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# ---------------------------------------------------------------------------
+# 커스텀 CSS (시각적 계층 · 카드 · 파이프라인 배지)
+# ---------------------------------------------------------------------------
+st.markdown(
+    """
+    <style>
+      .hero-box {
+        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+        color: #FFFFFF;
+        padding: 20px 24px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+      }
+      .hero-title { font-size: 24px; font-weight: 800; margin: 0 0 6px 0; letter-spacing: -0.3px; }
+      .hero-sub { font-size: 13.5px; color: #CBD5E1; margin: 0 0 14px 0; }
+      .pipe-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .pipe-step {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #F8FAFC;
+      }
+      .pipe-arrow { color: #93C5FD; font-weight: 700; font-size: 13px; }
+      .section-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0F172A;
+        margin: 18px 0 8px 0;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #E2E8F0;
+      }
+      .kpi-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+      }
+      .kpi-label { font-size: 12px; color: #64748B; font-weight: 600; }
+      .kpi-val { font-size: 22px; font-weight: 800; color: #0F172A; margin-top: 2px; }
+      .kpi-sub { font-size: 11px; color: #059669; font-weight: 600; margin-top: 2px; }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -32,35 +90,107 @@ def load_presets() -> list[dict]:
     return []
 
 
+def build_guided_prompt(job_name: str, mode: str, axes: list[str], level: str) -> str:
+    """사용자가 직무명만 입력해도 고품질 딥리서치 요청 프롬프트를 자동 조립한다."""
+    job = job_name.strip() or "HRBP(HR Business Partner)"
+    level_txt = "" if level == "전체 레벨 (Junior~Senior)" else f" ({level} 중심)"
+    if mode == "단일 직무 빠른 생성":
+        return f"한국 시장 기준 {job}{level_txt} 1개 직무의 표준 직무기술표를 작성해줘."
+    axes_str = "·".join(axes) if axes else "미국(O*NET)·유럽(ESCO)·한국(NCS)"
+    if mode == "글로벌 권역·표준 비교":
+        return (
+            f"{job}{level_txt} 직무를 {axes_str} 기준으로 딥리서치해 "
+            f"공통 기준 표준 직무기술표(직무정의·핵심과업·필수스킬·KPI·레벨)와 권역별 차이점 비교표를 만들어줘."
+        )
+    return (
+        f"{job}{level_txt} 직무를 {axes_str} 기준으로 비교해 "
+        f"공통 기준 표준 직무기술표와 기업 규모별 역할·역량·KPI 차이점을 정리해줘."
+    )
+
+
 def render_timeline_html(drafts: list[dict], total_sec: float) -> str:
-    """워커별 병렬 실행 시간 막대(간트 차트)를 HTML로 렌더링한다."""
+    """워커별 병렬 실행 시간 막대(간트 차트)를 들여쓰기 없는 안전한 HTML로 렌더링한다."""
     max_t = max([total_sec] + [d.get("ended_at", 0) for d in drafts] + [1.0])
-    rows = []
     colors = ["#2563EB", "#059669", "#D97706", "#7C3AED", "#DC2626"]
+    ticks = [0.0, max_t * 0.25, max_t * 0.5, max_t * 0.75, max_t]
+
+    tick_html = (
+        '<div style="display:flex;align-items:center;margin-bottom:6px;font-size:11px;color:#94A3B8;">'
+        '<div style="width:28%;">워커 (라운드)</div>'
+        '<div style="width:60%;display:flex;justify-content:space-between;">'
+        + "".join(f"<span>{t:.1f}s</span>" for t in ticks)
+        + "</div>"
+        '<div style="width:12%;text-align:right;">검색/토큰</div>'
+        "</div>"
+    )
+
+    rows = []
     for d in drafts:
         start = d.get("started_at", 0.0)
         end = d.get("ended_at", start + d.get("duration_sec", 1.0))
         dur = d.get("duration_sec", round(end - start, 2))
-        left_pct = min(98.0, (start / max_t) * 100)
-        width_pct = max(2.5, ((end - start) / max_t) * 100)
+        left_pct = min(96.0, (start / max_t) * 100)
+        width_pct = max(4.0, ((end - start) / max_t) * 100)
         color = colors[d["idx"] % len(colors)]
-        r_badge = f"R{d['round']}"
-        border = "2px dashed #111827" if d["round"] > 1 else "none"
-        label = f"[{r_badge}] {d['title']}"
+        is_retry = d["round"] > 1
+        border = "2px dashed #0F172A" if is_retry else "none"
+        badge_bg = "#FEF2F2" if is_retry else "#EFF6FF"
+        badge_fg = "#B91C1C" if is_retry else "#1D4ED8"
+        label = d["title"]
+        tok_k = d.get("tokens", {}).get("total_tokens", 0) / 1000
         rows.append(
             f'<div style="display:flex;align-items:center;margin-bottom:8px;font-size:13px;">'
-            f'<div style="width:28%;padding-right:10px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{label}">{label}</div>'
-            f'<div style="width:60%;background:#F3F4F6;border-radius:6px;height:24px;position:relative;">'
-            f'<div style="position:absolute;left:{left_pct:.1f}%;width:{width_pct:.1f}%;height:24px;background:{color};border-radius:6px;border:{border};color:white;font-size:11px;line-height:24px;padding-left:6px;overflow:hidden;white-space:nowrap;">{start:.1f}s ~ {end:.1f}s ({dur:.1f}s)</div>'
-            f'</div>'
-            f'<div style="width:12%;text-align:right;color:#4B5563;font-size:12px;">검색 {len(d.get("queries", []))}회</div>'
-            f'</div>'
+            f'<div style="width:28%;padding-right:10px;display:flex;align-items:center;gap:6px;overflow:hidden;">'
+            f'<span style="background:{badge_bg};color:{badge_fg};font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0;">R{d["round"]}</span>'
+            f'<span style="font-weight:600;color:#1E293B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{label}">{label}</span>'
+            f"</div>"
+            f'<div style="width:60%;background:#F1F5F9;border-radius:6px;height:26px;position:relative;">'
+            f'<div style="position:absolute;left:{left_pct:.1f}%;width:{width_pct:.1f}%;height:26px;background:{color};border-radius:6px;border:{border};color:white;font-size:11px;font-weight:600;line-height:26px;padding-left:8px;overflow:hidden;white-space:nowrap;">{start:.1f}s ~ {end:.1f}s ({dur:.1f}s)</div>'
+            f"</div>"
+            f'<div style="width:12%;text-align:right;color:#475569;font-size:11.5px;">{len(d.get("queries", []))}회 · {tok_k:.1f}k</div>'
+            f"</div>"
+        )
+
+    legend = (
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:#475569;">'
+        f'<span>전체 파이프라인 소요 시간: <b style="color:#0F172A;">{total_sec:.1f}s</b></span>'
+        '<span><span style="display:inline-block;width:10px;height:10px;background:#2563EB;border-radius:2px;margin-right:4px;"></span>R1 병렬 조사 &nbsp;&nbsp;'
+        '<span style="display:inline-block;width:10px;height:10px;background:#2563EB;border:2px dashed #0F172A;border-radius:2px;margin-right:4px;"></span>R2 코드 점검 재작업</span>'
+        "</div>"
+    )
+    return (
+        '<div style="border:1px solid #E2E8F0;border-radius:12px;padding:14px 16px;background:#FFFFFF;">'
+        + legend
+        + tick_html
+        + "".join(rows)
+        + "</div>"
+    )
+
+
+def render_bar_compare_html(results: list[dict]) -> str:
+    """입력 3종별 팀 vs 단일 에이전트 핵심 지표 시각 비교 바를 렌더링한다."""
+    cards = []
+    for r in results:
+        ta = r["summary"]["team_avg"]
+        ba = r["summary"]["baseline_avg"]
+        max_sec = max(ta["total_sec"], ba["total_sec"], 1)
+        max_url = max(ta["unique_verified_urls"], ba["unique_verified_urls"], 1)
+        cards.append(
+            f'<div style="flex:1;min-width:260px;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;background:#FFFFFF;">'
+            f'<div style="font-size:13px;font-weight:700;color:#0F172A;margin-bottom:2px;">{r["id"]}</div>'
+            f'<div style="font-size:11px;color:#64748B;margin-bottom:10px;">{r["type"]} · 워커 {int(ta["num_sections"])}명</div>'
+            f'<div style="font-size:11px;color:#475569;margin-bottom:3px;">소요 시간 (팀 {ta["total_sec"]:.1f}s vs 단일 {ba["total_sec"]:.1f}s)</div>'
+            f'<div style="background:#F1F5F9;border-radius:4px;height:8px;margin-bottom:4px;"><div style="width:{ta["total_sec"]/max_sec*100:.0f}%;background:#2563EB;height:8px;border-radius:4px;"></div></div>'
+            f'<div style="background:#F1F5F9;border-radius:4px;height:8px;margin-bottom:10px;"><div style="width:{ba["total_sec"]/max_sec*100:.0f}%;background:#94A3B8;height:8px;border-radius:4px;"></div></div>'
+            f'<div style="font-size:11px;color:#475569;margin-bottom:3px;">검증 출처 (팀 {ta["unique_verified_urls"]:.1f}개 vs 단일 {ba["unique_verified_urls"]:.1f}개)</div>'
+            f'<div style="background:#F1F5F9;border-radius:4px;height:8px;margin-bottom:4px;"><div style="width:{ta["unique_verified_urls"]/max_url*100:.0f}%;background:#059669;height:8px;border-radius:4px;"></div></div>'
+            f'<div style="background:#F1F5F9;border-radius:4px;height:8px;"><div style="width:{ba["unique_verified_urls"]/max_url*100:.0f}%;background:#94A3B8;height:8px;border-radius:4px;"></div></div>'
+            f"</div>"
         )
     return (
-        f'<div style="border:1px solid #E5E7EB;border-radius:10px;padding:14px 16px;background:white;">'
-        f'<div style="font-size:12px;color:#6B7280;margin-bottom:10px;">전체 소요 시간: <b>{total_sec:.1f}s</b> (점선 테두리는 코드 점검 후 재작업 R2 워커)</div>'
-        f'{"".join(rows)}'
-        f'</div>'
+        '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 16px 0;">'
+        + "".join(cards)
+        + "</div>"
     )
 
 
@@ -68,20 +198,23 @@ def render_team_result(out: dict, show_report: bool = True) -> None:
     """에이전트 팀 실행 결과(4단계 패턴 전체)를 시각화한다."""
     metrics = out.get("metrics", {})
 
-    # 상단 KPI 카드
+    # 상단 KPI 카드 5개
     c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("분할 워커 수", f"{metrics.get('num_sections', len(out.get('plan', [])))}개")
-    c2.metric("재작업(Retry)", f"{metrics.get('num_retries', 0)}회")
-    c3.metric("총 검색 횟수", f"{metrics.get('total_searches', 0)}회")
-    c4.metric("총 소요 시간", f"{metrics.get('total_sec', 0):.1f}s")
-    c5.metric(
-        "검증 출처",
-        f"{metrics.get('unique_verified_urls', 0)}개",
-        delta=f"글로벌 {metrics.get('global_verified_urls', 0)}개",
-    )
+    kpis = [
+        (c1, "분할 워커 수", f"{metrics.get('num_sections', len(out.get('plan', [])))}명", "동적 태스크 분할"),
+        (c2, "코드 점검 재작업", f"{metrics.get('num_retries', 0)}회", f"상한 {MAX_ROUNDS - 1}회 제한"),
+        (c3, "총 웹 검색", f"{metrics.get('total_searches', 0)}회", f"워커당 ≤ {SEARCH_BUDGET}회"),
+        (c4, "총 소요 시간", f"{metrics.get('total_sec', 0):.1f}s", f"총 {metrics.get('total_tokens', 0):,} tok"),
+        (c5, "검증된 출처", f"{metrics.get('unique_verified_urls', 0)}개", f"글로벌 {metrics.get('global_verified_urls', 0)}개 · 미검증 {metrics.get('unverified_citations', 0)}건"),
+    ]
+    for col, label, val, sub in kpis:
+        col.markdown(
+            f'<div class="kpi-card"><div class="kpi-label">{label}</div><div class="kpi-val">{val}</div><div class="kpi-sub">{sub}</div></div>',
+            unsafe_allow_html=True,
+        )
 
     # ① 기획 단계
-    st.subheader("① 코디네이터 기획 — 동적 태스크 분할")
+    st.markdown('<div class="section-title">① 코디네이터 기획 — 동적 태스크 분할</div>', unsafe_allow_html=True)
     if out.get("plan_rationale"):
         st.info(f"**분할 판단 근거**: {out['plan_rationale']}")
 
@@ -91,34 +224,55 @@ def render_team_result(out: dict, show_report: bool = True) -> None:
         for i, sec in enumerate(plan):
             with cols[i % len(cols)]:
                 st.markdown(
-                    f"""
-                    <div style="border:1px solid #DBEAFE; background:#EFF6FF; border-radius:8px; padding:12px; height:100%;">
-                      <div style="font-size:11px; color:#1D4ED8; font-weight:700;">
-                        WORKER #{i + 1} · {sec.get('scope_type', '')} · lang={sec.get('search_lang', '')}
-                      </div>
-                      <div style="font-size:14px; font-weight:700; margin:4px 0 6px 0; color:#111827;">
-                        {sec['title']}
-                      </div>
-                      <div style="font-size:12px; color:#374151;">
-                        {sec['brief']}
-                      </div>
-                    </div>
-                    """,
+                    f'<div style="border:1px solid #BFDBFE;background:#EFF6FF;border-radius:10px;padding:12px;min-height:130px;">'
+                    f'<div style="font-size:11px;color:#1D4ED8;font-weight:700;">WORKER #{i + 1} · {sec.get("scope_type", "")} · lang={sec.get("search_lang", "")}</div>'
+                    f'<div style="font-size:14px;font-weight:700;margin:5px 0 6px 0;color:#0F172A;">{sec["title"]}</div>'
+                    f'<div style="font-size:12px;color:#334155;line-height:1.45;">{sec["brief"]}</div>'
+                    f"</div>",
                     unsafe_allow_html=True,
                 )
 
-    # ② 워커 병렬 실행 타임라인 & 상세 결과
-    st.subheader("② 워커 병렬 실행 — 타임라인 & 조사 원고")
+    # ② 병렬 타임라인
+    st.markdown('<div class="section-title">② 워커 병렬 실행 타임라인</div>', unsafe_allow_html=True)
     drafts = out.get("drafts", [])
     if drafts:
         st.markdown(
             render_timeline_html(drafts, metrics.get("total_sec", 1.0)),
             unsafe_allow_html=True,
         )
-        st.write("")
+
+    # ③~④ 상세 탭 구성 (수직 스크롤 과다 방지)
+    tab_names = ["③ 코드 품질 점검", "워커별 상세 원고 & 검색어"]
+    if show_report and out.get("report"):
+        tab_names.insert(0, "④ 최종 표준 직무기술표")
+    sub_tabs = st.tabs(tab_names)
+    t_idx = 0
+
+    if show_report and out.get("report"):
+        with sub_tabs[t_idx]:
+            st.markdown(out["report"])
+            st.download_button(
+                label="📥 표준 직무기술표 Markdown 다운로드",
+                data=out["report"],
+                file_name="standardized_jd_report.md",
+                mime="text/markdown",
+            )
+        t_idx += 1
+
+    with sub_tabs[t_idx]:
+        for rep in out.get("review_reports", []):
+            st.markdown(f"**Round {rep['round']} 코드 점검 결과**")
+            for item in rep.get("items", []):
+                if item["passed"]:
+                    st.success(f"PASS — [{item['idx'] + 1}] {item['title']} (필수 6개 항목 · 출처 검증 통과)")
+                else:
+                    st.error(f"RETRY/FAIL — [{item['idx'] + 1}] {item['title']} | 사유: {', '.join(item['issues'])}")
+    t_idx += 1
+
+    with sub_tabs[t_idx]:
         for d in drafts:
             title = (
-                f"[Round {d['round']}] Worker #{d['idx'] + 1}: {d['title']} "
+                f"[R{d['round']}] Worker #{d['idx'] + 1}: {d['title']} "
                 f"— {d['duration_sec']:.1f}s | 검색 {len(d['queries'])}회 | "
                 f"토큰 {d['tokens']['total_tokens']:,} | 출처 {len(set(d['cited']) & set(d['found']))}건"
             )
@@ -127,44 +281,68 @@ def render_team_result(out: dict, show_report: bool = True) -> None:
                 if d.get("feedback_received"):
                     st.warning(f"**1차 코드 점검 보완 지시**: {d['feedback_received']}")
                 st.markdown("**실행한 검색어**: " + (" / ".join(f"`{q}`" for q in d["queries"]) or "없음"))
-                st.markdown("**구조화 조사 원고**:")
                 st.markdown(d["body"])
 
-    # ③ 코드 기반 점검
-    st.subheader("③ 코드 기반 품질 점검 & 재작업 판정")
-    for rep in out.get("review_reports", []):
-        st.markdown(f"**Round {rep['round']} 점검 결과**")
-        for item in rep.get("items", []):
-            if item["passed"]:
-                st.success(f"PASS — [{item['idx'] + 1}] {item['title']} (필수 항목·출처 검증 통과)")
-            else:
-                st.error(
-                    f"RETRY/FAIL — [{item['idx'] + 1}] {item['title']} | 사유: {', '.join(item['issues'])}"
-                )
 
-    # ④ 최종 종합 결과물
-    if show_report and out.get("report"):
-        st.subheader("④ 최종 산출물 — 공통 기준 표준 직무기술표")
-        st.markdown(out["report"])
-        st.download_button(
-            label="표준 직무기술표 Markdown 다운로드",
-            data=out["report"],
-            file_name="standardized_jd_report.md",
-            mime="text/markdown",
-        )
+# ---------------------------------------------------------------------------
+# 사이드바 (상태 · 설정 · 빠른 예시)
+# ---------------------------------------------------------------------------
+with st.sidebar:
+    st.markdown("### ⚙️ 시스템 상태")
+    ok_openai = bool(os.getenv("OPENAI_API_KEY"))
+    ok_tavily = bool(os.getenv("TAVILY_API_KEY"))
+    st.markdown(
+        f"- OpenAI API: {'🟢 연결됨' if ok_openai else '🔴 미설정'}\n"
+        f"- Tavily API: {'🟢 연결됨' if ok_tavily else '🔴 미설정'}"
+    )
+    st.divider()
+    st.markdown("### 🧩 오케스트레이션 설정")
+    st.markdown(
+        f"- **코디네이터**: `{LEAD_MODEL}`\n"
+        f"- **병렬 워커**: `{WORKER_MODEL}`\n"
+        f"- **최대 워커**: `{MAX_SECTIONS}명`\n"
+        f"- **검색 상한**: `워커당 {SEARCH_BUDGET}회`\n"
+        f"- **재작업 상한**: `최대 {MAX_ROUNDS - 1}회`"
+    )
+    st.divider()
+    st.markdown("### ⚡ 빠른 직무 예시")
+    quick_examples = [
+        ("글로벌 HRBP 비교", "HRBP(HR Business Partner)", "글로벌 권역·표준 비교", ["미국(O*NET)", "유럽(ESCO)", "일본", "한국(NCS)"]),
+        ("AI 에이전트 엔지니어", "AI 에이전트 엔지니어(AI Agent Engineer)", "기업 규모별 비교", ["글로벌 빅테크", "국내 대기업", "스타트업"]),
+        ("글로벌 PM 비교", "프로덕트 매니저(Product Manager)", "글로벌 권역·표준 비교", ["미국(O*NET)", "유럽(ESCO)", "한국(NCS)"]),
+        ("단순: 주니어 백엔드", "IT 스타트업 주니어 백엔드 개발자", "단일 직무 빠른 생성", []),
+    ]
+    for btn_label, q_job, q_mode, q_axes in quick_examples:
+        if st.button(btn_label, use_container_width=True):
+            st.session_state["g_job"] = q_job
+            st.session_state["g_mode"] = q_mode
+            st.session_state["g_axes"] = q_axes
+            st.session_state["input_mode"] = "간편 직무 입력 (추천)"
 
 
 # ---------------------------------------------------------------------------
-# 메인 레이아웃
+# 히어로 헤더 + 4단계 아키텍처 파이프라인 배지
 # ---------------------------------------------------------------------------
-
-st.title("🧭 글로벌 HR 직무 딥리서치 에이전트 팀")
-st.caption(
-    f"LangGraph 오케스트레이터-워커 패턴 데모 | 코디네이터: `{LEAD_MODEL}` · 워커: `{WORKER_MODEL}` "
-    f"| 코드 상한: 워커 최대 {MAX_SECTIONS}명 · 검색 최대 {SEARCH_BUDGET}회/워커 · 재작업 최대 {MAX_ROUNDS - 1}회"
+st.markdown(
+    """
+    <div class="hero-box">
+      <div class="hero-title">🧭 글로벌 HR 직무 딥리서치 에이전트 팀</div>
+      <div class="hero-sub">직무명만 입력하면 코디네이터가 권역·기업규모별 워커를 동적 분할해 병렬 조사하고, 코드 기반 품질 검증을 거쳐 공통 표준 직무기술표로 통합합니다.</div>
+      <div class="pipe-row">
+        <span class="pipe-step">① 코디네이터 기획 (동적 분할)</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">② 워커 병렬 조사 (Send + Tavily)</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">③ 코드 품질 점검 (미달 시 1회 재작업)</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">④ 표준 직무기술표 종합 &amp; 출처 검증</span>
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
-view_options = ["실시간 패턴 데모", "단일 에이전트 비교 실험 결과"]
+view_options = ["🚀 실시간 패턴 데모", "📊 단일 에이전트 비교 실험 결과"]
 default_idx = 1 if st.query_params.get("view") == "compare" else 0
 active_view = st.radio(
     "화면 전환",
@@ -176,38 +354,78 @@ active_view = st.radio(
 
 # === VIEW 1: 실시간 실행 ===
 if active_view == view_options[0]:
-    presets = load_presets()
-    st.markdown("#### 1) 테스트 프리셋 선택 또는 직접 입력")
-    if presets:
-        pcols = st.columns(len(presets))
-        for idx, p in enumerate(presets):
-            if pcols[idx].button(f"{p['type']}", key=f"preset_{idx}", use_container_width=True):
-                st.session_state["query_input"] = p["query"]
-
-    default_q = st.session_state.get(
-        "query_input",
-        presets[1]["query"] if len(presets) > 1 else "",
+    input_mode = st.radio(
+        "입력 방식",
+        ["간편 직무 입력 (추천)", "자유 프롬프트 직접 입력"],
+        horizontal=True,
+        key="input_mode",
     )
-    query = st.text_area("직무 딥리서치 요청을 입력하세요", value=default_q, height=90)
+
+    if input_mode == "간편 직무 입력 (추천)":
+        c_job, c_lvl = st.columns([2, 1])
+        job_name = c_job.text_input(
+            "조사할 직무명만 입력하세요",
+            value=st.session_state.get("g_job", "HRBP(HR Business Partner)"),
+            placeholder="예: 프로덕트 매니저, 데이터 분석가, 채용담당자, HRBP",
+        )
+        level = c_lvl.selectbox(
+            "대상 연차/레벨",
+            ["전체 레벨 (Junior~Senior)", "주니어 (1~3년차)", "미드 (4~7년차)", "시니어 (8년차+)"],
+        )
+
+        mode_list = ["글로벌 권역·표준 비교", "기업 규모별 비교", "단일 직무 빠른 생성"]
+        saved_mode = st.session_state.get("g_mode", mode_list[0])
+        mode = st.radio(
+            "비교·분할 방식 (코디네이터 태스크 분할 기준)",
+            mode_list,
+            index=mode_list.index(saved_mode) if saved_mode in mode_list else 0,
+            horizontal=True,
+        )
+
+        axes: list[str] = []
+        if mode == "글로벌 권역·표준 비교":
+            opts = ["미국(O*NET)", "유럽(ESCO)", "일본", "한국(NCS)"]
+            default_axes = [a for a in st.session_state.get("g_axes", opts) if a in opts] or opts
+            axes = st.multiselect("비교할 권역·직무표준 선택 (최대 4개)", opts, default=default_axes, max_selections=4)
+        elif mode == "기업 규모별 비교":
+            opts = ["글로벌 빅테크", "국내 대기업", "스타트업", "외국계/중견기업"]
+            default_axes = [a for a in st.session_state.get("g_axes", opts[:3]) if a in opts] or opts[:3]
+            axes = st.multiselect("비교할 기업 규모 선택 (최대 4개)", opts, default=default_axes, max_selections=4)
+
+        query = build_guided_prompt(job_name, mode, axes, level)
+        with st.expander("자동 생성된 리서치 요청 프롬프트 확인", expanded=False):
+            st.code(query, language="text")
+    else:
+        presets = load_presets()
+        default_q = presets[1]["query"] if len(presets) > 1 else ""
+        query = st.text_area("리서치 요청 프롬프트를 직접 입력하세요", value=default_q, height=90)
 
     col_btn1, col_btn2 = st.columns([1, 1])
-    run_team_btn = col_btn1.button("🚀 에이전트 팀 실행", type="primary", use_container_width=True)
+    run_team_btn = col_btn1.button("🚀 에이전트 팀 실행 (실시간 스트리밍)", type="primary", use_container_width=True)
     run_both_btn = col_btn2.button("⚖️ 팀 + 단일 에이전트 동시 비교 실행", use_container_width=True)
 
-    if run_team_btn and query.strip():
-        with st.spinner("코디네이터가 태스크를 분할하고 워커들이 병렬 조사 중입니다..."):
-            out = run_team(query.strip())
-        st.session_state["last_team_out"] = out
+    if (run_team_btn or run_both_btn) and query.strip():
+        final_state = None
+        with st.status("🧭 LangGraph 오케스트레이터-워커 파이프라인 실행 중...", expanded=True) as status:
+            for node_name, update, full_state in stream_team(query.strip()):
+                for line in update.get("log", []):
+                    st.write(line)
+                final_state = full_state
+            status.update(label="✅ 에이전트 팀 파이프라인 완료!", state="complete", expanded=False)
+
+        st.session_state["last_team_out"] = final_state
         st.session_state.pop("last_base_out", None)
 
-    if run_both_btn and query.strip():
-        with st.spinner("1/2 에이전트 팀 병렬 실행 중..."):
-            out = run_team(query.strip())
-        budget = max(1, out["metrics"]["total_searches"])
-        with st.spinner(f"2/2 동일 검색 예산({budget}회)으로 단일 에이전트 실행 중..."):
-            base = run_baseline(query.strip(), search_budget=budget)
-        st.session_state["last_team_out"] = out
-        st.session_state["last_base_out"] = base
+        if run_both_btn and final_state:
+            budget = max(1, final_state["metrics"]["total_searches"])
+            with st.status(f"🤖 동일 검색 예산({budget}회)으로 단일 에이전트 실행 중...", expanded=True) as b_status:
+                base = run_baseline(query.strip(), search_budget=budget)
+                st.write(
+                    f"단일 에이전트 완료 — 검색 {base['metrics']['total_searches']}회, "
+                    f"{base['metrics']['total_sec']}s, 토큰 {base['metrics']['total_tokens']:,}"
+                )
+                b_status.update(label="✅ 단일 에이전트 비교 실행 완료!", state="complete", expanded=False)
+            st.session_state["last_base_out"] = base
 
     if "last_team_out" in st.session_state:
         st.divider()
@@ -215,32 +433,34 @@ if active_view == view_options[0]:
 
         if "last_base_out" in st.session_state:
             st.divider()
-            st.subheader("⚖️ 동일 예산 단일 에이전트 결과 비교")
+            st.markdown('<div class="section-title">⚖️ 동일 예산 단일 에이전트 결과 비교</div>', unsafe_allow_html=True)
             bm = st.session_state["last_base_out"]["metrics"]
             tm = st.session_state["last_team_out"]["metrics"]
-            st.table(
+            st.dataframe(
                 [
                     {
-                        "구분": "에이전트 팀 (Orchestrator-Worker)",
-                        "소요 시간(s)": tm["total_sec"],
-                        "총 토큰": tm["total_tokens"],
-                        "검색 횟수": tm["total_searches"],
-                        "고유 검증 출처": tm["unique_verified_urls"],
-                        "글로벌 출처": tm["global_verified_urls"],
-                        "미검증 출처": tm["unverified_citations"],
-                        "JD 완결성(/6)": score_jd_completeness(st.session_state["last_team_out"]["report"])["score"],
+                        "구분": "에이전트 팀",
+                        "시간(s)": tm["total_sec"],
+                        "토큰": tm["total_tokens"],
+                        "검색": tm["total_searches"],
+                        "검증출처": tm["unique_verified_urls"],
+                        "글로벌출처": tm["global_verified_urls"],
+                        "미검증": tm["unverified_citations"],
+                        "JD(/6)": score_jd_completeness(st.session_state["last_team_out"]["report"])["score"],
                     },
                     {
-                        "구분": "단일 에이전트 (Baseline)",
-                        "소요 시간(s)": bm["total_sec"],
-                        "총 토큰": bm["total_tokens"],
-                        "검색 횟수": bm["total_searches"],
-                        "고유 검증 출처": bm["unique_verified_urls"],
-                        "글로벌 출처": bm["global_verified_urls"],
-                        "미검증 출처": bm["unverified_citations"],
-                        "JD 완결성(/6)": score_jd_completeness(st.session_state["last_base_out"]["report"])["score"],
+                        "구분": "단일 에이전트",
+                        "시간(s)": bm["total_sec"],
+                        "토큰": bm["total_tokens"],
+                        "검색": bm["total_searches"],
+                        "검증출처": bm["unique_verified_urls"],
+                        "글로벌출처": bm["global_verified_urls"],
+                        "미검증": bm["unverified_citations"],
+                        "JD(/6)": score_jd_completeness(st.session_state["last_base_out"]["report"])["score"],
                     },
-                ]
+                ],
+                use_container_width=True,
+                hide_index=True,
             )
             with st.expander("단일 에이전트 최종 보고서 전문 보기"):
                 st.markdown(st.session_state["last_base_out"]["report"])
@@ -251,7 +471,9 @@ else:
         st.info("아직 저장된 비교 실험 결과가 없습니다. 터미널에서 `python compare.py`를 실행하면 결과가 표시됩니다.")
     else:
         data = json.loads(COMPARISON_PATH.read_text(encoding="utf-8"))
-        st.markdown(f"#### 입력 3종 × {data['runs_per_input']}회 반복 비교 결과 (평균)")
+        st.markdown(f'<div class="section-title">📊 입력 3종 × {data["runs_per_input"]}회 반복 비교 요약 (평균)</div>', unsafe_allow_html=True)
+
+        st.markdown(render_bar_compare_html(data["results"]), unsafe_allow_html=True)
 
         summary_rows = []
         for r in data["results"]:
@@ -259,26 +481,24 @@ else:
             ba = r["summary"]["baseline_avg"]
             summary_rows.append({
                 "입력 ID": r["id"],
-                "유형": r["type"],
-                "팀 워커수": ta["num_sections"],
-                "팀 시간(s)": ta["total_sec"],
-                "단일 시간(s)": ba["total_sec"],
+                "워커": int(ta["num_sections"]),
+                "재작업": ta["num_retries"],
+                "팀(s)": ta["total_sec"],
+                "단일(s)": ba["total_sec"],
                 "팀 토큰": int(ta["total_tokens"]),
                 "단일 토큰": int(ba["total_tokens"]),
-                "팀 검증출처": ta["unique_verified_urls"],
-                "단일 검증출처": ba["unique_verified_urls"],
-                "팀 글로벌출처": ta["global_verified_urls"],
-                "단일 글로벌출처": ba["global_verified_urls"],
-                "팀 JD점수(/6)": ta["jd_score"],
-                "단일 JD점수(/6)": ba["jd_score"],
+                "팀 출처": ta["unique_verified_urls"],
+                "단일 출처": ba["unique_verified_urls"],
+                "미검증": int(ta["unverified_citations"]),
+                "JD(/6)": f"{ta['jd_score']:.0f}/{ba['jd_score']:.0f}",
             })
-        st.dataframe(summary_rows, use_container_width=True)
+        st.dataframe(summary_rows, use_container_width=True, hide_index=True)
 
         ids = [r["id"] for r in data["results"]]
         q_id = st.query_params.get("id", "global_hrbp")
         default_sel_idx = ids.index(q_id) if q_id in ids else 0
         selected_id = st.selectbox(
-            "상세 패턴(분할·병렬 타임라인·결과물)을 확인할 입력 선택",
+            "상세 패턴(분할 · 병렬 타임라인 · 코드 점검 · 결과물 비교)을 확인할 입력 선택",
             options=ids,
             index=default_sel_idx,
             format_func=lambda x: next(f"{r['id']} — {r['type']}" for r in data["results"] if r["id"] == x),
@@ -286,7 +506,7 @@ else:
         sel = next(r for r in data["results"] if r["id"] == selected_id)
         run1 = sel["runs"][0]
 
-        st.markdown(f"**요청**: {sel['query']}")
+        st.caption(f"**실행 요청**: {sel['query']}")
         team_md_path = OUTPUT_DIR / f"{selected_id}_team.md"
         base_md_path = OUTPUT_DIR / f"{selected_id}_baseline.md"
         team_run_view = {
@@ -295,12 +515,13 @@ else:
         }
         render_team_result(team_run_view, show_report=False)
 
+        st.markdown('<div class="section-title">⚖️ Run 1 최종 산출물 나란히 비교</div>', unsafe_allow_html=True)
         c_left, c_right = st.columns(2)
         with c_left:
-            st.markdown("### 🧭 에이전트 팀 산출물 (Run 1)")
+            st.markdown("#### 🧭 에이전트 팀 산출물")
             if team_md_path.exists():
                 st.markdown(team_md_path.read_text(encoding="utf-8"))
         with c_right:
-            st.markdown("### 🤖 단일 에이전트 산출물 (Run 1)")
+            st.markdown("#### 🤖 단일 에이전트 산출물")
             if base_md_path.exists():
                 st.markdown(base_md_path.read_text(encoding="utf-8"))

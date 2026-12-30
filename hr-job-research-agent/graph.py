@@ -173,7 +173,9 @@ SYNTH_PROMPT = """너는 글로벌 HR 조직설계 수석 컨설턴트(코디네
 
 주의:
 - 원고에 있는 내용만 사용한다.
-- 문장 근거가 되는 원고의 [https://...] URL을 그대로 옮겨 적고, 원고에 없는 URL은 절대 쓰지 않는다.
+- 각 비교 축(권역/기업규모) 원고에 포함된 검증 근거 [https://...] URL을 최소 2개 이상씩 본문과 비교 매트릭스에 반드시 보존하여 옮겨 적는다. (요약 과정에서 출처를 누락하지 말 것)
+- 원고에 없는 URL은 절대 지어내지 않는다.
+- 비교 매트릭스 마크다운 표의 열 개수가 모든 행에서 정확히 일치하도록 작성한다.
 - 맨 아래 출처 목록은 직접 쓰지 않는다 (코드가 자동 생성한다).
 """
 
@@ -577,24 +579,41 @@ def build_graph():
     return g.compile()
 
 
+def initial_state(question: str) -> dict:
+    return {
+        "question": question,
+        "plan_rationale": "",
+        "plan": [],
+        "todo": [],
+        "round": 0,
+        "drafts": [],
+        "review_reports": [],
+        "report": "",
+        "metrics": {},
+        "log": [],
+        "run_started_at": time.time(),
+    }
+
+
 def run_team(question: str) -> dict:
     """에이전트 팀 전체 파이프라인 실행 진입점."""
     app = build_graph()
-    return app.invoke(
-        {
-            "question": question,
-            "plan_rationale": "",
-            "plan": [],
-            "todo": [],
-            "round": 0,
-            "drafts": [],
-            "review_reports": [],
-            "report": "",
-            "metrics": {},
-            "log": [],
-            "run_started_at": time.time(),
-        }
-    )
+    return app.invoke(initial_state(question))
+
+
+def stream_team(question: str):
+    """노드 실행 단위로 진행 상황(node_name, update)과 최종 상태를 yield한다."""
+    app = build_graph()
+    state = initial_state(question)
+    for event in app.stream(state, stream_mode="updates"):
+        for node_name, update in event.items():
+            # 누적 필드(list)와 덮어쓰기 필드를 상태에 반영
+            for k, v in update.items():
+                if k in ("drafts", "review_reports", "log"):
+                    state[k] = state[k] + v
+                else:
+                    state[k] = v
+            yield node_name, update, state
 
 
 if __name__ == "__main__":

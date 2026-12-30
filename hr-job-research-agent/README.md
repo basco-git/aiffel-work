@@ -1,0 +1,86 @@
+# 🧭 글로벌 HR 직무 딥리서치 에이전트 팀 (`hr-job-research-agent`)
+
+> **LangGraph 오케스트레이터-워커(Orchestrator-Worker) 패턴**으로 글로벌 권역·직무표준(미국 O*NET · 유럽 ESCO · 일본 · 한국 NCS) 및 기업 규모(빅테크 · 대기업 · 스타트업)별 직무를 병렬 리서치하고, **코드 기반 품질 점검**을 거쳐 **공통 기준 표준 직무기술표(JD·역량 매트릭스)**를 생성하는 에이전트 팀 프로젝트입니다.
+
+---
+
+## 핵심 기능 및 아키텍처
+
+```mermaid
+flowchart LR
+    U[사용자 입력<br/>직무명 + 비교 축 선택] --> P["① plan (gpt-4o)<br/>1~4개 과제 동적 분할"]
+    P -->|"Send() 병렬 실행"| W["② researcher x N (gpt-4o-mini)<br/>Tavily 검색 ≤ 4회 → 구조화 원고"]
+    W --> R["③ review (Python 코드 점검)<br/>필수 항목 · 출처 실존 · 해외 출처 체크"]
+    R -->|"미달 워커만 최대 1회 재작업"| W
+    R -->|"통과 또는 상한 도달"| S["④ synthesize (gpt-4o)<br/>표준 직무기술표 + 비교 매트릭스<br/>+ link_citations() 출처 검증"]
+```
+
+- **프롬프트 엔지니어링이 필요 없는 UX**: `app.py`의 **간편 직무 입력 폼**에서 직무명(예: `HRBP`, `프로덕트 매니저`)과 비교 방식(글로벌 권역 / 기업 규모 / 단일 직무)만 선택하면 최적화된 리서치 요청이 자동 조립됩니다.
+- **진짜 동적 태스크 분할 (`Send`)**: 단일 직무 요청은 워커 1명, 기업 규모 비교는 3명, 글로벌 4개국 비교는 4명으로 코디네이터가 입력을 보고 동적으로 분할합니다.
+- **코드 기반 품질 점검 & 핀포인트 재작업**: LLM 감상평이 아니라 파이썬 코드로 필수 6개 필드·미검증 URL(환각 출처)·해외 1차 출처를 검증해 **미달된 워커만 최대 1회 재작업**합니다.
+- **작동 패턴 시각화 데모**: 워커별 시작·종료 시각을 기록해 **병렬 실행 타임라인 간트 차트**와 **실시간 스트리밍 진행 로그**, **단일 에이전트 비교 대시보드**를 제공합니다.
+
+---
+
+## 데모 화면 미리보기
+
+### 1) 간편 직무 입력 & 실시간 패턴 데모
+![실시간 패턴 데모](output/demo_live.png)
+
+### 2) 오케스트레이터 분할 · 워커 병렬 타임라인 · 코드 점검 · 단일 에이전트 비교
+![비교 및 패턴 시각화 대시보드](output/demo_compare.png)
+
+---
+
+## 빠른 실행 방법
+
+### 1. 환경 설정
+```bash
+cd hr-job-research-agent
+pip install -r requirements.txt
+cp .env.example .env
+# .env 파일에 OPENAI_API_KEY, TAVILY_API_KEY 입력
+```
+
+### 2. Streamlit 데모 실행 (피어리뷰 시연)
+```bash
+streamlit run app.py
+```
+- **🚀 실시간 패턴 데모**: 직무명만 입력해 LangGraph 4단계 실시간 스트리밍 실행 (단일 에이전트 동시 비교 가능)
+- **📊 단일 에이전트 비교 실험 결과**: 이미 저장된 `output/comparison_results.json`을 불러와 API 크레딧 소모 없이 병렬 타임라인과 비교표 시연 가능
+
+### 3. 비교 실험 재실행 (CLI)
+```bash
+python compare.py --runs 2
+```
+
+---
+
+## 프로젝트 파일 구조
+
+```text
+hr-job-research-agent/
+├── data/
+│   └── inputs.json           # 테스트 입력 3종 (단순 1 + 글로벌 1 + 기업규모 1) 및 사람 기준 분업안
+├── graph.py                  # LangGraph 4노드(plan · researcher · review · synthesize) + 코드 점검
+├── baseline.py               # 동일 모델·도구·검색 예산의 단일 에이전트 대조군
+├── compare.py                # 입력 3종 × 2회 반복 비교 및 정량 지표 계산
+├── app.py                    # Streamlit 데모 화면 (간편 입력 · 실시간 스트리밍 · 병렬 간트 차트)
+├── output/                   # 비교 실험 JSON, 마크다운 산출물 6종, 데모 캡처 2장
+├── requirements.txt
+├── .env.example
+├── README.md
+└── REPORT.md                 # 상세 설계·비교 분석·회고 보고서
+```
+
+---
+
+## 프로젝트 요건 충족 체크리스트
+
+| 평가 기준 | 구현 내용 | 확인 위치 |
+| --- | --- | --- |
+| **엔드투엔드 구동 및 완결성** | 입력 → LangGraph 4단계 실행 → 워커별 과제·결과·병렬 타임라인 시각화, 전체 실행 코드 및 캡처 포함 | [app.py](app.py), [REPORT.md](REPORT.md) |
+| **분업 구조 설계의 타당성** | 판별 질문 3개 근거 답변, 2단계 분업 구조 표, `Send()` 병렬 실행, 검색(4회)·재작업(1회)·워커(4명) 코드 상한 | [graph.py](graph.py), [REPORT.md](REPORT.md) |
+| **단일 에이전트 비교와 판단** | 동일 모델·도구·검색 예산으로 입력 3종 × 2회 비교, 지표 5개 선정 이유 및 결과물 직접 열독 후 솔직한 장단점 판단 | [baseline.py](baseline.py), [compare.py](compare.py), [REPORT.md](REPORT.md) |
+
+자세한 설계 근거와 실험 분석은 **[REPORT.md](REPORT.md)**를 참고해 주세요.
