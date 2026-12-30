@@ -152,43 +152,75 @@ def load_presets() -> list[dict]:
 
 def build_guided_prompt(
     job_name: str,
-    mode: str,
-    axes: list[str],
+    modes: list[str],
+    region_axes: list[str],
+    scale_axes: list[str],
+    level_axes: list[str],
     level: str,
     multi_jobs: list[str] | None = None,
     market_scope: str = "글로벌+한국 통합",
 ) -> str:
-    """사용자가 직무명/체크박스만 선택해도 고품질 딥리서치 요청 프롬프트를 자동 조립한다."""
+    """사용자가 직무명과 1개 이상의 조사·비교 방식을 선택하면 최적화된 리서치 요청을 자동 조립한다."""
     job = job_name.strip() or "HRBP(HR Business Partner)"
     level_txt = "" if level == "전체 레벨 (Junior~Senior)" else f" ({level} 중심)"
 
-    if mode == "단일 직무 빠른 생성":
+    # 아무 방식도 선택하지 않았거나 단일 모드만 선택
+    if not modes or modes == ["단일 직무 빠른 생성"]:
         return f"한국 시장 기준 {job}{level_txt} 1개 직무의 표준 직무기술표를 작성해줘."
 
-    if mode == "연차·레벨별 통비교":
-        lvls = " · ".join(axes) if axes else "Junior(1~3년차) · Mid(4~7년차) · Senior(8~12년차) · Lead(12년차+)"
-        return (
-            f"{job} 직무를 {market_scope} 기준으로 [{lvls}] 연차·레벨별로 각각 딥리서치해 "
-            f"공통 표준 직무기술표와 연차·레벨별 Career Ladder 비교표(책임 범위·핵심 과업·요구 역량·의사결정 권한·KPI·승진 기준)를 작성해줘."
-        )
+    active_modes = [m for m in modes if m != "단일 직무 빠른 생성"]
+    if not active_modes:
+        return f"한국 시장 기준 {job}{level_txt} 1개 직무의 표준 직무기술표를 작성해줘."
 
-    if mode == "다중 직무 일괄 리포트":
-        jobs = multi_jobs or ["HRBP", "채용담당자(Recruiter)", "C&B(보상·평가)", "HRD·조직문화"]
-        jobs_str = ", ".join(jobs[:MAX_SECTIONS])
-        return (
-            f"{market_scope} 기준으로 다음 {len(jobs[:MAX_SECTIONS])}개 직무 [{jobs_str}]{level_txt}를 각각 병렬 딥리서치해 "
-            f"직무별 핵심 정의·과업·필수스킬·KPI를 통합 정리하고, 직무 간 R&R 경계와 공통/차별 역량 비교 매트릭스 리포트를 만들어줘."
-        )
+    # 1개 방식만 선택한 경우 (기존과 동일한 명확한 프롬프트)
+    if len(active_modes) == 1:
+        m = active_modes[0]
+        if m == "글로벌 권역·표준 비교":
+            axes_str = "·".join(region_axes) if region_axes else "미국(O*NET)·유럽(ESCO)·한국(NCS)"
+            return (
+                f"{job}{level_txt} 직무를 {axes_str} 기준으로 딥리서치해 "
+                f"공통 기준 표준 직무기술표(직무정의·핵심과업·필수스킬·KPI·레벨)와 권역별 차이점 비교표를 만들어줘."
+            )
+        if m == "기업 규모별 비교":
+            axes_str = "·".join(scale_axes) if scale_axes else "글로벌 빅테크·국내 대기업·스타트업"
+            return (
+                f"{job}{level_txt} 직무를 {axes_str} 기준으로 비교해 "
+                f"공통 기준 표준 직무기술표와 기업 규모별 역할·역량·KPI 차이점을 정리해줘."
+            )
+        if m == "연차·레벨별 통비교":
+            lvls = " · ".join(level_axes) if level_axes else "Junior(1~3년차) · Mid(4~7년차) · Senior(8~12년차) · Lead(12년차+)"
+            return (
+                f"{job} 직무를 {market_scope} 기준으로 [{lvls}] 연차·레벨별로 각각 딥리서치해 "
+                f"공통 표준 직무기술표와 연차·레벨별 Career Ladder 비교표(책임 범위·핵심 과업·요구 역량·의사결정 권한·KPI·승진 기준)를 작성해줘."
+            )
+        if m == "다중 직무 일괄 리포트":
+            jobs = multi_jobs or ["HRBP", "채용담당자(Recruiter)", "C&B(보상·평가)", "HRD·조직문화"]
+            jobs_str = ", ".join(jobs[:MAX_SECTIONS])
+            return (
+                f"{market_scope} 기준으로 다음 {len(jobs[:MAX_SECTIONS])}개 직무 [{jobs_str}]{level_txt}를 각각 병렬 딥리서치해 "
+                f"직무별 핵심 정의·과업·필수스킬·KPI를 통합 정리하고, 직무 간 R&R 경계와 공통/차별 역량 비교 매트릭스 리포트를 만들어줘."
+            )
 
-    axes_str = "·".join(axes) if axes else "미국(O*NET)·유럽(ESCO)·한국(NCS)"
-    if mode == "글로벌 권역·표준 비교":
-        return (
-            f"{job}{level_txt} 직무를 {axes_str} 기준으로 딥리서치해 "
-            f"공통 기준 표준 직무기술표(직무정의·핵심과업·필수스킬·KPI·레벨)와 권역별 차이점 비교표를 만들어줘."
-        )
+    # 2개 이상 복합 선택: 주 축으로 워커(최대 4명) 병렬 분할 + 보조 축을 각 워커 조사 및 최종 비교표에 통합
+    target_desc = (
+        f"다음 {len((multi_jobs or [])[:MAX_SECTIONS])}개 직무 [{', '.join((multi_jobs or ['HRBP', '채용담당자'])[:MAX_SECTIONS])}]"
+        if "다중 직무 일괄 리포트" in active_modes
+        else f"{job} 직무"
+    )
+    dims: list[str] = []
+    if "다중 직무 일괄 리포트" in active_modes:
+        dims.append("직무별 R&R 및 공통/차별 역량 비교")
+    if "글로벌 권역·표준 비교" in active_modes:
+        dims.append(f"글로벌 권역·표준 비교({'·'.join(region_axes) if region_axes else '미국·유럽·한국'})")
+    if "기업 규모별 비교" in active_modes:
+        dims.append(f"기업 규모별 비교({'·'.join(scale_axes) if scale_axes else '글로벌 빅테크·국내 대기업·스타트업'})")
+    if "연차·레벨별 통비교" in active_modes:
+        dims.append(f"연차·레벨별 Career Ladder 통비교({' · '.join(level_axes) if level_axes else 'Junior·Mid·Senior·Lead'})")
+
     return (
-        f"{job}{level_txt} 직무를 {axes_str} 기준으로 비교해 "
-        f"공통 기준 표준 직무기술표와 기업 규모별 역할·역량·KPI 차이점을 정리해줘."
+        f"{target_desc}에 대해 아래 {len(dims)}개 비교 관점을 모두 반영해 딥리서치하고 통합 표준 직무기술표를 작성해줘:\n"
+        + "\n".join(f"- 관점 {i + 1}: {d}" for i, d in enumerate(dims))
+        + f"\n(코디네이터는 핵심 비교 축을 기준으로 최대 {MAX_SECTIONS}개 워커를 병렬 분할하되, 각 워커가 나머지 선택 관점도 함께 조사해 최종 보고서에 선택한 모든 관점의 비교 매트릭스를 빠짐없이 정리해줘.)"
     )
 
 
@@ -396,17 +428,22 @@ with st.sidebar:
     st.divider()
     st.markdown("### ⚡ 빠른 직무 예시")
     quick_examples = [
-        ("🌐 글로벌 HRBP 비교", "HRBP(HR Business Partner)", "글로벌 권역·표준 비교", ["미국(O*NET)", "유럽(ESCO)", "일본", "한국(NCS)"], []),
-        ("📈 HRBP 연차·레벨별 통비교", "HRBP(HR Business Partner)", "연차·레벨별 통비교", ["Junior (1~3년차)", "Mid (4~7년차)", "Senior (8~12년차)", "Lead·Principal (12년차+)"], []),
-        ("📋 HR 4개 직무 일괄 리포트", "", "다중 직무 일괄 리포트", [], ["HRBP", "채용담당자(Recruiter)", "C&B(보상·평가)", "HRD·조직문화"]),
-        ("🏢 AI 에이전트 기업규모 비교", "AI 에이전트 엔지니어(AI Agent Engineer)", "기업 규모별 비교", ["글로벌 빅테크", "국내 대기업", "스타트업"], []),
-        ("⚡ 단순: 주니어 백엔드", "IT 스타트업 주니어 백엔드 개발자", "단일 직무 빠른 생성", [], []),
+        ("🌐 글로벌 HRBP 비교", "HRBP(HR Business Partner)", ["글로벌 권역·표준 비교"], ["미국(O*NET)", "유럽(ESCO)", "일본", "한국(NCS)"], [], [], []),
+        ("🔥 HRBP 글로벌+연차 복합", "HRBP(HR Business Partner)", ["글로벌 권역·표준 비교", "연차·레벨별 통비교"], ["미국(O*NET)", "유럽(ESCO)", "한국(NCS)"], [], ["Junior (1~3년차)", "Mid (4~7년차)", "Senior (8~12년차)", "Lead·Principal (12년차+)"], []),
+        ("📋 HR 4개 직무 일괄 리포트", "", ["다중 직무 일괄 리포트"], [], [], [], ["HRBP", "채용담당자(Recruiter)", "C&B(보상·평가)", "HRD·조직문화"]),
+        ("🏢 AI 에이전트 기업규모 비교", "AI 에이전트 엔지니어(AI Agent Engineer)", ["기업 규모별 비교"], [], ["글로벌 빅테크", "국내 대기업", "스타트업"], [], []),
+        ("⚡ 단순: 주니어 백엔드", "IT 스타트업 주니어 백엔드 개발자", ["단일 직무 빠른 생성"], [], [], [], []),
     ]
-    for btn_label, q_job, q_mode, q_axes, q_multi in quick_examples:
+    for btn_label, q_job, q_modes, q_reg, q_scale, q_lvl, q_multi in quick_examples:
         if st.button(btn_label, use_container_width=True):
             st.session_state["g_job"] = q_job
-            st.session_state["g_mode"] = q_mode
-            st.session_state["g_axes"] = q_axes
+            st.session_state["g_modes"] = q_modes
+            if q_reg:
+                st.session_state["g_reg_axes"] = q_reg
+            if q_scale:
+                st.session_state["g_scale_axes"] = q_scale
+            if q_lvl:
+                st.session_state["g_lvl_axes"] = q_lvl
             if q_multi:
                 st.session_state["g_multi_jobs"] = q_multi
             st.session_state["input_mode"] = "간편 직무 입력 (추천)"
@@ -461,22 +498,28 @@ if active_view == view_options[0]:
             "다중 직무 일괄 리포트",
             "단일 직무 빠른 생성",
         ]
-        saved_mode = st.session_state.get("g_mode", mode_list[0])
-        mode = st.radio(
-            "조사·비교 방식 (코디네이터 태스크 분할 기준)",
+        saved_modes = st.session_state.get("g_modes", [mode_list[0]])
+        modes = st.multiselect(
+            "조사·비교 방식 선택 (복수 선택 가능 — 여러 관점을 조합해 동시 분석)",
             mode_list,
-            index=mode_list.index(saved_mode) if saved_mode in mode_list else 0,
-            horizontal=True,
+            default=[m for m in saved_modes if m in mode_list] or [mode_list[0]],
         )
+        if len([m for m in modes if m != "단일 직무 빠른 생성"]) >= 2:
+            st.info(
+                f"🔀 **복합 비교 모드 활성화**: 핵심 축으로 워커(최대 {MAX_SECTIONS}명)를 병렬 분할하고, "
+                "함께 선택한 나머지 관점도 각 워커 조사 및 최종 비교 매트릭스에 통합합니다."
+            )
 
-        axes: list[str] = []
+        region_axes: list[str] = []
+        scale_axes: list[str] = []
+        level_axes: list[str] = []
         multi_jobs: list[str] = []
         market_scope = "글로벌+한국 통합"
         job_name = st.session_state.get("g_job", "HRBP(HR Business Partner)")
         level = "전체 레벨 (Junior~Senior)"
 
-        if mode == "다중 직무 일괄 리포트":
-            st.caption("필요한 직무를 체크하거나 직접 추가하면, 각 직무별 워커가 동시에 딥리서치해 통합 리포트와 R&R 비교표로 정리합니다. (최대 4개 동시 조사)")
+        # 1) 대상 직무 입력 (다중 직무 모드 포함 여부에 따라 분기)
+        if "다중 직무 일괄 리포트" in modes:
             preset_roles = [
                 "HRBP",
                 "채용담당자(Recruiter)",
@@ -497,36 +540,16 @@ if active_view == view_options[0]:
                 default=default_multi,
                 max_selections=MAX_SECTIONS,
             )
-            c_custom, c_mkt, c_lvl = st.columns([2, 1, 1])
+            c_custom, c_mkt = st.columns([2, 1])
             custom_roles_str = c_custom.text_input(
                 "목록에 없는 직무 직접 추가 (쉼표로 구분)",
                 placeholder="예: 조직개발(OD), 피플 애널리틱스",
             )
             market_scope = c_mkt.selectbox("조사 기준 시장", ["글로벌+한국 통합", "한국 시장 중심", "글로벌 시장 중심"])
-            level = c_lvl.selectbox(
-                "대상 연차/레벨",
-                ["전체 레벨 (Junior~Senior)", "주니어 (1~3년차)", "미드 (4~7년차)", "시니어 (8년차+)"],
-            )
             extra = [x.strip() for x in custom_roles_str.split(",") if x.strip()]
             multi_jobs = (picked_roles + extra)[:MAX_SECTIONS]
             if len(picked_roles) + len(extra) > MAX_SECTIONS:
                 st.warning(f"코드 상한(동시 워커 최대 {MAX_SECTIONS}명)에 따라 앞 {MAX_SECTIONS}개 직무({', '.join(multi_jobs)})가 우선 조사됩니다.")
-        elif mode == "연차·레벨별 통비교":
-            c_job, c_mkt = st.columns([2, 1])
-            job_name = c_job.text_input(
-                "연차·레벨별로 통비교할 직무명",
-                value=st.session_state.get("g_job", "HRBP(HR Business Partner)"),
-                placeholder="예: HRBP, 프로덕트 매니저, 백엔드 개발자",
-            )
-            market_scope = c_mkt.selectbox("조사 기준 시장", ["글로벌+한국 통합", "한국 시장 중심", "글로벌 시장 중심"])
-            lvl_opts = ["Junior (1~3년차)", "Mid (4~7년차)", "Senior (8~12년차)", "Lead·Principal (12년차+)"]
-            default_lvls = [a for a in st.session_state.get("g_axes", lvl_opts) if a in lvl_opts] or lvl_opts
-            axes = st.multiselect(
-                "비교할 연차·레벨 선택 (각 레벨별 워커 1명 병렬 배정, 최대 4개)",
-                lvl_opts,
-                default=default_lvls,
-                max_selections=MAX_SECTIONS,
-            )
         else:
             c_job, c_lvl = st.columns([2, 1])
             job_name = c_job.text_input(
@@ -534,20 +557,40 @@ if active_view == view_options[0]:
                 value=st.session_state.get("g_job", "HRBP(HR Business Partner)"),
                 placeholder="예: 프로덕트 매니저, 데이터 분석가, 채용담당자, HRBP",
             )
-            level = c_lvl.selectbox(
-                "대상 연차/레벨",
-                ["전체 레벨 (Junior~Senior)", "주니어 (1~3년차)", "미드 (4~7년차)", "시니어 (8년차+)"],
-            )
-            if mode == "글로벌 권역·표준 비교":
-                opts = ["미국(O*NET)", "유럽(ESCO)", "일본", "한국(NCS)"]
-                default_axes = [a for a in st.session_state.get("g_axes", opts) if a in opts] or opts
-                axes = st.multiselect("비교할 권역·직무표준 선택 (최대 4개)", opts, default=default_axes, max_selections=MAX_SECTIONS)
-            elif mode == "기업 규모별 비교":
-                opts = ["글로벌 빅테크", "국내 대기업", "스타트업", "외국계/중견기업"]
-                default_axes = [a for a in st.session_state.get("g_axes", opts[:3]) if a in opts] or opts[:3]
-                axes = st.multiselect("비교할 기업 규모 선택 (최대 4개)", opts, default=default_axes, max_selections=MAX_SECTIONS)
+            if "연차·레벨별 통비교" in modes:
+                market_scope = c_lvl.selectbox("조사 기준 시장", ["글로벌+한국 통합", "한국 시장 중심", "글로벌 시장 중심"])
+            else:
+                level = c_lvl.selectbox(
+                    "대상 연차/레벨",
+                    ["전체 레벨 (Junior~Senior)", "주니어 (1~3년차)", "미드 (4~7년차)", "시니어 (8년차+)"],
+                )
 
-        query = build_guided_prompt(job_name, mode, axes, level, multi_jobs=multi_jobs, market_scope=market_scope)
+        # 2) 선택된 비교 방식별 세부 옵션 동적 표시
+        if "글로벌 권역·표준 비교" in modes:
+            reg_opts = ["미국(O*NET)", "유럽(ESCO)", "일본", "한국(NCS)"]
+            def_reg = [a for a in st.session_state.get("g_reg_axes", reg_opts) if a in reg_opts] or reg_opts
+            region_axes = st.multiselect("🌐 비교할 글로벌 권역·직무표준 (최대 4개)", reg_opts, default=def_reg, max_selections=MAX_SECTIONS)
+
+        if "기업 규모별 비교" in modes:
+            scale_opts = ["글로벌 빅테크", "국내 대기업", "스타트업", "외국계/중견기업"]
+            def_scale = [a for a in st.session_state.get("g_scale_axes", scale_opts[:3]) if a in scale_opts] or scale_opts[:3]
+            scale_axes = st.multiselect("🏢 비교할 기업 규모 (최대 4개)", scale_opts, default=def_scale, max_selections=MAX_SECTIONS)
+
+        if "연차·레벨별 통비교" in modes:
+            lvl_opts = ["Junior (1~3년차)", "Mid (4~7년차)", "Senior (8~12년차)", "Lead·Principal (12년차+)"]
+            def_lvl = [a for a in st.session_state.get("g_lvl_axes", lvl_opts) if a in lvl_opts] or lvl_opts
+            level_axes = st.multiselect("📈 통비교할 연차·레벨 (최대 4개)", lvl_opts, default=def_lvl, max_selections=MAX_SECTIONS)
+
+        query = build_guided_prompt(
+            job_name=job_name,
+            modes=modes,
+            region_axes=region_axes,
+            scale_axes=scale_axes,
+            level_axes=level_axes,
+            level=level,
+            multi_jobs=multi_jobs,
+            market_scope=market_scope,
+        )
         with st.expander("자동 생성된 리서치 요청 프롬프트 확인", expanded=False):
             st.code(query, language="text")
     else:
