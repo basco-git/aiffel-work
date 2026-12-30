@@ -105,8 +105,10 @@ flowchart TD
 ## 5. 데모와 회고
 
 ### 데모 화면 실행 및 구성 (`app.py` / 외부 공개 웹 데모)
-- **외부 공개 인터랙티브 데모 (GitHub Pages)**: [https://basco-git.github.io/aiffel-work/hr-job-research-agent/](https://basco-git.github.io/aiffel-work/hr-job-research-agent/)
-  - 별도 설치나 API 키 없이 브라우저에서 입력 3종 선택, 코디네이터 분할 카드, 병렬 타임라인 리플레이, 코드 점검 결과, 팀 vs 단일 산출물 비교를 바로 확인할 수 있습니다.
+- **외부 실시간 데모 (Streamlit Community Cloud)**: [https://aiffel-work-ukncuwxokcrh9gw4w8daxe.streamlit.app/](https://aiffel-work-ukncuwxokcrh9gw4w8daxe.streamlit.app/)
+  - 로컬 버전과 100% 동일한 UI로 직접 직무명을 입력해 실시간 오케스트레이터-워커 실행을 테스트할 수 있습니다. (서버 공용 시간당 5회 · 일일 20회 호출 제한 적용)
+- **외부 정적 리플레이 데모 (GitHub Pages)**: [https://basco-git.github.io/aiffel-work/hr-job-research-agent/](https://basco-git.github.io/aiffel-work/hr-job-research-agent/)
+  - API 호출 한도와 무관하게 입력 3종의 분할·병렬 타임라인·코드 점검·단일 에이전트 비교 결과를 상시 열람할 수 있습니다.
 - **로컬 실시간 데모 (`app.py`)**:
 ```bash
 streamlit run app.py
