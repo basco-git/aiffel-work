@@ -52,9 +52,9 @@ def extract_cited_urls(text: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 class SectionPlan(BaseModel):
-    title: str = Field(description="비교 축 또는 소주제 제목 (예: '미국 시장 및 O*NET 기준 HRBP')")
-    scope_type: Literal["global_region", "company_scale", "sub_role", "single"] = Field(
-        description="분할 성격: 글로벌 권역 비교면 global_region, 기업 규모 비교면 company_scale, 세부직무 비교면 sub_role, 단일 직무면 single"
+    title: str = Field(description="비교 축 또는 소주제 제목 (예: '미국 시장 및 O*NET 기준 HRBP', 'Senior(8~12년차) HRBP', '채용담당자(Recruiter)')")
+    scope_type: Literal["global_region", "company_scale", "career_level", "multi_role", "sub_role", "single"] = Field(
+        description="분할 성격: 권역 비교=global_region, 기업규모=company_scale, 연차·레벨별 통비교=career_level, 다중 직무 일괄조사=multi_role, 세부직무=sub_role, 단일=single"
     )
     search_lang: Literal["en", "ko", "both"] = Field(
         description="주 검색 언어. 미국/유럽/글로벌/일본 등 해외 권역은 en 또는 both, 한국 국내 전용은 ko"
@@ -135,9 +135,11 @@ PLAN_PROMPT = f"""너는 글로벌 HR 직무 리서치 팀의 코디네이터다
 규칙:
 1. 소주제는 최소 1개, 최대 {MAX_SECTIONS}개로 나눈다.
 2. 단순한 단일 국가·단일 직무 요청이면 억지로 쪼개지 말고 1개(또는 최대 2개)로 배정한다.
-3. 비교 요청이면 입력의 비교 축에 맞춰 나눈다:
+3. 비교/일괄 조사 요청이면 입력의 축에 맞춰 나눈다:
    - 글로벌 권역/표준 비교 (예: 미국 O*NET, 유럽 ESCO, 일본, 한국 NCS) -> scope_type="global_region"
    - 기업 규모/산업 비교 (예: 글로벌 빅테크, 국내 대기업, 스타트업) -> scope_type="company_scale"
+   - 동일 직무의 연차·레벨별 통비교 (예: Junior / Mid / Senior / Lead) -> scope_type="career_level" (각 레벨마다 워커 1명 배정, 레벨별 역할·의사결정 범위·KPI 차이를 집중 조사)
+   - 여러 직무 일괄 조사 (예: HRBP, 채용담당자, C&B, HRD 동시 요청) -> scope_type="multi_role" (선택된 직무마다 워커 1명 배정)
    - 직군 내 세부 직무 비교 -> scope_type="sub_role"
 4. '개요, 비교, 결론' 같은 형식 단위로 절대 나누지 않는다. 각 워커는 서로의 결과를 보지 않고 독립적으로 조사할 수 있어야 한다.
 5. 미국/유럽/일본/글로벌 빅테크 담당 워커는 반드시 search_lang을 "en" 또는 "both"로 지정해 영어 1차 자료(O*NET, ESCO, 글로벌 채용공고, 리포트 등)를 검색하게 한다.
@@ -164,9 +166,11 @@ SYNTH_PROMPT = """너는 글로벌 HR 조직설계 수석 컨설턴트(코디네
 ## 2. 표준 직무기술표 (공통 프레임워크)
 마크다운 표로 정리: 구분(핵심 과업 / 필수 하드 스킬 / 필수 소프트 스킬 / 주요 KPI / 연차별 레벨 기준) | 공통 표준 내용 | 근거 출처
 
-## 3. 권역·시장별 차이점 비교 매트릭스
-(비교 축이 2개 이상이면) 마크다운 비교표로 각 권역/기업규모별 직무명, 핵심 역할 초점, 요구 스킬/도구, KPI, 레벨링 차이를 나란히 비교한다.
-(단일 직무이면) 해당 시장 특화 포인트와 채용/운영 시 유의사항을 정리한다.
+## 3. 비교 매트릭스 (권역·기업규모 / 연차·레벨 래더 / 다중 직무 R&R)
+- 글로벌 권역 또는 기업 규모 비교이면: 권역/규모별 직무명, 핵심 역할 초점, 요구 스킬/도구, KPI, 레벨링 차이를 마크다운 표로 비교한다.
+- **연차·레벨별 통비교**이면: Junior / Mid / Senior / Lead 등 **레벨별 Career Ladder 비교표**(책임 범위 · 핵심 과업 · 요구 역량 · 의사결정 권한 · KPI · 승진 포인트)를 마크다운 표로 작성한다.
+- **다중 직무 일괄 조사**이면: 요청된 모든 직무의 핵심 정의·과업·필수스킬·KPI를 나란히 비교하는 **직무별 R&R 및 역량 비교표**와 직무 간 협업/경계 포인트를 작성한다.
+- 단일 직무이면: 해당 시장 특화 포인트와 채용/운영 시 유의사항을 정리한다.
 
 ## 4. HR 실무 적용 제언
 - 채용 JD 작성, 역량 평가, 레벨링 설계 시 바로 적용할 수 있는 실무 포인트 3가지
