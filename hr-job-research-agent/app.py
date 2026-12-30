@@ -426,12 +426,23 @@ with st.sidebar:
     if not DISABLE_RATE_LIMIT and quota["hour_left"] == 0:
         st.warning(f"시간당 한도 도달 (약 {quota['wait_min']}분 후 초기화)")
     st.divider()
+    st.markdown("### ⚡ 조사 속도 모드")
+    speed_mode = st.radio(
+        "속도 vs 깊이 선택",
+        ["⚡ 빠른 모드 (추천 · 2~3배 빠름)", "🔬 심층 모드 (정밀 조사)"],
+        index=0,
+        label_visibility="collapsed",
+    )
+    active_budget = 2 if speed_mode.startswith("⚡") else SEARCH_BUDGET
+    active_max_results = 3 if speed_mode.startswith("⚡") else 5
+    st.caption(f"워커당 검색 최대 {active_budget}회 · 결과 {active_max_results}건 · 병렬 도구 호출")
+    st.divider()
     st.markdown("### 🧩 오케스트레이션 설정")
     st.markdown(
         f"- **코디네이터**: `{LEAD_MODEL}`\n"
         f"- **병렬 워커**: `{WORKER_MODEL}`\n"
         f"- **최대 워커**: `{MAX_SECTIONS}명`\n"
-        f"- **검색 상한**: `워커당 {SEARCH_BUDGET}회`\n"
+        f"- **검색 상한**: `워커당 {active_budget}회`\n"
         f"- **재작업 상한**: `최대 {MAX_ROUNDS - 1}회`"
     )
     st.divider()
@@ -641,7 +652,11 @@ if active_view == view_options[0]:
         else:
             final_state = None
             with st.status("🧭 LangGraph 오케스트레이터-워커 파이프라인 실행 중...", expanded=True) as status:
-                for node_name, update, full_state in stream_team(query.strip()):
+                for node_name, update, full_state in stream_team(
+                    query.strip(),
+                    search_budget=active_budget,
+                    max_results=active_max_results,
+                ):
                     for line in update.get("log", []):
                         st.write(line)
                     final_state = full_state

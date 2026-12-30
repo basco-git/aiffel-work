@@ -103,6 +103,8 @@ class JobResearchDraft(BaseModel):
 
 class ResearchState(TypedDict):
     question: str
+    search_budget: int
+    max_results: int
     plan_rationale: str
     plan: list[dict]
     todo: list[int]
@@ -117,6 +119,8 @@ class ResearchState(TypedDict):
 
 class WorkerState(TypedDict):
     question: str
+    search_budget: int
+    max_results: int
     idx: int
     section: dict
     others: list[str]
@@ -145,15 +149,16 @@ PLAN_PROMPT = f"""너는 글로벌 HR 직무 리서치 팀의 코디네이터다
 5. 미국/유럽/일본/글로벌 빅테크 담당 워커는 반드시 search_lang을 "en" 또는 "both"로 지정해 영어 1차 자료(O*NET, ESCO, 글로벌 채용공고, 리포트 등)를 검색하게 한다.
 """
 
-RESEARCHER_PROMPT = f"""너는 글로벌 HR 직무 리서치 팀의 전문 리서처다. 맡은 단일 비교 축(권역/표준/기업규모)만 집중 조사한다.
+RESEARCHER_PROMPT_TEMPLATE = """너는 글로벌 HR 직무 리서치 팀의 전문 리서처다. 맡은 단일 비교 축(권역/표준/기업규모/레벨/직무)만 집중 조사한다.
 
 규칙:
-1. tavily_search 도구로 최대 {SEARCH_BUDGET}번 검색한다. 검색어는 짧고 구체적으로 작성한다.
-2. search_lang이 "en" 또는 "both"이면 반드시 영어 검색어(예: "O*NET HRBP tasks skills", "ESCO Human Resources Business Partner", "AI Agent Engineer job description Google Anthropic")를 사용해 1차 해외 출처를 확보한다.
-3. 다른 워커가 맡은 권역/범위는 조사하지 않는다.
-4. 모든 결과는 한국어로 정리하되, 검색 결과에 실제로 등장한 URL만 [https://...] 형식으로 문장 끝에 붙인다. 검색 결과에 없는 URL은 절대 지어내지 않는다.
-5. 필수 항목을 빠짐없이 채운다: 직무 정의, 핵심 과업(3~5개), 하드 스킬(3개 이상), 소프트 스킬(2개 이상), KPI(2~3개), 연차/레벨 기준, 권역·시장 특징.
-6. 이전 라운드 점검 피드백이 주어졌다면 지적된 부족 항목을 최우선으로 보완한다.
+1. tavily_search 도구로 최대 {budget}번 검색한다. 검색어는 짧고 구체적으로 작성한다.
+2. [속도 최적화] 검색어가 2개 이상 필요하면 한 턴씩 나누어 호출하지 말고, **한 번의 응답에서 tavily_search 도구를 동시에 여러 개 병렬 호출**해 대기 시간을 최소화한다.
+3. search_lang이 "en" 또는 "both"이면 반드시 영어 검색어(예: "O*NET HRBP tasks skills", "ESCO Human Resources Business Partner")를 함께 사용해 1차 해외 출처를 확보한다.
+4. 다른 워커가 맡은 범위는 조사하지 않는다.
+5. 모든 결과는 한국어로 간결하고 밀도 있게 정리하되, 검색 결과에 실제로 등장한 URL만 [https://...] 형식으로 문장 끝에 붙인다. 검색 결과에 없는 URL은 절대 지어내지 않는다.
+6. 필수 항목을 빠짐없이 채운다: 직무 정의, 핵심 과업(3~5개), 하드 스킬(3개 이상), 소프트 스킬(2개 이상), KPI(2~3개), 연차/레벨 기준, 권역·시장 특징.
+7. 이전 라운드 점검 피드백이 주어졌다면 지적된 부족 항목을 최우선으로 보완한다.
 """
 
 SYNTH_PROMPT = """너는 글로벌 HR 조직설계 수석 컨설턴트(코디네이터)다.
@@ -349,21 +354,35 @@ def plan_node(state: ResearchState) -> dict:
     }
 
 
-def make_researcher_agent(model_name: str = WORKER_MODEL):
-    return create_agent(
-        get_llm(model_name),
-        tools=[TavilySearch(max_results=5)],
-        system_prompt=RESEARCHER_PROMPT,
-        response_format=ToolStrategy(JobResearchDraft),
-        middleware=[ToolCallLimitMiddleware(tool_name="tavily_search", run_limit=SEARCH_BUDGET)],
-    )
+_AGENT_CACHE: dict[tuple, object] = {}
+
+
+def make_researcher_agent(
+    model_name: str = WORKER_MODEL,
+    search_budget: int = SEARCH_BUDGET,
+    max_results: int = 5,
+):
+    key = (model_name, search_budget, max_results)
+    if key not in _AGENT_CACHE:
+        _AGENT_CACHE[key] = create_agent(
+            get_llm(model_name),
+            tools=[TavilySearch(max_results=max_results)],
+            system_prompt=RESEARCHER_PROMPT_TEMPLATE.format(budget=search_budget),
+            response_format=ToolStrategy(JobResearchDraft),
+            middleware=[ToolCallLimitMiddleware(tool_name="tavily_search", run_limit=search_budget)],
+        )
+    return _AGENT_CACHE[key]
 
 
 def researcher_node(state: WorkerState) -> dict:
     """② 리서처 노드: Send로 병렬 실행되며 맡은 축 하나를 조사해 구조화 원고를 올린다."""
     started_at = time.time()
     sec = state["section"]
-    agent = make_researcher_agent(WORKER_MODEL)
+    agent = make_researcher_agent(
+        WORKER_MODEL,
+        search_budget=state.get("search_budget", SEARCH_BUDGET),
+        max_results=state.get("max_results", 5),
+    )
 
     task = (
         f"[전체 요청] {state['question']}\n"
@@ -556,6 +575,8 @@ def assign_workers(state: ResearchState):
             "researcher",
             {
                 "question": state["question"],
+                "search_budget": state.get("search_budget", SEARCH_BUDGET),
+                "max_results": state.get("max_results", 5),
                 "idx": i,
                 "section": state["plan"][i],
                 "others": [t for j, t in enumerate(titles) if j != i],
@@ -583,9 +604,11 @@ def build_graph():
     return g.compile()
 
 
-def initial_state(question: str) -> dict:
+def initial_state(question: str, search_budget: int = SEARCH_BUDGET, max_results: int = 5) -> dict:
     return {
         "question": question,
+        "search_budget": search_budget,
+        "max_results": max_results,
         "plan_rationale": "",
         "plan": [],
         "todo": [],
@@ -599,16 +622,16 @@ def initial_state(question: str) -> dict:
     }
 
 
-def run_team(question: str) -> dict:
+def run_team(question: str, search_budget: int = SEARCH_BUDGET, max_results: int = 5) -> dict:
     """에이전트 팀 전체 파이프라인 실행 진입점."""
     app = build_graph()
-    return app.invoke(initial_state(question))
+    return app.invoke(initial_state(question, search_budget=search_budget, max_results=max_results))
 
 
-def stream_team(question: str):
+def stream_team(question: str, search_budget: int = SEARCH_BUDGET, max_results: int = 5):
     """노드 실행 단위로 진행 상황(node_name, update)과 최종 상태를 yield한다."""
     app = build_graph()
-    state = initial_state(question)
+    state = initial_state(question, search_budget=search_budget, max_results=max_results)
     for event in app.stream(state, stream_mode="updates"):
         for node_name, update in event.items():
             # 누적 필드(list)와 덮어쓰기 필드를 상태에 반영
