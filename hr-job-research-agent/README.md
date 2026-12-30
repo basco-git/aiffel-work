@@ -45,12 +45,19 @@ cp .env.example .env
 # .env 파일에 OPENAI_API_KEY, TAVILY_API_KEY 입력
 ```
 
-### 2. Streamlit 데모 실행 (피어리뷰 시연)
+### 2. Streamlit 데모 실행 (로컬 / 외부 클라우드 100% 동일 UI)
 ```bash
 streamlit run app.py
 ```
 - **🚀 실시간 패턴 데모**: 직무명만 입력해 LangGraph 4단계 실시간 스트리밍 실행 (단일 에이전트 동시 비교 가능)
 - **📊 단일 에이전트 비교 실험 결과**: 이미 저장된 `output/comparison_results.json`을 불러와 API 크레딧 소모 없이 병렬 타임라인과 비교표 시연 가능
+- **외부 배포 비용 보호 (Rate Limit)**: 서버 전체 공용 호출 한도가 기본 적용되어 있습니다 (`MAX_RUNS_PER_HOUR=5`, `MAX_RUNS_PER_DAY=20`).
+
+### 3. 외부 실시간 배포 (Streamlit Community Cloud / Render)
+- **Streamlit Community Cloud (가장 빠름, 무료)**:
+  1. [share.streamlit.io](https://share.streamlit.io) → **Create app** → Repository: `basco-git/aiffel-work`, Branch: `main`, Main file path: `hr-job-research-agent/app.py`
+  2. **Advanced settings → Secrets**에 `.env.example`과 동일한 키(`OPENAI_API_KEY`, `TAVILY_API_KEY`)와 호출 제한(`MAX_RUNS_PER_HOUR`, `MAX_RUNS_PER_DAY`)을 입력한 뒤 Deploy를 클릭합니다.
+- **Render (Blueprint)**: 상위 `render.yaml`에 `hr-job-research-agent` 서비스가 등록되어 있으며, Render 대시보드에서 `OPENAI_API_KEY`, `TAVILY_API_KEY`만 입력하면 동일 UI로 배포됩니다.
 
 ### 3. 비교 실험 재실행 (CLI)
 ```bash

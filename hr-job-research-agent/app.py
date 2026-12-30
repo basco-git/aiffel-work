@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+import time
+from collections import deque
 
 import streamlit as st
 
@@ -23,6 +26,63 @@ from graph import (
     WORKER_MODEL,
     stream_team,
 )
+
+# Streamlit Community Cloud Secrets -> os.environ 동기화 (로컬 .env와 모두 호환)
+try:
+    for _k in ("OPENAI_API_KEY", "TAVILY_API_KEY", "LEAD_MODEL", "WORKER_MODEL", "MAX_RUNS_PER_HOUR", "MAX_RUNS_PER_DAY"):
+        if not os.getenv(_k) and _k in st.secrets:
+            os.environ[_k] = str(st.secrets[_k])
+except Exception:
+    pass
+
+MAX_RUNS_PER_HOUR = int(os.getenv("MAX_RUNS_PER_HOUR", "5"))
+MAX_RUNS_PER_DAY = int(os.getenv("MAX_RUNS_PER_DAY", "20"))
+
+
+@st.cache_resource
+def get_rate_limiter() -> dict:
+    """서버 전체 사용자 공유 호출 제한기 (시간당/일일 상한)."""
+    return {"lock": threading.Lock(), "timestamps": deque()}
+
+
+def get_quota_status() -> dict:
+    """현재 남은 시간당/일일 실행 횟수와 다음 리셋까지 남은 분을 반환한다."""
+    limiter = get_rate_limiter()
+    now = time.time()
+    with limiter["lock"]:
+        ts: deque[float] = limiter["timestamps"]
+        while ts and now - ts[0] > 86400:
+            ts.popleft()
+        day_used = len(ts)
+        hour_ts = [t for t in ts if now - t <= 3600]
+        hour_used = len(hour_ts)
+        wait_min = int((3600 - (now - hour_ts[0])) / 60) + 1 if hour_used >= MAX_RUNS_PER_HOUR and hour_ts else 0
+    return {
+        "hour_used": hour_used,
+        "hour_left": max(0, MAX_RUNS_PER_HOUR - hour_used),
+        "day_used": day_used,
+        "day_left": max(0, MAX_RUNS_PER_DAY - day_used),
+        "wait_min": wait_min,
+    }
+
+
+def try_consume_quota(cost: int = 1) -> tuple[bool, str]:
+    """실행 전 호출 한도를 확인하고 차감한다."""
+    limiter = get_rate_limiter()
+    now = time.time()
+    with limiter["lock"]:
+        ts: deque[float] = limiter["timestamps"]
+        while ts and now - ts[0] > 86400:
+            ts.popleft()
+        hour_ts = [t for t in ts if now - t <= 3600]
+        if len(hour_ts) + cost > MAX_RUNS_PER_HOUR:
+            wait_min = int((3600 - (now - hour_ts[0])) / 60) + 1 if hour_ts else 60
+            return False, f"시간당 실행 한도({MAX_RUNS_PER_HOUR}회)에 도달했습니다. 약 {wait_min}분 후 다시 시도하거나 '📊 단일 에이전트 비교 실험 결과' 탭을 확인해 주세요."
+        if len(ts) + cost > MAX_RUNS_PER_DAY:
+            return False, f"일일 실행 한도({MAX_RUNS_PER_DAY}회)에 도달했습니다. '📊 단일 에이전트 비교 실험 결과' 탭에서 전체 실행 결과를 확인하실 수 있습니다."
+        for _ in range(cost):
+            ts.append(now)
+    return True, ""
 
 INPUTS_PATH = PROJECT_DIR / "data" / "inputs.json"
 COMPARISON_PATH = OUTPUT_DIR / "comparison_results.json"
@@ -291,10 +351,15 @@ with st.sidebar:
     st.markdown("### ⚙️ 시스템 상태")
     ok_openai = bool(os.getenv("OPENAI_API_KEY"))
     ok_tavily = bool(os.getenv("TAVILY_API_KEY"))
+    quota = get_quota_status()
     st.markdown(
         f"- OpenAI API: {'🟢 연결됨' if ok_openai else '🔴 미설정'}\n"
-        f"- Tavily API: {'🟢 연결됨' if ok_tavily else '🔴 미설정'}"
+        f"- Tavily API: {'🟢 연결됨' if ok_tavily else '🔴 미설정'}\n"
+        f"- **시간당 잔여 한도**: `{quota['hour_left']}/{MAX_RUNS_PER_HOUR}회`\n"
+        f"- **일일 잔여 한도**: `{quota['day_left']}/{MAX_RUNS_PER_DAY}회`"
     )
+    if quota["hour_left"] == 0:
+        st.warning(f"시간당 한도 도달 (약 {quota['wait_min']}분 후 초기화)")
     st.divider()
     st.markdown("### 🧩 오케스트레이션 설정")
     st.markdown(
@@ -400,32 +465,49 @@ if active_view == view_options[0]:
         default_q = presets[1]["query"] if len(presets) > 1 else ""
         query = st.text_area("리서치 요청 프롬프트를 직접 입력하세요", value=default_q, height=90)
 
+    quota_now = get_quota_status()
     col_btn1, col_btn2 = st.columns([1, 1])
-    run_team_btn = col_btn1.button("🚀 에이전트 팀 실행 (실시간 스트리밍)", type="primary", use_container_width=True)
-    run_both_btn = col_btn2.button("⚖️ 팀 + 단일 에이전트 동시 비교 실행", use_container_width=True)
+    run_team_btn = col_btn1.button(
+        f"🚀 에이전트 팀 실행 (잔여 {quota_now['hour_left']}/{MAX_RUNS_PER_HOUR}회)",
+        type="primary",
+        use_container_width=True,
+        disabled=(quota_now["hour_left"] < 1 or quota_now["day_left"] < 1),
+    )
+    run_both_btn = col_btn2.button(
+        "⚖️ 팀 + 단일 동시 비교 (한도 2회 차감)",
+        use_container_width=True,
+        disabled=(quota_now["hour_left"] < 2 or quota_now["day_left"] < 2),
+    )
+    if quota_now["hour_left"] == 0 or quota_now["day_left"] == 0:
+        st.info("외부 데모 API 비용 보호를 위해 실시간 실행 한도에 도달했습니다. 상단의 **'📊 단일 에이전트 비교 실험 결과'** 탭에서 전체 실행 결과를 바로 확인하실 수 있습니다.")
 
     if (run_team_btn or run_both_btn) and query.strip():
-        final_state = None
-        with st.status("🧭 LangGraph 오케스트레이터-워커 파이프라인 실행 중...", expanded=True) as status:
-            for node_name, update, full_state in stream_team(query.strip()):
-                for line in update.get("log", []):
-                    st.write(line)
-                final_state = full_state
-            status.update(label="✅ 에이전트 팀 파이프라인 완료!", state="complete", expanded=False)
+        cost = 2 if run_both_btn else 1
+        allowed, err_msg = try_consume_quota(cost=cost)
+        if not allowed:
+            st.error(err_msg)
+        else:
+            final_state = None
+            with st.status("🧭 LangGraph 오케스트레이터-워커 파이프라인 실행 중...", expanded=True) as status:
+                for node_name, update, full_state in stream_team(query.strip()):
+                    for line in update.get("log", []):
+                        st.write(line)
+                    final_state = full_state
+                status.update(label="✅ 에이전트 팀 파이프라인 완료!", state="complete", expanded=False)
 
-        st.session_state["last_team_out"] = final_state
-        st.session_state.pop("last_base_out", None)
+            st.session_state["last_team_out"] = final_state
+            st.session_state.pop("last_base_out", None)
 
-        if run_both_btn and final_state:
-            budget = max(1, final_state["metrics"]["total_searches"])
-            with st.status(f"🤖 동일 검색 예산({budget}회)으로 단일 에이전트 실행 중...", expanded=True) as b_status:
-                base = run_baseline(query.strip(), search_budget=budget)
-                st.write(
-                    f"단일 에이전트 완료 — 검색 {base['metrics']['total_searches']}회, "
-                    f"{base['metrics']['total_sec']}s, 토큰 {base['metrics']['total_tokens']:,}"
-                )
-                b_status.update(label="✅ 단일 에이전트 비교 실행 완료!", state="complete", expanded=False)
-            st.session_state["last_base_out"] = base
+            if run_both_btn and final_state:
+                budget = max(1, final_state["metrics"]["total_searches"])
+                with st.status(f"🤖 동일 검색 예산({budget}회)으로 단일 에이전트 실행 중...", expanded=True) as b_status:
+                    base = run_baseline(query.strip(), search_budget=budget)
+                    st.write(
+                        f"단일 에이전트 완료 — 검색 {base['metrics']['total_searches']}회, "
+                        f"{base['metrics']['total_sec']}s, 토큰 {base['metrics']['total_tokens']:,}"
+                    )
+                    b_status.update(label="✅ 단일 에이전트 비교 실행 완료!", state="complete", expanded=False)
+                st.session_state["last_base_out"] = base
 
     if "last_team_out" in st.session_state:
         st.divider()
