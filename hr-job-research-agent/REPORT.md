@@ -104,7 +104,10 @@ flowchart TD
 
 ## 5. 데모와 회고
 
-### 데모 화면 실행 및 구성 (`app.py`)
+### 데모 화면 실행 및 구성 (`app.py` / 외부 공개 웹 데모)
+- **외부 공개 인터랙티브 데모 (GitHub Pages)**: [https://basco-git.github.io/aiffel-work/hr-job-research-agent/](https://basco-git.github.io/aiffel-work/hr-job-research-agent/)
+  - 별도 설치나 API 키 없이 브라우저에서 입력 3종 선택, 코디네이터 분할 카드, 병렬 타임라인 리플레이, 코드 점검 결과, 팀 vs 단일 산출물 비교를 바로 확인할 수 있습니다.
+- **로컬 실시간 데모 (`app.py`)**:
 ```bash
 streamlit run app.py
 ```

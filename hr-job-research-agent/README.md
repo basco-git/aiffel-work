@@ -2,6 +2,9 @@
 
 > **LangGraph 오케스트레이터-워커(Orchestrator-Worker) 패턴**으로 글로벌 권역·직무표준(미국 O*NET · 유럽 ESCO · 일본 · 한국 NCS) 및 기업 규모(빅테크 · 대기업 · 스타트업)별 직무를 병렬 리서치하고, **코드 기반 품질 점검**을 거쳐 **공통 기준 표준 직무기술표(JD·역량 매트릭스)**를 생성하는 에이전트 팀 프로젝트입니다.
 
+- **🌐 외부 공개 인터랙티브 데모 (설치·API 키 불필요)**: **[https://basco-git.github.io/aiffel-work/hr-job-research-agent/](https://basco-git.github.io/aiffel-work/hr-job-research-agent/)**
+- **📄 상세 분석 보고서**: [REPORT.md](REPORT.md)
+
 ---
 
 ## 핵심 기능 및 아키텍처
