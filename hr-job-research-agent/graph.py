@@ -12,14 +12,12 @@ import operator
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Annotated, Literal, TypedDict
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from langchain.agents import create_agent
-from langchain.agents.middleware import ToolCallLimitMiddleware
-from langchain.agents.structured_output import ToolStrategy
 from langchain_core.messages import AIMessage, ToolMessage
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
@@ -67,6 +65,10 @@ class SectionPlan(BaseModel):
 class Plan(BaseModel):
     rationale: str = Field(description="입력을 이 기준과 개수로 나눈 이유 한 문장")
     sections: list[SectionPlan] = Field(description="분할된 조사 과제 목록 (1~4개)")
+
+
+class SearchQueries(BaseModel):
+    queries: list[str] = Field(description="Tavily에 실행할 짧고 구체적인 검색어 목록")
 
 
 class JobResearchDraft(BaseModel):
@@ -152,8 +154,8 @@ PLAN_PROMPT = f"""너는 글로벌 HR 직무 리서치 팀의 코디네이터다
 RESEARCHER_PROMPT_TEMPLATE = """너는 글로벌 HR 직무 리서치 팀의 전문 리서처다. 맡은 단일 비교 축(권역/표준/기업규모/레벨/직무)만 집중 조사한다.
 
 규칙:
-1. tavily_search 도구로 최대 {budget}번 검색한다. 검색어는 짧고 구체적으로 작성한다.
-2. [속도 최적화] 검색어가 2개 이상 필요하면 한 턴씩 나누어 호출하지 말고, **한 번의 응답에서 tavily_search 도구를 동시에 여러 개 병렬 호출**해 대기 시간을 최소화한다.
+1. tavily_search 도구로 최대 {budget}번까지만 검색한다. 검색어는 짧고 구체적으로 작성하고, {budget}번 이내에 충분한 근거가 모이면 즉시 원고를 작성한다.
+2. tavily_search에서 한도 초과 오류가 나오면 절대 다시 검색하지 말고, 이미 확보한 검색 결과만으로 즉시 최종 구조화 원고를 제출한다.
 3. search_lang이 "en" 또는 "both"이면 반드시 영어 검색어(예: "O*NET HRBP tasks skills", "ESCO Human Resources Business Partner")를 함께 사용해 1차 해외 출처를 확보한다.
 4. 다른 워커가 맡은 범위는 조사하지 않는다.
 5. 모든 결과는 한국어로 간결하고 밀도 있게 정리하되, 검색 결과에 실제로 등장한 URL만 [https://...] 형식으로 문장 끝에 붙인다. 검색 결과에 없는 URL은 절대 지어내지 않는다.
@@ -193,8 +195,8 @@ SYNTH_PROMPT = """너는 글로벌 HR 조직설계 수석 컨설턴트(코디네
 # 4. 유틸리티 함수
 # ---------------------------------------------------------------------------
 
-def get_llm(model_name: str) -> ChatOpenAI:
-    return ChatOpenAI(model=model_name, temperature=0.2, timeout=120, max_retries=3)
+def get_llm(model_name: str, timeout: int = 45) -> ChatOpenAI:
+    return ChatOpenAI(model=model_name, temperature=0.2, timeout=timeout, max_retries=1)
 
 
 def extract_token_usage(messages: list) -> dict:
@@ -354,35 +356,52 @@ def plan_node(state: ResearchState) -> dict:
     }
 
 
-_AGENT_CACHE: dict[tuple, object] = {}
+QUERY_GEN_PROMPT = """너는 글로벌 HR 직무 리서처다. 맡은 소주제에 대해 웹 검색어만 정확히 {budget}개 생성한다.
+- 검색어는 짧고 구체적으로 작성한다.
+- search_lang이 "en" 또는 "both"이면 최소 절반 이상은 영어 검색어(예: "O*NET HRBP tasks skills KPI", "ESCO Human Resources Business Partner")로 작성한다.
+- 1차 점검 보완 피드백이 있다면 누락된 항목/출처를 보충할 검색어를 우선 포함한다."""
 
 
-def make_researcher_agent(
-    model_name: str = WORKER_MODEL,
-    search_budget: int = SEARCH_BUDGET,
-    max_results: int = 5,
-):
-    key = (model_name, search_budget, max_results)
-    if key not in _AGENT_CACHE:
-        _AGENT_CACHE[key] = create_agent(
-            get_llm(model_name),
-            tools=[TavilySearch(max_results=max_results)],
-            system_prompt=RESEARCHER_PROMPT_TEMPLATE.format(budget=search_budget),
-            response_format=ToolStrategy(JobResearchDraft),
-            middleware=[ToolCallLimitMiddleware(tool_name="tavily_search", run_limit=search_budget)],
-        )
-    return _AGENT_CACHE[key]
+def run_tavily_batch(queries: list[str], max_results: int = 3) -> tuple[list[str], set[str], int, str]:
+    """코드 상한으로 잘린 검색어 목록을 병렬 실행해 (실행 쿼리, URL 집합, 읽은 글자수, 텍스트 블록) 반환."""
+    tool = TavilySearch(max_results=max_results)
+
+    def _one(q: str) -> tuple[str, list[dict]]:
+        try:
+            res = tool.invoke({"query": q})
+            items = res.get("results", []) if isinstance(res, dict) else []
+            return q, items
+        except Exception:
+            return q, []
+
+    executed: list[str] = []
+    found: set[str] = set()
+    blocks: list[str] = []
+    read_chars = 0
+
+    with ThreadPoolExecutor(max_workers=max(1, len(queries))) as ex:
+        for q, items in ex.map(_one, queries):
+            executed.append(q)
+            for r in items:
+                url = r.get("url", "")
+                title = r.get("title", "")
+                content = (r.get("content", "") or "")[:900]
+                if url:
+                    found.add(url)
+                block = f"[검색어: {q}] {title}\nURL: {url}\n내용: {content}"
+                read_chars += len(block)
+                blocks.append(block)
+
+    return executed, found, read_chars, "\n\n".join(blocks)
 
 
 def researcher_node(state: WorkerState) -> dict:
-    """② 리서처 노드: Send로 병렬 실행되며 맡은 축 하나를 조사해 구조화 원고를 올린다."""
+    """② 리서처 노드: [1] 검색어 생성 -> [2] 병렬 Tavily 검색(코드 상한) -> [3] 구조화 원고 작성."""
     started_at = time.time()
     sec = state["section"]
-    agent = make_researcher_agent(
-        WORKER_MODEL,
-        search_budget=state.get("search_budget", SEARCH_BUDGET),
-        max_results=state.get("max_results", 5),
-    )
+    budget = max(1, int(state.get("search_budget", SEARCH_BUDGET)))
+    max_results = max(1, int(state.get("max_results", 3)))
+    worker = get_llm(WORKER_MODEL, timeout=45)
 
     task = (
         f"[전체 요청] {state['question']}\n"
@@ -394,13 +413,56 @@ def researcher_node(state: WorkerState) -> dict:
     if state.get("feedback"):
         task += f"\n\n[1차 점검 보완 지시 — 반드시 해결할 것]\n{state['feedback']}"
 
-    result = agent.invoke({"messages": [{"role": "user", "content": task}]})
-    ended_at = time.time()
+    total_in = total_out = total_tok = 0
+    try:
+        # 1) 검색어 생성 (정확히 budget개 코드 강제)
+        q_res = worker.with_structured_output(SearchQueries, include_raw=True).invoke([
+            {"role": "system", "content": QUERY_GEN_PROMPT.format(budget=budget)},
+            {"role": "user", "content": task},
+        ])
+        q_usage = extract_token_usage([q_res["raw"]])
+        total_in += q_usage["input_tokens"]
+        total_out += q_usage["output_tokens"]
+        total_tok += q_usage["total_tokens"]
+        planned_queries = [q.strip() for q in q_res["parsed"].queries if q.strip()][:budget]
+        if not planned_queries:
+            planned_queries = [sec["title"]]
 
-    queries, found, read_chars = search_trace(result["messages"])
-    usage = extract_token_usage(result["messages"])
-    parsed: JobResearchDraft = result["structured_response"]
-    structured = parsed.model_dump()
+        # 2) 병렬 Tavily 검색
+        queries, found, read_chars, search_text = run_tavily_batch(planned_queries, max_results=max_results)
+
+        # 3) 구조화 원고 생성 (1회 LLM 호출 — 무한 루프 불가능)
+        draft_res = worker.with_structured_output(JobResearchDraft, include_raw=True).invoke([
+            {"role": "system", "content": RESEARCHER_PROMPT_TEMPLATE.format(budget=budget)},
+            {
+                "role": "user",
+                "content": (
+                    f"{task}\n\n"
+                    f"=== 검색 결과 (반드시 아래에 실제로 나온 URL만 [https://...]로 인용할 것) ===\n"
+                    f"{search_text or '(검색 결과 없음)'}"
+                ),
+            },
+        ])
+        d_usage = extract_token_usage([draft_res["raw"]])
+        total_in += d_usage["input_tokens"]
+        total_out += d_usage["output_tokens"]
+        total_tok += d_usage["total_tokens"]
+        structured = draft_res["parsed"].model_dump()
+    except Exception as exc:
+        queries, found, read_chars = [], set(), 0
+        structured = {
+            "job_title_local": sec["title"],
+            "job_definition": f"조사 중 일시적 오류가 발생했습니다: {str(exc)[:120]}",
+            "core_tasks": [],
+            "hard_skills": [],
+            "soft_skills": [],
+            "kpis": [],
+            "level_criteria": "",
+            "market_notes": "",
+            "missing": f"오류로 인한 미완료: {type(exc).__name__}",
+        }
+    usage = {"input_tokens": total_in, "output_tokens": total_out, "total_tokens": total_tok}
+    ended_at = time.time()
     body = draft_to_text(structured)
     cited = extract_cited_urls(body)
 
