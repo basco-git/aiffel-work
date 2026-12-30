@@ -1,0 +1,11 @@
+# 환경변수 / 비밀값
+.env
+.env.*
+!.env.example
+
+# Python 캐시 / 가상환경
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
