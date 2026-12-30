@@ -541,45 +541,99 @@ if active_view == view_options[0]:
 
         # 1) 대상 직무 입력 (다중 직무 모드 포함 여부에 따라 분기)
         if "다중 직무 일괄 리포트" in modes:
-            preset_roles = [
-                # 신생 AI / 엔지니어링
-                "FDE(Forward Deployed Engineer)",
-                "ADE(AI Deployment Engineer)",
-                "AI 에이전트 엔지니어",
-                "MLOps 엔지니어",
-                "LLMOps 엔지니어",
-                "프롬프트/컨텍스트 엔지니어",
-                "백엔드 개발자",
-                "프론트엔드 개발자",
-                "클라우드/DevOps 엔지니어",
-                "정보보안/AI 보안 엔지니어",
-                # 데이터 / 프로덕트 / 디자인
-                "데이터 사이언티스트",
-                "데이터 분석가",
-                "프로덕트 매니저(PM)",
-                "AI 프로덕트 매니저",
-                "UX/프로덕트 디자이너",
-                # 비즈니스 / 전략 / 마케팅 / 세일즈
-                "사업개발(BD)",
-                "전략기획(Corporate Strategy)",
-                "그로스 마케터",
-                "B2B 엔터프라이즈 세일즈",
-                "고객성공 매니저(CSM)",
-                # 경영지원 / HR / 재무 / 법무
-                "HRBP",
-                "채용담당자(Recruiter)",
-                "C&B(보상·평가)",
-                "HRD·조직문화",
-                "노무·ER 담당자",
-                "FP&A(재무기획분석)",
-                "법무·컴플라이언스",
-            ]
-            default_multi = [
-                r for r in st.session_state.get("g_multi_jobs", preset_roles[:4]) if r in preset_roles
-            ] or preset_roles[:4]
+            role_catalog: dict[str, list[str]] = {
+                "AI·신생 기술": [
+                    "FDE(Forward Deployed Engineer)",
+                    "ADE(AI Deployment Engineer)",
+                    "AI 에이전트 엔지니어",
+                    "MLOps 엔지니어",
+                    "LLMOps 엔지니어",
+                    "AI 리서치 사이언티스트",
+                    "프롬프트/컨텍스트 엔지니어",
+                    "AI 세이프티·얼라인먼트 연구원",
+                    "로보틱스/피지컬 AI 엔지니어",
+                    "AI 솔루션 아키텍트(SA)",
+                ],
+                "소프트웨어·인프라": [
+                    "백엔드 개발자",
+                    "프론트엔드 개발자",
+                    "풀스택 개발자",
+                    "모바일 앱 개발자(iOS/Android)",
+                    "클라우드/DevOps 엔지니어",
+                    "SRE(사이트 신뢰성 엔지니어)",
+                    "플랫폼 엔지니어",
+                    "임베디드/펌웨어 엔지니어",
+                    "QA/테스트 자동화 엔지니어",
+                ],
+                "데이터·보안": [
+                    "데이터 사이언티스트",
+                    "데이터 엔지니어",
+                    "데이터 분석가(DA)",
+                    "애널리틱스 엔지니어",
+                    "BI 개발자",
+                    "정보보안/클라우드 보안 엔지니어",
+                    "AI 보안·레드팀 엔지니어",
+                ],
+                "프로덕트·디자인": [
+                    "프로덕트 매니저(PM)",
+                    "AI 프로덕트 매니저",
+                    "테크니컬 PM(TPM)",
+                    "프로덕트 오너(PO)",
+                    "UX/프로덕트 디자이너",
+                    "UX 리서처",
+                    "브랜드/그래픽 디자이너",
+                ],
+                "전략·사업·영업": [
+                    "전략기획(Corporate Strategy)",
+                    "사업개발(BD)",
+                    "신사업 기획",
+                    "M&A·투자심사역",
+                    "B2B 엔터프라이즈 세일즈",
+                    "솔루션 세일즈(SE)",
+                    "고객성공 매니저(CSM)",
+                    "글로벌 파트너십 매니저",
+                ],
+                "마케팅·콘텐츠": [
+                    "그로스 마케터",
+                    "퍼포먼스 마케터",
+                    "브랜드 마케터",
+                    "프로덕트 마케터(PMM)",
+                    "콘텐츠/CRM 마케터",
+                    "PR·대외협력 매니저",
+                ],
+                "경영지원·HR·재무·법무": [
+                    "HRBP",
+                    "채용담당자(Recruiter)",
+                    "C&B(보상·평가)",
+                    "HRD·조직문화",
+                    "피플 애널리틱스(People Analytics)",
+                    "노무·ER 담당자",
+                    "FP&A(재무기획분석)",
+                    "IR·재무회계",
+                    "법무·컴플라이언스·개인정보보호",
+                ],
+                "운영·SCM·제조·바이오·헬스": [
+                    "SCM·공급망 관리",
+                    "구매·소싱 매니저",
+                    "글로벌 물류·오퍼레이션",
+                    "반도체 공정·설계 엔지니어",
+                    "배터리·에너지 엔지니어",
+                    "바이오·제약 RA(인허가)",
+                    "임상시험 매니저(CRA/CRM)",
+                    "디지털 헬스케어 기획자",
+                ],
+            }
+            all_roles = [r for roles in role_catalog.values() for r in roles]
+            cat_choice = st.selectbox(
+                "직군 카테고리 필터 (전체 64개 직무 중 선택하거나 검색)",
+                ["전체 직군 (64개)"] + list(role_catalog.keys()),
+            )
+            visible_roles = all_roles if cat_choice.startswith("전체") else role_catalog[cat_choice]
+            saved_multi = [r for r in st.session_state.get("g_multi_jobs", all_roles[:4]) if r in visible_roles]
+            default_multi = saved_multi or visible_roles[:4]
             picked_roles = st.multiselect(
-                "일괄 조사할 직무 선택 — 검색어 입력으로 빠른 필터링 가능 (최대 4개)",
-                preset_roles,
+                "일괄 조사할 직무 선택 — 키워드 입력으로 빠른 검색 가능 (최대 4개)",
+                visible_roles,
                 default=default_multi,
                 max_selections=MAX_SECTIONS,
             )
