@@ -448,10 +448,11 @@ with st.sidebar:
     st.divider()
     st.markdown("### ⚡ 빠른 직무 예시")
     quick_examples = [
+        ("🤖 신생 AI 직군 (FDE·ADE·MLOps·LLMOps)", "", ["다중 직무 일괄 리포트"], [], [], [], ["FDE(Forward Deployed Engineer)", "ADE(AI Deployment Engineer)", "MLOps 엔지니어", "LLMOps 엔지니어"]),
         ("🌐 글로벌 HRBP 비교", "HRBP(HR Business Partner)", ["글로벌 권역·표준 비교"], ["미국(O*NET)", "유럽(ESCO)", "일본", "한국(NCS)"], [], [], []),
-        ("🔥 HRBP 글로벌+연차 복합", "HRBP(HR Business Partner)", ["글로벌 권역·표준 비교", "연차·레벨별 통비교"], ["미국(O*NET)", "유럽(ESCO)", "한국(NCS)"], [], ["Junior (1~3년차)", "Mid (4~7년차)", "Senior (8~12년차)", "Lead·Principal (12년차+)"], []),
-        ("📋 HR 4개 직무 일괄 리포트", "", ["다중 직무 일괄 리포트"], [], [], [], ["HRBP", "채용담당자(Recruiter)", "C&B(보상·평가)", "HRD·조직문화"]),
+        ("🔥 PM 글로벌+연차 복합", "프로덕트 매니저(Product Manager)", ["글로벌 권역·표준 비교", "연차·레벨별 통비교"], ["미국(O*NET)", "유럽(ESCO)", "한국(NCS)"], [], ["Junior (1~3년차)", "Mid (4~7년차)", "Senior (8~12년차)", "Lead·Principal (12년차+)"], []),
         ("🏢 AI 에이전트 기업규모 비교", "AI 에이전트 엔지니어(AI Agent Engineer)", ["기업 규모별 비교"], [], ["글로벌 빅테크", "국내 대기업", "스타트업"], [], []),
+        ("📋 HR 4개 직무 일괄 리포트", "", ["다중 직무 일괄 리포트"], [], [], [], ["HRBP", "채용담당자(Recruiter)", "C&B(보상·평가)", "HRD·조직문화"]),
         ("⚡ 단순: 주니어 백엔드", "IT 스타트업 주니어 백엔드 개발자", ["단일 직무 빠른 생성"], [], [], [], []),
     ]
     for btn_label, q_job, q_modes, q_reg, q_scale, q_lvl, q_multi in quick_examples:
@@ -541,21 +542,43 @@ if active_view == view_options[0]:
         # 1) 대상 직무 입력 (다중 직무 모드 포함 여부에 따라 분기)
         if "다중 직무 일괄 리포트" in modes:
             preset_roles = [
+                # 신생 AI / 엔지니어링
+                "FDE(Forward Deployed Engineer)",
+                "ADE(AI Deployment Engineer)",
+                "AI 에이전트 엔지니어",
+                "MLOps 엔지니어",
+                "LLMOps 엔지니어",
+                "프롬프트/컨텍스트 엔지니어",
+                "백엔드 개발자",
+                "프론트엔드 개발자",
+                "클라우드/DevOps 엔지니어",
+                "정보보안/AI 보안 엔지니어",
+                # 데이터 / 프로덕트 / 디자인
+                "데이터 사이언티스트",
+                "데이터 분석가",
+                "프로덕트 매니저(PM)",
+                "AI 프로덕트 매니저",
+                "UX/프로덕트 디자이너",
+                # 비즈니스 / 전략 / 마케팅 / 세일즈
+                "사업개발(BD)",
+                "전략기획(Corporate Strategy)",
+                "그로스 마케터",
+                "B2B 엔터프라이즈 세일즈",
+                "고객성공 매니저(CSM)",
+                # 경영지원 / HR / 재무 / 법무
                 "HRBP",
                 "채용담당자(Recruiter)",
                 "C&B(보상·평가)",
                 "HRD·조직문화",
                 "노무·ER 담당자",
-                "AI 에이전트 엔지니어",
-                "프로덕트 매니저(PM)",
-                "백엔드 개발자",
-                "데이터 분석가",
+                "FP&A(재무기획분석)",
+                "법무·컴플라이언스",
             ]
             default_multi = [
                 r for r in st.session_state.get("g_multi_jobs", preset_roles[:4]) if r in preset_roles
             ] or preset_roles[:4]
             picked_roles = st.multiselect(
-                "일괄 조사할 직무 체크 (최대 4개)",
+                "일괄 조사할 직무 선택 — 검색어 입력으로 빠른 필터링 가능 (최대 4개)",
                 preset_roles,
                 default=default_multi,
                 max_selections=MAX_SECTIONS,
