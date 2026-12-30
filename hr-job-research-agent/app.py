@@ -91,7 +91,7 @@ INPUTS_PATH = PROJECT_DIR / "data" / "inputs.json"
 COMPARISON_PATH = OUTPUT_DIR / "comparison_results.json"
 
 st.set_page_config(
-    page_title="글로벌 HR 직무 딥리서치 에이전트 팀",
+    page_title="글로벌 직무·역량 딥리서치 에이전트 팀",
     page_icon="🧭",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -475,7 +475,7 @@ with st.sidebar:
 st.markdown(
     """
     <div class="hero-box">
-      <div class="hero-title">🧭 글로벌 HR 직무 딥리서치 에이전트 팀</div>
+      <div class="hero-title">🧭 글로벌 직무·역량 딥리서치 에이전트 팀</div>
       <div class="hero-sub">직무명만 입력하면 코디네이터가 권역·기업규모별 워커를 동적 분할해 병렬 조사하고, 코드 기반 품질 검증을 거쳐 공통 표준 직무기술표로 통합합니다.</div>
       <div class="pipe-row">
         <span class="pipe-step">① 코디네이터 기획 (동적 분할)</span>
