@@ -1,0 +1,2421 @@
+{
+  "runs_per_input": 2,
+  "results": [
+    {
+      "id": "simple_kr_backend",
+      "type": "단순 (단일 에이전트 유리 예상)",
+      "query": "한국 IT 스타트업 주니어 백엔드 개발자 1개 직무의 표준 직무기술표를 작성해줘.",
+      "human_plan": [
+        "한국 IT 스타트업 주니어 백엔드 개발자 (단일 시장/단일 직무)"
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "team": {
+            "plan_rationale": "단일 국가(한국)와 단일 직무(주니어 백엔드 개발자)에 대한 요청이므로, 억지로 쪼개지 않고 하나의 조사 과제로 배정한다.",
+            "plan": [
+              {
+                "title": "한국 IT 스타트업 주니어 백엔드 개발자",
+                "scope_type": "single",
+                "search_lang": "ko",
+                "brief": "한국 IT 스타트업에서 주니어 백엔드 개발자가 수행하는 주요 업무와 요구되는 기술 스택, 역량을 조사한다. 국내 채용 공고와 관련 리포트를 참고하여 표준 직무기술표를 작성한다.",
+                "feedback": ""
+              }
+            ],
+            "drafts": [
+              {
+                "idx": 0,
+                "round": 1,
+                "title": "한국 IT 스타트업 주니어 백엔드 개발자",
+                "scope_type": "single",
+                "search_lang": "ko",
+                "brief": "한국 IT 스타트업에서 주니어 백엔드 개발자가 수행하는 주요 업무와 요구되는 기술 스택, 역량을 조사한다. 국내 채용 공고와 관련 리포트를 참고하여 표준 직무기술표를 작성한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "주니어 백엔드 개발자",
+                  "job_definition": "주니어 백엔드 개발자는 웹 애플리케이션의 서버 측 로직을 개발하고 유지보수하는 역할을 수행하며, 데이터베이스와의 연동 및 API 설계를 포함한 다양한 기술적 과제를 해결합니다. 이들은 팀과 협력하여 안정적이고 효율적인 시스템을 구축하는 데 기여합니다.",
+                  "core_tasks": [
+                    "백엔드 API 개발 및 개선 작업 참여 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "서비스 운영 데이터 추출 및 통계/로그 데이터 가공 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "장애 대응 및 원인 분석 참여 [https://toun28.career.greetinghr.com/ko/o/237508]",
+                    "프론트엔드 및 외부 파트너 연동 API 개발 [https://toun28.career.greetinghr.com/ko/o/237508]",
+                    "기술 문서화 및 커뮤니케이션 [https://demoday.co.kr/recruits/24787]"
+                  ],
+                  "hard_skills": [
+                    "Kotlin 또는 Java 기반의 백엔드 개발 경험 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "REST API 설계 및 개발 경험 [https://toun28.career.greetinghr.com/ko/o/237508]",
+                    "AWS 또는 GCP와 같은 클라우드 환경 이해 [https://demoday.co.kr/recruits/24787]"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "팀워크 및 커뮤니케이션 능력 [https://demoday.co.kr/recruits/24787]"
+                  ],
+                  "kpis": [
+                    "서비스 안정성 지표 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "장애 발생 건수 및 해결 시간 [https://toun28.career.greetinghr.com/ko/o/237508]"
+                  ],
+                  "level_criteria": "신입 또는 1~2년 경력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                  "market_notes": "한국 IT 스타트업에서는 빠른 개발 주기와 유연한 조직 문화를 중시하며, 최신 기술 스택을 활용한 혁신적인 솔루션 개발이 요구됩니다. 또한, 팀원 간의 협업과 소통이 중요한 요소로 작용합니다. [https://groupby.kr/positions/13769]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: 주니어 백엔드 개발자\n- 직무 정의: 주니어 백엔드 개발자는 웹 애플리케이션의 서버 측 로직을 개발하고 유지보수하는 역할을 수행하며, 데이터베이스와의 연동 및 API 설계를 포함한 다양한 기술적 과제를 해결합니다. 이들은 팀과 협력하여 안정적이고 효율적인 시스템을 구축하는 데 기여합니다.\n- 핵심 과업:\n  * 백엔드 API 개발 및 개선 작업 참여 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n  * 서비스 운영 데이터 추출 및 통계/로그 데이터 가공 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n  * 장애 대응 및 원인 분석 참여 [https://toun28.career.greetinghr.com/ko/o/237508]\n  * 프론트엔드 및 외부 파트너 연동 API 개발 [https://toun28.career.greetinghr.com/ko/o/237508]\n  * 기술 문서화 및 커뮤니케이션 [https://demoday.co.kr/recruits/24787]\n- 필수 하드 스킬: Kotlin 또는 Java 기반의 백엔드 개발 경험 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3], REST API 설계 및 개발 경험 [https://toun28.career.greetinghr.com/ko/o/237508], AWS 또는 GCP와 같은 클라우드 환경 이해 [https://demoday.co.kr/recruits/24787]\n- 필수 소프트 스킬: 문제 해결 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3], 팀워크 및 커뮤니케이션 능력 [https://demoday.co.kr/recruits/24787]\n- 주요 KPI:\n  * 서비스 안정성 지표 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n  * 장애 발생 건수 및 해결 시간 [https://toun28.career.greetinghr.com/ko/o/237508]\n- 연차/레벨 기준: 신입 또는 1~2년 경력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n- 시장/권역 특징: 한국 IT 스타트업에서는 빠른 개발 주기와 유연한 조직 문화를 중시하며, 최신 기술 스택을 활용한 혁신적인 솔루션 개발이 요구됩니다. 또한, 팀원 간의 협업과 소통이 중요한 요소로 작용합니다. [https://groupby.kr/positions/13769]",
+                "queries": [
+                  "한국 IT 스타트업 주니어 백엔드 개발자 직무기술서"
+                ],
+                "found": [
+                  "https://demoday.co.kr/recruits/24787",
+                  "https://groupby.kr/positions/13769",
+                  "https://inthiswork.com/archives/309357",
+                  "https://toun28.career.greetinghr.com/ko/o/237508",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3"
+                ],
+                "cited": [
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://toun28.career.greetinghr.com/ko/o/237508",
+                  "https://toun28.career.greetinghr.com/ko/o/237508",
+                  "https://demoday.co.kr/recruits/24787",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://toun28.career.greetinghr.com/ko/o/237508",
+                  "https://demoday.co.kr/recruits/24787",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://demoday.co.kr/recruits/24787",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://toun28.career.greetinghr.com/ko/o/237508",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://groupby.kr/positions/13769"
+                ],
+                "read_chars": 6232,
+                "tokens": {
+                  "input_tokens": 13636,
+                  "output_tokens": 2065,
+                  "total_tokens": 15701
+                },
+                "started_at": 3.24,
+                "ended_at": 29.17,
+                "duration_sec": 25.93
+              }
+            ],
+            "review_reports": [
+              {
+                "round": 1,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "한국 IT 스타트업 주니어 백엔드 개발자",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": []
+              }
+            ],
+            "log": [
+              "① 기획 (3.2s) — 소주제 1개 분할 | 이유: 단일 국가(한국)와 단일 직무(주니어 백엔드 개발자)에 대한 요청이므로, 억지로 쪼개지 않고 하나의 조사 과제로 배정한다.",
+              "     [0] 한국 IT 스타트업 주니어 백엔드 개발자 (single, lang=ko)",
+              "   ② 워커[R1] «한국 IT 스타트업 주니어 백엔드 개발자» 검색 1회, 25.9s, 토큰 15,701, 출처 4/4건",
+              "③ 점검 (R1) — 모든 워커(1명) 코드 점검 통과 → 종합으로 이동",
+              "④ 종합 (4.7s) — 보고서 1,347자, 검증 출처 4개 (미검증 0건), 총 33.9s / 18,990 tok"
+            ],
+            "metrics": {
+              "plan_tokens": 1211,
+              "plan_sec": 3.22,
+              "synth_tokens": 2078,
+              "synth_sec": 4.74,
+              "worker_tokens": 15701,
+              "total_tokens": 18990,
+              "total_sec": 33.91,
+              "total_searches": 1,
+              "num_sections": 1,
+              "num_worker_runs": 1,
+              "num_retries": 0,
+              "verified_citations": 13,
+              "unverified_citations": 0,
+              "unique_verified_urls": 4,
+              "global_verified_urls": 2,
+              "schema_pass_rate": 1.0,
+              "jd_score": 6
+            },
+            "report_chars": 1347
+          },
+          "baseline": {
+            "queries": [
+              "한국 IT 스타트업 주니어 백엔드 개발자 직무기술서"
+            ],
+            "metrics": {
+              "model": "gpt-4o",
+              "search_budget": 1,
+              "total_searches": 1,
+              "read_chars": 9431,
+              "total_tokens": 9019,
+              "input_tokens": 8299,
+              "output_tokens": 720,
+              "total_sec": 8.78,
+              "verified_citations": 5,
+              "unverified_citations": 0,
+              "unique_verified_urls": 1,
+              "global_verified_urls": 0,
+              "jd_score": 6
+            },
+            "report_chars": 1208
+          }
+        },
+        {
+          "run": 2,
+          "team": {
+            "plan_rationale": "단일 국가 및 단일 직무 요청이므로 하나의 조사 과제로 배정한다.",
+            "plan": [
+              {
+                "title": "한국 IT 스타트업 주니어 백엔드 개발자",
+                "scope_type": "single",
+                "search_lang": "ko",
+                "brief": "한국 IT 스타트업에서 주니어 백엔드 개발자에게 요구하는 직무 기술서 및 역량을 조사한다. 국내 채용 공고, 스타트업 관련 리포트, 한국 NCS 등을 참고하여 표준 직무기술표를 작성한다.",
+                "feedback": ""
+              }
+            ],
+            "drafts": [
+              {
+                "idx": 0,
+                "round": 1,
+                "title": "한국 IT 스타트업 주니어 백엔드 개발자",
+                "scope_type": "single",
+                "search_lang": "ko",
+                "brief": "한국 IT 스타트업에서 주니어 백엔드 개발자에게 요구하는 직무 기술서 및 역량을 조사한다. 국내 채용 공고, 스타트업 관련 리포트, 한국 NCS 등을 참고하여 표준 직무기술표를 작성한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "주니어 백엔드 개발자",
+                  "job_definition": "주니어 백엔드 개발자는 웹 애플리케이션의 서버 측 로직을 개발하고 유지보수하며, 데이터베이스와의 연동 및 API 설계를 담당하는 역할을 수행합니다. 이들은 팀 내에서 기술적 문제를 해결하고, 서비스의 안정성을 높이는 데 기여합니다.",
+                  "core_tasks": [
+                    "백엔드 API 개발 및 개선 작업 참여 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "서비스 로직 최적화 및 안정적인 시스템 운영 보조 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "에러 로그 모니터링 및 1차 장애 대응 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "고객사 개발자와의 기술 지원 및 문제 해결 [https://groupby.kr/positions/13769]",
+                    "프론트엔드 개발자와의 협업을 통한 최적의 API 설계 [https://groupby.kr/positions/13769]"
+                  ],
+                  "hard_skills": [
+                    "Java 또는 Kotlin 프로그래밍 언어 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "Spring Boot 프레임워크 사용 경험 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "데이터베이스 설계 및 SQL 쿼리 작성 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "RESTful API 설계 및 개발 경험 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "팀워크 및 커뮤니케이션 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]"
+                  ],
+                  "kpis": [
+                    "서비스 안정성 지표 (예: 에러율 감소) [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                    "API 응답 시간 최적화 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]"
+                  ],
+                  "level_criteria": "Junior (신입 또는 1~2년 경력) [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]",
+                  "market_notes": "한국 IT 스타트업에서는 빠른 개발과 유연한 팀워크를 중시하며, 최신 기술 스택을 활용한 프로젝트 경험이 중요합니다. 또한, 스타트업 특성상 다양한 업무를 경험할 수 있는 기회가 많습니다. [https://groupby.kr/positions/13769]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: 주니어 백엔드 개발자\n- 직무 정의: 주니어 백엔드 개발자는 웹 애플리케이션의 서버 측 로직을 개발하고 유지보수하며, 데이터베이스와의 연동 및 API 설계를 담당하는 역할을 수행합니다. 이들은 팀 내에서 기술적 문제를 해결하고, 서비스의 안정성을 높이는 데 기여합니다.\n- 핵심 과업:\n  * 백엔드 API 개발 및 개선 작업 참여 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n  * 서비스 로직 최적화 및 안정적인 시스템 운영 보조 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n  * 에러 로그 모니터링 및 1차 장애 대응 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n  * 고객사 개발자와의 기술 지원 및 문제 해결 [https://groupby.kr/positions/13769]\n  * 프론트엔드 개발자와의 협업을 통한 최적의 API 설계 [https://groupby.kr/positions/13769]\n- 필수 하드 스킬: Java 또는 Kotlin 프로그래밍 언어 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3], Spring Boot 프레임워크 사용 경험 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3], 데이터베이스 설계 및 SQL 쿼리 작성 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3], RESTful API 설계 및 개발 경험 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n- 필수 소프트 스킬: 문제 해결 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3], 팀워크 및 커뮤니케이션 능력 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n- 주요 KPI:\n  * 서비스 안정성 지표 (예: 에러율 감소) [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n  * API 응답 시간 최적화 [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n- 연차/레벨 기준: Junior (신입 또는 1~2년 경력) [https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3]\n- 시장/권역 특징: 한국 IT 스타트업에서는 빠른 개발과 유연한 팀워크를 중시하며, 최신 기술 스택을 활용한 프로젝트 경험이 중요합니다. 또한, 스타트업 특성상 다양한 업무를 경험할 수 있는 기회가 많습니다. [https://groupby.kr/positions/13769]",
+                "queries": [
+                  "한국 IT 스타트업 주니어 백엔드 개발자 직무 기술서",
+                  "한국 IT 스타트업 주니어 백엔드 개발자 역량"
+                ],
+                "found": [
+                  "https://class101.net/ko/products/631feb6616c4b5000f1257e3",
+                  "https://fastcampus.co.kr/story_article_keh",
+                  "https://groupby.kr/positions/13769",
+                  "https://inthiswork.com/archives/309357",
+                  "https://velog.io/@kmh916/2%EB%85%84%EC%B0%A8-%EC%A3%BC%EB%8B%88%EC%96%B4-%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%9E%85%EC%82%AC%EB%B6%80%ED%84%B0-%ED%98%84%EC%9E%AC%EA%B9%8C%EC%A7%80%EC%9D%98-%ED%9A%8C%EA%B3%A0",
+                  "https://wikidocs.net/340832",
+                  "https://www.hanbit.co.kr/store/books/look.php?p_code=B2432813386",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3"
+                ],
+                "cited": [
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://groupby.kr/positions/13769",
+                  "https://groupby.kr/positions/13769",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://zighang.com/recruitment/0d490c2c-1e6d-4811-a727-a5cc8ca42ed3",
+                  "https://groupby.kr/positions/13769"
+                ],
+                "read_chars": 12676,
+                "tokens": {
+                  "input_tokens": 7487,
+                  "output_tokens": 901,
+                  "total_tokens": 8388
+                },
+                "started_at": 1.62,
+                "ended_at": 15.56,
+                "duration_sec": 13.94
+              }
+            ],
+            "review_reports": [
+              {
+                "round": 1,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "한국 IT 스타트업 주니어 백엔드 개발자",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": []
+              }
+            ],
+            "log": [
+              "① 기획 (1.6s) — 소주제 1개 분할 | 이유: 단일 국가 및 단일 직무 요청이므로 하나의 조사 과제로 배정한다.",
+              "     [0] 한국 IT 스타트업 주니어 백엔드 개발자 (single, lang=ko)",
+              "   ② 워커[R1] «한국 IT 스타트업 주니어 백엔드 개발자» 검색 2회, 13.9s, 토큰 8,388, 출처 2/2건",
+              "③ 점검 (R1) — 모든 워커(1명) 코드 점검 통과 → 종합으로 이동",
+              "④ 종합 (5.1s) — 보고서 1,351자, 검증 출처 2개 (미검증 0건), 총 20.7s / 12,011 tok"
+            ],
+            "metrics": {
+              "plan_tokens": 1191,
+              "plan_sec": 1.62,
+              "synth_tokens": 2432,
+              "synth_sec": 5.13,
+              "worker_tokens": 8388,
+              "total_tokens": 12011,
+              "total_sec": 20.69,
+              "total_searches": 2,
+              "num_sections": 1,
+              "num_worker_runs": 1,
+              "num_retries": 0,
+              "verified_citations": 16,
+              "unverified_citations": 0,
+              "unique_verified_urls": 2,
+              "global_verified_urls": 1,
+              "schema_pass_rate": 1.0,
+              "jd_score": 6
+            },
+            "report_chars": 1351
+          },
+          "baseline": {
+            "queries": [
+              "한국 IT 스타트업 주니어 백엔드 개발자 직무기술서"
+            ],
+            "metrics": {
+              "model": "gpt-4o",
+              "search_budget": 2,
+              "total_searches": 1,
+              "read_chars": 9431,
+              "total_tokens": 8943,
+              "input_tokens": 8297,
+              "output_tokens": 646,
+              "total_sec": 4.84,
+              "verified_citations": 5,
+              "unverified_citations": 0,
+              "unique_verified_urls": 1,
+              "global_verified_urls": 0,
+              "jd_score": 6
+            },
+            "report_chars": 1050
+          }
+        }
+      ],
+      "summary": {
+        "team_avg": {
+          "total_sec": 27.3,
+          "total_tokens": 15500.5,
+          "total_searches": 1.5,
+          "unique_verified_urls": 3.0,
+          "global_verified_urls": 1.5,
+          "unverified_citations": 0.0,
+          "jd_score": 6.0,
+          "num_sections": 1.0,
+          "num_retries": 0.0
+        },
+        "baseline_avg": {
+          "total_sec": 6.81,
+          "total_tokens": 8981.0,
+          "total_searches": 1.0,
+          "unique_verified_urls": 1.0,
+          "global_verified_urls": 0.0,
+          "unverified_citations": 0.0,
+          "jd_score": 6.0
+        }
+      }
+    },
+    {
+      "id": "global_hrbp",
+      "type": "복합 1 (글로벌 권역·표준 비교)",
+      "query": "HRBP(HR Business Partner) 직무를 미국(O*NET)·유럽(ESCO)·일본·한국(NCS) 기준으로 딥리서치해 공통 기준 표준 직무기술표와 권역별 차이점 비교표를 만들어줘.",
+      "human_plan": [
+        "미국 시장 및 O*NET 기준 HRBP",
+        "유럽 시장 및 ESCO 기준 HRBP",
+        "일본 채용시장 기준 HRBP",
+        "한국 시장 및 NCS 기준 HRBP"
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "team": {
+            "plan_rationale": "입력은 HRBP 직무에 대한 글로벌 권역별 비교를 요청하고 있으므로, 각 권역의 HRBP 기준을 조사하여 비교할 필요가 있다.",
+            "plan": [
+              {
+                "title": "미국 시장 및 O*NET 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "미국 시장에서 HRBP의 역할과 책임을 조사하고, O*NET에서 제공하는 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback": "검색 결과에 없는 미검증 URL 1건 포함"
+              },
+              {
+                "title": "유럽 시장 및 ESCO 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "유럽 시장에서 HRBP의 역할과 책임을 조사하고, ESCO에서 제공하는 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback": ""
+              },
+              {
+                "title": "일본 시장의 HRBP 기준",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "일본 시장에서 HRBP의 역할과 책임을 조사하고, 일본 내 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback": ""
+              },
+              {
+                "title": "한국 시장 및 NCS 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "ko",
+                "brief": "한국 시장에서 HRBP의 역할과 책임을 조사하고, NCS에서 제공하는 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback": ""
+              }
+            ],
+            "drafts": [
+              {
+                "idx": 0,
+                "round": 1,
+                "title": "미국 시장 및 O*NET 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "미국 시장에서 HRBP의 역할과 책임을 조사하고, O*NET에서 제공하는 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HR Business Partner",
+                  "job_definition": "HR 비즈니스 파트너(HRBP)는 인사 전략을 비즈니스 목표와 연결하여 조직의 성과를 극대화하는 역할을 수행합니다. 이들은 경영진 및 부서장과 협력하여 인사 정책 및 프로그램을 개발하고 실행합니다.",
+                  "core_tasks": [
+                    "전략적 HR 프로세스 관리: HRBP는 인사 프로세스를 효율적으로 운영하고 병목 현상을 조기에 식별합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]",
+                    "직원 개발 및 코칭: HRBP는 관리자와 직원에게 맞춤형 전문 개발 및 교육 프로그램을 제공합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]",
+                    "변화 관리: HRBP는 조직의 변화 관리 프로세스를 주도하며, 직원들이 변화를 이해하고 수용할 수 있도록 돕습니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]",
+                    "고용주 브랜드 관리: HRBP는 기업 문화를 구현하여 우수 인재를 유치하고 유지하는 데 집중합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]",
+                    "경영진과의 협력: HRBP는 회사의 미래를 형성하는 데 적극적으로 참여합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]"
+                  ],
+                  "hard_skills": [
+                    "데이터 분석 능력: 이직률, 참여도 및 성과 지표를 분석하여 패턴과 트렌드를 식별합니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp]",
+                    "법률 및 윤리적 인식: 노동법 및 HR 규정을 이해하여 회사의 이익을 보호합니다. [https://www.upcounsel.com/hrbp]",
+                    "전략적 사고: 비즈니스 목표를 실행 가능한 HR 전략으로 변환하는 능력입니다. [https://www.upcounsel.com/hrbp]"
+                  ],
+                  "soft_skills": [
+                    "의사소통 능력: 경영진, 관리자 및 직원과 효과적으로 소통할 수 있어야 합니다. [https://www.onblick.com/blogs/what-is-an-hr-business-partner-how-companies-benefit-from-hrbps]",
+                    "감정 지능: 관계를 구축하고 갈등을 해결하는 데 필요한 공감 능력과 대인 관계 기술을 갖추어야 합니다. [https://www.upcounsel.com/hrbp]"
+                  ],
+                  "kpis": [
+                    "직원 이직률: HRBP의 효과성을 측정하는 중요한 지표입니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp]",
+                    "직원 참여도: 조직의 전반적인 참여도를 평가하는 지표입니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp]"
+                  ],
+                  "level_criteria": "Junior / Mid / Senior: HRBP의 경력 수준에 따라 역할과 책임이 달라집니다. [https://www.catapult.org/resources/glossary/hrbp]",
+                  "market_notes": "미국의 HRBP는 비즈니스 목표와 인사 전략을 긴밀히 연결하여 조직의 성과를 극대화하는 데 중점을 둡니다. 또한, 데이터 기반 의사결정과 변화 관리 능력이 강조됩니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HR Business Partner\n- 직무 정의: HR 비즈니스 파트너(HRBP)는 인사 전략을 비즈니스 목표와 연결하여 조직의 성과를 극대화하는 역할을 수행합니다. 이들은 경영진 및 부서장과 협력하여 인사 정책 및 프로그램을 개발하고 실행합니다.\n- 핵심 과업:\n  * 전략적 HR 프로세스 관리: HRBP는 인사 프로세스를 효율적으로 운영하고 병목 현상을 조기에 식별합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]\n  * 직원 개발 및 코칭: HRBP는 관리자와 직원에게 맞춤형 전문 개발 및 교육 프로그램을 제공합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]\n  * 변화 관리: HRBP는 조직의 변화 관리 프로세스를 주도하며, 직원들이 변화를 이해하고 수용할 수 있도록 돕습니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]\n  * 고용주 브랜드 관리: HRBP는 기업 문화를 구현하여 우수 인재를 유치하고 유지하는 데 집중합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]\n  * 경영진과의 협력: HRBP는 회사의 미래를 형성하는 데 적극적으로 참여합니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]\n- 필수 하드 스킬: 데이터 분석 능력: 이직률, 참여도 및 성과 지표를 분석하여 패턴과 트렌드를 식별합니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp], 법률 및 윤리적 인식: 노동법 및 HR 규정을 이해하여 회사의 이익을 보호합니다. [https://www.upcounsel.com/hrbp], 전략적 사고: 비즈니스 목표를 실행 가능한 HR 전략으로 변환하는 능력입니다. [https://www.upcounsel.com/hrbp]\n- 필수 소프트 스킬: 의사소통 능력: 경영진, 관리자 및 직원과 효과적으로 소통할 수 있어야 합니다. [https://www.onblick.com/blogs/what-is-an-hr-business-partner-how-companies-benefit-from-hrbps], 감정 지능: 관계를 구축하고 갈등을 해결하는 데 필요한 공감 능력과 대인 관계 기술을 갖추어야 합니다. [https://www.upcounsel.com/hrbp]\n- 주요 KPI:\n  * 직원 이직률: HRBP의 효과성을 측정하는 중요한 지표입니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp]\n  * 직원 참여도: 조직의 전반적인 참여도를 평가하는 지표입니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp]\n- 연차/레벨 기준: Junior / Mid / Senior: HRBP의 경력 수준에 따라 역할과 책임이 달라집니다. [https://www.catapult.org/resources/glossary/hrbp]\n- 시장/권역 특징: 미국의 HRBP는 비즈니스 목표와 인사 전략을 긴밀히 연결하여 조직의 성과를 극대화하는 데 중점을 둡니다. 또한, 데이터 기반 의사결정과 변화 관리 능력이 강조됩니다. [https://www.hipeople.io/glossary/hr-business-partner-hrbp]",
+                "queries": [
+                  "O*NET HRBP tasks skills",
+                  "O*NET HRBP job description"
+                ],
+                "found": [
+                  "https://fr.scribd.com/document/722576197/HRBP-Job-Description-1-1-1",
+                  "https://hyring.com/free-hr-toolkit/job-description/hr-business-partner",
+                  "https://jobdescription.org/jobs/human-resources/human-resources-business-partner-hrbp",
+                  "https://letscatapult.org/resources/glossary/hrbp",
+                  "https://www.facebook.com/groups/1923405334543633/posts/3647682688782547",
+                  "https://www.hipeople.io/glossary/hr-business-partner-hrbp",
+                  "https://www.indianhrm.com/job-descriptions/hr-business-partner",
+                  "https://www.onblick.com/blogs/what-is-an-hr-business-partner-how-companies-benefit-from-hrbps",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://www.upcounsel.com/hrbp"
+                ],
+                "cited": [
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://www.hipeople.io/glossary/hr-business-partner-hrbp",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.onblick.com/blogs/what-is-an-hr-business-partner-how-companies-benefit-from-hrbps",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.hipeople.io/glossary/hr-business-partner-hrbp",
+                  "https://www.hipeople.io/glossary/hr-business-partner-hrbp",
+                  "https://www.catapult.org/resources/glossary/hrbp",
+                  "https://www.hipeople.io/glossary/hr-business-partner-hrbp"
+                ],
+                "read_chars": 14477,
+                "tokens": {
+                  "input_tokens": 5545,
+                  "output_tokens": 867,
+                  "total_tokens": 6412
+                },
+                "started_at": 3.33,
+                "ended_at": 16.5,
+                "duration_sec": 13.18
+              },
+              {
+                "idx": 1,
+                "round": 1,
+                "title": "유럽 시장 및 ESCO 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "유럽 시장에서 HRBP의 역할과 책임을 조사하고, ESCO에서 제공하는 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HR Business Partner",
+                  "job_definition": "HR 비즈니스 파트너(HRBP)는 조직의 인사 전략을 비즈니스 목표와 일치시키고, 인사 관련 문제를 해결하며, 직원과 경영진 간의 관계를 강화하는 역할을 수행합니다. 이들은 인사 정책 및 절차를 개발하고, 인재 관리 및 조직 개발을 지원합니다.",
+                  "core_tasks": [
+                    "인사 전략을 비즈니스 목표와 일치시키기 위한 계획 수립 및 실행 [https://www.esscolab.com/about/careers/human-resources-business-partner]",
+                    "직원 관계 관리 및 갈등 해결 지원 [https://www.wayup.com/i-j-HR-Business-Partner-Employer-Services-Corporation-863605286272433]",
+                    "인사 정책 및 절차의 개발 및 시행 [https://builtin.com/job/hr-business-partner-emea/4086374]",
+                    "인재 관리 및 조직 개발을 위한 프로그램 설계 및 실행 [https://www.xing.com/profile/Dorothea_Minzlaff]"
+                  ],
+                  "hard_skills": [
+                    "HR 관련 법률 및 규정에 대한 깊은 이해",
+                    "인사 데이터 분석 및 보고 능력",
+                    "조직 개발 및 인재 관리에 대한 전문 지식"
+                  ],
+                  "soft_skills": [
+                    "우수한 커뮤니케이션 및 대인 관계 능력",
+                    "문제 해결 및 갈등 관리 능력"
+                  ],
+                  "kpis": [
+                    "직원 만족도 [https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers]",
+                    "이직률 감소 [https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers]",
+                    "채용 공고 충원 시간 단축 [https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers]"
+                  ],
+                  "level_criteria": "Mid-level 이상, 3-5년의 HRBP 또는 HR 일반 경력 요구 [https://www.gartner.com/peer-community/post/skill-sets-competencies-required-to-successful-hrbp]",
+                  "market_notes": "유럽 시장에서는 HRBP가 비즈니스 파트너로서의 역할을 강조하며, 다양한 문화적 배경을 가진 직원들과의 협업이 중요합니다. 또한, 법적 규제와 인사 정책이 국가마다 다르기 때문에 이에 대한 이해가 필수적입니다. [https://esco.ec.europa.eu/en/copyright-notice-esco-skills-competences]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HR Business Partner\n- 직무 정의: HR 비즈니스 파트너(HRBP)는 조직의 인사 전략을 비즈니스 목표와 일치시키고, 인사 관련 문제를 해결하며, 직원과 경영진 간의 관계를 강화하는 역할을 수행합니다. 이들은 인사 정책 및 절차를 개발하고, 인재 관리 및 조직 개발을 지원합니다.\n- 핵심 과업:\n  * 인사 전략을 비즈니스 목표와 일치시키기 위한 계획 수립 및 실행 [https://www.esscolab.com/about/careers/human-resources-business-partner]\n  * 직원 관계 관리 및 갈등 해결 지원 [https://www.wayup.com/i-j-HR-Business-Partner-Employer-Services-Corporation-863605286272433]\n  * 인사 정책 및 절차의 개발 및 시행 [https://builtin.com/job/hr-business-partner-emea/4086374]\n  * 인재 관리 및 조직 개발을 위한 프로그램 설계 및 실행 [https://www.xing.com/profile/Dorothea_Minzlaff]\n- 필수 하드 스킬: HR 관련 법률 및 규정에 대한 깊은 이해, 인사 데이터 분석 및 보고 능력, 조직 개발 및 인재 관리에 대한 전문 지식\n- 필수 소프트 스킬: 우수한 커뮤니케이션 및 대인 관계 능력, 문제 해결 및 갈등 관리 능력\n- 주요 KPI:\n  * 직원 만족도 [https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers]\n  * 이직률 감소 [https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers]\n  * 채용 공고 충원 시간 단축 [https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers]\n- 연차/레벨 기준: Mid-level 이상, 3-5년의 HRBP 또는 HR 일반 경력 요구 [https://www.gartner.com/peer-community/post/skill-sets-competencies-required-to-successful-hrbp]\n- 시장/권역 특징: 유럽 시장에서는 HRBP가 비즈니스 파트너로서의 역할을 강조하며, 다양한 문화적 배경을 가진 직원들과의 협업이 중요합니다. 또한, 법적 규제와 인사 정책이 국가마다 다르기 때문에 이에 대한 이해가 필수적입니다. [https://esco.ec.europa.eu/en/copyright-notice-esco-skills-competences]",
+                "queries": [
+                  "ESCO HR Business Partner job description",
+                  "ESCO HRBP competencies skills",
+                  "ESCO HRBP key performance indicators"
+                ],
+                "found": [
+                  "https://builtin.com/job/hr-business-partner-emea/4086374",
+                  "https://esco.ec.europa.eu/en/copyright-notice-esco-skills-competences",
+                  "https://esco.ec.europa.eu/is/about-esco/publications/publication/continuous-improvement-esco",
+                  "https://esco.ec.europa.eu/system/files/2021-07/en_Key%20perfomance%20indicators%20for%20the%20continuous%20%20improvement%20%20of%20%20ESCO.pdf",
+                  "https://esco.ec.europa.eu/system/files/2026-03/EC%20PPT%20KPIs.pdf",
+                  "https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers",
+                  "https://hrmhandbook.com/hro/hrbp/training-development",
+                  "https://www.edgepedia.org/competence-human-resources",
+                  "https://www.esscolab.com/about/careers/human-resources-business-partner",
+                  "https://www.gartner.com/peer-community/post/skill-sets-competencies-required-to-successful-hrbp",
+                  "https://www.infeedo.ai/blog/must-ask-questions-hrbps-strategic-business-partners-2025",
+                  "https://www.linkedin.com/jobs/view/human-resources-business-partner-at-employer-services-corporation-4486762455?refId=nM4%2B9FMiFb2jayawe3aZcw%3D%3D&trackingId=l0UhT62wJ2DgWDVcrAW%2FqA%3D%3D",
+                  "https://www.shrm.org/content/dam/en/shrm/executive-network/The%20HR%20Function%20in%202021-%20Models%20and%20Competencies%20.pdf",
+                  "https://www.wayup.com/i-j-HR-Business-Partner-Employer-Services-Corporation-863605286272433",
+                  "https://www.xing.com/profile/Dorothea_Minzlaff"
+                ],
+                "cited": [
+                  "https://www.esscolab.com/about/careers/human-resources-business-partner",
+                  "https://www.wayup.com/i-j-HR-Business-Partner-Employer-Services-Corporation-863605286272433",
+                  "https://builtin.com/job/hr-business-partner-emea/4086374",
+                  "https://www.xing.com/profile/Dorothea_Minzlaff",
+                  "https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers",
+                  "https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers",
+                  "https://hrbrain.ai/blog/human-capital-kpis-for-hr-managers",
+                  "https://www.gartner.com/peer-community/post/skill-sets-competencies-required-to-successful-hrbp",
+                  "https://esco.ec.europa.eu/en/copyright-notice-esco-skills-competences"
+                ],
+                "read_chars": 20854,
+                "tokens": {
+                  "input_tokens": 17480,
+                  "output_tokens": 607,
+                  "total_tokens": 18087
+                },
+                "started_at": 3.43,
+                "ended_at": 16.95,
+                "duration_sec": 13.52
+              },
+              {
+                "idx": 2,
+                "round": 1,
+                "title": "일본 시장의 HRBP 기준",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "일본 시장에서 HRBP의 역할과 책임을 조사하고, 일본 내 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HRビジネスパートナー",
+                  "job_definition": "HRビジネスパートナー(HRBP)는 비즈니스 리더에게 신뢰받는 조언자로서, 전략적 HR 파트너십과 실무 HR 책임을 균형 있게 수행합니다. 이 역할은 인재 관리 및 조직 효과성을 지원하며, 일본의 고용 규정 준수를 보장합니다. 또한, 지역 및 글로벌 HR 팀과 협력하여 비즈니스 우선 사항을 지원합니다.",
+                  "core_tasks": [
+                    "인재 관리 및 직원 개발: 성과 관리, 인재 리뷰, 후계자 계획 및 직원 개발 프로그램을 지원합니다. [https://jobs.cargill.com/job/Tokyo-Professional%2C-HR-Business-Partner-Japan-Office-Toky-100-0005/1357992657]",
+                    "조직 효과성 및 직원 참여: 직원 참여 이니셔티브를 추진하고 포괄적이고 고성능 문화를 조성합니다. [https://builtin.com/job/hr-business-partner-japan/12766051]",
+                    "비즈니스 파트너십: 비즈니스 리더 및 직원과 신뢰 관계를 구축하고, 인사 관련 주제에 대한 지침을 제공합니다. [https://globalblue.wd3.myworkdayjobs.com/en-US/External/job/HR-Business-Partner--Japan_JR0004248]",
+                    "변화 및 혁신 지원: 조직 변화 이니셔티브 및 커뮤니케이션 전략을 지원합니다. [https://makanapartners.com/job-description-senior-hr-business-partner-japan]"
+                  ],
+                  "hard_skills": [
+                    "일본 노동법 및 고용 관행에 대한 실무 지식",
+                    "성과 관리 및 인재 개발 프로그램 설계 능력",
+                    "HR 데이터 분석 및 활용 능력"
+                  ],
+                  "soft_skills": [
+                    "우수한 커뮤니케이션 능력(일본어 및 영어)",
+                    "문제 해결 및 분석 능력"
+                  ],
+                  "kpis": [
+                    "직원 참여도 및 만족도 지표",
+                    "인재 유지율 및 성과 개선"
+                  ],
+                  "level_criteria": "8년 이상의 HR 경험, 그 중 4년 이상은 비즈니스 파트너 역할 경험 [https://makanapartners.com/job-description-senior-hr-business-partner-japan]",
+                  "market_notes": "일본의 HRBP는 일본의 고용 법규 및 관행에 대한 깊은 이해가 필요하며, 다문화 환경에서의 협업 능력이 중요합니다. 또한, 일본 기업 문화에 맞춘 HR 전략 수립이 필수적입니다. [https://jobs.gartner.com/jobs/job/116587-hr-business-unit-partner]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HRビジネスパートナー\n- 직무 정의: HRビジネスパートナー(HRBP)는 비즈니스 리더에게 신뢰받는 조언자로서, 전략적 HR 파트너십과 실무 HR 책임을 균형 있게 수행합니다. 이 역할은 인재 관리 및 조직 효과성을 지원하며, 일본의 고용 규정 준수를 보장합니다. 또한, 지역 및 글로벌 HR 팀과 협력하여 비즈니스 우선 사항을 지원합니다.\n- 핵심 과업:\n  * 인재 관리 및 직원 개발: 성과 관리, 인재 리뷰, 후계자 계획 및 직원 개발 프로그램을 지원합니다. [https://jobs.cargill.com/job/Tokyo-Professional%2C-HR-Business-Partner-Japan-Office-Toky-100-0005/1357992657]\n  * 조직 효과성 및 직원 참여: 직원 참여 이니셔티브를 추진하고 포괄적이고 고성능 문화를 조성합니다. [https://builtin.com/job/hr-business-partner-japan/12766051]\n  * 비즈니스 파트너십: 비즈니스 리더 및 직원과 신뢰 관계를 구축하고, 인사 관련 주제에 대한 지침을 제공합니다. [https://globalblue.wd3.myworkdayjobs.com/en-US/External/job/HR-Business-Partner--Japan_JR0004248]\n  * 변화 및 혁신 지원: 조직 변화 이니셔티브 및 커뮤니케이션 전략을 지원합니다. [https://makanapartners.com/job-description-senior-hr-business-partner-japan]\n- 필수 하드 스킬: 일본 노동법 및 고용 관행에 대한 실무 지식, 성과 관리 및 인재 개발 프로그램 설계 능력, HR 데이터 분석 및 활용 능력\n- 필수 소프트 스킬: 우수한 커뮤니케이션 능력(일본어 및 영어), 문제 해결 및 분석 능력\n- 주요 KPI:\n  * 직원 참여도 및 만족도 지표\n  * 인재 유지율 및 성과 개선\n- 연차/레벨 기준: 8년 이상의 HR 경험, 그 중 4년 이상은 비즈니스 파트너 역할 경험 [https://makanapartners.com/job-description-senior-hr-business-partner-japan]\n- 시장/권역 특징: 일본의 HRBP는 일본의 고용 법규 및 관행에 대한 깊은 이해가 필요하며, 다문화 환경에서의 협업 능력이 중요합니다. 또한, 일본 기업 문화에 맞춘 HR 전략 수립이 필수적입니다. [https://jobs.gartner.com/jobs/job/116587-hr-business-unit-partner]",
+                "queries": [
+                  "HR Business Partner job description Japan",
+                  "HRBP role responsibilities Japan"
+                ],
+                "found": [
+                  "https://builtin.com/job/hr-business-partner-japan/12766051",
+                  "https://careers.tablecheck.com/ja/jobs/6417637-senior-manager-human-resources-hrbp-for-japan-business",
+                  "https://globalblue.wd3.myworkdayjobs.com/en-US/External/job/HR-Business-Partner--Japan_JR0004248",
+                  "https://jobs.bd.com/en/job/fukushima/ehs-hrbp-manager/159/102885482800",
+                  "https://jobs.cargill.com/job/Tokyo-Professional%2C-HR-Business-Partner-Japan-Office-Toky-100-0005/1357992657",
+                  "https://jobs.gartner.com/jobs/job/116587-hr-business-unit-partner",
+                  "https://makanapartners.com/job-description-senior-hr-business-partner-japan",
+                  "https://outscal.com/job/senior-hrbp-japan-at-limit-break-in-tokyo-japan-1",
+                  "https://www.accj.or.jp/job-board/post-70",
+                  "https://www.wiz.io/careers/job/4623676006/%3Atitle"
+                ],
+                "cited": [
+                  "https://jobs.cargill.com/job/Tokyo-Professional%2C-HR-Business-Partner-Japan-Office-Toky-100-0005/1357992657",
+                  "https://builtin.com/job/hr-business-partner-japan/12766051",
+                  "https://globalblue.wd3.myworkdayjobs.com/en-US/External/job/HR-Business-Partner--Japan_JR0004248",
+                  "https://makanapartners.com/job-description-senior-hr-business-partner-japan",
+                  "https://makanapartners.com/job-description-senior-hr-business-partner-japan",
+                  "https://jobs.gartner.com/jobs/job/116587-hr-business-unit-partner"
+                ],
+                "read_chars": 20185,
+                "tokens": {
+                  "input_tokens": 7019,
+                  "output_tokens": 656,
+                  "total_tokens": 7675
+                },
+                "started_at": 3.47,
+                "ended_at": 16.9,
+                "duration_sec": 13.43
+              },
+              {
+                "idx": 3,
+                "round": 1,
+                "title": "한국 시장 및 NCS 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "ko",
+                "brief": "한국 시장에서 HRBP의 역할과 책임을 조사하고, NCS에서 제공하는 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HR 비즈니스 파트너 (HRBP)",
+                  "job_definition": "HR 비즈니스 파트너(HRBP)는 기업의 전략 목표를 달성하기 위해 HR 전략을 수립하고 실행하는 역할을 맡고 있으며, 비즈니스 리더 및 경영진과 긴밀히 협력하여 인사 관련 요구 사항을 정의하고 실행하는 HR 전문가입니다. HRBP는 조직의 성장 단계에 맞춘 인재 관리 전략을 수립하고, HR 모범 사례를 활용하여 긍정적인 사업 성과를 이끌어내는 데 기여합니다. [https://flex.team/blog/2024/11/21/dic-hrbp-hr-business-partner]",
+                  "core_tasks": [
+                    "HR 전략 수립 및 실행: 조직의 목표에 맞는 HR 전략을 개발하고 실행합니다. [https://flex.team/blog/2024/11/21/dic-hrbp-hr-business-partner]",
+                    "비즈니스 리더와의 협력: 경영진과의 긴밀한 소통을 통해 인사 관련 요구 사항을 정의하고 이를 충족하기 위한 실행 아이템을 설계합니다. [https://www.wanted.co.kr/events/article_23_07_03]",
+                    "조직 문화 및 인재 관리: 조직의 문화와 인재 관리 전략을 수립하여 비즈니스 성과를 향상시킵니다. [https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774]",
+                    "HR 데이터 분석 및 리포팅: HR 관련 데이터를 분석하고 이를 기반으로 인사이트를 도출하여 경영진에게 보고합니다. [https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774]"
+                  ],
+                  "hard_skills": [
+                    "HR 데이터 분석 능력",
+                    "HR 시스템 및 프로세스 이해",
+                    "조직 개발 및 변화 관리 지식"
+                  ],
+                  "soft_skills": [
+                    "전략적 사고",
+                    "커뮤니케이션 및 협업 능력"
+                  ],
+                  "kpis": [
+                    "HR 전략 실행률",
+                    "직원 이직률 감소",
+                    "조직 목표 달성률"
+                  ],
+                  "level_criteria": "Mid / Senior: HRBP는 일반적으로 중간 관리자 또는 고위 관리자 수준에서 활동하며, 조직의 전략적 의사결정에 참여합니다. [https://ggmj.kr/hredge?bmode=view&idx=158107470]",
+                  "market_notes": "한국에서 HRBP는 최근 몇 년간 급격히 도입되고 있으며, 스타트업부터 대기업까지 다양한 조직에서 그 역할이 확대되고 있습니다. HRBP의 역할은 조직의 성장 단계와 비즈니스 모델에 따라 다르게 정의될 수 있습니다. [https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HR 비즈니스 파트너 (HRBP)\n- 직무 정의: HR 비즈니스 파트너(HRBP)는 기업의 전략 목표를 달성하기 위해 HR 전략을 수립하고 실행하는 역할을 맡고 있으며, 비즈니스 리더 및 경영진과 긴밀히 협력하여 인사 관련 요구 사항을 정의하고 실행하는 HR 전문가입니다. HRBP는 조직의 성장 단계에 맞춘 인재 관리 전략을 수립하고, HR 모범 사례를 활용하여 긍정적인 사업 성과를 이끌어내는 데 기여합니다. [https://flex.team/blog/2024/11/21/dic-hrbp-hr-business-partner]\n- 핵심 과업:\n  * HR 전략 수립 및 실행: 조직의 목표에 맞는 HR 전략을 개발하고 실행합니다. [https://flex.team/blog/2024/11/21/dic-hrbp-hr-business-partner]\n  * 비즈니스 리더와의 협력: 경영진과의 긴밀한 소통을 통해 인사 관련 요구 사항을 정의하고 이를 충족하기 위한 실행 아이템을 설계합니다. [https://www.wanted.co.kr/events/article_23_07_03]\n  * 조직 문화 및 인재 관리: 조직의 문화와 인재 관리 전략을 수립하여 비즈니스 성과를 향상시킵니다. [https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774]\n  * HR 데이터 분석 및 리포팅: HR 관련 데이터를 분석하고 이를 기반으로 인사이트를 도출하여 경영진에게 보고합니다. [https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774]\n- 필수 하드 스킬: HR 데이터 분석 능력, HR 시스템 및 프로세스 이해, 조직 개발 및 변화 관리 지식\n- 필수 소프트 스킬: 전략적 사고, 커뮤니케이션 및 협업 능력\n- 주요 KPI:\n  * HR 전략 실행률\n  * 직원 이직률 감소\n  * 조직 목표 달성률\n- 연차/레벨 기준: Mid / Senior: HRBP는 일반적으로 중간 관리자 또는 고위 관리자 수준에서 활동하며, 조직의 전략적 의사결정에 참여합니다. [https://ggmj.kr/hredge?bmode=view&idx=158107470]\n- 시장/권역 특징: 한국에서 HRBP는 최근 몇 년간 급격히 도입되고 있으며, 스타트업부터 대기업까지 다양한 조직에서 그 역할이 확대되고 있습니다. HRBP의 역할은 조직의 성장 단계와 비즈니스 모델에 따라 다르게 정의될 수 있습니다. [https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774]",
+                "queries": [
+                  "HRBP 직무 정의 한국 NCS",
+                  "NCS HRBP 직무기술표"
+                ],
+                "found": [
+                  "https://contents.h.place/hlab/article/insight/hrwiki4hrbp",
+                  "https://fis.kr/egf/bp/board/article/download?fileSeq=3901",
+                  "https://flex.team/blog/2024/11/21/dic-hrbp-hr-business-partner",
+                  "https://ggmj.kr/hredge?bmode=view&idx=158107470",
+                  "https://raspfiles2.incruit.com/jbcredit/data/101/SuccessData/addFile/%EC%A7%81%EB%AC%B4%EA%B8%B0%EC%88%A0%EC%84%9C.pdf",
+                  "https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774",
+                  "https://www.kapa21.or.kr/bbs/employment/9860/download/6425",
+                  "https://www.linkedin.com/in/지수-임-6aa7b9190",
+                  "https://www.ncs.go.kr/common/file/downloadFile.do?sysDstinCd=06&fileMstky=20220304155443351&filedetlSeq=20220304155443376",
+                  "https://www.wanted.co.kr/events/article_23_07_03"
+                ],
+                "cited": [
+                  "https://flex.team/blog/2024/11/21/dic-hrbp-hr-business-partner",
+                  "https://flex.team/blog/2024/11/21/dic-hrbp-hr-business-partner",
+                  "https://www.wanted.co.kr/events/article_23_07_03",
+                  "https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774",
+                  "https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774",
+                  "https://ggmj.kr/hredge?bmode=view&idx=158107470",
+                  "https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774"
+                ],
+                "read_chars": 15343,
+                "tokens": {
+                  "input_tokens": 8415,
+                  "output_tokens": 693,
+                  "total_tokens": 9108
+                },
+                "started_at": 3.5,
+                "ended_at": 18.19,
+                "duration_sec": 14.7
+              },
+              {
+                "idx": 0,
+                "round": 2,
+                "title": "미국 시장 및 O*NET 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "미국 시장에서 HRBP의 역할과 책임을 조사하고, O*NET에서 제공하는 HRBP 관련 직무기술표를 분석하여 주요 직무와 요구 역량을 파악한다.",
+                "feedback_received": "검색 결과에 없는 미검증 URL 1건 포함",
+                "structured": {
+                  "job_title_local": "HR Business Partner",
+                  "job_definition": "HR 비즈니스 파트너(HRBP)는 조직의 비즈니스 목표와 인사 전략을 조화롭게 맞추기 위해 경영진과 협력하는 고위 HR 전문가입니다. 이들은 인사 관리, 인재 개발, 조직 설계 및 변화 관리와 같은 복잡한 HR 문제에 대한 전문적인 조언을 제공합니다. HRBP는 비즈니스의 요구를 이해하고 이를 효과적인 HR 솔루션으로 전환하는 역할을 수행합니다. [https://www.smartrecruiters.com/resources/glossary/hr-business-partner-job-description]",
+                  "core_tasks": [
+                    "전략적 인력 계획: 비즈니스 목표에 따라 인재 요구를 예측하고 기술 격차를 식별하여 인력 전략을 개발합니다. [https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner]",
+                    "인재 관리 및 개발: 후계 계획, 경력 경로 및 직원 개발 프로그램에 대한 조언을 제공합니다. [https://successpact.com/hr-business-partner-role]",
+                    "조직 설계 및 변화 관리: 조직 구조가 비즈니스 목표를 지원하도록 보장하고 변화의 인간적 영향을 관리합니다. [https://gogloby.com/glossary/hr-business-partner]",
+                    "성과 관리: 효과적인 성과 검토 시스템을 구현하고 피드백을 제공하며 성과 문제를 공정하고 일관되게 해결합니다. [https://brynq.com/glossary/hr-business-partner]",
+                    "직원 관계 및 참여: 복잡한 직원 관계 문제를 해결하고 직원 사기 및 참여를 개선하기 위한 이니셔티브를 개발합니다. [https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner]"
+                  ],
+                  "hard_skills": [
+                    "전략적 사고: 비즈니스 목표를 실행 가능한 HR 전략으로 변환하는 능력. [https://www.upcounsel.com/hrbp]",
+                    "데이터 기반 의사결정: HR 분석 및 메트릭스를 사용하여 인력 트렌드를 식별하고 예측하는 능력. [https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles]",
+                    "변화 관리: 조직의 변화 과정을 안내하는 능력. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]",
+                    "법적 및 윤리적 인식: 노동법, 준수 기준 및 HR 규정을 이해하여 회사의 이익을 보호하는 능력. [https://letscatapult.org/resources/glossary/hrbp]"
+                  ],
+                  "soft_skills": [
+                    "상담적 커뮤니케이션: 리더에게 인사이트를 제공하는 신뢰할 수 있는 조언자로서의 역할. [https://www.upcounsel.com/hrbp]",
+                    "감정 지능: 관계를 구축하고 갈등을 해결하는 능력. [https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles]"
+                  ],
+                  "kpis": [
+                    "이직률: 직원 유지 및 참여 수준을 측정합니다. [https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles]",
+                    "시간 대비 채용: 채용 프로세스의 효율성을 평가합니다. [https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner]",
+                    "직원 참여 점수: 직원의 만족도 및 참여 수준을 측정합니다. [https://www.smartrecruiters.com/resources/glossary/hr-business-partner-job-description]"
+                  ],
+                  "level_criteria": "Senior HRBP: 고위 경영진과 협력하여 전략적 HR 솔루션을 개발합니다. Mid HRBP: 부서 관리자와 협력하여 인사 문제를 해결합니다. Junior HRBP: HR 팀의 지원 역할을 수행하며 기본적인 HR 업무를 처리합니다. [https://www.upcounsel.com/hrbp]",
+                  "market_notes": "미국의 HRBP는 비즈니스 목표와 인사 전략을 조화롭게 맞추기 위해 경영진과 밀접하게 협력합니다. 이들은 데이터 분석 및 HR 기술을 활용하여 인력 관리의 효율성을 높이고, 변화 관리 및 직원 참여를 개선하는 데 중점을 둡니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HR Business Partner\n- 직무 정의: HR 비즈니스 파트너(HRBP)는 조직의 비즈니스 목표와 인사 전략을 조화롭게 맞추기 위해 경영진과 협력하는 고위 HR 전문가입니다. 이들은 인사 관리, 인재 개발, 조직 설계 및 변화 관리와 같은 복잡한 HR 문제에 대한 전문적인 조언을 제공합니다. HRBP는 비즈니스의 요구를 이해하고 이를 효과적인 HR 솔루션으로 전환하는 역할을 수행합니다. [https://www.smartrecruiters.com/resources/glossary/hr-business-partner-job-description]\n- 핵심 과업:\n  * 전략적 인력 계획: 비즈니스 목표에 따라 인재 요구를 예측하고 기술 격차를 식별하여 인력 전략을 개발합니다. [https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner]\n  * 인재 관리 및 개발: 후계 계획, 경력 경로 및 직원 개발 프로그램에 대한 조언을 제공합니다. [https://successpact.com/hr-business-partner-role]\n  * 조직 설계 및 변화 관리: 조직 구조가 비즈니스 목표를 지원하도록 보장하고 변화의 인간적 영향을 관리합니다. [https://gogloby.com/glossary/hr-business-partner]\n  * 성과 관리: 효과적인 성과 검토 시스템을 구현하고 피드백을 제공하며 성과 문제를 공정하고 일관되게 해결합니다. [https://brynq.com/glossary/hr-business-partner]\n  * 직원 관계 및 참여: 복잡한 직원 관계 문제를 해결하고 직원 사기 및 참여를 개선하기 위한 이니셔티브를 개발합니다. [https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner]\n- 필수 하드 스킬: 전략적 사고: 비즈니스 목표를 실행 가능한 HR 전략으로 변환하는 능력. [https://www.upcounsel.com/hrbp], 데이터 기반 의사결정: HR 분석 및 메트릭스를 사용하여 인력 트렌드를 식별하고 예측하는 능력. [https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles], 변화 관리: 조직의 변화 과정을 안내하는 능력. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model], 법적 및 윤리적 인식: 노동법, 준수 기준 및 HR 규정을 이해하여 회사의 이익을 보호하는 능력. [https://letscatapult.org/resources/glossary/hrbp]\n- 필수 소프트 스킬: 상담적 커뮤니케이션: 리더에게 인사이트를 제공하는 신뢰할 수 있는 조언자로서의 역할. [https://www.upcounsel.com/hrbp], 감정 지능: 관계를 구축하고 갈등을 해결하는 능력. [https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles]\n- 주요 KPI:\n  * 이직률: 직원 유지 및 참여 수준을 측정합니다. [https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles]\n  * 시간 대비 채용: 채용 프로세스의 효율성을 평가합니다. [https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner]\n  * 직원 참여 점수: 직원의 만족도 및 참여 수준을 측정합니다. [https://www.smartrecruiters.com/resources/glossary/hr-business-partner-job-description]\n- 연차/레벨 기준: Senior HRBP: 고위 경영진과 협력하여 전략적 HR 솔루션을 개발합니다. Mid HRBP: 부서 관리자와 협력하여 인사 문제를 해결합니다. Junior HRBP: HR 팀의 지원 역할을 수행하며 기본적인 HR 업무를 처리합니다. [https://www.upcounsel.com/hrbp]\n- 시장/권역 특징: 미국의 HRBP는 비즈니스 목표와 인사 전략을 조화롭게 맞추기 위해 경영진과 밀접하게 협력합니다. 이들은 데이터 분석 및 HR 기술을 활용하여 인력 관리의 효율성을 높이고, 변화 관리 및 직원 참여를 개선하는 데 중점을 둡니다. [https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model]",
+                "queries": [
+                  "O*NET HRBP tasks skills",
+                  "HR Business Partner role responsibilities"
+                ],
+                "found": [
+                  "https://brynq.com/glossary/hr-business-partner",
+                  "https://gogloby.com/glossary/hr-business-partner",
+                  "https://hr.university/career/hr-business-partner/hr-business-partner-skills",
+                  "https://letscatapult.org/resources/glossary/hrbp",
+                  "https://successpact.com/hr-business-partner-role",
+                  "https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://www.smartrecruiters.com/resources/glossary/hr-business-partner-job-description",
+                  "https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner",
+                  "https://www.upcounsel.com/hrbp"
+                ],
+                "cited": [
+                  "https://www.smartrecruiters.com/resources/glossary/hr-business-partner-job-description",
+                  "https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner",
+                  "https://successpact.com/hr-business-partner-role",
+                  "https://gogloby.com/glossary/hr-business-partner",
+                  "https://brynq.com/glossary/hr-business-partner",
+                  "https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model",
+                  "https://letscatapult.org/resources/glossary/hrbp",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles",
+                  "https://www.geeksforgeeks.org/hr/hrbp-meaning-skills-tasks-and-roles",
+                  "https://www.theportfoliogroup.com/the-role-of-an-hr-business-partner",
+                  "https://www.smartrecruiters.com/resources/glossary/hr-business-partner-job-description",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.personio.com/hr-lexicon/hr-business-partner#what-is-hr-business-partnering-model"
+                ],
+                "read_chars": 21524,
+                "tokens": {
+                  "input_tokens": 8404,
+                  "output_tokens": 1034,
+                  "total_tokens": 9438
+                },
+                "started_at": 18.2,
+                "ended_at": 32.88,
+                "duration_sec": 14.68
+              }
+            ],
+            "review_reports": [
+              {
+                "round": 1,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "미국 시장 및 O*NET 기준 HRBP",
+                    "round": 1,
+                    "passed": false,
+                    "issues": [
+                      "검색 결과에 없는 미검증 URL 1건 포함"
+                    ]
+                  },
+                  {
+                    "idx": 1,
+                    "title": "유럽 시장 및 ESCO 기준 HRBP",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 2,
+                    "title": "일본 시장의 HRBP 기준",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 3,
+                    "title": "한국 시장 및 NCS 기준 HRBP",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": [
+                  "미국 시장 및 O*NET 기준 HRBP"
+                ]
+              },
+              {
+                "round": 2,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "미국 시장 및 O*NET 기준 HRBP",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 1,
+                    "title": "유럽 시장 및 ESCO 기준 HRBP",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 2,
+                    "title": "일본 시장의 HRBP 기준",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 3,
+                    "title": "한국 시장 및 NCS 기준 HRBP",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": []
+              }
+            ],
+            "log": [
+              "① 기획 (3.3s) — 소주제 4개 분할 | 이유: 입력은 HRBP 직무에 대한 글로벌 권역별 비교를 요청하고 있으므로, 각 권역의 HRBP 기준을 조사하여 비교할 필요가 있다.",
+              "     [0] 미국 시장 및 O*NET 기준 HRBP (global_region, lang=en)",
+              "     [1] 유럽 시장 및 ESCO 기준 HRBP (global_region, lang=en)",
+              "     [2] 일본 시장의 HRBP 기준 (global_region, lang=en)",
+              "     [3] 한국 시장 및 NCS 기준 HRBP (global_region, lang=ko)",
+              "   ② 워커[R1] «미국 시장 및 O*NET 기준 HRBP» 검색 2회, 13.2s, 토큰 6,412, 출처 4/5건",
+              "   ② 워커[R1] «유럽 시장 및 ESCO 기준 HRBP» 검색 3회, 13.5s, 토큰 18,087, 출처 7/7건",
+              "   ② 워커[R1] «일본 시장의 HRBP 기준» 검색 2회, 13.4s, 토큰 7,675, 출처 5/5건",
+              "   ② 워커[R1] «한국 시장 및 NCS 기준 HRBP» 검색 2회, 14.7s, 토큰 9,108, 출처 4/4건",
+              "③ 점검 (R1) — 기준 미달 워커 1명 재작업 지시 (R2)",
+              "     ↻ [0] 미국 시장 및 O*NET 기준 HRBP: 검색 결과에 없는 미검증 URL 1건 포함",
+              "   ② 워커[R2] «미국 시장 및 O*NET 기준 HRBP» 검색 2회, 14.7s, 토큰 9,438, 출처 9/9건",
+              "③ 점검 (R2) — 라운드 상한(2) 도달 → 종합으로 이동",
+              "④ 종합 (5.4s) — 보고서 2,020자, 검증 출처 9개 (미검증 0건), 총 38.3s / 56,387 tok"
+            ],
+            "metrics": {
+              "plan_tokens": 1415,
+              "plan_sec": 3.26,
+              "synth_tokens": 4252,
+              "synth_sec": 5.4,
+              "worker_tokens": 50720,
+              "total_tokens": 56387,
+              "total_sec": 38.29,
+              "total_searches": 11,
+              "num_sections": 4,
+              "num_worker_runs": 5,
+              "num_retries": 1,
+              "verified_citations": 15,
+              "unverified_citations": 0,
+              "unique_verified_urls": 9,
+              "global_verified_urls": 9,
+              "schema_pass_rate": 1.0,
+              "jd_score": 6
+            },
+            "report_chars": 2020
+          },
+          "baseline": {
+            "queries": [
+              "HR Business Partner job description site:onetonline.org",
+              "HR Business Partner job description site:esco.ec.europa.eu",
+              "HR Business Partner job description Japan",
+              "HR Business Partner job description site:ncs.go.kr"
+            ],
+            "metrics": {
+              "model": "gpt-4o",
+              "search_budget": 11,
+              "total_searches": 4,
+              "read_chars": 37142,
+              "total_tokens": 15730,
+              "input_tokens": 14581,
+              "output_tokens": 1149,
+              "total_sec": 10.08,
+              "verified_citations": 11,
+              "unverified_citations": 0,
+              "unique_verified_urls": 6,
+              "global_verified_urls": 5,
+              "jd_score": 6
+            },
+            "report_chars": 1886
+          }
+        },
+        {
+          "run": 2,
+          "team": {
+            "plan_rationale": "미국, 유럽, 일본, 한국의 HRBP 직무를 비교하는 요청이므로 글로벌 권역 비교 기준으로 나누었다.",
+            "plan": [
+              {
+                "title": "미국 시장 및 O*NET 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "미국 내 HRBP 직무에 대한 O*NET 기준을 조사하고, 주요 직무 책임과 요구되는 역량을 파악한다. 미국 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback": ""
+              },
+              {
+                "title": "유럽 시장 및 ESCO 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "유럽 내 HRBP 직무에 대한 ESCO 기준을 조사하고, 주요 직무 책임과 요구되는 역량을 파악한다. 유럽 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback": "검색 결과에 없는 미검증 URL 5건 포함"
+              },
+              {
+                "title": "일본 시장의 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "일본 내 HRBP 직무에 대한 정보를 수집하고, 주요 직무 책임과 요구되는 역량을 파악한다. 일본 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback": ""
+              },
+              {
+                "title": "한국 시장 및 NCS 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "ko",
+                "brief": "한국 내 HRBP 직무에 대한 NCS 기준을 조사하고, 주요 직무 책임과 요구되는 역량을 파악한다. 한국 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback": ""
+              }
+            ],
+            "drafts": [
+              {
+                "idx": 0,
+                "round": 1,
+                "title": "미국 시장 및 O*NET 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "미국 내 HRBP 직무에 대한 O*NET 기준을 조사하고, 주요 직무 책임과 요구되는 역량을 파악한다. 미국 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HR Business Partner",
+                  "job_definition": "HR 비즈니스 파트너는 인사 전략을 비즈니스 목표와 일치시키고, 인사 정책 및 절차에 대한 전문 지식을 제공하며, 직원 관계 및 조직 변화를 관리하는 역할을 수행합니다. 이들은 데이터 분석을 통해 HR 프로세스를 개선하고 전략적 의사 결정을 지원합니다.",
+                  "core_tasks": [
+                    "인사 전략 개발 및 실행 지원 [https://resources.workable.com/hr-business-partner-job-description]",
+                    "직원 관계 문제 해결 및 긍정적인 직장 문화 유지 [https://resources.workable.com/hr-business-partner-job-description]",
+                    "HR 데이터 분석 및 인사이트 제공 [https://snaphunt.com/resources/job-descriptions/hr-business-partner-job-description]",
+                    "인재 관리 및 채용 프로세스 감독 [https://www.qureos.com/job-desc/hr-business-partner]",
+                    "조직 변화 관리 및 직원 수용 최적화 [https://snaphunt.com/resources/job-descriptions/hr-business-partner-job-description]"
+                  ],
+                  "hard_skills": [
+                    "HR 데이터 분석 및 보고 도구 사용 능력",
+                    "노동법 및 HR 정책에 대한 깊은 이해",
+                    "인재 관리 및 채용 프로세스에 대한 경험"
+                  ],
+                  "soft_skills": [
+                    "우수한 커뮤니케이션 및 대인 관계 능력",
+                    "문제 해결 및 분석적 사고 능력"
+                  ],
+                  "kpis": [
+                    "직원 이직률 감소 [https://resources.workable.com/hr-business-partner-job-description]",
+                    "HR 프로세스 개선을 통한 효율성 증가 [https://resources.workable.com/hr-business-partner-job-description]"
+                  ],
+                  "level_criteria": "Mid to Senior Level (3-5년의 HR 관련 경력 필요) [https://aisafe.careers/occupation/hr-business-partner]",
+                  "market_notes": "미국의 HRBP는 비즈니스 전략과 HR 전략을 통합하여 조직의 목표 달성을 지원하는 역할을 강조합니다. 데이터 기반 의사 결정이 중요하며, 변화 관리 및 직원 관계에 대한 전문성이 요구됩니다. [https://aisafe.careers/occupation/hr-business-partner]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HR Business Partner\n- 직무 정의: HR 비즈니스 파트너는 인사 전략을 비즈니스 목표와 일치시키고, 인사 정책 및 절차에 대한 전문 지식을 제공하며, 직원 관계 및 조직 변화를 관리하는 역할을 수행합니다. 이들은 데이터 분석을 통해 HR 프로세스를 개선하고 전략적 의사 결정을 지원합니다.\n- 핵심 과업:\n  * 인사 전략 개발 및 실행 지원 [https://resources.workable.com/hr-business-partner-job-description]\n  * 직원 관계 문제 해결 및 긍정적인 직장 문화 유지 [https://resources.workable.com/hr-business-partner-job-description]\n  * HR 데이터 분석 및 인사이트 제공 [https://snaphunt.com/resources/job-descriptions/hr-business-partner-job-description]\n  * 인재 관리 및 채용 프로세스 감독 [https://www.qureos.com/job-desc/hr-business-partner]\n  * 조직 변화 관리 및 직원 수용 최적화 [https://snaphunt.com/resources/job-descriptions/hr-business-partner-job-description]\n- 필수 하드 스킬: HR 데이터 분석 및 보고 도구 사용 능력, 노동법 및 HR 정책에 대한 깊은 이해, 인재 관리 및 채용 프로세스에 대한 경험\n- 필수 소프트 스킬: 우수한 커뮤니케이션 및 대인 관계 능력, 문제 해결 및 분석적 사고 능력\n- 주요 KPI:\n  * 직원 이직률 감소 [https://resources.workable.com/hr-business-partner-job-description]\n  * HR 프로세스 개선을 통한 효율성 증가 [https://resources.workable.com/hr-business-partner-job-description]\n- 연차/레벨 기준: Mid to Senior Level (3-5년의 HR 관련 경력 필요) [https://aisafe.careers/occupation/hr-business-partner]\n- 시장/권역 특징: 미국의 HRBP는 비즈니스 전략과 HR 전략을 통합하여 조직의 목표 달성을 지원하는 역할을 강조합니다. 데이터 기반 의사 결정이 중요하며, 변화 관리 및 직원 관계에 대한 전문성이 요구됩니다. [https://aisafe.careers/occupation/hr-business-partner]",
+                "queries": [
+                  "O*NET HR Business Partner job description",
+                  "O*NET HR Business Partner responsibilities skills"
+                ],
+                "found": [
+                  "https://aisafe.careers/occupation/hr-business-partner",
+                  "https://careers.otb.net/job/Breganze-HR-Business-Partner/1355785157",
+                  "https://resources.workable.com/hr-business-partner-job-description",
+                  "https://snaphunt.com/resources/job-descriptions/hr-business-partner-job-description",
+                  "https://velocityglobal.com/glossary/hr-business-partner",
+                  "https://www.kumospace.com/blog/hr-business-partner",
+                  "https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters",
+                  "https://www.qureos.com/job-desc/hr-business-partner"
+                ],
+                "cited": [
+                  "https://resources.workable.com/hr-business-partner-job-description",
+                  "https://resources.workable.com/hr-business-partner-job-description",
+                  "https://snaphunt.com/resources/job-descriptions/hr-business-partner-job-description",
+                  "https://www.qureos.com/job-desc/hr-business-partner",
+                  "https://snaphunt.com/resources/job-descriptions/hr-business-partner-job-description",
+                  "https://resources.workable.com/hr-business-partner-job-description",
+                  "https://resources.workable.com/hr-business-partner-job-description",
+                  "https://aisafe.careers/occupation/hr-business-partner",
+                  "https://aisafe.careers/occupation/hr-business-partner"
+                ],
+                "read_chars": 13319,
+                "tokens": {
+                  "input_tokens": 5571,
+                  "output_tokens": 531,
+                  "total_tokens": 6102
+                },
+                "started_at": 2.69,
+                "ended_at": 11.99,
+                "duration_sec": 9.31
+              },
+              {
+                "idx": 1,
+                "round": 1,
+                "title": "유럽 시장 및 ESCO 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "유럽 내 HRBP 직무에 대한 ESCO 기준을 조사하고, 주요 직무 책임과 요구되는 역량을 파악한다. 유럽 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HR Business Partner",
+                  "job_definition": "HR 비즈니스 파트너(HRBP)는 조직의 비즈니스 목표와 인사 전략을 일치시키는 역할을 하며, 인사 관리 및 직원 경험을 최적화하기 위해 다양한 HR 프로그램을 설계하고 실행한다. HRBP는 경영진과 협력하여 인사 정책, 직원 관계 및 조직 개발을 지원한다. 이들은 데이터 기반의 의사결정을 통해 인사 전략을 수립하고, 직원의 참여와 성과를 증진시키는 데 기여한다.",
+                  "core_tasks": [
+                    "조직의 비즈니스 목표에 맞춘 인사 전략 개발 및 실행 [https://www.upcounsel.com/hrbp]",
+                    "직원 관계 문제 해결 및 직원 피드백 수집 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]",
+                    "HR 데이터 분석을 통해 인사 운영의 효율성 향상 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]",
+                    "조직 개발 및 변화 관리 지원 [https://www.infodiagram.com/fr/slides/principales-tendances-rh-pour-2024-concentration-sur-le-marche-de-lue]",
+                    "인사 정책 및 절차의 준수 보장 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]"
+                  ],
+                  "hard_skills": [
+                    "HR 데이터 분석 및 인사이트 도출 능력 [https://www.upcounsel.com/hrbp]",
+                    "인사 정책 및 법규에 대한 깊은 이해 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]",
+                    "조직 개발 및 변화 관리에 대한 전문 지식 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]"
+                  ],
+                  "soft_skills": [
+                    "탁월한 커뮤니케이션 및 협업 능력 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]",
+                    "문제 해결 및 비판적 사고 능력 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]"
+                  ],
+                  "kpis": [
+                    "직원 참여도 및 만족도 지표 [https://www.infodiagram.com/fr/slides/principales-tendances-rh-pour-2024-concentration-sur-le-marche-de-lue]",
+                    "인사 운영의 효율성 및 비용 절감 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]"
+                  ],
+                  "level_criteria": "Junior / Mid / Senior: Junior는 기본적인 HR 지식과 지원 역할을 수행하며, Mid는 전략적 HRBP 역할을 수행하고 Senior는 조직의 HR 전략을 주도한다. [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]",
+                  "market_notes": "유럽 시장에서 HRBP는 데이터 기반의 의사결정과 직원 경험 향상에 중점을 두고 있으며, 변화 관리 및 조직 개발에 대한 요구가 증가하고 있다. 또한, 하이브리드 근무 모델과 직원 복지 프로그램이 중요시되고 있다. [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HR Business Partner\n- 직무 정의: HR 비즈니스 파트너(HRBP)는 조직의 비즈니스 목표와 인사 전략을 일치시키는 역할을 하며, 인사 관리 및 직원 경험을 최적화하기 위해 다양한 HR 프로그램을 설계하고 실행한다. HRBP는 경영진과 협력하여 인사 정책, 직원 관계 및 조직 개발을 지원한다. 이들은 데이터 기반의 의사결정을 통해 인사 전략을 수립하고, 직원의 참여와 성과를 증진시키는 데 기여한다.\n- 핵심 과업:\n  * 조직의 비즈니스 목표에 맞춘 인사 전략 개발 및 실행 [https://www.upcounsel.com/hrbp]\n  * 직원 관계 문제 해결 및 직원 피드백 수집 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]\n  * HR 데이터 분석을 통해 인사 운영의 효율성 향상 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]\n  * 조직 개발 및 변화 관리 지원 [https://www.infodiagram.com/fr/slides/principales-tendances-rh-pour-2024-concentration-sur-le-marche-de-lue]\n  * 인사 정책 및 절차의 준수 보장 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]\n- 필수 하드 스킬: HR 데이터 분석 및 인사이트 도출 능력 [https://www.upcounsel.com/hrbp], 인사 정책 및 법규에 대한 깊은 이해 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters], 조직 개발 및 변화 관리에 대한 전문 지식 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]\n- 필수 소프트 스킬: 탁월한 커뮤니케이션 및 협업 능력 [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters], 문제 해결 및 비판적 사고 능력 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]\n- 주요 KPI:\n  * 직원 참여도 및 만족도 지표 [https://www.infodiagram.com/fr/slides/principales-tendances-rh-pour-2024-concentration-sur-le-marche-de-lue]\n  * 인사 운영의 효율성 및 비용 절감 [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]\n- 연차/레벨 기준: Junior / Mid / Senior: Junior는 기본적인 HR 지식과 지원 역할을 수행하며, Mid는 전략적 HRBP 역할을 수행하고 Senior는 조직의 HR 전략을 주도한다. [https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters]\n- 시장/권역 특징: 유럽 시장에서 HRBP는 데이터 기반의 의사결정과 직원 경험 향상에 중점을 두고 있으며, 변화 관리 및 조직 개발에 대한 요구가 증가하고 있다. 또한, 하이브리드 근무 모델과 직원 복지 프로그램이 중요시되고 있다. [https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr]",
+                "queries": [
+                  "ESCO HR Business Partner job description",
+                  "ESCO HRBP responsibilities skills",
+                  "HRBP trends Europe 2024"
+                ],
+                "found": [
+                  "https://builtin.com/job/hr-business-partner-emea/4086374",
+                  "https://ca.linkedin.com/in/carly-gagnon-b697144",
+                  "https://europe-hr-solutions.com?p=5340",
+                  "https://lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr",
+                  "https://talantir.ai/en/readiness/management-entrepreneurship/hr-business-partner/germany",
+                  "https://talentstrategygroup.com/chro-trends-2025-report",
+                  "https://www.esscolab.com/about/careers/human-resources-business-partner",
+                  "https://www.indeed.com/hire/job-description/human-resource-business-partner",
+                  "https://www.indeed.com/q-human-resources-business-partner-l-cedar-rapids,-ia-jobs.html",
+                  "https://www.infodiagram.com/de/slides/top-hr-trends-fuer-2024-mit-fokus-auf-den-eu-markt",
+                  "https://www.infodiagram.com/fr/slides/principales-tendances-rh-pour-2024-concentration-sur-le-marche-de-lue",
+                  "https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.wayup.com/i-j-HR-Business-Partner-Employer-Services-Corporation-863605286272433",
+                  "https://www.youtube.com/watch?v=kfMUh5zphYU"
+                ],
+                "cited": [
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters",
+                  "https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr",
+                  "https://www.infodiagram.com/fr/slides/principales-tendances-rh-pour-2024-concentration-sur-le-marche-de-lue",
+                  "https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters",
+                  "https://www.upcounsel.com/hrbp",
+                  "https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters",
+                  "https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr",
+                  "https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters",
+                  "https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr",
+                  "https://www.infodiagram.com/fr/slides/principales-tendances-rh-pour-2024-concentration-sur-le-marche-de-lue",
+                  "https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr",
+                  "https://www.pockethrms.com/blog/hr-business-partner-roles-responsibilities-and-why-the-position-matters",
+                  "https://www.lattice.com/library/how-europe-is-leading-the-way-in-strategic-hr"
+                ],
+                "read_chars": 27442,
+                "tokens": {
+                  "input_tokens": 19526,
+                  "output_tokens": 850,
+                  "total_tokens": 20376
+                },
+                "started_at": 2.72,
+                "ended_at": 20.94,
+                "duration_sec": 18.22
+              },
+              {
+                "idx": 2,
+                "round": 1,
+                "title": "일본 시장의 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "일본 내 HRBP 직무에 대한 정보를 수집하고, 주요 직무 책임과 요구되는 역량을 파악한다. 일본 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HRBP (人事ビジネスパートナー)",
+                  "job_definition": "HRBP는 조직의 비즈니스 목표에 맞춰 인사 전략을 수립하고 실행하는 역할을 맡는다. 이들은 경영진 및 부서 리더와 긴밀히 협력하여 인사 관련 문제를 해결하고, 조직의 성과를 극대화하기 위한 다양한 HR 프로그램을 개발한다. 또한, 일본의 노동법 및 규정을 준수하며 인사 관리의 전문성을 발휘한다. [https://www.bizreach.jp/job/view/8837969]",
+                  "core_tasks": [
+                    "인사 전략 수립 및 실행 [https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205]",
+                    "조직 개발 및 문화 개선 [https://solution.jma.or.jp/column/c250321]",
+                    "성과 관리 및 피드백 제공 [https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills]",
+                    "인재 관리 및 후계 계획 수립 [https://www.morganmckinley.com/jp/jobs/discipline/hr-talent-management-jobs-in-tokyo]",
+                    "법적 규정 준수 및 직원 관계 관리 [https://www.morganmckinley.com/jp-ja/jobs/%E6%9D%B1%E4%BA%AC/%E3%80%90%E5%A4%96%E8%B3%87%E7%B3%BBsaas%E3%80%91hrbp%EF%BC%88%E4%BA%BA%E4%BA%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%89/1105045]"
+                  ],
+                  "hard_skills": [
+                    "일본 노동법 및 규정에 대한 깊은 이해 [https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills]",
+                    "HRIS 시스템 및 HR 기술에 대한 숙련도 [https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205]",
+                    "데이터 분석 및 HR 지표 활용 능력 [https://www.morganmckinley.com/jp/jobs/discipline/hr-talent-management-jobs-in-tokyo]"
+                  ],
+                  "soft_skills": [
+                    "우수한 커뮤니케이션 및 대인 관계 능력 [https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205]",
+                    "변화 관리 및 문제 해결 능력 [https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills]"
+                  ],
+                  "kpis": [
+                    "조직 성과 및 직원 유지율 향상 [https://note.com/jahrbp/n/n9c4a9a93b153]",
+                    "HR 프로그램의 효과성 및 직원 참여도 [https://www.hays.co.jp/en/career-tips-blog/top-10-jobs-japan]"
+                  ],
+                  "level_criteria": "5년 이상의 HR 관련 경력 [https://www.morganmckinley.com/jp-ja/jobs/%E6%9D%B1%E4%BA%AC/%E3%80%90%E5%A4%96%E8%B3%87%E7%B3%BBsaas%E3%80%91hrbp%EF%BC%88%E4%BA%BA%E4%BA%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%89/1105045]",
+                  "market_notes": "일본의 HRBP는 전통적인 인사 관리 방식에서 벗어나 전략적 인사 관리로의 전환을 요구받고 있다. 그러나 여전히 많은 기업에서 HRBP의 역할이 명확하지 않으며, 경영진과의 협력이 부족한 경우가 많다. [https://www.nisseicom.co.jp/growone-sx/column/08.html]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HRBP (人事ビジネスパートナー)\n- 직무 정의: HRBP는 조직의 비즈니스 목표에 맞춰 인사 전략을 수립하고 실행하는 역할을 맡는다. 이들은 경영진 및 부서 리더와 긴밀히 협력하여 인사 관련 문제를 해결하고, 조직의 성과를 극대화하기 위한 다양한 HR 프로그램을 개발한다. 또한, 일본의 노동법 및 규정을 준수하며 인사 관리의 전문성을 발휘한다. [https://www.bizreach.jp/job/view/8837969]\n- 핵심 과업:\n  * 인사 전략 수립 및 실행 [https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205]\n  * 조직 개발 및 문화 개선 [https://solution.jma.or.jp/column/c250321]\n  * 성과 관리 및 피드백 제공 [https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills]\n  * 인재 관리 및 후계 계획 수립 [https://www.morganmckinley.com/jp/jobs/discipline/hr-talent-management-jobs-in-tokyo]\n  * 법적 규정 준수 및 직원 관계 관리 [https://www.morganmckinley.com/jp-ja/jobs/%E6%9D%B1%E4%BA%AC/%E3%80%90%E5%A4%96%E8%B3%87%E7%B3%BBsaas%E3%80%91hrbp%EF%BC%88%E4%BA%BA%E4%BA%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%89/1105045]\n- 필수 하드 스킬: 일본 노동법 및 규정에 대한 깊은 이해 [https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills], HRIS 시스템 및 HR 기술에 대한 숙련도 [https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205], 데이터 분석 및 HR 지표 활용 능력 [https://www.morganmckinley.com/jp/jobs/discipline/hr-talent-management-jobs-in-tokyo]\n- 필수 소프트 스킬: 우수한 커뮤니케이션 및 대인 관계 능력 [https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205], 변화 관리 및 문제 해결 능력 [https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills]\n- 주요 KPI:\n  * 조직 성과 및 직원 유지율 향상 [https://note.com/jahrbp/n/n9c4a9a93b153]\n  * HR 프로그램의 효과성 및 직원 참여도 [https://www.hays.co.jp/en/career-tips-blog/top-10-jobs-japan]\n- 연차/레벨 기준: 5년 이상의 HR 관련 경력 [https://www.morganmckinley.com/jp-ja/jobs/%E6%9D%B1%E4%BA%AC/%E3%80%90%E5%A4%96%E8%B3%87%E7%B3%BBsaas%E3%80%91hrbp%EF%BC%88%E4%BA%BA%E4%BA%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%89/1105045]\n- 시장/권역 특징: 일본의 HRBP는 전통적인 인사 관리 방식에서 벗어나 전략적 인사 관리로의 전환을 요구받고 있다. 그러나 여전히 많은 기업에서 HRBP의 역할이 명확하지 않으며, 경영진과의 협력이 부족한 경우가 많다. [https://www.nisseicom.co.jp/growone-sx/column/08.html]",
+                "queries": [
+                  "HRBP job description Japan",
+                  "HRBP responsibilities skills Japan",
+                  "HRBP trends Japan"
+                ],
+                "found": [
+                  "https://careers.olympusamerica.com/job/Westborough-Global-HRBP-%28Tokyo%2C-Japan%29-MA-01581/1426710100",
+                  "https://note.com/jahrbp/n/n9c4a9a93b153",
+                  "https://note.com/jahrbp/n/nac96929d9d0c?hl=en",
+                  "https://outscal.com/job/senior-hrbp-japan-at-limit-break-in-tokyo-japan-1",
+                  "https://solution.jma.or.jp/column/c250321",
+                  "https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills",
+                  "https://www.bizreach.jp/job/view/8837969",
+                  "https://www.hays.co.jp/en/career-tips-blog/top-10-jobs-japan",
+                  "https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205",
+                  "https://www.morganmckinley.com/jp-ja/jobs/%E6%9D%B1%E4%BA%AC/%E3%80%90%E5%A4%96%E8%B3%87%E7%B3%BBsaas%E3%80%91hrbp%EF%BC%88%E4%BA%BA%E4%BA%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%89/1105045",
+                  "https://www.morganmckinley.com/jp/jobs/discipline/hr-talent-management-jobs-in-tokyo",
+                  "https://www.nisseicom.co.jp/growone-sx/column/08.html",
+                  "https://www.pa-consul.co.jp/talentpalette/TalentManagementLab/hrbp",
+                  "https://www.shecodes.io/jobs/associate-hrbp-new-relic-ccd6b4"
+                ],
+                "cited": [
+                  "https://www.bizreach.jp/job/view/8837969",
+                  "https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205",
+                  "https://solution.jma.or.jp/column/c250321",
+                  "https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills",
+                  "https://www.morganmckinley.com/jp/jobs/discipline/hr-talent-management-jobs-in-tokyo",
+                  "https://www.morganmckinley.com/jp-ja/jobs/%E6%9D%B1%E4%BA%AC/%E3%80%90%E5%A4%96%E8%B3%87%E7%B3%BBsaas%E3%80%91hrbp%EF%BC%88%E4%BA%BA%E4%BA%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%89/1105045",
+                  "https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills",
+                  "https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205",
+                  "https://www.morganmckinley.com/jp/jobs/discipline/hr-talent-management-jobs-in-tokyo",
+                  "https://www.lvmh.com/en/join-us/our-job-offers/MHAP01205",
+                  "https://www.apexkk.com/blog/2022/06/hrbp-responsibilities-and-required-skills",
+                  "https://note.com/jahrbp/n/n9c4a9a93b153",
+                  "https://www.hays.co.jp/en/career-tips-blog/top-10-jobs-japan",
+                  "https://www.morganmckinley.com/jp-ja/jobs/%E6%9D%B1%E4%BA%AC/%E3%80%90%E5%A4%96%E8%B3%87%E7%B3%BBsaas%E3%80%91hrbp%EF%BC%88%E4%BA%BA%E4%BA%8B%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%EF%BC%89/1105045",
+                  "https://www.nisseicom.co.jp/growone-sx/column/08.html"
+                ],
+                "read_chars": 19753,
+                "tokens": {
+                  "input_tokens": 17312,
+                  "output_tokens": 1025,
+                  "total_tokens": 18337
+                },
+                "started_at": 2.79,
+                "ended_at": 18.69,
+                "duration_sec": 15.9
+              },
+              {
+                "idx": 3,
+                "round": 1,
+                "title": "한국 시장 및 NCS 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "ko",
+                "brief": "한국 내 HRBP 직무에 대한 NCS 기준을 조사하고, 주요 직무 책임과 요구되는 역량을 파악한다. 한국 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "HRBP (인사 비즈니스 파트너)",
+                  "job_definition": "HRBP(Human Resources Business Partner)는 조직의 비즈니스 목표를 달성하기 위해 인사 전략을 수립하고 실행하는 역할을 담당하는 직무입니다. HRBP는 인사 관리와 비즈니스 운영 간의 연결 고리 역할을 하며, 조직의 성과 향상을 위한 다양한 HR 솔루션을 제공합니다. 이들은 주로 경영진과 협력하여 인력 계획, 성과 관리, 조직 개발 등을 지원합니다.",
+                  "core_tasks": [
+                    "비즈니스 목표에 맞춘 인사 전략 수립 및 실행 [https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html]",
+                    "인력 계획 및 채용 관리 [https://www.hankyung.com/article/202310160350i]",
+                    "조직 성과 관리 및 피드백 제공 [https://bowl.ubob.com/hrbphuman-resources-business-partner-251529]",
+                    "HR 정책 및 절차의 개발 및 실행 [https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm]",
+                    "직원 경험 및 참여도 향상을 위한 프로그램 개발 [https://www.wanted.co.kr/events/article_23_07_03]"
+                  ],
+                  "hard_skills": [
+                    "인사 관리 및 HR 시스템에 대한 이해 [https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm]",
+                    "데이터 분석 및 HR 지표 관리 능력 [https://www.hankyung.com/article/202310160350i]",
+                    "노무 및 노동법 관련 지식 [https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html]"
+                  ],
+                  "soft_skills": [
+                    "의사소통 및 협업 능력 [https://bowl.ubob.com/hrbphuman-resources-business-partner-251529]",
+                    "문제 해결 및 갈등 관리 능력 [https://www.hankyung.com/article/202310160350i]"
+                  ],
+                  "kpis": [
+                    "직원 이직률 감소 [https://www.hankyung.com/article/202310160350i]",
+                    "조직 성과 향상 지표 [https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html]"
+                  ],
+                  "level_criteria": "Junior / Mid / Senior (경력에 따라 역할과 책임이 달라짐) [https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm]",
+                  "market_notes": "한국 시장에서 HRBP는 대기업과 스타트업을 중심으로 빠르게 확산되고 있으며, 비즈니스와 인사 전략 간의 연결을 중시하는 경향이 있습니다. HRBP는 단순한 인사 관리자가 아닌, 비즈니스 파트너로서의 역할을 강조하고 있습니다. 또한, HRBP의 역할은 각 기업의 비즈니스 모델과 조직 문화에 따라 다르게 정의되고 있습니다. [https://www.hankyung.com/article/202310160350i]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HRBP (인사 비즈니스 파트너)\n- 직무 정의: HRBP(Human Resources Business Partner)는 조직의 비즈니스 목표를 달성하기 위해 인사 전략을 수립하고 실행하는 역할을 담당하는 직무입니다. HRBP는 인사 관리와 비즈니스 운영 간의 연결 고리 역할을 하며, 조직의 성과 향상을 위한 다양한 HR 솔루션을 제공합니다. 이들은 주로 경영진과 협력하여 인력 계획, 성과 관리, 조직 개발 등을 지원합니다.\n- 핵심 과업:\n  * 비즈니스 목표에 맞춘 인사 전략 수립 및 실행 [https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html]\n  * 인력 계획 및 채용 관리 [https://www.hankyung.com/article/202310160350i]\n  * 조직 성과 관리 및 피드백 제공 [https://bowl.ubob.com/hrbphuman-resources-business-partner-251529]\n  * HR 정책 및 절차의 개발 및 실행 [https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm]\n  * 직원 경험 및 참여도 향상을 위한 프로그램 개발 [https://www.wanted.co.kr/events/article_23_07_03]\n- 필수 하드 스킬: 인사 관리 및 HR 시스템에 대한 이해 [https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm], 데이터 분석 및 HR 지표 관리 능력 [https://www.hankyung.com/article/202310160350i], 노무 및 노동법 관련 지식 [https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html]\n- 필수 소프트 스킬: 의사소통 및 협업 능력 [https://bowl.ubob.com/hrbphuman-resources-business-partner-251529], 문제 해결 및 갈등 관리 능력 [https://www.hankyung.com/article/202310160350i]\n- 주요 KPI:\n  * 직원 이직률 감소 [https://www.hankyung.com/article/202310160350i]\n  * 조직 성과 향상 지표 [https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html]\n- 연차/레벨 기준: Junior / Mid / Senior (경력에 따라 역할과 책임이 달라짐) [https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm]\n- 시장/권역 특징: 한국 시장에서 HRBP는 대기업과 스타트업을 중심으로 빠르게 확산되고 있으며, 비즈니스와 인사 전략 간의 연결을 중시하는 경향이 있습니다. HRBP는 단순한 인사 관리자가 아닌, 비즈니스 파트너로서의 역할을 강조하고 있습니다. 또한, HRBP의 역할은 각 기업의 비즈니스 모델과 조직 문화에 따라 다르게 정의되고 있습니다. [https://www.hankyung.com/article/202310160350i]",
+                "queries": [
+                  "HRBP 직무 NCS",
+                  "HRBP 직무 한국 시장",
+                  "HRBP 직무 한국 NCS",
+                  "HRBP 역할 한국 시장"
+                ],
+                "found": [
+                  "https://bebee.com/kr/jobs/hybe-hrbp-sr--t7xk-773894530",
+                  "https://blog.naver.com/ubob_smartlearning/224367617285",
+                  "https://bowl.ubob.com/hrbphuman-resources-business-partner-251529",
+                  "https://brunch.co.kr/@onestar4u/542",
+                  "https://brunch.co.kr/@publichr/79",
+                  "https://careers-page.com/aspire-lifestyles/job/L788764X",
+                  "https://careers.amgen.com/en/job/seoul/hr-manager-hrbp-direct-contractor-for-2-years/87/103366943120",
+                  "https://ggmj.kr/hr-recurting?bmode=view&idx=24978752",
+                  "https://hr.rememberapp.co.kr/blog/insights/hrbp-%EC%9D%B8%EC%82%AC-%EA%B4%80%EB%A6%AC%EC%9D%98-%EA%B2%8C%EC%9E%84-%EC%B2%B4%EC%9D%B8%EC%A0%80",
+                  "https://prime-career.com/interview_article/2796",
+                  "https://sg.linkedin.com/jobs/view/talent-acquisition-business-partner-contract-at-ncs-group-4325262507",
+                  "https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm",
+                  "https://www.hankyung.com/article/202310160350i",
+                  "https://www.jobkorea.co.kr/Corp/Lounge/News_View?GI_Trend_News_No=774",
+                  "https://www.kalibrr.com/id-ID/c/ncs-philippines/jobs/266903/hrbp-with-it-company-background-2",
+                  "https://www.ncs.go.kr/common/file/downloadFile.do?sysDstinCd=06&fileMstky=20190411135603532&filedetlSeq=20190411135603599",
+                  "https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html",
+                  "https://www.wanted.co.kr/events/article_23_07_03"
+                ],
+                "cited": [
+                  "https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html",
+                  "https://www.hankyung.com/article/202310160350i",
+                  "https://bowl.ubob.com/hrbphuman-resources-business-partner-251529",
+                  "https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm",
+                  "https://www.wanted.co.kr/events/article_23_07_03",
+                  "https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm",
+                  "https://www.hankyung.com/article/202310160350i",
+                  "https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html",
+                  "https://bowl.ubob.com/hrbphuman-resources-business-partner-251529",
+                  "https://www.hankyung.com/article/202310160350i",
+                  "https://www.hankyung.com/article/202310160350i",
+                  "https://www.robertwalters.co.kr/career-advice/the-demand-of-HRBP.html",
+                  "https://www.glassdoor.com/Job/hrbp-jobs-SRCH_IN135_KO0,4.htm",
+                  "https://www.hankyung.com/article/202310160350i"
+                ],
+                "read_chars": 25452,
+                "tokens": {
+                  "input_tokens": 26388,
+                  "output_tokens": 795,
+                  "total_tokens": 27183
+                },
+                "started_at": 2.85,
+                "ended_at": 18.96,
+                "duration_sec": 16.11
+              },
+              {
+                "idx": 1,
+                "round": 2,
+                "title": "유럽 시장 및 ESCO 기준 HRBP",
+                "scope_type": "global_region",
+                "search_lang": "en",
+                "brief": "유럽 내 HRBP 직무에 대한 ESCO 기준을 조사하고, 주요 직무 책임과 요구되는 역량을 파악한다. 유럽 시장에서의 HRBP 역할의 특성과 트렌드를 분석한다.",
+                "feedback_received": "검색 결과에 없는 미검증 URL 5건 포함",
+                "structured": {
+                  "job_title_local": "HR Business Partner",
+                  "job_definition": "HR 비즈니스 파트너(HRBP)는 조직 내 인사 전략과 비즈니스 목표를 연계하여 인사 관리 및 조직 개발을 지원하는 역할을 수행한다. HRBP는 인사 정책, 직원 관계, 인재 관리 및 조직 문화 개선을 위한 전략을 수립하고 실행한다. 이들은 경영진과 협력하여 인사 관련 의사결정을 지원하며, 조직의 성과 향상을 위한 데이터 분석과 인사이트를 제공한다.",
+                  "core_tasks": [
+                    "인사 전략 수립 및 실행: 조직의 비즈니스 목표에 맞춘 인사 전략을 개발하고 실행한다. [https://builtin.com/job/hr-business-partner-emea/4086374]",
+                    "직원 관계 관리: 직원과의 소통을 통해 문제를 해결하고, 직원 만족도를 높이기 위한 프로그램을 운영한다. [https://www.esscolab.com/about/careers/human-resources-business-partner]",
+                    "인재 관리 및 개발: 인재 확보, 교육 및 개발 프로그램을 통해 조직의 인재 풀을 강화한다. [https://www.oakleafpartnership.com/news-views/hr-market-update-why-hr-business-partners-are-in-high-demand-across-europe]",
+                    "조직 문화 개선: 긍정적인 조직 문화를 조성하고 직원 참여를 증진시키기 위한 활동을 주도한다. [https://esco.ec.europa.eu/en/news/esco-zukunft-personal-europe]",
+                    "HR 데이터 분석: 인사 관련 데이터를 분석하여 조직의 성과를 향상시키기 위한 인사이트를 제공한다. [https://builtin.com/job/director-employee-experience-human-resources/11978865]"
+                  ],
+                  "hard_skills": [
+                    "인사 관리 시스템(HRIS) 사용 능력",
+                    "노사 관계 및 노동법에 대한 이해",
+                    "데이터 분석 및 HR 메트릭스 활용 능력"
+                  ],
+                  "soft_skills": [
+                    "우수한 커뮤니케이션 능력",
+                    "감정 지능 및 협업 능력"
+                  ],
+                  "kpis": [
+                    "직원 이직률 감소",
+                    "직원 만족도 지표 향상"
+                  ],
+                  "level_criteria": "Mid to Senior Level: 3-5년 이상의 HRBP 경험이 요구되며, 전략적 사고 및 리더십 능력이 필요하다. [https://builtin.com/job/hr-business-partner-emea/4086374]",
+                  "market_notes": "유럽 시장에서는 HRBP의 수요가 증가하고 있으며, 특히 지역별 법률 및 규제에 대한 전문성이 요구된다. HRBP는 조직의 변화 관리 및 인재 개발에 중요한 역할을 하며, 디지털화와 다양성 증진이 주요 트렌드로 자리잡고 있다. [https://oakleafpartnership.com/news-views/hr-market-update-why-hr-business-partners-are-in-high-demand-across-europe]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: HR Business Partner\n- 직무 정의: HR 비즈니스 파트너(HRBP)는 조직 내 인사 전략과 비즈니스 목표를 연계하여 인사 관리 및 조직 개발을 지원하는 역할을 수행한다. HRBP는 인사 정책, 직원 관계, 인재 관리 및 조직 문화 개선을 위한 전략을 수립하고 실행한다. 이들은 경영진과 협력하여 인사 관련 의사결정을 지원하며, 조직의 성과 향상을 위한 데이터 분석과 인사이트를 제공한다.\n- 핵심 과업:\n  * 인사 전략 수립 및 실행: 조직의 비즈니스 목표에 맞춘 인사 전략을 개발하고 실행한다. [https://builtin.com/job/hr-business-partner-emea/4086374]\n  * 직원 관계 관리: 직원과의 소통을 통해 문제를 해결하고, 직원 만족도를 높이기 위한 프로그램을 운영한다. [https://www.esscolab.com/about/careers/human-resources-business-partner]\n  * 인재 관리 및 개발: 인재 확보, 교육 및 개발 프로그램을 통해 조직의 인재 풀을 강화한다. [https://www.oakleafpartnership.com/news-views/hr-market-update-why-hr-business-partners-are-in-high-demand-across-europe]\n  * 조직 문화 개선: 긍정적인 조직 문화를 조성하고 직원 참여를 증진시키기 위한 활동을 주도한다. [https://esco.ec.europa.eu/en/news/esco-zukunft-personal-europe]\n  * HR 데이터 분석: 인사 관련 데이터를 분석하여 조직의 성과를 향상시키기 위한 인사이트를 제공한다. [https://builtin.com/job/director-employee-experience-human-resources/11978865]\n- 필수 하드 스킬: 인사 관리 시스템(HRIS) 사용 능력, 노사 관계 및 노동법에 대한 이해, 데이터 분석 및 HR 메트릭스 활용 능력\n- 필수 소프트 스킬: 우수한 커뮤니케이션 능력, 감정 지능 및 협업 능력\n- 주요 KPI:\n  * 직원 이직률 감소\n  * 직원 만족도 지표 향상\n- 연차/레벨 기준: Mid to Senior Level: 3-5년 이상의 HRBP 경험이 요구되며, 전략적 사고 및 리더십 능력이 필요하다. [https://builtin.com/job/hr-business-partner-emea/4086374]\n- 시장/권역 특징: 유럽 시장에서는 HRBP의 수요가 증가하고 있으며, 특히 지역별 법률 및 규제에 대한 전문성이 요구된다. HRBP는 조직의 변화 관리 및 인재 개발에 중요한 역할을 하며, 디지털화와 다양성 증진이 주요 트렌드로 자리잡고 있다. [https://oakleafpartnership.com/news-views/hr-market-update-why-hr-business-partners-are-in-high-demand-across-europe]",
+                "queries": [
+                  "ESCO HR Business Partner",
+                  "HR Business Partner ESCO responsibilities skills",
+                  "HR Business Partner ESCO trends Europe"
+                ],
+                "found": [
+                  "https://builtin.com/job/director-employee-experience-human-resources/11978865",
+                  "https://builtin.com/job/hr-business-partner-emea/4086374",
+                  "https://c2e2.unepccc.org/kms_object/developing-an-esco-industry-in-the-european-union",
+                  "https://esco.ec.europa.eu/en/news/esco-zukunft-personal-europe",
+                  "https://esco.ec.europa.eu/fi/node/19",
+                  "https://talent.ecb.europa.eu/careers/JobDetail/HR-Business-Partner-ESCB-IO/12403",
+                  "https://tcgco.com/human-resources-executive-mark-doucette-to-join-esco",
+                  "https://www.comparably.com/companies/esco-corporation/jessica-cassidy",
+                  "https://www.escochecks.com/service-escohr",
+                  "https://www.esscolab.com/about/careers/human-resources-business-partner",
+                  "https://www.linkedin.com/in/gizellestevens",
+                  "https://www.oakleafpartnership.com/news-views/hr-market-update-why-hr-business-partners-are-in-high-demand-across-europe",
+                  "https://www.youtube.com/watch?v=2A1Lejga3zo",
+                  "https://www.ziprecruiter.com/c/aesc/Job/Business-Partner-I-HR/-in-Florence,SC?jid=bf5a7699c0dd6b2c"
+                ],
+                "cited": [
+                  "https://builtin.com/job/hr-business-partner-emea/4086374",
+                  "https://www.esscolab.com/about/careers/human-resources-business-partner",
+                  "https://www.oakleafpartnership.com/news-views/hr-market-update-why-hr-business-partners-are-in-high-demand-across-europe",
+                  "https://esco.ec.europa.eu/en/news/esco-zukunft-personal-europe",
+                  "https://builtin.com/job/director-employee-experience-human-resources/11978865",
+                  "https://builtin.com/job/hr-business-partner-emea/4086374",
+                  "https://oakleafpartnership.com/news-views/hr-market-update-why-hr-business-partners-are-in-high-demand-across-europe"
+                ],
+                "read_chars": 27318,
+                "tokens": {
+                  "input_tokens": 20962,
+                  "output_tokens": 713,
+                  "total_tokens": 21675
+                },
+                "started_at": 20.95,
+                "ended_at": 38.92,
+                "duration_sec": 17.98
+              }
+            ],
+            "review_reports": [
+              {
+                "round": 1,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "미국 시장 및 O*NET 기준 HRBP",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 1,
+                    "title": "유럽 시장 및 ESCO 기준 HRBP",
+                    "round": 1,
+                    "passed": false,
+                    "issues": [
+                      "검색 결과에 없는 미검증 URL 5건 포함"
+                    ]
+                  },
+                  {
+                    "idx": 2,
+                    "title": "일본 시장의 HRBP",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 3,
+                    "title": "한국 시장 및 NCS 기준 HRBP",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": [
+                  "유럽 시장 및 ESCO 기준 HRBP"
+                ]
+              },
+              {
+                "round": 2,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "미국 시장 및 O*NET 기준 HRBP",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 1,
+                    "title": "유럽 시장 및 ESCO 기준 HRBP",
+                    "round": 2,
+                    "passed": false,
+                    "issues": [
+                      "검색 결과에 없는 미검증 URL 1건 포함"
+                    ]
+                  },
+                  {
+                    "idx": 2,
+                    "title": "일본 시장의 HRBP",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 3,
+                    "title": "한국 시장 및 NCS 기준 HRBP",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": []
+              }
+            ],
+            "log": [
+              "① 기획 (2.7s) — 소주제 4개 분할 | 이유: 미국, 유럽, 일본, 한국의 HRBP 직무를 비교하는 요청이므로 글로벌 권역 비교 기준으로 나누었다.",
+              "     [0] 미국 시장 및 O*NET 기준 HRBP (global_region, lang=en)",
+              "     [1] 유럽 시장 및 ESCO 기준 HRBP (global_region, lang=en)",
+              "     [2] 일본 시장의 HRBP (global_region, lang=en)",
+              "     [3] 한국 시장 및 NCS 기준 HRBP (global_region, lang=ko)",
+              "   ② 워커[R1] «미국 시장 및 O*NET 기준 HRBP» 검색 2회, 9.3s, 토큰 6,102, 출처 4/4건",
+              "   ② 워커[R1] «유럽 시장 및 ESCO 기준 HRBP» 검색 3회, 18.2s, 토큰 20,376, 출처 3/4건",
+              "   ② 워커[R1] «일본 시장의 HRBP» 검색 3회, 15.9s, 토큰 18,337, 출처 9/9건",
+              "   ② 워커[R1] «한국 시장 및 NCS 기준 HRBP» 검색 4회, 16.1s, 토큰 27,183, 출처 5/5건",
+              "③ 점검 (R1) — 기준 미달 워커 1명 재작업 지시 (R2)",
+              "     ↻ [1] 유럽 시장 및 ESCO 기준 HRBP: 검색 결과에 없는 미검증 URL 5건 포함",
+              "   ② 워커[R2] «유럽 시장 및 ESCO 기준 HRBP» 검색 3회, 18.0s, 토큰 21,675, 출처 5/6건",
+              "③ 점검 (R2) — 라운드 상한(2) 도달 → 종합으로 이동",
+              "④ 종합 (4.9s) — 보고서 1,803자, 검증 출처 3개 (미검증 0건), 총 43.8s / 99,299 tok"
+            ],
+            "metrics": {
+              "plan_tokens": 1426,
+              "plan_sec": 2.67,
+              "synth_tokens": 4200,
+              "synth_sec": 4.87,
+              "worker_tokens": 93673,
+              "total_tokens": 99299,
+              "total_sec": 43.8,
+              "total_searches": 15,
+              "num_sections": 4,
+              "num_worker_runs": 5,
+              "num_retries": 1,
+              "verified_citations": 9,
+              "unverified_citations": 0,
+              "unique_verified_urls": 3,
+              "global_verified_urls": 3,
+              "schema_pass_rate": 0.75,
+              "jd_score": 6
+            },
+            "report_chars": 1803
+          },
+          "baseline": {
+            "queries": [
+              "HR Business Partner job description O*NET",
+              "HR Business Partner job description ESCO",
+              "HR Business Partner job description Japan",
+              "HR Business Partner job description NCS"
+            ],
+            "metrics": {
+              "model": "gpt-4o",
+              "search_budget": 15,
+              "total_searches": 4,
+              "read_chars": 38803,
+              "total_tokens": 13261,
+              "input_tokens": 12230,
+              "output_tokens": 1031,
+              "total_sec": 10.99,
+              "verified_citations": 10,
+              "unverified_citations": 0,
+              "unique_verified_urls": 8,
+              "global_verified_urls": 8,
+              "jd_score": 6
+            },
+            "report_chars": 2000
+          }
+        }
+      ],
+      "summary": {
+        "team_avg": {
+          "total_sec": 41.05,
+          "total_tokens": 77843.0,
+          "total_searches": 13.0,
+          "unique_verified_urls": 6.0,
+          "global_verified_urls": 6.0,
+          "unverified_citations": 0.0,
+          "jd_score": 6.0,
+          "num_sections": 4.0,
+          "num_retries": 1.0
+        },
+        "baseline_avg": {
+          "total_sec": 10.54,
+          "total_tokens": 14495.5,
+          "total_searches": 4.0,
+          "unique_verified_urls": 7.0,
+          "global_verified_urls": 6.5,
+          "unverified_citations": 0.0,
+          "jd_score": 6.0
+        }
+      }
+    },
+    {
+      "id": "market_ai_agent_engineer",
+      "type": "복합 2 (기업 규모·시장 비교)",
+      "query": "AI 에이전트 엔지니어(AI Agent Engineer) 직무를 글로벌 빅테크·국내 대기업·스타트업 기준으로 비교해 표준 직무기술표와 기업 규모별 역할/역량 차이점을 정리해줘.",
+      "human_plan": [
+        "글로벌 빅테크 기준 AI 에이전트 엔지니어",
+        "국내 대기업 기준 AI 에이전트 엔지니어",
+        "스타트업 기준 AI 에이전트 엔지니어"
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "team": {
+            "plan_rationale": "글로벌 빅테크, 국내 대기업, 스타트업은 각기 다른 규모와 운영 방식으로 인해 AI 에이전트 엔지니어의 역할과 요구되는 역량이 다를 수 있다. 따라서 기업 규모에 따라 조사 과제를 나누어 각기 다른 직무기술표와 역량 차이를 분석할 필요가 있다.",
+            "plan": [
+              {
+                "title": "글로벌 빅테크 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "en",
+                "brief": "글로벌 빅테크 기업에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 주로 영어 자료를 활용하여 구글, 아마존, 페이스북 등의 채용 공고와 리포트를 참고한다.",
+                "feedback": "검색 결과에 없는 미검증 URL 1건 포함"
+              },
+              {
+                "title": "국내 대기업 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "ko",
+                "brief": "국내 대기업에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 삼성, LG, 현대 등의 채용 공고와 관련 리포트를 참고하여 한국어 자료를 중심으로 분석한다.",
+                "feedback": ""
+              },
+              {
+                "title": "스타트업 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "both",
+                "brief": "스타트업 환경에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 다양한 스타트업의 채용 공고와 리포트를 참고하여 영어와 한국어 자료를 모두 활용한다.",
+                "feedback": "검증된 인용 출처 부족 (0개 < 2개)"
+              }
+            ],
+            "drafts": [
+              {
+                "idx": 0,
+                "round": 1,
+                "title": "글로벌 빅테크 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "en",
+                "brief": "글로벌 빅테크 기업에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 주로 영어 자료를 활용하여 구글, 아마존, 페이스북 등의 채용 공고와 리포트를 참고한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "AI Agent Engineer",
+                  "job_definition": "AI 에이전트 엔지니어는 인공지능 시스템을 설계하고 구현하여 복잡한 작업을 자동화하며, 다양한 데이터 소스를 활용하여 의사 결정을 지원하는 역할을 수행합니다. 이들은 주로 대규모 시스템에서 AI 에이전트를 개발하고 최적화하여 고객의 요구를 충족시키는 데 중점을 둡니다.",
+                  "core_tasks": [
+                    "AI 에이전트를 설계하고 구현하여 복잡한 작업을 자동화한다. [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer]",
+                    "고객의 요구에 맞춰 AI 솔루션을 최적화하고 배포한다. [https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer]",
+                    "AI 시스템의 성능을 모니터링하고 평가하여 지속적으로 개선한다. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]",
+                    "고객 피드백을 수집하고 이를 바탕으로 제품 전략에 기여한다. [https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google]"
+                  ],
+                  "hard_skills": [
+                    "Python 프로그래밍 및 비동기 프로그래밍에 대한 깊은 이해",
+                    "AI 모델 및 에이전트 프레임워크에 대한 실무 경험",
+                    "대규모 시스템 설계 및 데이터 처리 기술"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력",
+                    "고객과의 효과적인 커뮤니케이션 능력"
+                  ],
+                  "kpis": [
+                    "AI 에이전트의 성능 지표(정확도, 응답 시간 등) [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer]",
+                    "고객 만족도 및 피드백 반영률 [https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c]"
+                  ],
+                  "level_criteria": "Junior / Mid / Senior로 나뉘며, 각 레벨에 따라 책임과 기술 요구 사항이 다름. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]",
+                  "market_notes": "글로벌 빅테크 기업에서는 AI 에이전트 엔지니어가 대규모 시스템에서의 AI 솔루션을 설계하고 구현하는 데 중점을 두며, 고객의 복잡한 요구를 충족시키기 위해 다양한 기술과 도구를 활용합니다. [https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI Agent Engineer\n- 직무 정의: AI 에이전트 엔지니어는 인공지능 시스템을 설계하고 구현하여 복잡한 작업을 자동화하며, 다양한 데이터 소스를 활용하여 의사 결정을 지원하는 역할을 수행합니다. 이들은 주로 대규모 시스템에서 AI 에이전트를 개발하고 최적화하여 고객의 요구를 충족시키는 데 중점을 둡니다.\n- 핵심 과업:\n  * AI 에이전트를 설계하고 구현하여 복잡한 작업을 자동화한다. [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer]\n  * 고객의 요구에 맞춰 AI 솔루션을 최적화하고 배포한다. [https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer]\n  * AI 시스템의 성능을 모니터링하고 평가하여 지속적으로 개선한다. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]\n  * 고객 피드백을 수집하고 이를 바탕으로 제품 전략에 기여한다. [https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google]\n- 필수 하드 스킬: Python 프로그래밍 및 비동기 프로그래밍에 대한 깊은 이해, AI 모델 및 에이전트 프레임워크에 대한 실무 경험, 대규모 시스템 설계 및 데이터 처리 기술\n- 필수 소프트 스킬: 문제 해결 능력, 고객과의 효과적인 커뮤니케이션 능력\n- 주요 KPI:\n  * AI 에이전트의 성능 지표(정확도, 응답 시간 등) [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer]\n  * 고객 만족도 및 피드백 반영률 [https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c]\n- 연차/레벨 기준: Junior / Mid / Senior로 나뉘며, 각 레벨에 따라 책임과 기술 요구 사항이 다름. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]\n- 시장/권역 특징: 글로벌 빅테크 기업에서는 AI 에이전트 엔지니어가 대규모 시스템에서의 AI 솔루션을 설계하고 구현하는 데 중점을 두며, 고객의 복잡한 요구를 충족시키기 위해 다양한 기술과 도구를 활용합니다. [https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google]",
+                "queries": [
+                  "AI Agent Engineer job description Google Amazon Facebook"
+                ],
+                "found": [
+                  "https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer",
+                  "https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer",
+                  "https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google",
+                  "https://www.facebook.com/groups/509617013507726/posts/1812251546577593",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026"
+                ],
+                "cited": [
+                  "https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer",
+                  "https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026",
+                  "https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google",
+                  "https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer",
+                  "https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026",
+                  "https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google"
+                ],
+                "read_chars": 10489,
+                "tokens": {
+                  "input_tokens": 11695,
+                  "output_tokens": 1939,
+                  "total_tokens": 13634
+                },
+                "started_at": 3.03,
+                "ended_at": 29.72,
+                "duration_sec": 26.69
+              },
+              {
+                "idx": 1,
+                "round": 1,
+                "title": "국내 대기업 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "ko",
+                "brief": "국내 대기업에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 삼성, LG, 현대 등의 채용 공고와 관련 리포트를 참고하여 한국어 자료를 중심으로 분석한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "AI 에이전트 엔지니어",
+                  "job_definition": "AI 에이전트 엔지니어는 인공지능 기반의 에이전트 시스템을 설계하고 개발하며, 이를 통해 다양한 비즈니스 문제를 해결하는 역할을 수행한다. 이들은 AI 모델을 활용하여 자동화된 솔루션을 제공하고, 시스템의 성능을 최적화하는 데 중점을 둔다.",
+                  "core_tasks": [
+                    "AI 에이전트 아키텍처 설계 및 구현 [https://www.datasom.co.kr/news/articleView.html?idxno=210299]",
+                    "AI API 및 마이크로서비스 개발 [https://career.hyundai-autoever.com/ko/o/210269]",
+                    "AI 모델을 활용한 데이터 파이프라인 설계 및 구축 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board]",
+                    "사용자 피드백을 기반으로 시스템 개선 및 최적화 [https://linkareer.com/activity/357809]"
+                  ],
+                  "hard_skills": [
+                    "Python 및 Node.js 개발 경험 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board]",
+                    "AI 모델 및 알고리즘에 대한 이해 [https://www.datasom.co.kr/news/articleView.html?idxno=210299]",
+                    "데이터베이스 설계 및 운영 경험 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board]"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력 [https://www.datasom.co.kr/news/articleView.html?idxno=210299]",
+                    "팀워크 및 협업 능력 [https://linkareer.com/activity/357809]"
+                  ],
+                  "kpis": [
+                    "AI 시스템의 성능 개선률 [https://career.hyundai-autoever.com/ko/o/210269]",
+                    "프로젝트 완료 시간 준수율 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board]"
+                  ],
+                  "level_criteria": "경력 5년 이상 [https://career.hyundai-autoever.com/ko/o/210269]",
+                  "market_notes": "국내 대기업에서 AI 에이전트 엔지니어는 AI 기술을 활용하여 비즈니스 프로세스를 혁신하고, 다양한 산업에 적용되는 솔루션을 개발하는 역할을 맡고 있다. 이들은 특히 경력직을 선호하며, AI 기술의 최신 트렌드에 대한 이해가 필수적이다. [https://www.datasom.co.kr/news/articleView.html?idxno=210299]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI 에이전트 엔지니어\n- 직무 정의: AI 에이전트 엔지니어는 인공지능 기반의 에이전트 시스템을 설계하고 개발하며, 이를 통해 다양한 비즈니스 문제를 해결하는 역할을 수행한다. 이들은 AI 모델을 활용하여 자동화된 솔루션을 제공하고, 시스템의 성능을 최적화하는 데 중점을 둔다.\n- 핵심 과업:\n  * AI 에이전트 아키텍처 설계 및 구현 [https://www.datasom.co.kr/news/articleView.html?idxno=210299]\n  * AI API 및 마이크로서비스 개발 [https://career.hyundai-autoever.com/ko/o/210269]\n  * AI 모델을 활용한 데이터 파이프라인 설계 및 구축 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board]\n  * 사용자 피드백을 기반으로 시스템 개선 및 최적화 [https://linkareer.com/activity/357809]\n- 필수 하드 스킬: Python 및 Node.js 개발 경험 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board], AI 모델 및 알고리즘에 대한 이해 [https://www.datasom.co.kr/news/articleView.html?idxno=210299], 데이터베이스 설계 및 운영 경험 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board]\n- 필수 소프트 스킬: 문제 해결 능력 [https://www.datasom.co.kr/news/articleView.html?idxno=210299], 팀워크 및 협업 능력 [https://linkareer.com/activity/357809]\n- 주요 KPI:\n  * AI 시스템의 성능 개선률 [https://career.hyundai-autoever.com/ko/o/210269]\n  * 프로젝트 완료 시간 준수율 [https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board]\n- 연차/레벨 기준: 경력 5년 이상 [https://career.hyundai-autoever.com/ko/o/210269]\n- 시장/권역 특징: 국내 대기업에서 AI 에이전트 엔지니어는 AI 기술을 활용하여 비즈니스 프로세스를 혁신하고, 다양한 산업에 적용되는 솔루션을 개발하는 역할을 맡고 있다. 이들은 특히 경력직을 선호하며, AI 기술의 최신 트렌드에 대한 이해가 필수적이다. [https://www.datasom.co.kr/news/articleView.html?idxno=210299]",
+                "queries": [
+                  "AI 에이전트 엔지니어 채용 공고 삼성 LG 현대",
+                  "AI 에이전트 엔지니어 삼성 LG 현대 채용 공고"
+                ],
+                "found": [
+                  "https://career.hyundai-autoever.com/ko/o/210269",
+                  "https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board",
+                  "https://career.rememberapp.co.kr/job/posting/362942",
+                  "https://kr.linkedin.com/pulse/%EC%9D%B4%EC%A0%95%EC%8B%9D%EC%9D%98-%EC%B1%84%EC%9A%A9-%EB%B8%8C%EB%A6%AC%ED%95%91-2026%EB%85%84-3%EC%9B%94-%EB%91%98%EC%A7%B8-%EC%A3%BC%EC%82%BC%EC%84%B1-%EA%B3%B5%EC%B1%84-%EA%B3%B5%EC%8B%9D-%EC%8B%9C%EC%9E%91-gsatskctlg-way-fit-%EC%A0%95%EC%8B%9D-%EC%9D%B4-hpl0e",
+                  "https://linkareer.com/activity/357809",
+                  "https://www.datasom.co.kr/news/articleView.html?idxno=210299",
+                  "https://www.mk.co.kr/article/11326642",
+                  "https://www.threads.com/@jmhong2020/post/DXKg3c1EnSD/%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C-agentic-ai-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4-%EA%B3%B5%EA%B3%A0-%ED%95%9C-%EC%9E%A5%EC%97%90%EC%84%9C-%EC%B6%9C%EB%B0%9C%ED%95%B4-%ED%95%9C%EA%B5%AD%EC%97%90%EC%84%9C-%EC%9D%B4-%EC%A7%81%EA%B5%B0%EC%9D%B4-2026%EB%85%84-1%EB%B6%84%EA%B8%B0%EC%97%90-%EC%96%BC%EB%A7%88%EB%82%98-%EC%BB%A4%EC%A1%8C%EB%8A%94%EC%A7%80-%EC%B0%BE%EC%95%84%EB%B4%A4%EB%8B%A4%ED%95%9C%EA%B5%AD-agentic-?hl=ko"
+                ],
+                "cited": [
+                  "https://www.datasom.co.kr/news/articleView.html?idxno=210299",
+                  "https://career.hyundai-autoever.com/ko/o/210269",
+                  "https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board",
+                  "https://linkareer.com/activity/357809",
+                  "https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board",
+                  "https://www.datasom.co.kr/news/articleView.html?idxno=210299",
+                  "https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board",
+                  "https://www.datasom.co.kr/news/articleView.html?idxno=210299",
+                  "https://linkareer.com/activity/357809",
+                  "https://career.hyundai-autoever.com/ko/o/210269",
+                  "https://career.rememberapp.co.kr/job/posting/319274?curationLocation=job_posting_tab&channel=theme_job_board&jdViewSource=theme_job_board",
+                  "https://career.hyundai-autoever.com/ko/o/210269",
+                  "https://www.datasom.co.kr/news/articleView.html?idxno=210299"
+                ],
+                "read_chars": 20004,
+                "tokens": {
+                  "input_tokens": 10335,
+                  "output_tokens": 723,
+                  "total_tokens": 11058
+                },
+                "started_at": 3.06,
+                "ended_at": 17.64,
+                "duration_sec": 14.58
+              },
+              {
+                "idx": 2,
+                "round": 1,
+                "title": "스타트업 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "both",
+                "brief": "스타트업 환경에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 다양한 스타트업의 채용 공고와 리포트를 참고하여 영어와 한국어 자료를 모두 활용한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "AI 에이전트 엔지니어",
+                  "job_definition": "AI 에이전트 엔지니어는 LLM(대형 언어 모델)을 기반으로 하는 에이전트를 설계, 구축 및 운영하는 역할을 맡습니다. 이들은 복잡한 작업을 자동화하고, 다단계 문제 해결을 위한 지능형 시스템을 개발하여 비즈니스 환경에서의 효율성을 높입니다. 또한, AI 에이전트의 안전하고 신뢰할 수 있는 작동을 보장하기 위해 다양한 기술적 조치를 취합니다.",
+                  "core_tasks": [
+                    "AI 에이전트의 설계 및 구축",
+                    "비즈니스 시스템과의 통합 및 최적화",
+                    "다단계 작업을 수행하는 지능형 시스템 개발",
+                    "AI 에이전트의 성능 모니터링 및 평가",
+                    "고객 요구에 맞춘 AI 솔루션 제공"
+                  ],
+                  "hard_skills": [
+                    "Python, TypeScript, Go 등의 프로그래밍 언어",
+                    "LLM 및 에이전트 메커니즘에 대한 전문 지식",
+                    "AI 시스템의 배포 및 운영 경험"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력",
+                    "팀 협업 및 커뮤니케이션 능력"
+                  ],
+                  "kpis": [
+                    "AI 에이전트의 성능 지표(정확도, 응답 시간 등)",
+                    "프로젝트 완료 시간 및 비용 효율성"
+                  ],
+                  "level_criteria": "주니어(1-3년) / 미드(3-5년) / 시니어(5년 이상)",
+                  "market_notes": "스타트업 환경에서는 빠른 변화와 혁신이 요구되며, 팀원 간의 협업이 중요합니다. 또한, 자원이 제한적일 수 있어 다양한 역할을 수행해야 할 필요성이 큽니다.",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI 에이전트 엔지니어\n- 직무 정의: AI 에이전트 엔지니어는 LLM(대형 언어 모델)을 기반으로 하는 에이전트를 설계, 구축 및 운영하는 역할을 맡습니다. 이들은 복잡한 작업을 자동화하고, 다단계 문제 해결을 위한 지능형 시스템을 개발하여 비즈니스 환경에서의 효율성을 높입니다. 또한, AI 에이전트의 안전하고 신뢰할 수 있는 작동을 보장하기 위해 다양한 기술적 조치를 취합니다.\n- 핵심 과업:\n  * AI 에이전트의 설계 및 구축\n  * 비즈니스 시스템과의 통합 및 최적화\n  * 다단계 작업을 수행하는 지능형 시스템 개발\n  * AI 에이전트의 성능 모니터링 및 평가\n  * 고객 요구에 맞춘 AI 솔루션 제공\n- 필수 하드 스킬: Python, TypeScript, Go 등의 프로그래밍 언어, LLM 및 에이전트 메커니즘에 대한 전문 지식, AI 시스템의 배포 및 운영 경험\n- 필수 소프트 스킬: 문제 해결 능력, 팀 협업 및 커뮤니케이션 능력\n- 주요 KPI:\n  * AI 에이전트의 성능 지표(정확도, 응답 시간 등)\n  * 프로젝트 완료 시간 및 비용 효율성\n- 연차/레벨 기준: 주니어(1-3년) / 미드(3-5년) / 시니어(5년 이상)\n- 시장/권역 특징: 스타트업 환경에서는 빠른 변화와 혁신이 요구되며, 팀원 간의 협업이 중요합니다. 또한, 자원이 제한적일 수 있어 다양한 역할을 수행해야 할 필요성이 큽니다.",
+                "queries": [
+                  "AI Agent Engineer job description startup"
+                ],
+                "found": [
+                  "https://startup.jobs/founding-agentic-engineer-clera-9670019",
+                  "https://startup.jobs/principal-ai-agent-engineer-zoom-8415824",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193",
+                  "https://www.litespace.io/research/post-ai-jobs/ai-agent-engineer"
+                ],
+                "cited": [],
+                "read_chars": 9417,
+                "tokens": {
+                  "input_tokens": 16922,
+                  "output_tokens": 2003,
+                  "total_tokens": 18925
+                },
+                "started_at": 3.13,
+                "ended_at": 31.63,
+                "duration_sec": 28.5
+              },
+              {
+                "idx": 0,
+                "round": 2,
+                "title": "글로벌 빅테크 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "en",
+                "brief": "글로벌 빅테크 기업에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 주로 영어 자료를 활용하여 구글, 아마존, 페이스북 등의 채용 공고와 리포트를 참고한다.",
+                "feedback_received": "검색 결과에 없는 미검증 URL 1건 포함",
+                "structured": {
+                  "job_title_local": "AI 에이전트 엔지니어",
+                  "job_definition": "AI 에이전트 엔지니어는 인공지능 에이전트를 설계하고 개발하여 특정 비즈니스 또는 기술 작업을 수행하도록 하는 역할을 맡습니다. 이들은 대규모 언어 모델과 API를 활용하여 에이전트의 아키텍처를 설계하고, 외부 시스템과 통합하여 에이전트가 효율적으로 작동하도록 합니다. 또한, 에이전트의 성능을 평가하고 개선하는 작업도 포함됩니다.",
+                  "core_tasks": [
+                    "AI 에이전트 아키텍처 설계 및 개발 [https://www.placewell.com/ai-agent-engineer]",
+                    "비즈니스 요구 사항을 기반으로 한 AI 워크플로우 정의 [https://www.getpro.co/en/jobs/agent-engineer]",
+                    "대규모 언어 모델 및 API 통합 [https://www.devopsschool.com/blog/ai-agent-engineer-role-blueprint-responsibilities-skills-kpis-and-career-path]",
+                    "AI 에이전트의 성능 평가 및 개선 [https://www.pedowitzgroup.com/what-kpis-track-ai-agent-performance]"
+                  ],
+                  "hard_skills": [
+                    "Python 프로그래밍 및 비동기 프로그래밍 [https://www.ziprecruiter.com/e/What-are-the-key-skills-and-qualifications-needed-to-thrive-in-the-Ai-Agent-Engineer-position-and-why-are-they-important]",
+                    "대규모 언어 모델 및 AI 프레임워크에 대한 이해 [https://www.mygreatlearning.com/blog/the-complete-ai-agent-engineer-skills-stack-you-need-in-2026]",
+                    "API 및 도구 호출에 대한 경험 [https://zenvanriel.com/ai-engineer-blog/essential-ai-agent-skills-every-engineer-needs-in-2026]"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력 [https://www.ziprecruiter.com/e/What-are-the-key-skills-and-qualifications-needed-to-thrive-in-the-Ai-Agent-Engineer-position-and-why-are-they-important]",
+                    "효과적인 커뮤니케이션 및 팀워크 [https://www.mygreatlearning.com/blog/the-complete-ai-agent-engineer-skills-stack-you-need-in-2026]"
+                  ],
+                  "kpis": [
+                    "작업 성공률 [https://www.pedowitzgroup.com/what-kpis-track-ai-agent-performance]",
+                    "비용 대비 성공적인 작업 수 [https://www.linkedin.com/pulse/kpi-stack-ai-agents-from-task-success-business-outcome-singh-yabmc]"
+                  ],
+                  "level_criteria": "주니어 / 미드 / 시니어로 구분되며, 주니어는 기본적인 도구 통합 및 평가 작업을 수행하고, 미드는 전체 에이전트 설계를 담당하며, 시니어는 플랫폼 아키텍처를 관리합니다. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]",
+                  "market_notes": "글로벌 빅테크 기업에서는 AI 에이전트 엔지니어가 대규모 시스템 설계 및 배포에 중점을 두며, 복잡한 고객 요구를 충족하기 위해 다양한 기술 스택을 활용합니다. 또한, 이러한 기업들은 기술적 우수성을 중시하며, 엔지니어는 고객 성공을 직접적으로 지원하는 역할을 수행합니다. [https://www.placewell.com/ai-agents-engineer-2]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI 에이전트 엔지니어\n- 직무 정의: AI 에이전트 엔지니어는 인공지능 에이전트를 설계하고 개발하여 특정 비즈니스 또는 기술 작업을 수행하도록 하는 역할을 맡습니다. 이들은 대규모 언어 모델과 API를 활용하여 에이전트의 아키텍처를 설계하고, 외부 시스템과 통합하여 에이전트가 효율적으로 작동하도록 합니다. 또한, 에이전트의 성능을 평가하고 개선하는 작업도 포함됩니다.\n- 핵심 과업:\n  * AI 에이전트 아키텍처 설계 및 개발 [https://www.placewell.com/ai-agent-engineer]\n  * 비즈니스 요구 사항을 기반으로 한 AI 워크플로우 정의 [https://www.getpro.co/en/jobs/agent-engineer]\n  * 대규모 언어 모델 및 API 통합 [https://www.devopsschool.com/blog/ai-agent-engineer-role-blueprint-responsibilities-skills-kpis-and-career-path]\n  * AI 에이전트의 성능 평가 및 개선 [https://www.pedowitzgroup.com/what-kpis-track-ai-agent-performance]\n- 필수 하드 스킬: Python 프로그래밍 및 비동기 프로그래밍 [https://www.ziprecruiter.com/e/What-are-the-key-skills-and-qualifications-needed-to-thrive-in-the-Ai-Agent-Engineer-position-and-why-are-they-important], 대규모 언어 모델 및 AI 프레임워크에 대한 이해 [https://www.mygreatlearning.com/blog/the-complete-ai-agent-engineer-skills-stack-you-need-in-2026], API 및 도구 호출에 대한 경험 [https://zenvanriel.com/ai-engineer-blog/essential-ai-agent-skills-every-engineer-needs-in-2026]\n- 필수 소프트 스킬: 문제 해결 능력 [https://www.ziprecruiter.com/e/What-are-the-key-skills-and-qualifications-needed-to-thrive-in-the-Ai-Agent-Engineer-position-and-why-are-they-important], 효과적인 커뮤니케이션 및 팀워크 [https://www.mygreatlearning.com/blog/the-complete-ai-agent-engineer-skills-stack-you-need-in-2026]\n- 주요 KPI:\n  * 작업 성공률 [https://www.pedowitzgroup.com/what-kpis-track-ai-agent-performance]\n  * 비용 대비 성공적인 작업 수 [https://www.linkedin.com/pulse/kpi-stack-ai-agents-from-task-success-business-outcome-singh-yabmc]\n- 연차/레벨 기준: 주니어 / 미드 / 시니어로 구분되며, 주니어는 기본적인 도구 통합 및 평가 작업을 수행하고, 미드는 전체 에이전트 설계를 담당하며, 시니어는 플랫폼 아키텍처를 관리합니다. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]\n- 시장/권역 특징: 글로벌 빅테크 기업에서는 AI 에이전트 엔지니어가 대규모 시스템 설계 및 배포에 중점을 두며, 복잡한 고객 요구를 충족하기 위해 다양한 기술 스택을 활용합니다. 또한, 이러한 기업들은 기술적 우수성을 중시하며, 엔지니어는 고객 성공을 직접적으로 지원하는 역할을 수행합니다. [https://www.placewell.com/ai-agents-engineer-2]",
+                "queries": [
+                  "AI Agent Engineer job description Google Amazon Facebook",
+                  "AI Agent Engineer roles responsibilities requirements",
+                  "AI Agent Engineer skills competencies",
+                  "AI Agent Engineer KPI performance metrics"
+                ],
+                "found": [
+                  "https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer",
+                  "https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer",
+                  "https://medium.com/@npavfan2facts/evaluating-ai-agents-metrics-that-actually-matter-c8526dc94a72",
+                  "https://medium.com@medium.com/barcelona-code-school/ai-agent-engineer-skills-what-you-need-beyond-prompt-engineering-92b350a19d6b",
+                  "https://www.byp.network/jobs/540548064-software-engineer-iii-generative-ai-agent-engineering-at-google",
+                  "https://www.devopsschool.com/blog/ai-agent-engineer-role-blueprint-responsibilities-skills-kpis-and-career-path",
+                  "https://www.facebook.com/groups/509617013507726/posts/1812251546577593",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://www.getpro.co/en/jobs/agent-engineer",
+                  "https://www.linkedin.com/posts/pascalbornet_ai-agents-kpis-activity-7366102573159702528-OfvB",
+                  "https://www.linkedin.com/pulse/kpi-stack-ai-agents-from-task-success-business-outcome-singh-yabmc",
+                  "https://www.mygreatlearning.com/blog/the-complete-ai-agent-engineer-skills-stack-you-need-in-2026",
+                  "https://www.nice.com/ai-agent-observability/ai-agent-performance-metrics",
+                  "https://www.pedowitzgroup.com/what-kpis-track-ai-agent-performance",
+                  "https://www.placewell.com/ai-agent-engineer",
+                  "https://www.placewell.com/ai-agents-engineer-2",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026",
+                  "https://www.ziprecruiter.com/e/What-are-the-key-skills-and-qualifications-needed-to-thrive-in-the-Ai-Agent-Engineer-position-and-why-are-they-important",
+                  "https://yo@dev.to/bcncodeschool/ai-agent-engineer-skills-what-you-need-beyond-prompt-engineering-1889",
+                  "https://zenvanriel.com/ai-engineer-blog/essential-ai-agent-skills-every-engineer-needs-in-2026"
+                ],
+                "cited": [
+                  "https://www.placewell.com/ai-agent-engineer",
+                  "https://www.getpro.co/en/jobs/agent-engineer",
+                  "https://www.devopsschool.com/blog/ai-agent-engineer-role-blueprint-responsibilities-skills-kpis-and-career-path",
+                  "https://www.pedowitzgroup.com/what-kpis-track-ai-agent-performance",
+                  "https://www.ziprecruiter.com/e/What-are-the-key-skills-and-qualifications-needed-to-thrive-in-the-Ai-Agent-Engineer-position-and-why-are-they-important",
+                  "https://www.mygreatlearning.com/blog/the-complete-ai-agent-engineer-skills-stack-you-need-in-2026",
+                  "https://zenvanriel.com/ai-engineer-blog/essential-ai-agent-skills-every-engineer-needs-in-2026",
+                  "https://www.ziprecruiter.com/e/What-are-the-key-skills-and-qualifications-needed-to-thrive-in-the-Ai-Agent-Engineer-position-and-why-are-they-important",
+                  "https://www.mygreatlearning.com/blog/the-complete-ai-agent-engineer-skills-stack-you-need-in-2026",
+                  "https://www.pedowitzgroup.com/what-kpis-track-ai-agent-performance",
+                  "https://www.linkedin.com/pulse/kpi-stack-ai-agents-from-task-success-business-outcome-singh-yabmc",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026",
+                  "https://www.placewell.com/ai-agents-engineer-2"
+                ],
+                "read_chars": 42410,
+                "tokens": {
+                  "input_tokens": 13203,
+                  "output_tokens": 891,
+                  "total_tokens": 14094
+                },
+                "started_at": 31.63,
+                "ended_at": 44.78,
+                "duration_sec": 13.14
+              },
+              {
+                "idx": 2,
+                "round": 2,
+                "title": "스타트업 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "both",
+                "brief": "스타트업 환경에서 AI 에이전트 엔지니어의 역할과 요구되는 역량을 조사한다. 다양한 스타트업의 채용 공고와 리포트를 참고하여 영어와 한국어 자료를 모두 활용한다.",
+                "feedback_received": "검증된 인용 출처 부족 (0개 < 2개)",
+                "structured": {
+                  "job_title_local": "AI 에이전트 엔지니어",
+                  "job_definition": "AI 에이전트 엔지니어는 AI 시스템을 설계하고 구축하여 복잡한 작업을 자동화하는 역할을 맡습니다. 이들은 LLM(대형 언어 모델)을 활용하여 도구를 사용하고, 컨텍스트를 유지하며, 다단계 작업을 수행하는 에이전트를 운영합니다. 스타트업 환경에서는 빠른 프로토타이핑과 실험을 통해 고객의 요구에 맞는 솔루션을 신속하게 제공하는 것이 중요합니다.",
+                  "core_tasks": [
+                    "AI 에이전트를 설계하고 구축하여 비즈니스 프로세스를 자동화한다. [https://www.fonzi.ai/blog/ai-agent-engineer]",
+                    "고객 요구에 맞는 프로토타입을 개발하고 피드백을 통해 개선한다. [https://nocodejobs.org/ai-agent-jobs/ai-agent-engineer-jobs]",
+                    "API와 데이터베이스를 연결하여 AI 시스템의 통합을 관리한다. [https://www.getpro.co/en/jobs/agent-engineer]",
+                    "에이전트의 성능을 모니터링하고 문제를 해결하여 안정성을 유지한다. [https://apply.workable.com/joinbeam/j/50A28B0329]"
+                  ],
+                  "hard_skills": [
+                    "Python 및 SQL에 대한 강한 이해 [https://startup.jobs/ai-agent-engineer-nutanix-10631392]",
+                    "REST API 및 클라우드 플랫폼(AWS, Azure, GCP) 경험 [https://startup.jobs/software-engineer-ai-agent-patsnap-7893564]",
+                    "AI 에이전트 및 LLM 기반 애플리케이션 구축 경험 [https://metodoviral.com/en/news/coding-agent-changes-hiring-model-at-ai-startup]"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력 및 비판적 사고 [https://metodoviral.com/en/news/coding-agent-changes-hiring-model-at-ai-startup]",
+                    "고객 요구를 이해하고 이를 기술적 솔루션으로 변환하는 능력 [https://www.fonzi.ai/blog/ai-agent-engineer]"
+                  ],
+                  "kpis": [
+                    "AI 에이전트의 성공적인 배포 및 운영 비율 [https://www.fonzi.ai/blog/ai-agent-engineer]",
+                    "프로토타입 개발 후 고객 피드백 반영 속도 [https://nocodejobs.org/ai-agent-jobs/ai-agent-engineer-jobs]"
+                  ],
+                  "level_criteria": "Junior / Mid / Senior로 나뉘며, Junior는 기본적인 프로그래밍 능력과 AI 이해도를 요구하고, Mid는 독립적인 프로젝트 수행 능력을, Senior는 팀 리딩 및 전략적 사고를 요구한다. [https://www.fonzi.ai/blog/ai-agent-engineer]",
+                  "market_notes": "스타트업 환경에서는 빠른 변화와 실험이 중요하며, 에이전트 엔지니어는 높은 자율성과 책임감을 요구받습니다. 또한, 기술적 요구사항이 빠르게 변화하므로 지속적인 학습과 적응력이 필수적입니다. [https://www.fonzi.ai/blog/ai-agent-engineer]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI 에이전트 엔지니어\n- 직무 정의: AI 에이전트 엔지니어는 AI 시스템을 설계하고 구축하여 복잡한 작업을 자동화하는 역할을 맡습니다. 이들은 LLM(대형 언어 모델)을 활용하여 도구를 사용하고, 컨텍스트를 유지하며, 다단계 작업을 수행하는 에이전트를 운영합니다. 스타트업 환경에서는 빠른 프로토타이핑과 실험을 통해 고객의 요구에 맞는 솔루션을 신속하게 제공하는 것이 중요합니다.\n- 핵심 과업:\n  * AI 에이전트를 설계하고 구축하여 비즈니스 프로세스를 자동화한다. [https://www.fonzi.ai/blog/ai-agent-engineer]\n  * 고객 요구에 맞는 프로토타입을 개발하고 피드백을 통해 개선한다. [https://nocodejobs.org/ai-agent-jobs/ai-agent-engineer-jobs]\n  * API와 데이터베이스를 연결하여 AI 시스템의 통합을 관리한다. [https://www.getpro.co/en/jobs/agent-engineer]\n  * 에이전트의 성능을 모니터링하고 문제를 해결하여 안정성을 유지한다. [https://apply.workable.com/joinbeam/j/50A28B0329]\n- 필수 하드 스킬: Python 및 SQL에 대한 강한 이해 [https://startup.jobs/ai-agent-engineer-nutanix-10631392], REST API 및 클라우드 플랫폼(AWS, Azure, GCP) 경험 [https://startup.jobs/software-engineer-ai-agent-patsnap-7893564], AI 에이전트 및 LLM 기반 애플리케이션 구축 경험 [https://metodoviral.com/en/news/coding-agent-changes-hiring-model-at-ai-startup]\n- 필수 소프트 스킬: 문제 해결 능력 및 비판적 사고 [https://metodoviral.com/en/news/coding-agent-changes-hiring-model-at-ai-startup], 고객 요구를 이해하고 이를 기술적 솔루션으로 변환하는 능력 [https://www.fonzi.ai/blog/ai-agent-engineer]\n- 주요 KPI:\n  * AI 에이전트의 성공적인 배포 및 운영 비율 [https://www.fonzi.ai/blog/ai-agent-engineer]\n  * 프로토타입 개발 후 고객 피드백 반영 속도 [https://nocodejobs.org/ai-agent-jobs/ai-agent-engineer-jobs]\n- 연차/레벨 기준: Junior / Mid / Senior로 나뉘며, Junior는 기본적인 프로그래밍 능력과 AI 이해도를 요구하고, Mid는 독립적인 프로젝트 수행 능력을, Senior는 팀 리딩 및 전략적 사고를 요구한다. [https://www.fonzi.ai/blog/ai-agent-engineer]\n- 시장/권역 특징: 스타트업 환경에서는 빠른 변화와 실험이 중요하며, 에이전트 엔지니어는 높은 자율성과 책임감을 요구받습니다. 또한, 기술적 요구사항이 빠르게 변화하므로 지속적인 학습과 적응력이 필수적입니다. [https://www.fonzi.ai/blog/ai-agent-engineer]",
+                "queries": [
+                  "AI Agent Engineer role startup",
+                  "AI Agent Engineer skills startup",
+                  "AI Agent Engineer job description startup",
+                  "AI Agent Engineer responsibilities startup"
+                ],
+                "found": [
+                  "https://apply.workable.com/joinbeam/j/50A28B0329",
+                  "https://bebee.com/in/jobs/agent-engineer-ai-stealth-video-generation-startup-solpur--jobs-sea-3988672570",
+                  "https://github.com/loginvijayan/ai-agent-skills",
+                  "https://metodoviral.com/en/news/coding-agent-changes-hiring-model-at-ai-startup",
+                  "https://nocodejobs.org/ai-agent-jobs/ai-agent-engineer-jobs",
+                  "https://startup.jobs/ai-agent-engineer-nutanix-10631392",
+                  "https://startup.jobs/founding-agentic-engineer-clera-9670019",
+                  "https://startup.jobs/middle-ai-agent-developer-ai-integration-engineer-langate-software-7089769",
+                  "https://startup.jobs/principal-ai-agent-engineer-zoom-8415824",
+                  "https://startup.jobs/software-engineer-ai-agent-patsnap-7893564",
+                  "https://www.agent-engineering.dev/article/meet-the-ai-agent-engineer-essential-skills-for-the-next-era-of-software",
+                  "https://www.facebook.com/groups/1025166646935100/posts/1156888007096296",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://www.getpro.co/en/jobs/agent-engineer",
+                  "https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193",
+                  "https://www.linkedin.com/pulse/how-hire-agentic-ai-engineers-2026-startup-hiring-playbook-nelson-g1dtf",
+                  "https://www.litespace.io/research/post-ai-jobs/ai-agent-engineer"
+                ],
+                "cited": [
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://nocodejobs.org/ai-agent-jobs/ai-agent-engineer-jobs",
+                  "https://www.getpro.co/en/jobs/agent-engineer",
+                  "https://apply.workable.com/joinbeam/j/50A28B0329",
+                  "https://startup.jobs/ai-agent-engineer-nutanix-10631392",
+                  "https://startup.jobs/software-engineer-ai-agent-patsnap-7893564",
+                  "https://metodoviral.com/en/news/coding-agent-changes-hiring-model-at-ai-startup",
+                  "https://metodoviral.com/en/news/coding-agent-changes-hiring-model-at-ai-startup",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://nocodejobs.org/ai-agent-jobs/ai-agent-engineer-jobs",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer"
+                ],
+                "read_chars": 40857,
+                "tokens": {
+                  "input_tokens": 13128,
+                  "output_tokens": 825,
+                  "total_tokens": 13953
+                },
+                "started_at": 31.63,
+                "ended_at": 44.47,
+                "duration_sec": 12.83
+              }
+            ],
+            "review_reports": [
+              {
+                "round": 1,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "글로벌 빅테크 AI 에이전트 엔지니어",
+                    "round": 1,
+                    "passed": false,
+                    "issues": [
+                      "검색 결과에 없는 미검증 URL 1건 포함"
+                    ]
+                  },
+                  {
+                    "idx": 1,
+                    "title": "국내 대기업 AI 에이전트 엔지니어",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 2,
+                    "title": "스타트업 AI 에이전트 엔지니어",
+                    "round": 1,
+                    "passed": false,
+                    "issues": [
+                      "검증된 인용 출처 부족 (0개 < 2개)"
+                    ]
+                  }
+                ],
+                "retried": [
+                  "글로벌 빅테크 AI 에이전트 엔지니어",
+                  "스타트업 AI 에이전트 엔지니어"
+                ]
+              },
+              {
+                "round": 2,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "글로벌 빅테크 AI 에이전트 엔지니어",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 1,
+                    "title": "국내 대기업 AI 에이전트 엔지니어",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 2,
+                    "title": "스타트업 AI 에이전트 엔지니어",
+                    "round": 2,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": []
+              }
+            ],
+            "log": [
+              "① 기획 (3.0s) — 소주제 3개 분할 | 이유: 글로벌 빅테크, 국내 대기업, 스타트업은 각기 다른 규모와 운영 방식으로 인해 AI 에이전트 엔지니어의 역할과 요구되는 역량이 다를 수 있다. 따라서 기업 규모에 따라 조사 과제를 나누어 각기 다른 직무기술표와 역량 차이를 분석할 필요가 있다.",
+              "     [0] 글로벌 빅테크 AI 에이전트 엔지니어 (company_scale, lang=en)",
+              "     [1] 국내 대기업 AI 에이전트 엔지니어 (company_scale, lang=ko)",
+              "     [2] 스타트업 AI 에이전트 엔지니어 (company_scale, lang=both)",
+              "   ② 워커[R1] «글로벌 빅테크 AI 에이전트 엔지니어» 검색 1회, 26.7s, 토큰 13,634, 출처 4/5건",
+              "   ② 워커[R1] «국내 대기업 AI 에이전트 엔지니어» 검색 2회, 14.6s, 토큰 11,058, 출처 4/4건",
+              "   ② 워커[R1] «스타트업 AI 에이전트 엔지니어» 검색 1회, 28.5s, 토큰 18,925, 출처 0/0건",
+              "③ 점검 (R1) — 기준 미달 워커 2명 재작업 지시 (R2)",
+              "     ↻ [0] 글로벌 빅테크 AI 에이전트 엔지니어: 검색 결과에 없는 미검증 URL 1건 포함",
+              "     ↻ [2] 스타트업 AI 에이전트 엔지니어: 검증된 인용 출처 부족 (0개 < 2개)",
+              "   ② 워커[R2] «글로벌 빅테크 AI 에이전트 엔지니어» 검색 4회, 13.1s, 토큰 14,094, 출처 10/10건",
+              "   ② 워커[R2] «스타트업 AI 에이전트 엔지니어» 검색 4회, 12.8s, 토큰 13,953, 출처 7/7건",
+              "③ 점검 (R2) — 라운드 상한(2) 도달 → 종합으로 이동",
+              "④ 종합 (4.8s) — 보고서 2,005자, 검증 출처 7개 (미검증 0건), 총 49.6s / 76,723 tok"
+            ],
+            "metrics": {
+              "plan_tokens": 1435,
+              "plan_sec": 3.02,
+              "synth_tokens": 3624,
+              "synth_sec": 4.85,
+              "worker_tokens": 71664,
+              "total_tokens": 76723,
+              "total_sec": 49.63,
+              "total_searches": 12,
+              "num_sections": 3,
+              "num_worker_runs": 5,
+              "num_retries": 2,
+              "verified_citations": 10,
+              "unverified_citations": 0,
+              "unique_verified_urls": 7,
+              "global_verified_urls": 7,
+              "schema_pass_rate": 1.0,
+              "jd_score": 6
+            },
+            "report_chars": 2005
+          },
+          "baseline": {
+            "queries": [
+              "AI Agent Engineer job description in global big tech",
+              "AI Agent Engineer job description in Korean large companies",
+              "AI Agent Engineer job description in startups"
+            ],
+            "metrics": {
+              "model": "gpt-4o",
+              "search_budget": 12,
+              "total_searches": 3,
+              "read_chars": 29052,
+              "total_tokens": 11009,
+              "input_tokens": 9912,
+              "output_tokens": 1097,
+              "total_sec": 12.74,
+              "verified_citations": 9,
+              "unverified_citations": 0,
+              "unique_verified_urls": 8,
+              "global_verified_urls": 8,
+              "jd_score": 6
+            },
+            "report_chars": 2100
+          }
+        },
+        {
+          "run": 2,
+          "team": {
+            "plan_rationale": "글로벌 빅테크, 국내 대기업, 스타트업은 각각 다른 규모와 운영 방식을 가지며, AI 에이전트 엔지니어의 역할과 요구되는 역량이 다를 수 있다. 따라서 기업 규모별로 나누어 조사하는 것이 적절하다.",
+            "plan": [
+              {
+                "title": "글로벌 빅테크의 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "en",
+                "brief": "글로벌 빅테크 기업에서의 AI 에이전트 엔지니어 직무기술표와 요구 역량을 조사한다. 주요 채용 플랫폼과 리포트를 통해 글로벌 표준을 파악한다.",
+                "feedback": ""
+              },
+              {
+                "title": "국내 대기업의 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "ko",
+                "brief": "국내 대기업에서의 AI 에이전트 엔지니어 직무기술표와 요구 역량을 조사한다. 국내 채용 공고와 기업 리포트를 통해 대기업의 특성을 파악한다.",
+                "feedback": ""
+              },
+              {
+                "title": "스타트업의 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "both",
+                "brief": "스타트업 환경에서의 AI 에이전트 엔지니어 직무기술표와 요구 역량을 조사한다. 다양한 규모의 스타트업 채용 공고와 관련 리포트를 통해 스타트업의 특성을 파악한다.",
+                "feedback": ""
+              }
+            ],
+            "drafts": [
+              {
+                "idx": 0,
+                "round": 1,
+                "title": "글로벌 빅테크의 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "en",
+                "brief": "글로벌 빅테크 기업에서의 AI 에이전트 엔지니어 직무기술표와 요구 역량을 조사한다. 주요 채용 플랫폼과 리포트를 통해 글로벌 표준을 파악한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "AI 에이전트 엔지니어",
+                  "job_definition": "AI 에이전트 엔지니어는 복잡한 작업을 수행하는 지능형 에이전트를 설계하고 구축하는 역할을 맡습니다. 이들은 대규모 AI 시스템을 개발하고, 다양한 도구 및 API와 통합하여 비즈니스 프로세스를 자동화하며, 고객의 요구에 맞춘 솔루션을 제공합니다. 이 직무는 AI 기술의 최전선에서 고객의 문제를 해결하는 데 중점을 둡니다.",
+                  "core_tasks": [
+                    "다단계 에이전트 파이프라인 설계 및 구축 [https://jobdescription.org/jobs/artificial-intelligence/ai-agent-engineer]",
+                    "LLM과 외부 도구, API, 데이터베이스 통합 [https://www.techademy.com/ai-agent-engineer-job-salary-2026]",
+                    "에이전트의 메모리 시스템 구축 및 유지 관리 [https://apply.deloitte.com/en_US/careers/JobDetail/Agentic-AI-Engineer-Senior-Anthropic-Claude/363947]",
+                    "고객 요구에 맞춘 맞춤형 대화형 AI 에이전트 설계 및 배포 [https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer]",
+                    "AI 솔루션의 성능 및 신뢰성 향상을 위한 평가 시스템 구축 [https://dataford.io/interview-guides/microsoft/agentic-ai-engineer]"
+                  ],
+                  "hard_skills": [
+                    "Python 및 비동기 프로그래밍에 대한 깊은 이해 [https://www.techademy.com/ai-agent-engineer-job-salary-2026]",
+                    "OpenAI, Anthropic, Google의 모델 API에 대한 실무 경험 [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer]",
+                    "벡터 데이터베이스 및 임베딩 모델에 대한 지식 [https://apply.deloitte.com/en_US/careers/JobDetail/Agentic-AI-Engineer-Senior-Anthropic-Claude/363947]",
+                    "클라우드 인프라에 대한 경험 (AWS, GCP 등) [https://jobs.anitab.org/companies/microsoft/jobs/66472398-ai-engineer-ii]"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력 [https://jobs.apple.com/en-gb/details/200616651-3956/senior-ai-agent-engineer]",
+                    "고객과의 효과적인 커뮤니케이션 능력 [https://www.itechpost.com/articles/237864/20261120/apple-expands-ai-agent-development-engineers-its-next-generation-ai-assistant.htm]"
+                  ],
+                  "kpis": [
+                    "AI 에이전트의 성능 및 신뢰성 지표 [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer]",
+                    "고객 만족도 및 피드백 [https://jobs.apple.com/en-gb/details/200616651-3956/senior-ai-agent-engineer]"
+                  ],
+                  "level_criteria": "Senior (5년 이상의 경력, LLM 기반 기능을 생산에 배포한 경험 포함) [https://dataford.io/interview-guides/microsoft/agentic-ai-engineer]",
+                  "market_notes": "글로벌 빅테크 기업에서는 AI 에이전트 엔지니어가 고객의 비즈니스 문제를 해결하기 위해 고도로 전문화된 기술을 요구합니다. 이들은 대규모 AI 시스템을 설계하고, 다양한 도구 및 API와의 통합을 통해 비즈니스 프로세스를 자동화하는 데 중점을 둡니다. 또한, AI 솔루션의 성능을 지속적으로 개선하기 위한 평가 시스템을 구축하는 역할도 수행합니다. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI 에이전트 엔지니어\n- 직무 정의: AI 에이전트 엔지니어는 복잡한 작업을 수행하는 지능형 에이전트를 설계하고 구축하는 역할을 맡습니다. 이들은 대규모 AI 시스템을 개발하고, 다양한 도구 및 API와 통합하여 비즈니스 프로세스를 자동화하며, 고객의 요구에 맞춘 솔루션을 제공합니다. 이 직무는 AI 기술의 최전선에서 고객의 문제를 해결하는 데 중점을 둡니다.\n- 핵심 과업:\n  * 다단계 에이전트 파이프라인 설계 및 구축 [https://jobdescription.org/jobs/artificial-intelligence/ai-agent-engineer]\n  * LLM과 외부 도구, API, 데이터베이스 통합 [https://www.techademy.com/ai-agent-engineer-job-salary-2026]\n  * 에이전트의 메모리 시스템 구축 및 유지 관리 [https://apply.deloitte.com/en_US/careers/JobDetail/Agentic-AI-Engineer-Senior-Anthropic-Claude/363947]\n  * 고객 요구에 맞춘 맞춤형 대화형 AI 에이전트 설계 및 배포 [https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer]\n  * AI 솔루션의 성능 및 신뢰성 향상을 위한 평가 시스템 구축 [https://dataford.io/interview-guides/microsoft/agentic-ai-engineer]\n- 필수 하드 스킬: Python 및 비동기 프로그래밍에 대한 깊은 이해 [https://www.techademy.com/ai-agent-engineer-job-salary-2026], OpenAI, Anthropic, Google의 모델 API에 대한 실무 경험 [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer], 벡터 데이터베이스 및 임베딩 모델에 대한 지식 [https://apply.deloitte.com/en_US/careers/JobDetail/Agentic-AI-Engineer-Senior-Anthropic-Claude/363947], 클라우드 인프라에 대한 경험 (AWS, GCP 등) [https://jobs.anitab.org/companies/microsoft/jobs/66472398-ai-engineer-ii]\n- 필수 소프트 스킬: 문제 해결 능력 [https://jobs.apple.com/en-gb/details/200616651-3956/senior-ai-agent-engineer], 고객과의 효과적인 커뮤니케이션 능력 [https://www.itechpost.com/articles/237864/20261120/apple-expands-ai-agent-development-engineers-its-next-generation-ai-assistant.htm]\n- 주요 KPI:\n  * AI 에이전트의 성능 및 신뢰성 지표 [https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer]\n  * 고객 만족도 및 피드백 [https://jobs.apple.com/en-gb/details/200616651-3956/senior-ai-agent-engineer]\n- 연차/레벨 기준: Senior (5년 이상의 경력, LLM 기반 기능을 생산에 배포한 경험 포함) [https://dataford.io/interview-guides/microsoft/agentic-ai-engineer]\n- 시장/권역 특징: 글로벌 빅테크 기업에서는 AI 에이전트 엔지니어가 고객의 비즈니스 문제를 해결하기 위해 고도로 전문화된 기술을 요구합니다. 이들은 대규모 AI 시스템을 설계하고, 다양한 도구 및 API와의 통합을 통해 비즈니스 프로세스를 자동화하는 데 중점을 둡니다. 또한, AI 솔루션의 성능을 지속적으로 개선하기 위한 평가 시스템을 구축하는 역할도 수행합니다. [https://www.techademy.com/ai-agent-engineer-job-salary-2026]",
+                "queries": [
+                  "AI Agent Engineer job description Google Anthropic",
+                  "AI Agent Engineer job description Microsoft",
+                  "AI Agent Engineer job description Amazon",
+                  "AI Agent Engineer job description Apple"
+                ],
+                "found": [
+                  "https://apply.deloitte.com/en_US/careers/JobDetail/Agentic-AI-Engineer-Senior-Anthropic-Claude/363947",
+                  "https://careers.soprasteria.com/job/ai-agent-engineer-in-groningen-netherlands-jid-10886",
+                  "https://careers.soprasteria.com/job/ai-agent-engineer-in-nieuwegein-netherlands-jid-10128",
+                  "https://careers.swe.org/job/85409213/senior-applied-ai-engineer-apple-ads?LinkSource=SimilarJobPlatform",
+                  "https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer",
+                  "https://dataford.io/interview-guides/microsoft/agentic-ai-engineer",
+                  "https://in.indeed.com/q-llm-agent-engineer-jobs.html",
+                  "https://jobdescription.org/jobs/artificial-intelligence/ai-agent-engineer",
+                  "https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer",
+                  "https://jobs.anitab.org/companies/microsoft/jobs/66472398-ai-engineer-ii",
+                  "https://jobs.apple.com/en-gb/details/200616651-3956/senior-ai-agent-engineer",
+                  "https://myamazonguy.com/careers/ai-engineer",
+                  "https://www.amazon.jobs/en-gb/jobs/10536758/software-dev-engineer-ai-agents-ies-latech",
+                  "https://www.amazon.jobs/en/jobs/10629321",
+                  "https://www.ayautomate.com/blog/ai-engineer-job-description-template",
+                  "https://www.foundrole.com/jobs/agent-development-engineer-customer-systems-at-apple-01a1bc41-e8b4-7a45-8e2c-f15b05212126",
+                  "https://www.itechpost.com/articles/237864/20261120/apple-expands-ai-agent-development-engineers-its-next-generation-ai-assistant.htm",
+                  "https://www.jobleads.com/us/job/senior-ai-agent-foundations-engineer--seattle--e3e16ac86cc35f52b3345798124acc7bc",
+                  "https://www.knowledgehut.com/blog/programming/what-skills-are-required-to-become-a-microsoft-agentic-ai-engineer",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026"
+                ],
+                "cited": [
+                  "https://jobdescription.org/jobs/artificial-intelligence/ai-agent-engineer",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026",
+                  "https://apply.deloitte.com/en_US/careers/JobDetail/Agentic-AI-Engineer-Senior-Anthropic-Claude/363947",
+                  "https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/97852634-staff-applied-ai-agent-engineer",
+                  "https://dataford.io/interview-guides/microsoft/agentic-ai-engineer",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026",
+                  "https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer",
+                  "https://apply.deloitte.com/en_US/careers/JobDetail/Agentic-AI-Engineer-Senior-Anthropic-Claude/363947",
+                  "https://jobs.anitab.org/companies/microsoft/jobs/66472398-ai-engineer-ii",
+                  "https://jobs.apple.com/en-gb/details/200616651-3956/senior-ai-agent-engineer",
+                  "https://www.itechpost.com/articles/237864/20261120/apple-expands-ai-agent-development-engineers-its-next-generation-ai-assistant.htm",
+                  "https://dataford.io/interview-guides/amazon-advertising/agentic-ai-engineer",
+                  "https://jobs.apple.com/en-gb/details/200616651-3956/senior-ai-agent-engineer",
+                  "https://dataford.io/interview-guides/microsoft/agentic-ai-engineer",
+                  "https://www.techademy.com/ai-agent-engineer-job-salary-2026"
+                ],
+                "read_chars": 38556,
+                "tokens": {
+                  "input_tokens": 12218,
+                  "output_tokens": 999,
+                  "total_tokens": 13217
+                },
+                "started_at": 2.97,
+                "ended_at": 18.7,
+                "duration_sec": 15.73
+              },
+              {
+                "idx": 1,
+                "round": 1,
+                "title": "국내 대기업의 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "ko",
+                "brief": "국내 대기업에서의 AI 에이전트 엔지니어 직무기술표와 요구 역량을 조사한다. 국내 채용 공고와 기업 리포트를 통해 대기업의 특성을 파악한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "AI 에이전트 엔지니어",
+                  "job_definition": "AI 에이전트 엔지니어는 인공지능이 사용자의 목표를 달성하기 위해 필요한 정보를 수집하고, 작업 순서를 결정하며, 외부 도구를 이용할 수 있도록 시스템을 개발하는 직무입니다. 이들은 AI 모델을 실제 서비스와 업무환경에 연결하여 기업의 업무 프로세스를 자동화하고 최적화하는 역할을 수행합니다. 또한, AI 서비스의 성능을 지속적으로 모니터링하고 개선하는 책임도 있습니다.",
+                  "core_tasks": [
+                    "고객 문제 정의 및 AI로 해결할 업무 선정 [https://career-story.tistory.com/22]",
+                    "AI 서비스 설계 및 사용자 경험 설계 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]",
+                    "LLM 기반 애플리케이션 개발 및 Agent Workflow 설계 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]",
+                    "AI 서비스 배포 및 성능 모니터링 [https://career-story.tistory.com/22]",
+                    "AI 서비스의 오류 복구 및 안정성 확보 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]"
+                  ],
+                  "hard_skills": [
+                    "Python 및 TypeScript 기반 애플리케이션 개발 경험 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]",
+                    "LLM API 및 RAG, MCP 이해 및 활용 경험 [https://career-story.tistory.com/22]",
+                    "AI 코딩 도구(Claude Code, Cursor 등) 활용 경험 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]",
+                    "API 및 데이터베이스 연동 개발 경험 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력 및 분석 능력 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]",
+                    "팀 내 협업 및 커뮤니케이션 능력 [https://career-story.tistory.com/22]"
+                  ],
+                  "kpis": [
+                    "운영 효율성: 특정 작업에 소요되는 시간 감소율 [https://ainews26381.tistory.com/entry/AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EA%B0%80%EC%A0%B8%EC%98%AC-%EC%82%B0%EC%97%85-%ED%98%81%EC%8B%A0%EA%B3%BC-%EC%9D%BC%EC%83%81%EC%9D%98-%EB%B3%80%ED%99%94]",
+                    "비용 절감: AI 도입으로 인한 운영 비용 절감액 [https://blog.windyflo.com/blog/ai-agent-kpi-measurement-guide]"
+                  ],
+                  "level_criteria": "경력: 4년 이상 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]",
+                  "market_notes": "국내 대기업에서는 AI 에이전트 엔지니어의 수요가 증가하고 있으며, AI 기술을 활용한 업무 자동화 및 최적화가 중요한 과제로 떠오르고 있습니다. 기업들은 AI 에이전트를 통해 생산성을 높이고 비용을 절감하려는 노력을 기울이고 있습니다. 그러나 여전히 AI 에이전트 관련 전문 인력은 부족한 상황입니다. [https://career-story.tistory.com/22]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI 에이전트 엔지니어\n- 직무 정의: AI 에이전트 엔지니어는 인공지능이 사용자의 목표를 달성하기 위해 필요한 정보를 수집하고, 작업 순서를 결정하며, 외부 도구를 이용할 수 있도록 시스템을 개발하는 직무입니다. 이들은 AI 모델을 실제 서비스와 업무환경에 연결하여 기업의 업무 프로세스를 자동화하고 최적화하는 역할을 수행합니다. 또한, AI 서비스의 성능을 지속적으로 모니터링하고 개선하는 책임도 있습니다.\n- 핵심 과업:\n  * 고객 문제 정의 및 AI로 해결할 업무 선정 [https://career-story.tistory.com/22]\n  * AI 서비스 설계 및 사용자 경험 설계 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]\n  * LLM 기반 애플리케이션 개발 및 Agent Workflow 설계 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]\n  * AI 서비스 배포 및 성능 모니터링 [https://career-story.tistory.com/22]\n  * AI 서비스의 오류 복구 및 안정성 확보 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]\n- 필수 하드 스킬: Python 및 TypeScript 기반 애플리케이션 개발 경험 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply], LLM API 및 RAG, MCP 이해 및 활용 경험 [https://career-story.tistory.com/22], AI 코딩 도구(Claude Code, Cursor 등) 활용 경험 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply], API 및 데이터베이스 연동 개발 경험 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]\n- 필수 소프트 스킬: 문제 해결 능력 및 분석 능력 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply], 팀 내 협업 및 커뮤니케이션 능력 [https://career-story.tistory.com/22]\n- 주요 KPI:\n  * 운영 효율성: 특정 작업에 소요되는 시간 감소율 [https://ainews26381.tistory.com/entry/AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EA%B0%80%EC%A0%B8%EC%98%AC-%EC%82%B0%EC%97%85-%ED%98%81%EC%8B%A0%EA%B3%BC-%EC%9D%BC%EC%83%81%EC%9D%98-%EB%B3%80%ED%99%94]\n  * 비용 절감: AI 도입으로 인한 운영 비용 절감액 [https://blog.windyflo.com/blog/ai-agent-kpi-measurement-guide]\n- 연차/레벨 기준: 경력: 4년 이상 [https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply]\n- 시장/권역 특징: 국내 대기업에서는 AI 에이전트 엔지니어의 수요가 증가하고 있으며, AI 기술을 활용한 업무 자동화 및 최적화가 중요한 과제로 떠오르고 있습니다. 기업들은 AI 에이전트를 통해 생산성을 높이고 비용을 절감하려는 노력을 기울이고 있습니다. 그러나 여전히 AI 에이전트 관련 전문 인력은 부족한 상황입니다. [https://career-story.tistory.com/22]",
+                "queries": [
+                  "AI Agent Engineer 직무 정의 국내 대기업",
+                  "AI Agent Engineer 요구 역량 국내 대기업",
+                  "AI Agent Engineer KPI 국내 대기업"
+                ],
+                "found": [
+                  "https://ainews26381.tistory.com/entry/AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EA%B0%80%EC%A0%B8%EC%98%AC-%EC%82%B0%EC%97%85-%ED%98%81%EC%8B%A0%EA%B3%BC-%EC%9D%BC%EC%83%81%EC%9D%98-%EB%B3%80%ED%99%94",
+                  "https://blog.windyflo.com/blog/ai-agent-kpi-measurement-guide",
+                  "https://career-story.tistory.com/22",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://hancom.career.greetinghr.com/ko/o/197618",
+                  "https://kant.spartaclub.kr/ai-agent",
+                  "https://outcomeschool.com/blog/ai-agent-engineer",
+                  "https://www.careerly.co.kr/share/cd83e21a-05b5-490b-8a19-d92fd81597c2",
+                  "https://www.gsbizple-blog.com/post/enterprise-ai-agent-kpi",
+                  "https://www.jobkorea.co.kr/goodjob/tip/view?News_No=22541",
+                  "https://www.threads.com/@jmhong2020/post/DQSPetlEufT/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EA%B4%80%EB%A0%A8-%EB%8C%80%EA%B8%B0%EC%97%85-%EC%B1%84%EC%9A%A9-%ED%8A%B8%EB%A0%8C%EB%93%9C-%EB%B6%84%EC%84%9D-%EA%B2%B0%EA%B3%BC1-%EC%97%B0%EA%B5%AC%EC%9E%90-%EC%9D%91%EC%9A%A9-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%8C%80%EA%B8%B0%EC%97%85%EB%93%A4-%EB%AA%A8%EB%8D%B8-%EC%97%B0%EA%B5%AC%EB%B3%B4%EB%8B%A4-llm-%ED%99%9C%EC%9A%A9%ED%95%B4%EC%84%9C-%EC%8B%A4%EC%A0%9C-%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4-%EB%AC%B8%EC%A0%9C-%ED%91%B8%EB%8A%94-%EC%9D%91%EC%9A%A9-%EC%97%94?hl=ko",
+                  "https://www.urjob.kr/jobs/0258eb1d-aa5e-41f4-ac96-6d409cd5b76e"
+                ],
+                "cited": [
+                  "https://career-story.tistory.com/22",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career-story.tistory.com/22",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career-story.tistory.com/22",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career-story.tistory.com/22",
+                  "https://ainews26381.tistory.com/entry/AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EA%B0%80%EC%A0%B8%EC%98%AC-%EC%82%B0%EC%97%85-%ED%98%81%EC%8B%A0%EA%B3%BC-%EC%9D%BC%EC%83%81%EC%9D%98-%EB%B3%80%ED%99%94",
+                  "https://blog.windyflo.com/blog/ai-agent-kpi-measurement-guide",
+                  "https://career.rememberapp.co.kr/job/posting/322003?campaign=google_jobs_apply&channel=google_jobs_apply",
+                  "https://career-story.tistory.com/22"
+                ],
+                "read_chars": 29329,
+                "tokens": {
+                  "input_tokens": 24197,
+                  "output_tokens": 963,
+                  "total_tokens": 25160
+                },
+                "started_at": 3.01,
+                "ended_at": 21.29,
+                "duration_sec": 18.28
+              },
+              {
+                "idx": 2,
+                "round": 1,
+                "title": "스타트업의 AI 에이전트 엔지니어",
+                "scope_type": "company_scale",
+                "search_lang": "both",
+                "brief": "스타트업 환경에서의 AI 에이전트 엔지니어 직무기술표와 요구 역량을 조사한다. 다양한 규모의 스타트업 채용 공고와 관련 리포트를 통해 스타트업의 특성을 파악한다.",
+                "feedback_received": "",
+                "structured": {
+                  "job_title_local": "AI 에이전트 엔지니어",
+                  "job_definition": "AI 에이전트 엔지니어는 LLM(대형 언어 모델) 기반의 에이전트를 설계, 구축 및 운영하는 역할을 담당합니다. 이들은 복잡한 작업을 자동화하고, 다단계 문제 해결을 위한 지능형 시스템을 개발하여 비즈니스 환경에 적용합니다. 또한, 안전하고 신뢰할 수 있는 에이전트 행동을 보장하기 위한 다양한 메커니즘을 구현합니다.",
+                  "core_tasks": [
+                    "자율 AI 에이전트를 설계하고 구축하여 비즈니스 시스템과 통합한다. [https://startup.jobs/principal-ai-agent-engineer-zoom-8415824]",
+                    "AI 에이전트의 인프라를 최적화하여 낮은 지연 시간과 높은 처리량을 유지한다. [https://startup.jobs/principal-ai-agent-engineer-zoom-8415824]",
+                    "제품 관리자 및 데이터 과학자와 협력하여 AI 기반 경험을 설계하고 기술 로드맵을 수립한다. [https://startup.jobs/principal-ai-agent-engineer-zoom-8415824]",
+                    "장기 에이전트 작업을 위한 런타임을 소유하고, 데이터 수집을 자동화하며, 모니터링 화면을 구축한다. [https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193]",
+                    "자율 복구 기능을 갖춘 에이전트를 개발하여 생산 실패를 감지하고 진단한다. [https://startup.jobs/founding-agentic-engineer-clera-9670019]"
+                  ],
+                  "hard_skills": [
+                    "Python, TypeScript, Go와 같은 프로그래밍 언어에 대한 전문 지식",
+                    "LLM 및 에이전트 메커니즘에 대한 이해",
+                    "AI 시스템의 배포 및 성능 평가 경험"
+                  ],
+                  "soft_skills": [
+                    "문제 해결 능력",
+                    "팀 협업 및 커뮤니케이션 능력"
+                  ],
+                  "kpis": [
+                    "에이전트의 성능 및 안정성 지표",
+                    "프로젝트 완료 시간 및 품질"
+                  ],
+                  "level_criteria": "2-9년의 소프트웨어 엔지니어링 경험, 신입은 AI 스타트업에서의 인턴 경험 필요. [https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193]",
+                  "market_notes": "스타트업에서는 빠른 변화와 높은 자율성을 요구하며, 팀 규모가 작아 개인의 영향력이 큽니다. 또한, 다양한 산업에 적용 가능한 AI 에이전트를 개발하는 데 중점을 두고 있습니다. [https://www.litespace.io/research/post-ai-jobs/ai-agent-engineer]",
+                  "missing": ""
+                },
+                "body": "- 현지/통용 직무명: AI 에이전트 엔지니어\n- 직무 정의: AI 에이전트 엔지니어는 LLM(대형 언어 모델) 기반의 에이전트를 설계, 구축 및 운영하는 역할을 담당합니다. 이들은 복잡한 작업을 자동화하고, 다단계 문제 해결을 위한 지능형 시스템을 개발하여 비즈니스 환경에 적용합니다. 또한, 안전하고 신뢰할 수 있는 에이전트 행동을 보장하기 위한 다양한 메커니즘을 구현합니다.\n- 핵심 과업:\n  * 자율 AI 에이전트를 설계하고 구축하여 비즈니스 시스템과 통합한다. [https://startup.jobs/principal-ai-agent-engineer-zoom-8415824]\n  * AI 에이전트의 인프라를 최적화하여 낮은 지연 시간과 높은 처리량을 유지한다. [https://startup.jobs/principal-ai-agent-engineer-zoom-8415824]\n  * 제품 관리자 및 데이터 과학자와 협력하여 AI 기반 경험을 설계하고 기술 로드맵을 수립한다. [https://startup.jobs/principal-ai-agent-engineer-zoom-8415824]\n  * 장기 에이전트 작업을 위한 런타임을 소유하고, 데이터 수집을 자동화하며, 모니터링 화면을 구축한다. [https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193]\n  * 자율 복구 기능을 갖춘 에이전트를 개발하여 생산 실패를 감지하고 진단한다. [https://startup.jobs/founding-agentic-engineer-clera-9670019]\n- 필수 하드 스킬: Python, TypeScript, Go와 같은 프로그래밍 언어에 대한 전문 지식, LLM 및 에이전트 메커니즘에 대한 이해, AI 시스템의 배포 및 성능 평가 경험\n- 필수 소프트 스킬: 문제 해결 능력, 팀 협업 및 커뮤니케이션 능력\n- 주요 KPI:\n  * 에이전트의 성능 및 안정성 지표\n  * 프로젝트 완료 시간 및 품질\n- 연차/레벨 기준: 2-9년의 소프트웨어 엔지니어링 경험, 신입은 AI 스타트업에서의 인턴 경험 필요. [https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193]\n- 시장/권역 특징: 스타트업에서는 빠른 변화와 높은 자율성을 요구하며, 팀 규모가 작아 개인의 영향력이 큽니다. 또한, 다양한 산업에 적용 가능한 AI 에이전트를 개발하는 데 중점을 두고 있습니다. [https://www.litespace.io/research/post-ai-jobs/ai-agent-engineer]",
+                "queries": [
+                  "AI Agent Engineer job description startup"
+                ],
+                "found": [
+                  "https://startup.jobs/founding-agentic-engineer-clera-9670019",
+                  "https://startup.jobs/principal-ai-agent-engineer-zoom-8415824",
+                  "https://www.fonzi.ai/blog/ai-agent-engineer",
+                  "https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193",
+                  "https://www.litespace.io/research/post-ai-jobs/ai-agent-engineer"
+                ],
+                "cited": [
+                  "https://startup.jobs/principal-ai-agent-engineer-zoom-8415824",
+                  "https://startup.jobs/principal-ai-agent-engineer-zoom-8415824",
+                  "https://startup.jobs/principal-ai-agent-engineer-zoom-8415824",
+                  "https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193",
+                  "https://startup.jobs/founding-agentic-engineer-clera-9670019",
+                  "https://www.jobleads.com/us/job/founding-ai-agent-engineer-build-the-future-of-industry--san-francisco--ebbf503eb4b635b5ce3070358c6eef193",
+                  "https://www.litespace.io/research/post-ai-jobs/ai-agent-engineer"
+                ],
+                "read_chars": 9417,
+                "tokens": {
+                  "input_tokens": 6111,
+                  "output_tokens": 690,
+                  "total_tokens": 6801
+                },
+                "started_at": 3.03,
+                "ended_at": 12.77,
+                "duration_sec": 9.74
+              }
+            ],
+            "review_reports": [
+              {
+                "round": 1,
+                "items": [
+                  {
+                    "idx": 0,
+                    "title": "글로벌 빅테크의 AI 에이전트 엔지니어",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 1,
+                    "title": "국내 대기업의 AI 에이전트 엔지니어",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  },
+                  {
+                    "idx": 2,
+                    "title": "스타트업의 AI 에이전트 엔지니어",
+                    "round": 1,
+                    "passed": true,
+                    "issues": []
+                  }
+                ],
+                "retried": []
+              }
+            ],
+            "log": [
+              "① 기획 (3.0s) — 소주제 3개 분할 | 이유: 글로벌 빅테크, 국내 대기업, 스타트업은 각각 다른 규모와 운영 방식을 가지며, AI 에이전트 엔지니어의 역할과 요구되는 역량이 다를 수 있다. 따라서 기업 규모별로 나누어 조사하는 것이 적절하다.",
+              "     [0] 글로벌 빅테크의 AI 에이전트 엔지니어 (company_scale, lang=en)",
+              "     [1] 국내 대기업의 AI 에이전트 엔지니어 (company_scale, lang=ko)",
+              "     [2] 스타트업의 AI 에이전트 엔지니어 (company_scale, lang=both)",
+              "   ② 워커[R1] «글로벌 빅테크의 AI 에이전트 엔지니어» 검색 4회, 15.7s, 토큰 13,217, 출처 9/9건",
+              "   ② 워커[R1] «국내 대기업의 AI 에이전트 엔지니어» 검색 3회, 18.3s, 토큰 25,160, 출처 4/4건",
+              "   ② 워커[R1] «스타트업의 AI 에이전트 엔지니어» 검색 1회, 9.7s, 토큰 6,801, 출처 4/4건",
+              "③ 점검 (R1) — 모든 워커(3명) 코드 점검 통과 → 종합으로 이동",
+              "④ 종합 (6.4s) — 보고서 2,529자, 검증 출처 9개 (미검증 0건), 총 27.7s / 50,780 tok"
+            ],
+            "metrics": {
+              "plan_tokens": 1416,
+              "plan_sec": 2.96,
+              "synth_tokens": 4186,
+              "synth_sec": 6.44,
+              "worker_tokens": 45178,
+              "total_tokens": 50780,
+              "total_sec": 27.73,
+              "total_searches": 8,
+              "num_sections": 3,
+              "num_worker_runs": 3,
+              "num_retries": 0,
+              "verified_citations": 15,
+              "unverified_citations": 0,
+              "unique_verified_urls": 9,
+              "global_verified_urls": 9,
+              "schema_pass_rate": 1.0,
+              "jd_score": 6
+            },
+            "report_chars": 2529
+          },
+          "baseline": {
+            "queries": [
+              "AI Agent Engineer job description big tech",
+              "AI Agent Engineer job description Korea conglomerate",
+              "AI Agent Engineer job description startup"
+            ],
+            "metrics": {
+              "model": "gpt-4o",
+              "search_budget": 8,
+              "total_searches": 3,
+              "read_chars": 28969,
+              "total_tokens": 11512,
+              "input_tokens": 10413,
+              "output_tokens": 1099,
+              "total_sec": 10.73,
+              "verified_citations": 10,
+              "unverified_citations": 0,
+              "unique_verified_urls": 10,
+              "global_verified_urls": 9,
+              "jd_score": 6
+            },
+            "report_chars": 2202
+          }
+        }
+      ],
+      "summary": {
+        "team_avg": {
+          "total_sec": 38.68,
+          "total_tokens": 63751.5,
+          "total_searches": 10.0,
+          "unique_verified_urls": 8.0,
+          "global_verified_urls": 8.0,
+          "unverified_citations": 0.0,
+          "jd_score": 6.0,
+          "num_sections": 3.0,
+          "num_retries": 1.0
+        },
+        "baseline_avg": {
+          "total_sec": 11.73,
+          "total_tokens": 11260.5,
+          "total_searches": 3.0,
+          "unique_verified_urls": 9.0,
+          "global_verified_urls": 8.5,
+          "unverified_citations": 0.0,
+          "jd_score": 6.0
+        }
+      }
+    }
+  ]
+}
