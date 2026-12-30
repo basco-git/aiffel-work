@@ -98,3 +98,23 @@ services:
         value: "0.3"
       - key: OPENAI_API_KEY
         sync: false
+# 글로벌 HR 직무 딥리서치 에이전트 팀 (Streamlit). API 키는 대시보드에서 직접 입력한다.
+  - type: web
+    name: hr-job-research-agent
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: hr-job-research-agent
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: MAX_RUNS_PER_HOUR
+        value: "5"
+      - key: MAX_RUNS_PER_DAY
+        value: "20"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
