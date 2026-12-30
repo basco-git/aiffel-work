@@ -37,6 +37,7 @@ except Exception:
 
 MAX_RUNS_PER_HOUR = int(os.getenv("MAX_RUNS_PER_HOUR", "5"))
 MAX_RUNS_PER_DAY = int(os.getenv("MAX_RUNS_PER_DAY", "20"))
+DISABLE_RATE_LIMIT = os.getenv("DISABLE_RATE_LIMIT", "").strip().lower() in ("1", "true", "yes")
 
 
 @st.cache_resource
@@ -67,7 +68,9 @@ def get_quota_status() -> dict:
 
 
 def try_consume_quota(cost: int = 1) -> tuple[bool, str]:
-    """실행 전 호출 한도를 확인하고 차감한다."""
+    """실행 전 호출 한도를 확인하고 차감한다. 로컬 무제한 모드면 통과."""
+    if DISABLE_RATE_LIMIT:
+        return True, ""
     limiter = get_rate_limiter()
     now = time.time()
     with limiter["lock"]:
@@ -408,13 +411,19 @@ with st.sidebar:
     ok_openai = bool(os.getenv("OPENAI_API_KEY"))
     ok_tavily = bool(os.getenv("TAVILY_API_KEY"))
     quota = get_quota_status()
+    if DISABLE_RATE_LIMIT:
+        limit_md = "- **실행 한도**: `♾️ 로컬 무제한`"
+    else:
+        limit_md = (
+            f"- **시간당 잔여 한도**: `{quota['hour_left']}/{MAX_RUNS_PER_HOUR}회`\n"
+            f"- **일일 잔여 한도**: `{quota['day_left']}/{MAX_RUNS_PER_DAY}회`"
+        )
     st.markdown(
         f"- OpenAI API: {'🟢 연결됨' if ok_openai else '🔴 미설정'}\n"
         f"- Tavily API: {'🟢 연결됨' if ok_tavily else '🔴 미설정'}\n"
-        f"- **시간당 잔여 한도**: `{quota['hour_left']}/{MAX_RUNS_PER_HOUR}회`\n"
-        f"- **일일 잔여 한도**: `{quota['day_left']}/{MAX_RUNS_PER_DAY}회`"
+        f"{limit_md}"
     )
-    if quota["hour_left"] == 0:
+    if not DISABLE_RATE_LIMIT and quota["hour_left"] == 0:
         st.warning(f"시간당 한도 도달 (약 {quota['wait_min']}분 후 초기화)")
     st.divider()
     st.markdown("### 🧩 오케스트레이션 설정")
@@ -600,18 +609,28 @@ if active_view == view_options[0]:
 
     quota_now = get_quota_status()
     col_btn1, col_btn2 = st.columns([1, 1])
+    team_label = (
+        "🚀 에이전트 팀 실행 (실시간 스트리밍)"
+        if DISABLE_RATE_LIMIT
+        else f"🚀 에이전트 팀 실행 (잔여 {quota_now['hour_left']}/{MAX_RUNS_PER_HOUR}회)"
+    )
+    both_label = (
+        "⚖️ 팀 + 단일 에이전트 동시 비교 실행"
+        if DISABLE_RATE_LIMIT
+        else "⚖️ 팀 + 단일 동시 비교 (한도 2회 차감)"
+    )
     run_team_btn = col_btn1.button(
-        f"🚀 에이전트 팀 실행 (잔여 {quota_now['hour_left']}/{MAX_RUNS_PER_HOUR}회)",
+        team_label,
         type="primary",
         use_container_width=True,
-        disabled=(quota_now["hour_left"] < 1 or quota_now["day_left"] < 1),
+        disabled=(not DISABLE_RATE_LIMIT and (quota_now["hour_left"] < 1 or quota_now["day_left"] < 1)),
     )
     run_both_btn = col_btn2.button(
-        "⚖️ 팀 + 단일 동시 비교 (한도 2회 차감)",
+        both_label,
         use_container_width=True,
-        disabled=(quota_now["hour_left"] < 2 or quota_now["day_left"] < 2),
+        disabled=(not DISABLE_RATE_LIMIT and (quota_now["hour_left"] < 2 or quota_now["day_left"] < 2)),
     )
-    if quota_now["hour_left"] == 0 or quota_now["day_left"] == 0:
+    if not DISABLE_RATE_LIMIT and (quota_now["hour_left"] == 0 or quota_now["day_left"] == 0):
         st.info("외부 데모 API 비용 보호를 위해 실시간 실행 한도에 도달했습니다. 상단의 **'📊 단일 에이전트 비교 실험 결과'** 탭에서 전체 실행 결과를 바로 확인하실 수 있습니다.")
 
     if (run_team_btn or run_both_btn) and query.strip():
