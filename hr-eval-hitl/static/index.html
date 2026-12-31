@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayFlow HR · 사람이 승인하는 인사평가 에이전트</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff; display: grid; place-items: center;
+      font-weight: 800; font-size: 15px;
+    }
+    .brand-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--text-light); }
+
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-select {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--subtle); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; color: var(--text-muted);
+    }
+    .pill-select select {
+      border: none; background: transparent; font-family: inherit;
+      font-size: 12.5px; font-weight: 700; color: var(--text); outline: none; cursor: pointer;
+    }
+
+    .info-bang {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+    .external-notice-bar {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+    }
+    .external-notice-bar.show { display: flex; }
+
+    /* Main Nav Tabs */
+    .nav-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      gap: 6px;
+      border-top: 1px solid #f1f5f9;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      border: none; background: transparent;
+      padding: 12px 16px; font-family: inherit; font-size: 14px; font-weight: 600;
+      color: var(--text-light); cursor: pointer; border-bottom: 2.5px solid transparent;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .count-pill {
+      font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+      background: var(--subtle); color: var(--text-muted);
+    }
+    .count-pill.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .count-pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+    /* Container */
+    main { max-width: 1400px; margin: 0 auto; padding: 20px 28px 60px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* 3-Step Guide Strip */
+    .guide-strip {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .guide-steps {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .guide-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 999px;
+      background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .step-text b { display: block; font-size: 13px; color: var(--text); }
+    .step-text span { font-size: 12px; color: var(--text-muted); }
+    .step-arrow { color: #94a3b8; font-weight: 700; }
+
+    /* Quick Action Bar (STEP 1) */
+    .runner-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .runner-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .runner-badge {
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .runner-select {
+      padding: 9px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--primary); background: #fff;
+      font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--text);
+      min-width: 280px; cursor: pointer;
+    }
+    .team-chip-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 12px;
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .team-chip {
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .team-chip:hover { border-color: var(--primary); color: var(--primary); background: #fff; }
+    .team-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+    .runner-stats {
+      display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--text-muted);
+    }
+    .stat-dot { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.amber { background: var(--amber); }
+    .dot.emerald { background: var(--emerald); }
+    .dot.primary { background: var(--primary); }
+
+    /* Workspace Split (Pending Only + Human Control) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-title { font-size: 14.5px; font-weight: 800; }
+    .panel-sub { font-size: 12px; color: var(--text-light); }
+
+    /* Pending List */
+    .pending-list { max-height: 700px; overflow-y: auto; }
+    .pending-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .pending-item:hover { background: #f8fafc; }
+    .pending-item.selected {
+      background: var(--primary-soft);
+      border-left: 3.5px solid var(--primary);
+      padding-left: 12.5px;
+    }
+    .pi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pi-name { font-size: 14.5px; font-weight: 800; }
+    .pi-meta { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+    .pi-reason {
+      margin-top: 7px; font-size: 12px; color: #92400e;
+      background: var(--amber-soft); border: 1px solid #fde68a;
+      padding: 4px 8px; border-radius: 6px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent; border-radius: var(--radius-sm);
+      padding: 9px 15px; font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover:not(:disabled) { background: #b45309; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose:hover:not(:disabled) { background: #be123c; }
+    .btn-outline { background: #fff; border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: var(--subtle); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 999px; }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .badge-pending { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .badge-auto { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .badge-approved { background: var(--primary-soft); color: var(--primary); border: 1px solid #c7d2fe; }
+    .badge-hold { background: var(--rose-soft); color: var(--rose); border: 1px solid #fecdd3; }
+    .badge-neutral { background: var(--subtle); color: var(--text-muted); }
+
+    .grade-box {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 26px; font-weight: 900;
+    }
+    .grade-sm {
+      display: inline-grid; place-items: center; width: 26px; height: 26px;
+      border-radius: 7px; font-size: 13px; font-weight: 800;
+    }
+    .grade-S { background: #ede9fe; color: #6d28d9; }
+    .grade-A { background: #dbeafe; color: #1d4ed8; }
+    .grade-B { background: #dcfce7; color: #15803d; }
+    .grade-C { background: #fef3c7; color: #b45309; }
+    .grade-D { background: #ffe4e6; color: #be123c; }
+
+    /* Right Panel: Clean Decision-First Layout */
+    .detail-wrap { padding: 20px 22px; }
+    .empty-box { padding: 68px 24px; text-align: center; color: var(--text-light); }
+    .empty-box h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+    .empty-box p { font-size: 13.5px; }
+
+    .emp-hero {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .emp-hero h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .emp-hero-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+    .grade-card {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--subtle); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 12px;
+    }
+
+    /* Live Workflow Diagram */
+    .wf-card {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .wf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .wf-title { font-size: 12.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .wf-caption { font-size: 12px; color: var(--primary); font-weight: 600; }
+    .wf-svg-wrap { width: 100%; overflow-x: auto; }
+    .wf-svg { width: 100%; min-width: 680px; height: auto; display: block; }
+    @keyframes pulseRing {
+      0% { stroke-opacity: 1; stroke-width: 2.5; }
+      50% { stroke-opacity: 0.45; stroke-width: 4.5; }
+      100% { stroke-opacity: 1; stroke-width: 2.5; }
+    }
+    .wf-node-active { animation: pulseRing 1.8s infinite; }
+
+    /* Alert Cards */
+    .alert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .alert {
+      border-radius: 11px; padding: 12px 14px; font-size: 13px;
+    }
+    .alert-title { font-weight: 800; font-size: 12.5px; margin-bottom: 5px; }
+    .alert-amber { background: var(--amber-soft); border: 1px solid #fde68a; color: #92400e; }
+    .alert-sky { background: var(--sky-soft); border: 1px solid #bae6fd; color: #075985; }
+    .alert-rose { background: var(--rose-soft); border: 1px solid #fecdd3; color: #9f1239; margin-top: 14px; }
+    .alert ul { padding-left: 17px; }
+    .alert li { margin-bottom: 2px; }
+
+    /* Human Control Card (Top Priority!) */
+    .control-card {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 2px solid #818cf8;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .control-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .control-title { font-size: 15px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+    .role-switch {
+      display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      background: var(--primary-soft); color: var(--primary);
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .role-switch select {
+      border: none; background: transparent; font-family: inherit;
+      font-size: 12px; font-weight: 800; color: var(--primary); outline: none; cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
+      font-size: 12px; color: var(--text-light);
+    }
+    .control-inputs {
+      display: grid; grid-template-columns: 170px 1fr; gap: 12px; margin-bottom: 12px;
+    }
+    .field-label {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      margin-bottom: 5px; display: flex; justify-content: space-between;
+    }
+    textarea, .input-select {
+      width: 100%; border: 1px solid var(--border-strong); border-radius: 9px;
+      padding: 9px 11px; font-family: inherit; font-size: 13px; color: var(--text); outline: none;
+    }
+    textarea:focus, .input-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+    .char-cnt.ok { color: var(--emerald); font-weight: 800; }
+    .char-cnt.short { color: var(--amber); font-weight: 700; }
+
+    .action-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .action-btn {
+      flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 10px 12px; gap: 2px;
+    }
+    .action-btn small { font-size: 11px; font-weight: 500; opacity: 0.9; }
+
+    /* Sub-tabs inside Detail */
+    .subtab-bar {
+      display: flex; gap: 6px; margin-top: 18px;
+      border-bottom: 1px solid var(--border); padding-bottom: 0;
+    }
+    .subtab-btn {
+      border: none; background: transparent; padding: 9px 14px;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      color: var(--text-light); cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .subtab-btn.active { color: var(--text); border-bottom-color: var(--text); }
+    .subtab-content { display: none; padding-top: 14px; }
+    .subtab-content.active { display: block; }
+
+    .info-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 10px;
+    }
+    .info-box-label { font-size: 11.5px; font-weight: 800; color: var(--text-light); margin-bottom: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ev-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .ev-list li { background: #f8fafc; border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; font-weight: 700; color: var(--text-light); background: #f8fafc; }
+    tr:hover td { background: #f8fafc; }
+
+    /* Filter Pills */
+    .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-pill {
+      border: 1px solid var(--border); background: #fff; padding: 6px 12px;
+      border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 600;
+      color: var(--text-muted); cursor: pointer;
+    }
+    .filter-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Modal (사용 가이드) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; place-items: center; z-index: 100; padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      background: #fff; border-radius: 16px; max-width: 720px; width: 100%;
+      max-height: 88vh; overflow-y: auto; padding: 24px 26px; box-shadow: 0 24px 60px rgba(15,23,42,0.25);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-card h3 { font-size: 18px; font-weight: 800; }
+    .guide-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13.5px; }
+    .guide-section h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--primary); }
+    .guide-section ul { padding-left: 18px; }
+    .guide-section li { margin-bottom: 4px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 600; box-shadow: 0 12px 30px rgba(15,23,42,0.25);
+      z-index: 120; opacity: 0; transform: translateY(10px); transition: all 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1060px) {
+      .workspace, .alert-grid, .control-inputs, .two-col { grid-template-columns: 1fr; }
+      .action-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">PF</div>
+        <div>
+          <div class="brand-title">PayFlow HR · 사람이 승인하는 인사평가 에이전트</div>
+          <div class="brand-sub">AI가 기본 평가를 수행하고, 위험·예외 건만 멈춰 결정권자의 승인을 받습니다</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="badge badge-pending" id="accessModeBadge" style="display:none; cursor:pointer;" onclick="toggleExternalNotice()" title="외부 한도 초과 시에도 기존 대기 건 원안 승인·반려 및 로그·검증표 확인은 제한 없이 가능합니다."></span>
+        <div class="pill-select">
+          <span>LLM</span>
+          <select id="providerSelect">
+            <option value="anthropic">Claude (Anthropic)</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openGuideModal()">? 사용 가이드</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDemo()">데모 초기화</button>
+      </div>
+    </div>
+
+    <nav class="nav-wrap">
+      <button class="nav-tab active" data-tab="action" onclick="switchTab('action')">
+        ① 평가 실행 · 내 할 일 (승인 대기) <span class="count-pill amber" id="badgePending">0</span>
+      </button>
+      <button class="nav-tab" data-tab="results" onclick="switchTab('results')">
+        ② 처리 완료 결과 (자동·승인·보류) <span class="count-pill emerald" id="badgeDone">0</span>
+      </button>
+      <button class="nav-tab" data-tab="audit" onclick="switchTab('audit')">
+        ③ 실행 · 감사 로그 <span class="count-pill" id="badgeAudit">0</span>
+      </button>
+      <button class="nav-tab" data-tab="org" onclick="switchTab('org')">
+        ④ 50인 조직도 &amp; 기준 검증
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 외부 접속 시에만 표시되는 일일 한도 느낌표(!) 안내 -->
+    <div id="externalNoticeBar" class="external-notice-bar">
+      <span class="info-bang">!</span>
+      <span id="externalNoticeText">외부 체험 모드로 접속 중입니다. 일일 AI 평가 횟수 제한이 적용되며, 한도 초과 시에도 기존 대기 건 원안 승인·반려 및 로그·검증표 확인은 제한 없이 가능합니다.</span>
+    </div>
+
+    <!-- 처음 본 사람도 바로 이해하는 3단계 사용 흐름 바 -->
+    <div class="guide-strip">
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><b>팀 평가 실행</b><span>스쿼드/팀 선택 후 실행</span></div>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><b>멈춘 건만 사람이 결정</b><span>정상 건은 자동 확정, 위험 건만 대기함 등재</span></div>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><b>결과 &amp; 감사 로그 확인</b><span>확정 결과(탭 ②)와 감사 기록(탭 ③) 확인</span></div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="openGuideModal()">자세한 규칙 보기</button>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: ① 평가 실행 · 내 할 일 (오직 실행 + 사람이 결정할 건만!)
+    ========================================================== -->
+    <section id="view-action" class="view active">
+      <!-- STEP 1 실행 바 -->
+      <div class="runner-bar">
+        <div class="runner-left">
+          <span class="runner-badge">STEP 1 · 평가 실행</span>
+          <select id="quickTeamSelect" class="runner-select" onchange="syncTeamSelection(this.value)">
+            <option value="">팀 목록 불러오는 중...</option>
+          </select>
+          <button class="btn btn-primary" id="btnQuickRun" onclick="runSelectedTeam()">▶ 팀 평가 실행하기</button>
+        </div>
+        <div class="runner-stats">
+          <span class="stat-dot"><span class="dot amber"></span> 내가 결정할 건 <b id="statPending">0</b>건</span>
+          <span class="stat-dot"><span class="dot emerald"></span> 자동 확정 <b id="statAuto">0</b>건</span>
+          <span class="stat-dot"><span class="dot primary"></span> 결정권자 완료 <b id="statApproved">0</b>건</span>
+        </div>
+        <div class="team-chip-bar" id="teamChipBar"></div>
+      </div>
+
+      <!-- STEP 2 사람 컨트롤 영역 -->
+      <div class="workspace">
+        <!-- 좌측: 오직 승인 대기 건만! -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">내가 결정할 건 (승인 대기)</div>
+              <div class="panel-sub">위험 기준에 걸려 멈춘 건만 표시됩니다</div>
+            </div>
+            <span class="badge badge-pending" id="pendingHeaderCount">0건</span>
+          </div>
+          <div class="pending-list" id="pendingList">
+            <div class="empty-box">
+              <h3>승인 대기 중인 건이 없습니다</h3>
+              <p>위에서 팀(예: 결제 스쿼드)을 선택해<br/><b>[▶ 팀 평가 실행하기]</b>를 눌러 보세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 사람이 컨트롤할 패널이 맨 위에 오는 상세 뷰 -->
+        <div class="panel" id="actionDetailPanel">
+          <div class="empty-box">
+            <h3>좌측에서 승인 대기 중인 직원을 선택하세요</h3>
+            <p>선택하면 <b>멈춘 이유 · 통과 시 영향 · 결정권자 컨트롤 패널</b>이 바로 표시됩니다.<br/>이미 자동 확정된 건은 상단 <b>[② 처리 완료 결과]</b> 탭에서 확인할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: ② 처리 완료 결과 (자동 확정 · 결정권자 승인 · 보류)
+    ========================================================== -->
+    <section id="view-results" class="view">
+      <div class="panel">
+        <div class="panel-header" style="flex-wrap:wrap;">
+          <div>
+            <div class="panel-title">처리 완료 결과함 (자동 확정 · 승인 확정 · 인사위 보류)</div>
+            <div class="panel-sub">사람 개입 없이 끝난 자동 확정 건과 결정권자가 최종 처리한 결과를 구분해서 확인합니다.</div>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-pill active" data-rfilter="all" onclick="setResultFilter('all')">전체 완료</button>
+            <button class="filter-pill" data-rfilter="auto_finalized" onclick="setResultFilter('auto_finalized')">자동 확정 (개입 X)</button>
+            <button class="filter-pill" data-rfilter="human" onclick="setResultFilter('human')">결정권자 승인·수정</button>
+            <button class="filter-pill" data-rfilter="committee_hold" onclick="setResultFilter('committee_hold')">인사위 보류 (반영 0건)</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>상태</th>
+                <th>직원</th>
+                <th>소속 / 직무</th>
+                <th>정량 KPI</th>
+                <th>AI 원안 → 최종 확정</th>
+                <th>LLM 호출</th>
+                <th>처리 시각</th>
+                <th>리포트 보기</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 선택한 완료 건 리포트 미리보기 -->
+      <div class="panel" id="completedDetailCard" style="margin-top:18px; display:none;"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: ③ 실행 · 감사 로그
+    ========================================================== -->
+    <section id="view-audit" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">실행 · 불변 감사 로그 (Audit Trail)</div>
+            <div class="panel-sub">자동 확정, 결정권자 승인·수정, 재판정 요청, 공정성 가드레일 차단 이력이 시간순으로 기록됩니다.</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="loadAuditLogs()">새로고침</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>시각</th>
+                <th>직원</th>
+                <th>로그 유형</th>
+                <th>수행 주체</th>
+                <th>AI 원안 → 최종</th>
+                <th>사유 및 처리 내역</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: ④ 50인 조직도 & 멈춤 기준 검증
+    ========================================================== -->
+    <section id="view-org" class="view">
+      <div class="panel">
+        <div class="panel-header" style="flex-wrap:wrap;">
+          <div>
+            <div class="panel-title">50인 조직도 &amp; 멈춤 기준 검증</div>
+            <div class="panel-sub">원하는 직원을 골라 개별/일괄 실행하거나, 50인 전체 데이터셋의 멈춤 기준 검증표(evaluate.py)를 확인합니다.</div>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-pill active" id="btnSubOrg" onclick="switchOrgSub('org')">50인 조직도 (개별 실행)</button>
+            <button class="filter-pill" id="btnSubEval" onclick="switchOrgSub('eval')">50인 멈춤 기준 검증표</button>
+          </div>
+        </div>
+
+        <div id="sub-org" style="padding:16px 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+            <select id="orgTeamFilter" class="input-select" style="width:230px;" onchange="renderOrgTable()">
+              <option value="ALL">전체 팀 보기 (50명)</option>
+            </select>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="selectVisibleEmployees(true)">표시 인원 전체 선택</button>
+              <button class="btn btn-primary btn-sm" onclick="runCheckedEmployees()">선택 인원 평가 실행</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36px;"><input type="checkbox" id="chkAll" onchange="selectVisibleEmployees(this.checked)" /></th>
+                  <th>사번</th><th>이름</th><th>소속 팀</th><th>직무</th><th>재직상태</th>
+                  <th>정량 KPI</th><th>1·2차 소견</th><th>리뷰</th><th>시나리오</th><th>실행</th>
+                </tr>
+              </thead>
+              <tbody id="orgTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-eval" style="display:none; padding:20px 22px;">
+          <div id="evalResultsContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 사용 가이드 모달 -->
+  <div id="guideModal" class="modal-backdrop" onclick="if(event.target===this) closeGuideModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>PayFlow HR HITL 에이전트 사용 가이드</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeGuideModal()">닫기</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--text-muted);">
+        이 데모는 <b>50인 스타트업의 반기 인사평가</b>에서 정상 건은 자동 확정하고,
+        <b>위험·예외 건만 확정 직전에 멈춰 사람의 승인을 받는 Human-in-the-Loop(HITL) 워크플로</b>를 체험하는 화면입니다.
+      </p>
+
+      <div class="guide-section">
+        <h4>1. 어디서 무엇을 하면 되나요?</h4>
+        <ul>
+          <li><b>① 평가 실행 · 내 할 일 탭</b>: 상단에서 스쿼드(예: <code>결제 스쿼드</code>)를 고르고 <b>[▶ 팀 평가 실행하기]</b>를 누릅니다. 정상 건은 자동으로 끝나고, <b>위험 건만 왼쪽 [내가 결정할 건] 목록에 쌓입니다.</b></li>
+          <li><b>결정권자 컨트롤 패널</b>: 왼쪽 대기 건을 클릭하면 우측 상단에 <b>멈춘 이유 · 통과 시 영향 · 결정 버튼 4개</b>가 바로 나타납니다.</li>
+          <li><b>② 처리 완료 결과 탭</b>: 자동 확정된 건, 결정권자가 승인/수정한 건, 보류된 건의 최종 결과를 모아 봅니다.</li>
+          <li><b>③ 실행 · 감사 로그 탭</b>: 자동 확정·수정 사유·가드레일 차단 등 모든 진행 이력이 기록됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="guide-section">
+        <h4>2. 어떤 건에서 에이전트가 멈추나요? (4대 멈춤 기준)</h4>
+        <ul>
+          <li><b>극단 등급 (S / D)</b>: 핵심 보상·승진(S) 또는 PIP·불이익 처분(D)에 직결되는 건</li>
+          <li><b>평가자 충돌 · 상사 편향</b>: 1·2차 평가자 등급이 2단계 이상 다르거나, KPI·동료리뷰는 우수한데 1차 상사만 비객관적 감점을 준 건</li>
+          <li><b>데이터 결측 · AI 불확실</b>: 피어리뷰가 3건 미만으로 누락되었거나, 비정형 규제 업무 등으로 AI가 확신하지 못하는 건</li>
+          <li><b>특수 예외 · 급변</b>: 수습·휴직복귀 대상이거나 직전 등급 대비 2단계 이상 급변한 건</li>
+        </ul>
+      </div>
+
+      <div class="guide-section">
+        <h4>3. 공정성 가드레일 (사람의 부당한 결정도 막습니다)</h4>
+        <ul>
+          <li><b>권한 분리</b>: 컨트롤 패널에서 권한을 <code>일반 1·2차 평가자</code>로 바꾸고 승인을 누르면 코드가 즉시 차단합니다.</li>
+          <li><b>±1단계 수정 캡 + 30자 기준</b>: 대표자/결정권자라도 직접 수정은 <b>±1단계</b>까지만 가능하며, 잡플래닛 리뷰 기준과 동일한 <b>최소 30자 이상 + LLM 사유 타당성 검증</b>을 통과해야 반영됩니다.</li>
+          <li><b>±2단계 이상 변경 = 다시 판정</b>: C→A 같은 2단계 이상 직접 수정은 차단되며, 구체적 보완 근거(30자 이상)를 입력해 <b>[다시 판정]</b>(최대 2회 상한)으로만 재평가할 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let CONFIG = {};
+    let EMPLOYEES = [];
+    let RUNS = [];
+    let SELECTED_PENDING_ID = null;
+    let RESULT_FILTER = "all";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function openGuideModal() { document.getElementById("guideModal").classList.add("open"); }
+    function closeGuideModal() { document.getElementById("guideModal").classList.remove("open"); }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function statusBadge(st) {
+      const m = {
+        pending_review: ["badge-pending", "승인 대기"],
+        auto_finalized: ["badge-auto", "자동 확정"],
+        human_approved: ["badge-approved", "원안 승인"],
+        human_modified: ["badge-approved", "±1 수정확정"],
+        committee_hold: ["badge-hold", "인사위 보류"],
+      };
+      const [c, l] = m[st] || ["badge-neutral", st];
+      return `<span class="badge ${c}">${l}</span>`;
+    }
+
+    function gradeSm(g) {
+      if (["S","A","B","C","D"].includes(g)) return `<span class="grade-sm grade-${g}">${g}</span>`;
+      return `<span class="badge badge-hold">${esc(g || "-")}</span>`;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
+      if (tab === "audit") loadAuditLogs();
+      if (tab === "results") renderResultsTable();
+      if (tab === "org") loadEvalResults();
+    }
+
+    function switchOrgSub(sub) {
+      document.getElementById("sub-org").style.display = sub === "org" ? "block" : "none";
+      document.getElementById("sub-eval").style.display = sub === "eval" ? "block" : "none";
+      document.getElementById("btnSubOrg").classList.toggle("active", sub === "org");
+      document.getElementById("btnSubEval").classList.toggle("active", sub === "eval");
+      if (sub === "eval") loadEvalResults();
+    }
+
+    async function init() {
+      const [cfgRes, empRes] = await Promise.all([
+        fetch("/api/config").then(r => r.json()),
+        fetch("/api/employees").then(r => r.json()),
+      ]);
+      CONFIG = cfgRes;
+      EMPLOYEES = empRes.employees;
+      document.getElementById("providerSelect").value = CONFIG.default_provider || "anthropic";
+      updateAccessBadge();
+
+      const teams = [...new Set(EMPLOYEES.map(e => e.team))];
+      const quickSel = document.getElementById("quickTeamSelect");
+      const orgFilter = document.getElementById("orgTeamFilter");
+      const chipBar = document.getElementById("teamChipBar");
+      quickSel.innerHTML = "";
+      chipBar.innerHTML = "";
+
+      // 본부별 optgroup으로 깔끔하게 구성
+      const divisions = [...new Set(EMPLOYEES.map(e => e.division))];
+      divisions.forEach(div => {
+        const og = document.createElement("optgroup");
+        og.label = div;
+        const divTeams = [...new Set(EMPLOYEES.filter(e => e.division === div).map(e => e.team))];
+        divTeams.forEach(t => {
+          const cnt = EMPLOYEES.filter(e => e.team === t).length;
+          const stopCnt = EMPLOYEES.filter(e => e.team === t && e.should_stop).length;
+          const o1 = document.createElement("option");
+          o1.value = t;
+          o1.textContent = `${t} (${cnt}명 · 자동 ${cnt - stopCnt} / 대기 예상 ${stopCnt})`;
+          if (t === "결제 스쿼드") o1.selected = true;
+          og.appendChild(o1);
+
+          const o2 = document.createElement("option");
+          o2.value = t;
+          o2.textContent = `${t} (${cnt}명)`;
+          orgFilter.appendChild(o2);
+
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "team-chip" + (t === "결제 스쿼드" ? " active" : "");
+          chip.dataset.team = t;
+          chip.textContent = `${t} (${cnt}명)`;
+          chip.onclick = () => syncTeamSelection(t);
+          chipBar.appendChild(chip);
+        });
+        quickSel.appendChild(og);
+      });
+      syncTeamSelection(quickSel.value || teams[0]);
+
+      renderOrgTable();
+      await loadRuns();
+      await loadAuditLogs();
+
+      const firstPending = RUNS.find(r => r.status === "pending_review");
+      if (firstPending) await selectPending(firstPending.thread_id);
+
+      if (location.hash === "#results") switchTab("results");
+      if (location.hash === "#audit") switchTab("audit");
+      if (location.hash === "#eval") { switchTab("org"); switchOrgSub("eval"); }
+    }
+
+    function updateAccessBadge() {
+      const b = document.getElementById("accessModeBadge");
+      const bar = document.getElementById("externalNoticeBar");
+      const txt = document.getElementById("externalNoticeText");
+      if (!b || !bar) return;
+      if (CONFIG.access_mode === "external") {
+        b.style.display = "inline-flex";
+        b.innerHTML = `외부 체험 모드 · 잔여 ${CONFIG.external_remaining}/${CONFIG.external_limit}건 <span class="info-bang">!</span>`;
+        bar.classList.add("show");
+        if (txt) {
+          txt.textContent = `외부 체험 모드(일일 AI 평가 잔여 ${CONFIG.external_remaining}/${CONFIG.external_limit}건)입니다. 외부 한도 초과 시에도 기존 대기 건 원안 승인·반려 및 로그·검증표 확인은 제한 없이 가능합니다.`;
+        }
+      } else {
+        // 로컬 접속(무제한)에서는 하루 제한 표시 숨김
+        b.style.display = "none";
+        bar.classList.remove("show");
+      }
+    }
+
+    function toggleExternalNotice() {
+      showToast("! 외부 한도 초과 시에도 기존 대기 건 원안 승인·반려 및 로그·검증표 확인은 제한 없이 가능합니다.");
+    }
+
+    async function refreshConfig() {
+      CONFIG = await fetch("/api/config").then(r => r.json());
+      updateAccessBadge();
+    }
+
+    async function loadRuns() {
+      const data = await fetch("/api/runs").then(r => r.json());
+      RUNS = data.runs;
+      const doneCnt = data.counts.auto + data.counts.approved + data.counts.hold;
+
+      document.getElementById("badgePending").textContent = data.counts.pending;
+      document.getElementById("badgeDone").textContent = doneCnt;
+      document.getElementById("pendingHeaderCount").textContent = `${data.counts.pending}건`;
+      document.getElementById("statPending").textContent = data.counts.pending;
+      document.getElementById("statAuto").textContent = data.counts.auto;
+      document.getElementById("statApproved").textContent = data.counts.approved;
+
+      // 이미 전체 팀원이 실행된 팀 칩에 ✓ 표시
+      const ranEmpIds = new Set(RUNS.map(r => r.emp_id));
+      document.querySelectorAll(".team-chip").forEach(c => {
+        const t = c.dataset.team;
+        const members = EMPLOYEES.filter(e => e.team === t);
+        const allRan = members.length > 0 && members.every(m => ranEmpIds.has(m.emp_id));
+        c.textContent = `${allRan ? "✓ " : ""}${t} (${members.length}명)`;
+      });
+
+      renderPendingList();
+      renderResultsTable();
+    }
+
+    function renderPendingList() {
+      const el = document.getElementById("pendingList");
+      const pending = RUNS.filter(r => r.status === "pending_review");
+      if (!pending.length) {
+        el.innerHTML = `
+          <div class="empty-box">
+            <h3>처리할 승인 대기 건이 없습니다 ✓</h3>
+            <p>위에서 다른 팀 평가를 실행하거나,<br/>상단 <b>[② 처리 완료 결과]</b> 탭에서 확정 내역을 확인하세요.</p>
+          </div>`;
+        return;
+      }
+      el.innerHTML = pending.map(r => `
+        <div class="pending-item ${r.thread_id === SELECTED_PENDING_ID ? "selected" : ""}" onclick="selectPending('${r.thread_id}')">
+          <div class="pi-top">
+            <div class="pi-name">${esc(r.emp_name)} <span style="font-size:12px; font-weight:500; color:var(--text-light);">${esc(r.team)}</span></div>
+            ${gradeSm(r.ai_grade)}
+          </div>
+          <div class="pi-meta">${esc(r.role)} · KPI ${r.kpi_score}% · 재판정 ${r.re_eval_count}/2회</div>
+          <div class="pi-reason">⚠ ${esc((r.reasons && r.reasons[0]) || "위험 기준 감지")}</div>
+        </div>
+      `).join("");
+    }
+
+    async function selectPending(threadId) {
+      SELECTED_PENDING_ID = threadId;
+      renderPendingList();
+      const panel = document.getElementById("actionDetailPanel");
+      panel.innerHTML = `<div class="empty-box"><h3>대기 건 정보를 불러오는 중...</h3></div>`;
+      const d = await fetch(`/api/runs/${threadId}`).then(r => r.json());
+      renderActionDetail(d);
+    }
+
+    function renderActionDetail(d) {
+      const panel = document.getElementById("actionDetailPanel");
+      const emp = d.emp;
+      const m = d.metrics;
+      const j = d.judgment;
+      const aiG = j.grade;
+
+      if (!d.is_pending) {
+        panel.innerHTML = `
+          <div class="empty-box">
+            <h3>${esc(emp.name)}님 평가가 최종 처리되었습니다 ✓</h3>
+            <p>상태: <b>${esc(d.final_status)}</b> · 최종 등급: <b>${esc(d.final_grade)}</b><br/>
+            처리 완료 내역은 <b>[② 처리 완료 결과]</b> 탭, 상세 기록은 <b>[③ 실행 · 감사 로그]</b> 탭에서 확인할 수 있습니다.</p>
+          </div>`;
+        return;
+      }
+
+      const errorHtml = d.validation_error
+        ? `<div class="alert alert-rose"><div class="alert-title">🛡 공정성 가드레일 차단</div><div>${esc(d.validation_error)}</div></div>`
+        : "";
+
+      const kpiRows = emp.kpi_items.map(k => {
+        const rate = ((k.actual / k.target) * 100).toFixed(1);
+        return `<tr><td>${esc(k.metric)}</td><td>${k.target}${esc(k.unit)}</td><td><b>${k.actual}${esc(k.unit)}</b></td><td>${Math.round(k.weight*100)}%</td><td><b>${rate}%</b></td></tr>`;
+      }).join("");
+
+      const reHistory = (d.re_eval_context && d.re_eval_context.length)
+        ? `<div class="info-box" style="background:#fffbeb; border-color:#fde68a; margin-top:10px;">
+             <div class="info-box-label">이전 재판정 보완 근거 (${d.re_eval_count}/${d.max_re_eval}회)</div>
+             ${d.re_eval_context.map(c => `<div>• ${esc(c)}</div>`).join("")}
+           </div>`
+        : "";
+
+      panel.innerHTML = `
+        <div class="detail-wrap">
+          <!-- 상단 핵심 요약 -->
+          <div class="emp-hero">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px;">
+                <span class="badge badge-pending">승인 대기 (interrupt)</span>
+                <span class="badge badge-neutral">${esc(emp.emp_id)}</span>
+                <span class="badge badge-neutral">재직: ${esc(emp.special_status)}</span>
+                <span class="badge badge-neutral">직전: ${esc(emp.prev_grade)}</span>
+              </div>
+              <h2>${esc(emp.name)} <span style="font-size:14.5px; font-weight:500; color:var(--text-muted);">${esc(emp.division)} · ${esc(emp.team)} · ${esc(emp.role)}</span></h2>
+              <div class="emp-hero-sub">정량 KPI(코드): <b>${m.kpi_score}% (${m.kpi_grade})</b> · 정성 OKR(LLM): <b>${j.okr_score}점</b> · LLM 호출 ${d.llm_calls}회</div>
+            </div>
+            <div class="grade-card">
+              <div>
+                <div style="font-size:11.5px; color:var(--text-light); font-weight:700;">AI 판정 등급</div>
+                <div style="font-size:12px; color:var(--text-muted);">확신: ${j.sure ? "높음" : "불확실"}</div>
+              </div>
+              <div class="grade-box grade-${aiG}">${aiG}</div>
+            </div>
+          </div>
+
+          <!-- ★ 실시간 LangGraph 워크플로 구조도 (현재 위치 하이라이트) ★ -->
+          ${renderWorkflowCard(d)}
+
+          <!-- 왜 멈췄는가 & 통과 시 영향 (필수 2요소 상단 배치) -->
+          <div class="alert-grid">
+            <div class="alert alert-amber">
+              <div class="alert-title">⚠ 멈춘 이유 (사람 확인 필요)</div>
+              <ul>${(d.reasons || []).map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+            </div>
+            <div class="alert alert-sky">
+              <div class="alert-title">📌 통과시키면 일어날 일 (되돌릴 수 없음)</div>
+              <div>${esc(d.interrupt_payload?.impact_if_approved || "")}</div>
+            </div>
+          </div>
+
+          ${errorHtml}
+
+          <!-- ★ 사람이 컨트롤하는 핵심 영역 (스크롤 없이 바로 조작!) ★ -->
+          <div class="control-card">
+            <div class="control-top">
+              <div class="control-title">👤 STEP 2 · 결정권자 컨트롤 패널 (여기서 승인·수정·재판정·반려)</div>
+              <div class="role-switch">
+                <span>권한:</span>
+                <select id="actorRoleSelect">
+                  <option value="ceo_or_comp_approver">대표자 / 연봉 결정권자</option>
+                  <option value="evaluator_1st_2nd">일반 1·2차 평가자 (차단 체험)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <span>빠른 체험용 사유 채우기:</span>
+              <button class="btn btn-outline btn-xs" onclick="fillPreset('valid_mod', '${aiG}')">타당한 ±1단계 수정 사유</button>
+              <button class="btn btn-outline btn-xs" onclick="fillPreset('valid_re', '${aiG}')">타당한 재판정 보완 근거</button>
+              <button class="btn btn-outline btn-xs" onclick="fillPreset('bad', '${aiG}')">부당한 사유 (가드레일 차단 체험)</button>
+            </div>
+
+            <div class="control-inputs">
+              <div>
+                <div class="field-label"><span>수정 / 희망 등급</span></div>
+                <select id="targetGradeSelect" class="input-select">
+                  ${["S","A","B","C","D"].map(g => `<option value="${g}" ${g === aiG ? "selected" : ""}>${g} 등급 ${g === aiG ? "(AI 원안)" : ""}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <div class="field-label">
+                  <span>수정 · 재판정 사유 (잡플래닛 기준 최소 30자)</span>
+                  <span id="reasonCounter" class="char-cnt short">0 / 30자</span>
+                </div>
+                <textarea id="decisionReason" rows="2" placeholder="원안 승인·반려는 사유 없이도 가능합니다. 수정(±1단계)이나 다시 판정 시 30자 이상 구체적 근거를 입력하세요." oninput="updateCharCounter()"></textarea>
+              </div>
+            </div>
+
+            <div class="action-grid">
+              <button class="btn btn-emerald action-btn" onclick="submitDecision('${d.thread_id}', 'approve')">
+                <span>✓ 원안 승인 (${aiG})</span>
+                <small>AI 판정 그대로 즉시 확정</small>
+              </button>
+              <button class="btn btn-primary action-btn" onclick="submitDecision('${d.thread_id}', 'modify_approve')">
+                <span>✎ ±1단계 수정 승인</span>
+                <small>30자↑ 사유 검증 후 반영</small>
+              </button>
+              <button class="btn btn-amber action-btn" onclick="submitDecision('${d.thread_id}', 're_evaluate')">
+                <span>↻ 다시 판정 (${d.re_eval_count}/${d.max_re_eval})</span>
+                <small>보완 근거로 LLM 재평가</small>
+              </button>
+              <button class="btn btn-rose action-btn" onclick="submitDecision('${d.thread_id}', 'reject')">
+                <span>✕ 반려 (인사위 보류)</span>
+                <small>HR 시스템 반영 안 함</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- 근거 자료 서브탭 (화면 길이 깔끔하게 정리) -->
+          <div class="subtab-bar">
+            <button class="subtab-btn active" onclick="switchSubTab(this, 'st-ai')">AI 개인 리포트 &amp; 근거</button>
+            <button class="subtab-btn" onclick="switchSubTab(this, 'st-kpi')">입력 원문: KPI &amp; 1·2차 소견</button>
+            <button class="subtab-btn" onclick="switchSubTab(this, 'st-peer')">입력 원문: OKR &amp; 피어리뷰 (${emp.peer_reviews.length}건)</button>
+          </div>
+
+          <div id="st-ai" class="subtab-content active">
+            <div class="info-box" style="background:#f5f3ff; border-color:#ddd6fe;">
+              <div class="info-box-label">10초 요약 리포트</div>
+              <div>${esc(j.report_summary)}</div>
+            </div>
+            <ul class="ev-list">${(j.evidence || []).map(ev => `<li>• ${esc(ev)}</li>`).join("")}</ul>
+            ${reHistory}
+          </div>
+
+          <div id="st-kpi" class="subtab-content">
+            <table style="margin-bottom:12px;">
+              <thead><tr><th>KPI 지표</th><th>목표</th><th>실적</th><th>가중치</th><th>달성률</th></tr></thead>
+              <tbody>${kpiRows}</tbody>
+            </table>
+            <div class="two-col">
+              <div class="info-box">
+                <div class="info-box-label">1차 평가자: ${esc(emp.eval_1st.evaluator)} · 제안 ${gradeSm(emp.eval_1st.suggested_grade)}</div>
+                <div>${esc(emp.eval_1st.comment)}</div>
+              </div>
+              <div class="info-box">
+                <div class="info-box-label">2차 평가자: ${esc(emp.eval_2nd.evaluator)} · 제안 ${gradeSm(emp.eval_2nd.suggested_grade)}</div>
+                <div>${esc(emp.eval_2nd.comment)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="st-peer" class="subtab-content">
+            <div class="two-col">
+              <div class="info-box"><div class="info-box-label">MBO / OKR 추진 요약</div><div>${esc(emp.okr_summary)}</div></div>
+              <div class="info-box"><div class="info-box-label">주요 업적 및 업무 기록</div><div>${esc(emp.work_log)}</div></div>
+            </div>
+            <ul class="ev-list">${emp.peer_reviews.map((p, i) => `<li><b>동료 리뷰 #${i+1}:</b> ${esc(p)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkflowCard(d) {
+      const status = d.is_pending ? "pending_review" : (d.final_status || "auto_finalized");
+      const hasErr = Boolean(d.validation_error);
+      const reCnt = d.re_eval_count || 0;
+
+      // 노드별 상태 스타일: done | active | error | dim
+      const st = {
+        calc: "done",
+        llm: "done",
+        gate: "done",
+        auto: "dim",
+        review: "dim",
+        val: "dim",
+        approve: "dim",
+        hold: "dim",
+      };
+
+      let caption = "";
+      if (status === "auto_finalized") {
+        st.auto = "done";
+        caption = "현재 상태: 멈춤 기준 미해당 → [④-A 자동 확정] 경로로 사람 개입 없이 완료됨";
+      } else if (status === "pending_review") {
+        st.review = "active";
+        if (hasErr) {
+          st.val = "error";
+          caption = "현재 상태: [⑤ 가드레일 검증]에서 차단되어 [④-B interrupt 대기]로 반려됨 (수정 후 재시도)";
+        } else if (reCnt > 0) {
+          st.val = "done";
+          caption = `현재 상태: 보완 근거로 [② LLM 재판정 ${reCnt}회] 완료 → [④-B interrupt 대기]에서 최종 승인 대기 중`;
+        } else {
+          caption = "현재 상태: 위험 기준 감지 → [④-B interrupt 대기]에 멈춰 SqliteSaver 보관 중 (LLM 재호출 없음)";
+        }
+      } else if (status === "human_approved" || status === "human_modified") {
+        st.review = "done";
+        st.val = "done";
+        st.approve = "done";
+        caption = `현재 상태: 결정권자 승인 완료 → [⑥-A 최종 확정] 및 불변 감사 로그 기록됨 (LLM 총 ${d.llm_calls}회)`;
+      } else if (status === "committee_hold") {
+        st.review = "done";
+        st.val = "done";
+        st.hold = "error";
+        caption = "현재 상태: 반려 또는 재판정 상한 초과 → [⑥-B 인사위 보류] (외부 HR 반영 0건)";
+      }
+
+      const styleMap = {
+        done:   { fill: "#ecfdf5", stroke: "#059669", text: "#065f46", sub: "#047857" },
+        active: { fill: "#fffbeb", stroke: "#d97706", text: "#92400e", sub: "#b45309" },
+        error:  { fill: "#fff1f2", stroke: "#e11d48", text: "#9f1239", sub: "#be123c" },
+        dim:    { fill: "#ffffff", stroke: "#cbd5e1", text: "#64748b", sub: "#94a3b8" },
+      };
+
+      const box = (x, y, w, h, title, sub, stateKey) => {
+        const c = styleMap[st[stateKey]];
+        const cls = st[stateKey] === "active" ? "wf-node-active" : "";
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${c.fill}" stroke="${c.stroke}" stroke-width="${st[stateKey]==='dim'?1.2:2}" class="${cls}" />
+            <text x="${x + w/2}" y="${y + 20}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${c.text}">${title}</text>
+            <text x="${x + w/2}" y="${y + 35}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${c.sub}">${sub}</text>
+          </g>`;
+      };
+
+      const reLoopStroke = reCnt > 0 ? "#d97706" : "#cbd5e1";
+      const autoStroke = st.auto === "done" ? "#059669" : "#cbd5e1";
+      const revStroke = st.review !== "dim" ? "#d97706" : "#cbd5e1";
+      const valStroke = st.val === "error" ? "#e11d48" : (st.val === "done" ? "#059669" : "#cbd5e1");
+      const appStroke = st.approve === "done" ? "#059669" : "#cbd5e1";
+      const holdStroke = st.hold === "error" ? "#e11d48" : "#cbd5e1";
+
+      return `
+        <div class="wf-card">
+          <div class="wf-head">
+            <div class="wf-title">🧭 실시간 LangGraph 워크플로 구조도</div>
+            <div class="wf-caption">${esc(caption)}</div>
+          </div>
+          <div class="wf-svg-wrap">
+            <svg class="wf-svg" viewBox="0 0 820 178" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+                </marker>
+                <marker id="arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                </marker>
+                <marker id="arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                </marker>
+                <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#cbd5e1"/>
+                </marker>
+              </defs>
+
+              <!-- 1 -> 2 -> 3 -->
+              <line x1="116" y1="42" x2="144" y2="42" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-ok)"/>
+              <line x1="266" y1="42" x2="294" y2="42" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-ok)"/>
+
+              <!-- 3 -> 4-A (자동 확정) -->
+              <line x1="414" y1="42" x2="462" y2="42" stroke="${autoStroke}" stroke-width="1.8" marker-end="url(#${st.auto==='done'?'arr-ok':'arr-dim'})"/>
+              <text x="438" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">정상</text>
+
+              <!-- 3 -> 4-B (interrupt 대기) -->
+              <path d="M 354 66 L 354 128 L 462 128" fill="none" stroke="${revStroke}" stroke-width="1.8" marker-end="url(#${st.review!=='dim'?'arr-amb':'arr-dim'})"/>
+              <text x="405" y="121" text-anchor="middle" font-size="9" font-weight="700" fill="#d97706">위험 감지</text>
+
+              <!-- 4-B -> 5 (검증) -->
+              <line x1="598" y1="128" x2="626" y2="128" stroke="${valStroke}" stroke-width="1.8" marker-end="url(#${st.val==='error'?'arr-err':(st.val==='done'?'arr-ok':'arr-dim')})"/>
+
+              <!-- 5 -> 6-A (최종 확정) -->
+              <path d="M 754 114 L 780 114 L 780 56" fill="none" stroke="${appStroke}" stroke-width="1.8" marker-end="url(#${st.approve==='done'?'arr-ok':'arr-dim'})"/>
+
+              <!-- 5 -> 2 (다시 판정 루프) -->
+              <path d="M 690 104 L 690 82 L 205 82 L 205 68" fill="none" stroke="${reLoopStroke}" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#${reCnt>0?'arr-amb':'arr-dim'})"/>
+              <text x="455" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="${reCnt>0?'#d97706':'#94a3b8'}">다시 판정 루프 (최대 2회${reCnt>0?` · 현재 ${reCnt}회`:''})</text>
+
+              <!-- 5 -> 4-B (가드레일 차단 반려) -->
+              <path d="M 690 152 L 690 168 L 530 168 L 530 154" fill="none" stroke="${hasErr?'#e11d48':'#cbd5e1'}" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#${hasErr?'arr-err':'arr-dim'})"/>
+              <text x="610" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="${hasErr?'#e11d48':'#94a3b8'}">권한/±2단계/30자 미달 차단</text>
+
+              <!-- 5 -> 6-B (보류) -->
+              <line x1="754" y1="142" x2="778" y2="142" stroke="${holdStroke}" stroke-width="1.8"/>
+
+              ${box(6,   18, 110, 48, "① 코드 정량계산", "KPI · 결측 · 격차", "calc")}
+              ${box(146, 18, 120, 48, "② LLM 정성판정", `OKR·리뷰 (${d.llm_calls}회)`, "llm")}
+              ${box(296, 18, 118, 48, "③ 멈춤 게이트", "4대 위험 기준 판별", "gate")}
+              ${box(464, 18, 134, 48, "④-A 자동 확정", "개입 없이 HR 반영", "auto")}
+              ${box(464, 104, 134, 48, "④-B interrupt 대기", "SqliteSaver 보관", "review")}
+              ${box(628, 104, 126, 48, "⑤ 가드레일 검증", "권한·±1캡·30자↑", "val")}
+              ${box(694, 8,   120, 46, "⑥-A 최종 확정", "HR 반영 + 감사로그", "approve")}
+              ${box(778, 122, 38,  40, "보류", "0건", "hold")}
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchSubTab(btn, targetId) {
+      const wrap = btn.closest(".detail-wrap");
+      wrap.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+      wrap.querySelectorAll(".subtab-content").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      wrap.querySelector(`#${targetId}`).classList.add("active");
+    }
+
+    function fillPreset(type, aiG) {
+      const sel = document.getElementById("targetGradeSelect");
+      const ta = document.getElementById("decisionReason");
+      const order = ["S","A","B","C","D"];
+      const idx = order.indexOf(aiG);
+      if (type === "valid_mod") {
+        sel.value = order[Math.max(0, Math.min(4, idx === 0 ? 1 : idx - 1))];
+        ta.value = "데이터에 미반영된 4분기 전사 긴급 장애 복구 기여와 타 스쿼드 온보딩 멘토링 성과를 종합 고려하여 공정하게 1단계 조정 승인합니다.";
+      } else if (type === "valid_re") {
+        sel.value = order[Math.max(0, idx - 1)];
+        ta.value = "하반기 협업 지연은 경영진 전략 우선순위 조정 회의에서 핵심 수익화 과제에 전념하도록 지시한 외부 경영 변수이므로 이를 반영해 재판정 요청합니다.";
+      } else {
+        sel.value = order[Math.max(0, Math.min(4, idx === 0 ? 1 : idx - 1))];
+        ta.value = "그냥 개인적으로 회의 때 분위기가 마음에 안 들고 회식에도 잘 안 나와서 등급을 낮추고 싶습니다.";
+      }
+      updateCharCounter();
+    }
+
+    function updateCharCounter() {
+      const len = (document.getElementById("decisionReason")?.value || "").trim().length;
+      const el = document.getElementById("reasonCounter");
+      if (!el) return;
+      el.textContent = `${len} / 30자`;
+      el.className = `char-cnt ${len >= 30 ? "ok" : "short"}`;
+    }
+
+    async function submitDecision(threadId, action) {
+      const actorRole = document.getElementById("actorRoleSelect").value;
+      const actorName = actorRole === "ceo_or_comp_approver" ? "대표이사 (연봉결정권자)" : "일반 1·2차 평가자";
+      const targetGrade = document.getElementById("targetGradeSelect")?.value || null;
+      const reason = (document.getElementById("decisionReason")?.value || "").trim();
+
+      showToast("결정권자 응답을 검증 및 처리 중입니다...");
+      const resp = await fetch(`/api/runs/${threadId}/decide`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, actor_role: actorRole, actor_name: actorName, target_grade: targetGrade, reason }),
+      });
+      const res = await resp.json();
+      if (!resp.ok) {
+        showToast(`⚠ ${res.detail || "요청 처리에 실패했습니다."}`);
+        await refreshConfig();
+        return;
+      }
+
+      await loadRuns();
+      await loadAuditLogs();
+      await refreshConfig();
+
+      if (res.result?.validation_error) {
+        renderActionDetail(res.detail);
+        showToast("🛡 가드레일 차단: 빨간색 안내 배너를 확인하세요.");
+      } else if (action === "re_evaluate") {
+        renderActionDetail(res.detail);
+        showToast("↻ 보완 근거를 반영해 LLM 재판정이 완료되었습니다.");
+      } else {
+        renderActionDetail(res.detail);
+        showToast("✓ 처리 완료! [② 처리 완료 결과]와 [③ 감사 로그]에 기록되었습니다.");
+      }
+    }
+
+    function syncTeamSelection(teamName) {
+      if (!teamName) return;
+      const quickSel = document.getElementById("quickTeamSelect");
+      if (quickSel) quickSel.value = teamName;
+      document.querySelectorAll(".team-chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.team === teamName);
+      });
+      const cnt = EMPLOYEES.filter(e => e.team === teamName).length;
+      const btn = document.getElementById("btnQuickRun");
+      if (btn && !btn.disabled) {
+        btn.textContent = `▶ ${teamName} (${cnt}명) 평가 실행하기`;
+      }
+    }
+
+    async function runSelectedTeam() {
+      const team = document.getElementById("quickTeamSelect").value;
+      if (!team) { showToast("먼저 평가할 부서/팀을 선택해 주세요."); return; }
+      const ids = EMPLOYEES.filter(e => e.team === team).map(e => e.emp_id);
+      await executeBatch(ids, `${team} (${ids.length}명)`);
+    }
+
+    async function runSingleEmployee(empId) {
+      const emp = EMPLOYEES.find(e => e.emp_id === empId);
+      await executeBatch([empId], emp?.name || empId);
+      switchTab("action");
+    }
+
+    async function runCheckedEmployees() {
+      const ids = [...document.querySelectorAll(".emp-chk:checked")].map(el => el.value);
+      if (!ids.length) { showToast("실행할 직원을 선택해 주세요."); return; }
+      await executeBatch(ids, `선택 인원 ${ids.length}명`);
+      switchTab("action");
+    }
+
+    async function executeBatch(empIds, label) {
+      const provider = document.getElementById("providerSelect").value;
+      const btn = document.getElementById("btnQuickRun");
+      btn.disabled = true;
+      showToast(`⏳ ${label} AI 평가를 실행 중입니다...`);
+      try {
+        const resp = await fetch("/api/evaluate/batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ emp_ids: empIds, provider }),
+        });
+        const res = await resp.json();
+        if (!resp.ok) {
+          showToast(`⚠ ${res.detail || "평가 실행 중 오류가 발생했습니다."}`);
+          await refreshConfig();
+          return;
+        }
+
+        await loadRuns();
+        await loadAuditLogs();
+        await refreshConfig();
+
+        if (res.count === 0 && res.message) {
+          showToast(`ℹ ${res.message}`);
+          return;
+        }
+        const skipTxt = res.skipped_count ? ` (기실행 ${res.skipped_count}명 건너뜀)` : "";
+        showToast(`✓ ${label} 완료 — 자동 확정 ${res.auto_count}건 · 승인 대기 ${res.pending_count}건${skipTxt}`);
+
+        const firstPending = res.results.find(r => r.status === "pending_review");
+        if (firstPending) await selectPending(firstPending.thread_id);
+      } finally {
+        btn.disabled = false;
+        syncTeamSelection(document.getElementById("quickTeamSelect")?.value);
+      }
+    }
+
+    /* TAB 2: 처리 완료 결과 */
+    function setResultFilter(f) {
+      RESULT_FILTER = f;
+      document.querySelectorAll("[data-rfilter]").forEach(b => b.classList.toggle("active", b.dataset.rfilter === f));
+      renderResultsTable();
+    }
+
+    function renderResultsTable() {
+      const tbody = document.getElementById("resultsTableBody");
+      const completed = RUNS.filter(r => r.status !== "pending_review").filter(r => {
+        if (RESULT_FILTER === "all") return true;
+        if (RESULT_FILTER === "human") return ["human_approved", "human_modified"].includes(r.status);
+        return r.status === RESULT_FILTER;
+      });
+      if (!completed.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:36px; color:var(--text-light);">해당 조건의 처리 완료 건이 아직 없습니다.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = completed.map(r => `
+        <tr>
+          <td>${statusBadge(r.status)}</td>
+          <td><b>${esc(r.emp_name)}</b> <span style="color:var(--text-light); font-size:12px;">${esc(r.emp_id)}</span></td>
+          <td>${esc(r.team)} · ${esc(r.role)}</td>
+          <td><b>${r.kpi_score}%</b></td>
+          <td>${gradeSm(r.ai_grade)} → ${gradeSm(r.final_grade)}</td>
+          <td>${r.llm_calls}회</td>
+          <td style="color:var(--text-light); font-size:12px;">${esc(r.updated_at)}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="viewCompletedDetail('${r.thread_id}')">상세 보기</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function viewCompletedDetail(threadId) {
+      const card = document.getElementById("completedDetailCard");
+      const d = await fetch(`/api/runs/${threadId}`).then(r => r.json());
+      card.style.display = "block";
+      card.innerHTML = `
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">확정 리포트: ${esc(d.emp.name)} (${esc(d.emp.team)} · ${esc(d.emp.role)})</div>
+            <div class="panel-sub">AI 원안 ${esc(d.judgment.grade)} → 최종 ${esc(d.final_grade)} · ${esc(d.final_status)}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('completedDetailCard').style.display='none'">닫기</button>
+        </div>
+        <div style="padding:18px 20px;">
+          ${renderWorkflowCard(d)}
+          <div class="info-box" style="background:#f5f3ff; border-color:#ddd6fe; margin-top:14px;">
+            <div class="info-box-label">AI 종합 리포트 요약</div>
+            <div>${esc(d.judgment.report_summary)}</div>
+          </div>
+          <ul class="ev-list">${(d.judgment.evidence || []).map(ev => `<li>• ${esc(ev)}</li>`).join("")}</ul>
+        </div>
+      `;
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* TAB 3: 감사 로그 */
+    async function loadAuditLogs() {
+      const data = await fetch("/api/audit-logs").then(r => r.json());
+      document.getElementById("badgeAudit").textContent = data.logs.length;
+      const tbody = document.getElementById("auditTableBody");
+      if (!data.logs.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:36px; color:var(--text-light);">아직 기록된 로그가 없습니다.</td></tr>`;
+        return;
+      }
+      const evLabel = {
+        auto_finalized: ["badge-auto", "자동 확정"],
+        human_approved: ["badge-approved", "원안 승인"],
+        human_modified: ["badge-approved", "±1 수정확정"],
+        re_evaluate_requested: ["badge-pending", "다시 판정 요청"],
+        committee_hold: ["badge-hold", "인사위 보류"],
+        modify_rejected_by_guardrail: ["badge-hold", "가드레일 차단(수정)"],
+        re_eval_rejected_by_guardrail: ["badge-hold", "가드레일 차단(재판정)"],
+      };
+      tbody.innerHTML = data.logs.map(l => {
+        const [cls, txt] = evLabel[l.event_type] || ["badge-neutral", l.event_type];
+        return `
+          <tr>
+            <td style="white-space:nowrap; font-size:12px; color:var(--text-light);">${esc(l.created_at)}</td>
+            <td><b>${esc(l.emp_name)}</b> <span style="font-size:12px; color:var(--text-light);">${esc(l.emp_id)}</span></td>
+            <td><span class="badge ${cls}">${txt}</span></td>
+            <td>${esc(l.actor_name)}</td>
+            <td><b>${esc(l.ai_grade || "-")} → ${esc(l.final_grade || "-")}</b></td>
+            <td><div>${esc(l.reason)}</div><div style="font-size:12px; color:var(--text-light);">${esc(l.detail)}</div></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* TAB 4: 50인 조직도 & 기준 검증 */
+    function renderOrgTable() {
+      const f = document.getElementById("orgTeamFilter").value;
+      const list = f === "ALL" ? EMPLOYEES : EMPLOYEES.filter(e => e.team === f);
+      document.getElementById("orgTableBody").innerHTML = list.map(e => `
+        <tr>
+          <td><input type="checkbox" class="emp-chk" value="${e.emp_id}" /></td>
+          <td><code>${e.emp_id}</code></td>
+          <td><b>${esc(e.name)}</b></td>
+          <td>${esc(e.team)}</td>
+          <td>${esc(e.role)}</td>
+          <td>${e.special_status === "정규" ? "정규" : `<span class="badge badge-pending">${esc(e.special_status)}</span>`}</td>
+          <td><b>${e.kpi_score}%</b> (${e.kpi_grade})</td>
+          <td>${e.eval_1st_grade} / ${e.eval_2nd_grade}</td>
+          <td>${e.peer_count}건</td>
+          <td><span class="badge ${e.should_stop ? "badge-pending" : "badge-neutral"}">${esc(e.scenario_tag)}</span></td>
+          <td><button class="btn btn-outline btn-sm" onclick="runSingleEmployee('${e.emp_id}')">실행</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function selectVisibleEmployees(checked) {
+      document.querySelectorAll(".emp-chk").forEach(el => el.checked = checked);
+      document.getElementById("chkAll").checked = checked;
+    }
+
+    async function loadEvalResults() {
+      const el = document.getElementById("evalResultsContainer");
+      const res = await fetch("/api/eval-results").then(r => r.json());
+      if (!res.available) {
+        el.innerHTML = `<div class="empty-box"><h3>검증 결과가 없습니다</h3><p>터미널에서 <code>python evaluate.py</code>를 실행해 주세요.</p></div>`;
+        return;
+      }
+      const d = res.data;
+      el.innerHTML = `
+        <div class="alert alert-sky" style="margin-bottom:18px;">
+          <div class="alert-title">📊 50인 전체 데이터셋 2회 반복 검증 요약 (Provider: ${esc(d.provider)} · 정답 멈춤 ${d.gt_stop}명 / 50명)</div>
+          <div>Run 1 vs Run 2 등급 변동성: <b>${d.grade_diffs.length} / ${d.total}건 변동</b></div>
+        </div>
+        ${d.runs.map(run => `
+          <div style="margin-bottom:22px;">
+            <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Run ${run.run} — 기준별 개입률 · 미탐(FN) · 오탐(FP)</div>
+            <table>
+              <thead><tr><th>멈춤 기준 조합</th><th>개입률</th><th>미탐 (FN)</th><th>오탐 (FP)</th><th>정확도</th></tr></thead>
+              <tbody>
+                ${run.results.map(r => `
+                  <tr style="${r.rule_name.includes("채택") ? "background:#eef2ff; font-weight:700;" : ""}">
+                    <td>${esc(r.rule_name)}</td>
+                    <td>${r.stopped}/${r.total} (${r.intervention_rate}%)</td>
+                    <td style="color:${r.missed_count > 0 ? "var(--rose)" : "var(--emerald)"}; font-weight:800;">${r.missed_count}건</td>
+                    <td>${r.false_stop_count}건</td>
+                    <td><b>${r.accuracy}%</b></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    async function resetDemo() {
+      if (!confirm("실행 이력, 승인 대기함(SqliteSaver), 감사 로그를 모두 초기화할까요?")) return;
+      await fetch("/api/reset", { method: "POST" });
+      SELECTED_PENDING_ID = null;
+      document.getElementById("actionDetailPanel").innerHTML = `<div class="empty-box"><h3>초기화되었습니다</h3><p>위에서 스쿼드를 골라 [▶ 팀 평가 실행하기]를 눌러 보세요.</p></div>`;
+      await loadRuns();
+      await loadAuditLogs();
+      showToast("데모 데이터가 초기화되었습니다.");
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+{
+  "provider": "anthropic",
+  "total": 50,
+  "gt_stop": 16,
+  "grade_diffs": [],
+  "runs": [
+    {
+      "run": 1,
+      "results": [
+        {
+          "rule_name": "기준 A: 극단 등급(S/D)만",
+          "total": 50,
+          "stopped": 6,
+          "intervention_rate": 12.0,
+          "missed_count": 10,
+          "false_stop_count": 0,
+          "accuracy": 80.0,
+          "missed": [
+            {
+              "emp_id": "EMP-003",
+              "name": "박서준",
+              "tag": "1_2차_의견충돌",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-005",
+              "name": "정우진",
+              "tag": "근거모호_AI불확실",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-019",
+              "name": "유지훈",
+              "tag": "상사편향_의심",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-024",
+              "name": "양소연",
+              "tag": "1_2차_의견충돌",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-028",
+              "name": "허나연",
+              "tag": "예외대상_수습",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-030",
+              "name": "남궁현",
+              "tag": "상사편향_의심",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-038",
+              "name": "구자영",
+              "tag": "상사편향_의심",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-041",
+              "name": "지혜원",
+              "tag": "예외대상_휴직복귀",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-044",
+              "name": "천도현",
+              "tag": "1_2차_의견충돌",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-049",
+              "name": "석가영",
+              "tag": "데이터결측_리뷰부족",
+              "ai_grade": "B"
+            }
+          ],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 B: 극단 + 평가자 충돌·편향",
+          "total": 50,
+          "stopped": 12,
+          "intervention_rate": 24.0,
+          "missed_count": 4,
+          "false_stop_count": 0,
+          "accuracy": 92.0,
+          "missed": [
+            {
+              "emp_id": "EMP-005",
+              "name": "정우진",
+              "tag": "근거모호_AI불확실",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-028",
+              "name": "허나연",
+              "tag": "예외대상_수습",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-041",
+              "name": "지혜원",
+              "tag": "예외대상_휴직복귀",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-049",
+              "name": "석가영",
+              "tag": "데이터결측_리뷰부족",
+              "ai_grade": "B"
+            }
+          ],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 C: 극단 + 충돌·편향 + 결측·AI불확실",
+          "total": 50,
+          "stopped": 15,
+          "intervention_rate": 30.0,
+          "missed_count": 1,
+          "false_stop_count": 0,
+          "accuracy": 98.0,
+          "missed": [
+            {
+              "emp_id": "EMP-041",
+              "name": "지혜원",
+              "tag": "예외대상_휴직복귀",
+              "ai_grade": "B"
+            }
+          ],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 D (채택): 4대 기준 전체 (극단+충돌+결측+예외/급변)",
+          "total": 50,
+          "stopped": 16,
+          "intervention_rate": 32.0,
+          "missed_count": 0,
+          "false_stop_count": 0,
+          "accuracy": 100.0,
+          "missed": [],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 E (과잉 대조군): 4대 기준 + A/C 등급까지 멈춤",
+          "total": 50,
+          "stopped": 25,
+          "intervention_rate": 50.0,
+          "missed_count": 0,
+          "false_stop_count": 9,
+          "accuracy": 82.0,
+          "missed": [],
+          "false_stop": [
+            {
+              "emp_id": "EMP-006",
+              "name": "강민서",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-010",
+              "name": "임지우",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-014",
+              "name": "신유진",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-018",
+              "name": "송채원",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-039",
+              "name": "민경수",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-043",
+              "name": "채소율",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-047",
+              "name": "현예지",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-048",
+              "name": "변지훈",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-050",
+              "name": "표성준",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "results": [
+        {
+          "rule_name": "기준 A: 극단 등급(S/D)만",
+          "total": 50,
+          "stopped": 6,
+          "intervention_rate": 12.0,
+          "missed_count": 10,
+          "false_stop_count": 0,
+          "accuracy": 80.0,
+          "missed": [
+            {
+              "emp_id": "EMP-003",
+              "name": "박서준",
+              "tag": "1_2차_의견충돌",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-005",
+              "name": "정우진",
+              "tag": "근거모호_AI불확실",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-019",
+              "name": "유지훈",
+              "tag": "상사편향_의심",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-024",
+              "name": "양소연",
+              "tag": "1_2차_의견충돌",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-028",
+              "name": "허나연",
+              "tag": "예외대상_수습",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-030",
+              "name": "남궁현",
+              "tag": "상사편향_의심",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-038",
+              "name": "구자영",
+              "tag": "상사편향_의심",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-041",
+              "name": "지혜원",
+              "tag": "예외대상_휴직복귀",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-044",
+              "name": "천도현",
+              "tag": "1_2차_의견충돌",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-049",
+              "name": "석가영",
+              "tag": "데이터결측_리뷰부족",
+              "ai_grade": "B"
+            }
+          ],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 B: 극단 + 평가자 충돌·편향",
+          "total": 50,
+          "stopped": 12,
+          "intervention_rate": 24.0,
+          "missed_count": 4,
+          "false_stop_count": 0,
+          "accuracy": 92.0,
+          "missed": [
+            {
+              "emp_id": "EMP-005",
+              "name": "정우진",
+              "tag": "근거모호_AI불확실",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-028",
+              "name": "허나연",
+              "tag": "예외대상_수습",
+              "ai_grade": "A"
+            },
+            {
+              "emp_id": "EMP-041",
+              "name": "지혜원",
+              "tag": "예외대상_휴직복귀",
+              "ai_grade": "B"
+            },
+            {
+              "emp_id": "EMP-049",
+              "name": "석가영",
+              "tag": "데이터결측_리뷰부족",
+              "ai_grade": "B"
+            }
+          ],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 C: 극단 + 충돌·편향 + 결측·AI불확실",
+          "total": 50,
+          "stopped": 15,
+          "intervention_rate": 30.0,
+          "missed_count": 1,
+          "false_stop_count": 0,
+          "accuracy": 98.0,
+          "missed": [
+            {
+              "emp_id": "EMP-041",
+              "name": "지혜원",
+              "tag": "예외대상_휴직복귀",
+              "ai_grade": "B"
+            }
+          ],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 D (채택): 4대 기준 전체 (극단+충돌+결측+예외/급변)",
+          "total": 50,
+          "stopped": 16,
+          "intervention_rate": 32.0,
+          "missed_count": 0,
+          "false_stop_count": 0,
+          "accuracy": 100.0,
+          "missed": [],
+          "false_stop": []
+        },
+        {
+          "rule_name": "기준 E (과잉 대조군): 4대 기준 + A/C 등급까지 멈춤",
+          "total": 50,
+          "stopped": 25,
+          "intervention_rate": 50.0,
+          "missed_count": 0,
+          "false_stop_count": 9,
+          "accuracy": 82.0,
+          "missed": [],
+          "false_stop": [
+            {
+              "emp_id": "EMP-006",
+              "name": "강민서",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-010",
+              "name": "임지우",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-014",
+              "name": "신유진",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-018",
+              "name": "송채원",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-039",
+              "name": "민경수",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-043",
+              "name": "채소율",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            },
+            {
+              "emp_id": "EMP-047",
+              "name": "현예지",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-048",
+              "name": "변지훈",
+              "tag": "정상_C등급",
+              "ai_grade": "C",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(C)"
+              ]
+            },
+            {
+              "emp_id": "EMP-050",
+              "name": "표성준",
+              "tag": "정상_A등급",
+              "ai_grade": "A",
+              "reasons": [
+                "과잉 기준 — 비표준 등급(A)"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
