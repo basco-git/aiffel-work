@@ -27,5 +27,6 @@
 | 21 | hr-helpdesk-agent | 직원 HR 문의 접수 에이전트: 5개 범주+범위 밖으로 나눠 회사 규정으로 바로 답하고, 사람이 조치할 일만 HR 담당자에게 전달. 새 문의 100건에서 범주 97.9%, 답변 87건 통과 (LangGraph, FastAPI) | [실행](https://hr-helpdesk-agent.onrender.com) | [폴더](hr-helpdesk-agent/) |
 | 22 | cast-reference-check | 충무로 캐스팅 보드 에이전트: 역할·나이·성별·흥행작·수상으로 배우를 찾고 평판을 물을 사람까지 영화·드라마 그래프에서 찾음. 스키마를 바꾸고 드라마·흥행작 자료를 더해 30문항 중 맞음 14 → 29 (LangGraph, Streamlit) | [실행](https://casting-board-agent.onrender.com) · [그래프](https://basco-git.github.io/aiffel-work/cast-reference-check/explorer/) | [보고서](cast-reference-check/REPORT.md) |
 | 23 | hr-job-research-agent | 글로벌 직무·역량 딥리서치 에이전트 팀: 권역·기업규모·연차레벨·다중직무를 동적 분할·병렬 조사하고 코드 점검(환각 URL 차단·1회 재작업)으로 표준 직무기술표 생성, 단일 에이전트와 입력 3종 × 2회 비교 (LangGraph, Tavily, Streamlit) | [실행](https://aiffel-work-ukncuwxokcrh9gw4w8daxe.streamlit.app/) · [리플레이](https://basco-git.github.io/aiffel-work/hr-job-research-agent/) | [보고서](hr-job-research-agent/REPORT.md) |
+| 24 | hr-eval-hitl | 50인 스타트업 HR 인사평가 HITL 에이전트: 정량 KPI(코드)+정성 OKR·피어리뷰(Claude) 분리 평가, 4대 위험 기준 조건부 멈춤(50인×2회 미탐 0·오탐 0·개입률 32%), ±1단계 수정 캡·30자 사유 검증·다시 판정(2회 상한)·실시간 워크플로 구조도 (LangGraph, SqliteSaver, FastAPI) | [실행법](hr-eval-hitl/README.md#실행-방법) | [보고서](hr-eval-hitl/REPORT.md) · [폴더](hr-eval-hitl/) |
 
 과제 진행 내용, 확인 장면, 회고는 각 프로젝트 폴더의 README에 있습니다.
